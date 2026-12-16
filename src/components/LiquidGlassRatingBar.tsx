@@ -45,9 +45,9 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
     numberText: "0",
     numericValue: 0,
     name: "Turquesa (TP)",
-    gradient: "from-teal-400 via-emerald-500 to-cyan-500",
-    glow: "rgba(20, 184, 166, 0.65)",
-    orbColor: "rgba(20, 184, 166, 0.26)",
+    gradient: "from-teal-400 to-cyan-500",
+    glow: "rgba(20, 184, 166, 0.42)",
+    orbColor: "rgba(20, 184, 166, 0.24)",
     label: "Apto para todos los públicos (0)",
   },
   {
@@ -55,9 +55,9 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
     numberText: "7",
     numericValue: 7,
     name: "Verde (+7)",
-    gradient: "from-emerald-400 via-green-500 to-emerald-600",
-    glow: "rgba(16, 185, 129, 0.65)",
-    orbColor: "rgba(16, 185, 129, 0.26)",
+    gradient: "from-emerald-400 to-green-500",
+    glow: "rgba(16, 185, 129, 0.42)",
+    orbColor: "rgba(16, 185, 129, 0.24)",
     label: "Mayores de 7 años (+7)",
   },
   {
@@ -65,9 +65,9 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
     numberText: "12",
     numericValue: 12,
     name: "Azul (+12)",
-    gradient: "from-sky-400 via-blue-500 to-indigo-600",
-    glow: "rgba(56, 189, 248, 0.68)",
-    orbColor: "rgba(56, 189, 248, 0.26)",
+    gradient: "from-sky-400 to-blue-500",
+    glow: "rgba(56, 189, 248, 0.44)",
+    orbColor: "rgba(56, 189, 248, 0.24)",
     label: "Mayores de 12 años (+12)",
   },
   {
@@ -75,9 +75,9 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
     numberText: "14",
     numericValue: 14,
     name: "Ámbar (+14)",
-    gradient: "from-amber-400 via-amber-500 to-orange-500",
-    glow: "rgba(245, 158, 11, 0.68)",
-    orbColor: "rgba(245, 158, 11, 0.26)",
+    gradient: "from-amber-300 to-amber-500",
+    glow: "rgba(245, 158, 11, 0.44)",
+    orbColor: "rgba(245, 158, 11, 0.24)",
     label: "Mayores de 14 años (+14)",
   },
   {
@@ -85,9 +85,9 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
     numberText: "16",
     numericValue: 16,
     name: "Naranja (+16)",
-    gradient: "from-orange-400 via-orange-500 to-red-500",
-    glow: "rgba(249, 115, 22, 0.7)",
-    orbColor: "rgba(249, 115, 22, 0.28)",
+    gradient: "from-orange-400 to-orange-500",
+    glow: "rgba(249, 115, 22, 0.46)",
+    orbColor: "rgba(249, 115, 22, 0.25)",
     label: "Mayores de 16 años (+16)",
   },
   {
@@ -95,9 +95,9 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
     numberText: "18",
     numericValue: 18,
     name: "Rojo (+18)",
-    gradient: "from-rose-500 via-red-600 to-red-700",
-    glow: "rgba(239, 68, 68, 0.72)",
-    orbColor: "rgba(239, 68, 68, 0.3)",
+    gradient: "from-rose-400 to-red-500",
+    glow: "rgba(239, 68, 68, 0.48)",
+    orbColor: "rgba(239, 68, 68, 0.26)",
     label: "Solo adultos (+18)",
   },
   {
@@ -105,9 +105,9 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
     numberText: "21",
     numericValue: 21,
     name: "Violeta (+21)",
-    gradient: "from-violet-400 via-purple-600 to-fuchsia-700",
-    glow: "rgba(168, 85, 247, 0.72)",
-    orbColor: "rgba(168, 85, 247, 0.3)",
+    gradient: "from-violet-400 to-purple-600",
+    glow: "rgba(168, 85, 247, 0.48)",
+    orbColor: "rgba(168, 85, 247, 0.26)",
     label: "Contenido extremo (+21)",
   },
 ];
@@ -411,9 +411,9 @@ export function LiquidGlassRatingBar({
                 "--circle-glow": ratingStyle.glow,
               } as React.CSSProperties
             }
-            className={`liquid-glass-circle animate-lg-circle relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${ratingStyle.gradient} text-white font-black tracking-tighter text-base select-none`}
+            className={`liquid-glass-circle animate-lg-circle relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-b ${ratingStyle.gradient} font-quicksand text-white font-bold tracking-tight text-lg select-none`}
           >
-            <span className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
+            <span className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.28)]">
               {ratingStyle.numberText}
             </span>
           </div>
@@ -701,9 +701,9 @@ export function LiquidGlassRatingBar({
                           "--circle-glow": circle.glow,
                         } as React.CSSProperties
                       }
-                      className={`liquid-glass-circle flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${circle.gradient} text-xs font-black text-white`}
+                      className={`liquid-glass-circle flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-b ${circle.gradient} font-quicksand text-sm font-bold text-white`}
                     >
-                      <span className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
+                      <span className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.25)]">
                         {circle.numberText}
                       </span>
                     </span>

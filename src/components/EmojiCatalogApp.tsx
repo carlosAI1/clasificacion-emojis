@@ -528,7 +528,7 @@ export function EmojiCatalogApp() {
                   return (
                     <section
                       key={category.id}
-                      className={`overflow-hidden rounded-3xl border bg-gradient-to-b ${category.cardBorderClasses} bg-zinc-950/40`}
+                      className={`overflow-hidden rounded-3xl border bg-linear-to-b ${category.cardBorderClasses} bg-zinc-950/40`}
                     >
                       <button
                         type="button"
