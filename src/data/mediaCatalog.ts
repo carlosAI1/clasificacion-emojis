@@ -1,0 +1,665 @@
+import { MediaItem } from "@/types/content";
+
+export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
+  // ================= CINE =================
+  {
+    id: "cine-laberinto-fauno",
+    title: "El laberinto del fauno",
+    type: "cine",
+    year: 2006,
+    creator: "Guillermo del Toro",
+    genres: ["Fantasía oscura", "Drama bélico"],
+    ageRating: "+16",
+    synopsis:
+      "En la posguerra española de 1944, una niña descubre un laberinto mágico mientras convive con la brutalidad de su padrastro militar.",
+    warnings: [
+      {
+        categoryId: "violencia",
+        severity: "intenso",
+        summary: "Violencia bélica, tortura y heridas gráficas.",
+        spoilerContext:
+          "Incluye una escena breve pero muy explícita de agresión con una botella y una sesión de tortura militar.",
+      },
+      {
+        categoryId: "terror",
+        severity: "moderado",
+        summary: "Criaturas inquietantes y atmósfera opresiva.",
+        spoilerContext:
+          "La secuencia del Hombre Pálido genera alto suspenso e imaginería perturbadora.",
+      },
+      {
+        categoryId: "perdida",
+        severity: "intenso",
+        summary: "Complicaciones médicas graves y muerte de personajes cercanos.",
+      },
+      {
+        categoryId: "social",
+        severity: "moderado",
+        summary: "Represión fascista y abuso de autoridad militar.",
+      },
+    ],
+  },
+  {
+    id: "cine-parasitos",
+    title: "Parásitos",
+    originalTitle: "Gisaengchung",
+    type: "cine",
+    year: 2019,
+    creator: "Bong Joon-ho",
+    genres: ["Thriller", "Sátira social"],
+    ageRating: "+16",
+    synopsis:
+      "Una familia de escasos recursos se infiltra poco a poco en la vida laboral de una acaudalada familia de Seúl.",
+    warnings: [
+      {
+        categoryId: "social",
+        severity: "intenso",
+        summary: "Desigualdad extrema, clasismo y precariedad económica.",
+      },
+      {
+        categoryId: "violencia",
+        severity: "intenso",
+        summary: "Estallido repentino de violencia con armas blancas en el tercer acto.",
+        spoilerContext:
+          "Durante la fiesta en el jardín ocurre un ataque múltiple con heridas sangrientas.",
+      },
+      {
+        categoryId: "sexual",
+        severity: "leve",
+        summary: "Breve escena íntima sin desnudez explícita.",
+      },
+      {
+        categoryId: "sustancias",
+        severity: "leve",
+        summary: "Consumo social de alcohol en varias reuniones.",
+      },
+    ],
+  },
+  {
+    id: "cine-midsommar",
+    title: "Midsommar",
+    type: "cine",
+    year: 2019,
+    creator: "Ari Aster",
+    genres: ["Terror folk", "Drama psicológico"],
+    ageRating: "+18",
+    synopsis:
+      "Una pareja en crisis viaja a un remoto festival de verano en Suecia que se transforma en un ritual pagano cada vez más perturbador.",
+    warnings: [
+      {
+        categoryId: "terror",
+        severity: "extremo",
+        summary: "Secta, manipulación ritual y terror psicológico a plena luz del día.",
+      },
+      {
+        categoryId: "violencia",
+        severity: "extremo",
+        summary: "Gore muy explícito, traumatismos y sacrificios rituales.",
+        spoilerContext:
+          "Contiene escenas gráficas de suicidio ritual desde un acantilado y cadáveres mutilados.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "extremo",
+        summary: "Duelo traumático, ataques de pánico, dependencia emocional y suicidio.",
+      },
+      {
+        categoryId: "sustancias",
+        severity: "intenso",
+        summary: "Consumo repetido de hongos y bebidas alucinógenas sin pleno consentimiento.",
+      },
+      {
+        categoryId: "sexual",
+        severity: "intenso",
+        summary: "Desnudez frontal y escena sexual ritual sin consentimiento lúcido.",
+      },
+      {
+        categoryId: "animales",
+        severity: "moderado",
+        summary: "Imágenes de un oso sacrificado y disecado.",
+      },
+    ],
+  },
+  {
+    id: "cine-spiderverse",
+    title: "Spider-Man: Cruzando el Multiverso",
+    originalTitle: "Spider-Man: Across the Spider-Verse",
+    type: "cine",
+    year: 2023,
+    creator: "Joaquim Dos Santos, Kemp Powers y Justin K. Thompson",
+    genres: ["Animación", "Acción", "Ciencia ficción"],
+    ageRating: "+7",
+    synopsis:
+      "Miles Morales viaja a través del multiverso y se encuentra con una sociedad de Spider-People encargados de proteger su existencia.",
+    warnings: [
+      {
+        categoryId: "sensorial",
+        severity: "intenso",
+        summary: "Destellos rápidos, cambios abruptos de color y efectos estroboscópicos.",
+        spoilerContext:
+          "Varias batallas con The Spot y los saltos dimensionales presentan parpadeos intensos para personas fotosensibles.",
+      },
+      {
+        categoryId: "violencia",
+        severity: "leve",
+        summary: "Acción estilizada de superhéroes sin sangre realista.",
+      },
+      {
+        categoryId: "perdida",
+        severity: "moderado",
+        summary: "Discusión recurrente sobre la pérdida inevitable de seres queridos.",
+      },
+    ],
+  },
+  {
+    id: "cine-sociedad-nieve",
+    title: "La sociedad de la nieve",
+    type: "cine",
+    year: 2023,
+    creator: "J. A. Bayona",
+    genres: ["Supervivencia", "Drama histórico"],
+    ageRating: "+16",
+    synopsis:
+      "El relato de los sobrevivientes del vuelo 571 de la Fuerza Aérea Uruguaya estrellado en la cordillera de los Andes en 1972.",
+    warnings: [
+      {
+        categoryId: "perdida",
+        severity: "extremo",
+        summary: "Accidente aéreo realista, agonía, hipotermia y duelo constante.",
+      },
+      {
+        categoryId: "violencia",
+        severity: "intenso",
+        summary: "Fracturas expuestas, heridas severas del impacto y supervivencia extrema.",
+        spoilerContext:
+          "La secuencia del accidente aéreo es muy cruda; el tema de la antropofagia se trata con respeto pero resulta emocionalmente duro.",
+      },
+      {
+        categoryId: "terror",
+        severity: "moderado",
+        summary: "Claustrofobia severa durante una avalancha dentro del fuselaje.",
+      },
+    ],
+  },
+  {
+    id: "cine-john-wick",
+    title: "John Wick",
+    type: "cine",
+    year: 2014,
+    creator: "Chad Stahelski",
+    genres: ["Acción", "Neo-noir"],
+    ageRating: "+16",
+    synopsis:
+      "Un exasesino a sueldo regresa al submundo criminal tras el robo de su auto y la pérdida del último recuerdo de su esposa.",
+    warnings: [
+      {
+        categoryId: "animales",
+        severity: "intenso",
+        summary: "Muerte de un cachorro al inicio de la película (fuera de plano pero muy emotiva).",
+        spoilerContext:
+          "El asesinato del perro ocurre en los primeros 15 minutos y detona toda la trama.",
+      },
+      {
+        categoryId: "violencia",
+        severity: "extremo",
+        summary: "Tiroteos continuos, combates cuerpo a cuerpo y ejecuciones explícitas.",
+      },
+      {
+        categoryId: "lenguaje",
+        severity: "moderado",
+        summary: "Insultos frecuentes en diálogos del crimen organizado.",
+      },
+      {
+        categoryId: "perdida",
+        severity: "moderado",
+        summary: "Duelo reciente por enfermedad terminal de la pareja.",
+      },
+    ],
+  },
+  {
+    id: "cine-el-viaje-de-chihiro",
+    title: "El viaje de Chihiro",
+    originalTitle: "Sen to Chihiro no Kamikakushi",
+    type: "cine",
+    year: 2001,
+    creator: "Hayao Miyazaki",
+    genres: ["Animación", "Fantasía"],
+    ageRating: "TP",
+    synopsis:
+      "Una niña de diez años queda atrapada en un mundo de espíritus y debe trabajar en una casa de baños para liberar a sus padres.",
+    warnings: [
+      {
+        categoryId: "terror",
+        severity: "leve",
+        summary: "Transformación de los padres en cerdos y espíritus ligeramente inquietantes.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "leve",
+        summary: "Angustia por separación familiar y pérdida de identidad.",
+      },
+    ],
+  },
+
+  // ================= SERIES =================
+  {
+    id: "serie-breaking-bad",
+    title: "Breaking Bad",
+    type: "serie",
+    year: 2008,
+    creator: "Vince Gilligan",
+    genres: ["Drama criminal", "Thriller"],
+    ageRating: "+18",
+    synopsis:
+      "Un profesor de química diagnosticado con cáncer terminal comienza a fabricar metanfetamina para asegurar el futuro de su familia.",
+    warnings: [
+      {
+        categoryId: "sustancias",
+        severity: "extremo",
+        summary: "Fabricación, tráfico y consumo gráfico de drogas duras y sobredosis.",
+        spoilerContext:
+          "Incluye escenas muy realistas de adicción a la heroína y metanfetamina, así como una muerte por sobredosis.",
+      },
+      {
+        categoryId: "violencia",
+        severity: "extremo",
+        summary: "Ajustes de cuentas, asesinatos, explosiones y disolución de cuerpos.",
+      },
+      {
+        categoryId: "perdida",
+        severity: "intenso",
+        summary: "Diagnóstico de cáncer terminal, tratamientos médicos y muertes trágicas.",
+      },
+      {
+        categoryId: "lenguaje",
+        severity: "intenso",
+        summary: "Lenguaje explícito recurrente en conflictos familiares y criminales.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "intenso",
+        summary: "Manipulación psicológica, narcisismo y deterioro familiar severo.",
+      },
+    ],
+  },
+  {
+    id: "serie-bojack-horseman",
+    title: "BoJack Horseman",
+    type: "serie",
+    year: 2014,
+    creator: "Raphael Bob-Waksberg",
+    genres: ["Animación adulta", "Comedia dramática"],
+    ageRating: "+16",
+    synopsis:
+      "Una antigua estrella de televisión de los años 90 intenta lidiar con su fama pasada, sus adicciones y su vacío existencial.",
+    warnings: [
+      {
+        categoryId: "salud-mental",
+        severity: "extremo",
+        summary: "Depresión crónica, ataques de pánico, autodesprecio e ideación suicida.",
+        spoilerContext:
+          "Las temporadas finales abordan crisis depresivas profundas y episodios dedicados a la mortalidad.",
+      },
+      {
+        categoryId: "sustancias",
+        severity: "extremo",
+        summary: "Alcoholismo severo, abuso de opioides, recaídas y sobredosis.",
+      },
+      {
+        categoryId: "lenguaje",
+        severity: "moderado",
+        summary: "Groserías y sarcasmo mordaz de forma habitual.",
+      },
+      {
+        categoryId: "sexual",
+        severity: "moderado",
+        summary: "Referencias sexuales frecuentes y dinámicas de abuso de poder.",
+      },
+    ],
+  },
+  {
+    id: "serie-the-last-of-us",
+    title: "The Last of Us",
+    type: "serie",
+    year: 2023,
+    creator: "Craig Mazin y Neil Druckmann",
+    genres: ["Postapocalíptico", "Drama", "Supervivencia"],
+    ageRating: "+18",
+    synopsis:
+      "Veinte años después del colapso de la civilización por un hongo parasitario, un contrabandista escolta a una adolescente a través de Estados Unidos.",
+    warnings: [
+      {
+        categoryId: "violencia",
+        severity: "extremo",
+        summary: "Violencia brutal de supervivencia, infectados y tiroteos.",
+      },
+      {
+        categoryId: "perdida",
+        severity: "extremo",
+        summary: "Pandemia global, pérdida de hijos y duelo profundo desde el primer episodio.",
+      },
+      {
+        categoryId: "terror",
+        severity: "intenso",
+        summary: "Criaturas con horror corporal (hongos) y secuencias tensas en espacios cerrados.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "intenso",
+        summary: "TEPT, culpa del sobreviviente y mención de suicidio.",
+      },
+      {
+        categoryId: "lenguaje",
+        severity: "intenso",
+        summary: "Vocabulario soez constante.",
+      },
+    ],
+  },
+  {
+    id: "serie-chernobyl",
+    title: "Chernobyl",
+    type: "serie",
+    year: 2019,
+    creator: "Craig Mazin",
+    genres: ["Drama histórico", "Catástrofe"],
+    ageRating: "+16",
+    synopsis:
+      "Crónica de la explosión nuclear de 1986 en la Unión Soviética y los esfuerzos desesperados por contener la radiación.",
+    warnings: [
+      {
+        categoryId: "perdida",
+        severity: "extremo",
+        summary: "Síndrome de irradiación aguda muy gráfico y fallecimientos hospitalarios.",
+      },
+      {
+        categoryId: "animales",
+        severity: "intenso",
+        summary: "Episodio centrado en el sacrificio obligatorio de mascotas abandonadas.",
+        spoilerContext:
+          "El episodio 4 dedica una subtrama completa a la brigada encargada de sacrificar animales contaminados.",
+      },
+      {
+        categoryId: "social",
+        severity: "intenso",
+        summary: "Encubrimiento estatal, censura y negligencia burocrática.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "moderado",
+        summary: "Suicidio al inicio de la serie y angustia extrema.",
+      },
+    ],
+  },
+  {
+    id: "serie-stranger-things",
+    title: "Stranger Things",
+    type: "serie",
+    year: 2016,
+    creator: "Hermanos Duffer",
+    genres: ["Ciencia ficción", "Terror sobrenatural"],
+    ageRating: "+16",
+    synopsis:
+      "La desaparición de un niño en un pequeño pueblo de los años 80 destapa experimentos secretos y una dimensión paralela.",
+    warnings: [
+      {
+        categoryId: "terror",
+        severity: "intenso",
+        summary: "Monstruos, sustos repentinos (jumpscares) y posesiones sobrenaturales.",
+      },
+      {
+        categoryId: "sensorial",
+        severity: "intenso",
+        summary: "Luces parpadeantes frecuentes en escenas del Mundo del Revés y tormentas.",
+      },
+      {
+        categoryId: "violencia",
+        severity: "intenso",
+        summary: "Muertes sobrenaturales cada vez más gráficas en temporadas avanzadas.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "moderado",
+        summary: "Acoso escolar, trauma infantil y culpa postraumática.",
+      },
+    ],
+  },
+  {
+    id: "serie-euphoria",
+    title: "Euphoria",
+    type: "serie",
+    year: 2019,
+    creator: "Sam Levinson",
+    genres: ["Drama adolescente"],
+    ageRating: "+18",
+    synopsis:
+      "Un grupo de estudiantes de secundaria navega por la identidad, las adicciones, las redes sociales y relaciones tóxicas.",
+    warnings: [
+      {
+        categoryId: "sustancias",
+        severity: "extremo",
+        summary: "Adicción severa a opioides, recaídas, síndrome de abstinencia y sobredosis.",
+      },
+      {
+        categoryId: "sexual",
+        severity: "extremo",
+        summary: "Desnudez frontal muy frecuente, escenas sexuales explícitas y chantaje.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "extremo",
+        summary: "Trastorno bipolar, autolesiones, abuso emocional y violencia doméstica.",
+      },
+      {
+        categoryId: "sensorial",
+        severity: "intenso",
+        summary: "Iluminación de neón estroboscópica en fiestas y montaje frenético.",
+      },
+      {
+        categoryId: "lenguaje",
+        severity: "extremo",
+        summary: "Lenguaje altamente explícito en casi todos los diálogos.",
+      },
+    ],
+  },
+
+  // ================= NOVELAS =================
+  {
+    id: "novela-1984",
+    title: "1984",
+    type: "novela",
+    year: 1949,
+    creator: "George Orwell",
+    genres: ["Distopía", "Ficción política"],
+    ageRating: "+16",
+    synopsis:
+      "En una sociedad totalitaria vigilada por el Gran Hermano, Winston Smith intenta preservar su memoria y libertad de pensamiento.",
+    warnings: [
+      {
+        categoryId: "social",
+        severity: "extremo",
+        summary: "Totalitarismo, vigilancia masiva, censura del lenguaje y persecución política.",
+      },
+      {
+        categoryId: "violencia",
+        severity: "intenso",
+        summary: "Tortura física prolongada e interrogatorios brutales en la parte final.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "intenso",
+        summary: "Lavado de cerebro, paranoia constante y quiebre psicológico.",
+      },
+      {
+        categoryId: "terror",
+        severity: "moderado",
+        summary: "Uso de fobias extremas (ratas) como método de tortura.",
+      },
+    ],
+  },
+  {
+    id: "novela-cuento-criada",
+    title: "El cuento de la criada",
+    originalTitle: "The Handmaid's Tale",
+    type: "novela",
+    year: 1985,
+    creator: "Margaret Atwood",
+    genres: ["Distopía", "Ficción especulativa"],
+    ageRating: "+18",
+    synopsis:
+      "En la teocracia de Gilead, las mujeres fértiles son despojadas de sus derechos y obligadas a servir como criadas.",
+    warnings: [
+      {
+        categoryId: "social",
+        severity: "extremo",
+        summary: "Opresión de género institucionalizada, fanatismo y pérdida total de derechos.",
+      },
+      {
+        categoryId: "sexual",
+        severity: "extremo",
+        summary: "Violencia sexual institucionalizada y coerción reproductiva.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "intenso",
+        summary: "Aislamiento, separación forzada de hijos y referencias al suicidio.",
+      },
+      {
+        categoryId: "violencia",
+        severity: "intenso",
+        summary: "Ejecuciones públicas, castigos corporales y mutilación.",
+      },
+    ],
+  },
+  {
+    id: "novela-cadaver-exquisito",
+    title: "Cadáver exquisito",
+    type: "novela",
+    year: 2017,
+    creator: "Agustina Bazterrica",
+    genres: ["Distopía", "Terror literario"],
+    ageRating: "+18",
+    synopsis:
+      "Tras un virus que vuelve letal la carne animal, la sociedad legaliza la cría y consumo industrial de seres humanos.",
+    warnings: [
+      {
+        categoryId: "violencia",
+        severity: "extremo",
+        summary: "Descripciones clínicas de mataderos, desmembramiento y canibalismo industrial.",
+      },
+      {
+        categoryId: "animales",
+        severity: "intenso",
+        summary: "Sacrificio masivo de animales y maltrato explícito en varias escenas.",
+      },
+      {
+        categoryId: "sexual",
+        severity: "intenso",
+        summary: "Abuso sexual hacia personas deshumanizadas y desprovistas de agencia.",
+      },
+      {
+        categoryId: "perdida",
+        severity: "intenso",
+        summary: "Duelo por la muerte de un hijo y degradación humana.",
+      },
+    ],
+  },
+  {
+    id: "novela-pedro-paramo",
+    title: "Pedro Páramo",
+    type: "novela",
+    year: 1955,
+    creator: "Juan Rulfo",
+    genres: ["Realismo mágico", "Literatura mexicana"],
+    ageRating: "+14",
+    synopsis:
+      "Juan Preciado viaja al pueblo fantasma de Comala para buscar a su padre, un cacique ya muerto cuyas acciones aún resuenan en las voces del lugar.",
+    warnings: [
+      {
+        categoryId: "perdida",
+        severity: "intenso",
+        summary: "Pueblo habitado por ecos de muertos, duelo y desolación constante.",
+      },
+      {
+        categoryId: "terror",
+        severity: "moderado",
+        summary: "Atmósfera espectral, murmullos de ultratumba y confusión entre vivos y muertos.",
+      },
+      {
+        categoryId: "social",
+        severity: "intenso",
+        summary: "Caciquismo, abuso de poder, impunidad y despojo de tierras.",
+      },
+      {
+        categoryId: "sexual",
+        severity: "moderado",
+        summary: "Alusiones a abusos de poder e incesto implícito.",
+      },
+    ],
+  },
+  {
+    id: "novela-cien-anos-soledad",
+    title: "Cien años de soledad",
+    type: "novela",
+    year: 1967,
+    creator: "Gabriel García Márquez",
+    genres: ["Realismo mágico", "Saga familiar"],
+    ageRating: "+16",
+    synopsis:
+      "Siete generaciones de la familia Buendía fundan, habitan y ven decaer el mítico pueblo de Macondo.",
+    warnings: [
+      {
+        categoryId: "social",
+        severity: "intenso",
+        summary: "Guerras civiles, explotación laboral y masacre de trabajadores bananeros.",
+      },
+      {
+        categoryId: "sexual",
+        severity: "intenso",
+        summary: "Relaciones incestuosas, sexualidad explícita y matrimonios con menores propios de la época narrada.",
+      },
+      {
+        categoryId: "perdida",
+        severity: "intenso",
+        summary: "Enfermedades, peste del insomnio, soledad y múltiples muertes generacionales.",
+      },
+      {
+        categoryId: "violencia",
+        severity: "moderado",
+        summary: "Fusilamientos, duelos y violencia política.",
+      },
+    ],
+  },
+  {
+    id: "novela-frankenstein",
+    title: "Frankenstein o el moderno Prometeo",
+    type: "novela",
+    year: 1818,
+    creator: "Mary Shelley",
+    genres: ["Gótico", "Ciencia ficción"],
+    ageRating: "+14",
+    synopsis:
+      "Un joven científico logra dar vida a una criatura ensamblada con restos humanos, pero su rechazo desata una tragedia implacable.",
+    warnings: [
+      {
+        categoryId: "perdida",
+        severity: "intenso",
+        summary: "Muerte de familiares inocentes, culpa y desolación.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "intenso",
+        summary: "Obsesión enfermiza, rechazo social, soledad extrema y angustia existencial.",
+      },
+      {
+        categoryId: "terror",
+        severity: "moderado",
+        summary: "Profanación de tumbas, cadáveres y persecución gótica.",
+      },
+      {
+        categoryId: "violencia",
+        severity: "moderado",
+        summary: "Asesinatos por estrangulamiento y ejecución injusta.",
+      },
+    ],
+  },
+];

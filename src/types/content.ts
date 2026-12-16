@@ -1,0 +1,48 @@
+export type MediaType = "cine" | "serie" | "novela";
+
+export type Severity = "leve" | "moderado" | "intenso" | "extremo";
+
+export type EmojiGroupId =
+  | "violencia"
+  | "salud-mental"
+  | "sexual"
+  | "sustancias"
+  | "terror"
+  | "social"
+  | "animales"
+  | "sensorial"
+  | "lenguaje"
+  | "perdida";
+
+export interface EmojiWarningCategory {
+  id: EmojiGroupId;
+  emoji: string;
+  label: string;
+  shortLabel: string;
+  description: string;
+  examples: string[];
+  accentHex: string;
+  pillClasses: string;
+  cardBorderClasses: string;
+}
+
+export interface MediaWarning {
+  categoryId: EmojiGroupId;
+  severity: Severity;
+  summary: string;
+  spoilerContext?: string;
+}
+
+export interface MediaItem {
+  id: string;
+  title: string;
+  originalTitle?: string;
+  type: MediaType;
+  year: number;
+  creator: string;
+  genres: string[];
+  ageRating: string;
+  synopsis: string;
+  warnings: MediaWarning[];
+  isCustom?: boolean;
+}
