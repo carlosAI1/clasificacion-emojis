@@ -166,7 +166,7 @@ export function MediaDetailModal({
               return (
                 <div
                   key={warning.categoryId}
-                  className={`rounded-2xl border bg-gradient-to-r p-4 ${cat.cardBorderClasses}`}
+                  className={`rounded-2xl border bg-linear-to-r p-4 ${cat.cardBorderClasses}`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">

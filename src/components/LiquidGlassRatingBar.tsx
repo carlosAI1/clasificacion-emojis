@@ -7,12 +7,17 @@ import {
   MEDIA_TYPE_META,
   SEVERITY_META,
 } from "@/data/emojiWarnings";
-import { soundEngine } from "@/lib/soundEngine";
+import {
+  SOUND_PROFILES,
+  soundEngine,
+  SoundProfileId,
+} from "@/lib/soundEngine";
 import { EmojiGroupId, MediaItem, Severity } from "@/types/content";
 import {
   ChevronLeft,
   ChevronRight,
   Library,
+  Music2,
   Play,
   Plus,
   SlidersHorizontal,
@@ -23,79 +28,86 @@ import {
 } from "lucide-react";
 
 interface RatingCircleStyle {
+  id: string;
   numberText: string;
   numericValue: number;
+  name: string;
   gradient: string;
   glow: string;
   orbColor: string;
   label: string;
 }
 
-interface ColorPreset {
-  id: string;
-  name: string;
-  swatch: string;
-  gradient: string;
-  glow: string;
-  orbColor: string;
-}
-
-const COLOR_PRESETS: ColorPreset[] = [
+const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
   {
-    id: "red",
-    name: "Rojo",
-    swatch: "bg-red-500",
-    gradient: "from-rose-500 via-red-600 to-red-700",
-    glow: "rgba(239, 68, 68, 0.72)",
-    orbColor: "rgba(239, 68, 68, 0.3)",
+    id: "0",
+    numberText: "0",
+    numericValue: 0,
+    name: "Turquesa (TP)",
+    gradient: "from-teal-400 via-emerald-500 to-cyan-500",
+    glow: "rgba(20, 184, 166, 0.65)",
+    orbColor: "rgba(20, 184, 166, 0.26)",
+    label: "Apto para todos los públicos (0)",
   },
   {
-    id: "orange",
-    name: "Naranja",
-    swatch: "bg-orange-500",
-    gradient: "from-orange-400 via-orange-500 to-red-500",
-    glow: "rgba(249, 115, 22, 0.7)",
-    orbColor: "rgba(249, 115, 22, 0.28)",
-  },
-  {
-    id: "amber",
-    name: "Ámbar",
-    swatch: "bg-amber-400",
-    gradient: "from-amber-400 via-amber-500 to-orange-500",
-    glow: "rgba(245, 158, 11, 0.68)",
-    orbColor: "rgba(245, 158, 11, 0.26)",
-  },
-  {
-    id: "blue",
-    name: "Azul",
-    swatch: "bg-sky-500",
-    gradient: "from-sky-400 via-blue-500 to-indigo-600",
-    glow: "rgba(56, 189, 248, 0.68)",
-    orbColor: "rgba(56, 189, 248, 0.26)",
-  },
-  {
-    id: "emerald",
-    name: "Verde",
-    swatch: "bg-emerald-500",
+    id: "7",
+    numberText: "7",
+    numericValue: 7,
+    name: "Verde (+7)",
     gradient: "from-emerald-400 via-green-500 to-emerald-600",
     glow: "rgba(16, 185, 129, 0.65)",
     orbColor: "rgba(16, 185, 129, 0.26)",
+    label: "Mayores de 7 años (+7)",
   },
   {
-    id: "violet",
-    name: "Violeta",
-    swatch: "bg-violet-500",
-    gradient: "from-violet-400 via-purple-500 to-fuchsia-600",
-    glow: "rgba(168, 85, 247, 0.68)",
-    orbColor: "rgba(168, 85, 247, 0.28)",
+    id: "12",
+    numberText: "12",
+    numericValue: 12,
+    name: "Azul (+12)",
+    gradient: "from-sky-400 via-blue-500 to-indigo-600",
+    glow: "rgba(56, 189, 248, 0.68)",
+    orbColor: "rgba(56, 189, 248, 0.26)",
+    label: "Mayores de 12 años (+12)",
   },
   {
-    id: "pink",
-    name: "Rosa",
-    swatch: "bg-pink-500",
-    gradient: "from-pink-400 via-rose-500 to-pink-600",
-    glow: "rgba(236, 72, 153, 0.68)",
-    orbColor: "rgba(236, 72, 153, 0.28)",
+    id: "14",
+    numberText: "14",
+    numericValue: 14,
+    name: "Ámbar (+14)",
+    gradient: "from-amber-400 via-amber-500 to-orange-500",
+    glow: "rgba(245, 158, 11, 0.68)",
+    orbColor: "rgba(245, 158, 11, 0.26)",
+    label: "Mayores de 14 años (+14)",
+  },
+  {
+    id: "16",
+    numberText: "16",
+    numericValue: 16,
+    name: "Naranja (+16)",
+    gradient: "from-orange-400 via-orange-500 to-red-500",
+    glow: "rgba(249, 115, 22, 0.7)",
+    orbColor: "rgba(249, 115, 22, 0.28)",
+    label: "Mayores de 16 años (+16)",
+  },
+  {
+    id: "18",
+    numberText: "18",
+    numericValue: 18,
+    name: "Rojo (+18)",
+    gradient: "from-rose-500 via-red-600 to-red-700",
+    glow: "rgba(239, 68, 68, 0.72)",
+    orbColor: "rgba(239, 68, 68, 0.3)",
+    label: "Solo adultos (+18)",
+  },
+  {
+    id: "21",
+    numberText: "21",
+    numericValue: 21,
+    name: "Violeta (+21)",
+    gradient: "from-violet-400 via-purple-600 to-fuchsia-700",
+    glow: "rgba(168, 85, 247, 0.72)",
+    orbColor: "rgba(168, 85, 247, 0.3)",
+    label: "Contenido extremo (+21)",
   },
 ];
 
@@ -111,54 +123,13 @@ function getRatingCircleStyle(ageRating: string): RatingCircleStyle {
   const digits = ageRating.replace(/\D/g, "");
   const num = digits ? parseInt(digits, 10) : 0;
 
-  if (num >= 18) {
-    return {
-      numberText: "18",
-      numericValue: 18,
-      ...COLOR_PRESETS[0],
-      label: "Solo adultos (+18)",
-    };
-  }
-  if (num >= 16) {
-    return {
-      numberText: "16",
-      numericValue: 16,
-      ...COLOR_PRESETS[1],
-      label: "Mayores de 16 años",
-    };
-  }
-  if (num >= 14) {
-    return {
-      numberText: "14",
-      numericValue: 14,
-      ...COLOR_PRESETS[2],
-      label: "Mayores de 14 años",
-    };
-  }
-  if (num >= 12) {
-    return {
-      numberText: "12",
-      numericValue: 12,
-      ...COLOR_PRESETS[3],
-      label: "Mayores de 12 años",
-    };
-  }
-  if (num >= 7) {
-    return {
-      numberText: "7",
-      numericValue: 7,
-      ...COLOR_PRESETS[4],
-      label: "Mayores de 7 años",
-    };
-  }
-  return {
-    numberText: "0",
-    numericValue: 0,
-    gradient: "from-teal-400 via-emerald-500 to-cyan-500",
-    glow: "rgba(20, 184, 166, 0.65)",
-    orbColor: "rgba(20, 184, 166, 0.26)",
-    label: "Apto para todos los públicos",
-  };
+  if (num >= 21) return LINKED_RATING_CIRCLES[6];
+  if (num >= 18) return LINKED_RATING_CIRCLES[5];
+  if (num >= 16) return LINKED_RATING_CIRCLES[4];
+  if (num >= 14) return LINKED_RATING_CIRCLES[3];
+  if (num >= 12) return LINKED_RATING_CIRCLES[2];
+  if (num >= 7) return LINKED_RATING_CIRCLES[1];
+  return LINKED_RATING_CIRCLES[0];
 }
 
 interface LiquidGlassRatingBarProps {
@@ -178,14 +149,14 @@ export function LiquidGlassRatingBar({
 }: LiquidGlassRatingBarProps) {
   const [barMode, setBarMode] = useState<"catalog" | "custom">("catalog");
   const [soundEnabled, setSoundEnabled] = useState(defaultSoundEnabled);
+  const [soundProfile, setSoundProfile] = useState<SoundProfileId>("crystal");
   const [playCount, setPlayCount] = useState(0);
   const [showCircle, setShowCircle] = useState(false);
   const [showCapsule, setShowCapsule] = useState(false);
   const [visibleWarningsCount, setVisibleWarningsCount] = useState(0);
 
-  // Custom mode state
-  const [customNumber, setCustomNumber] = useState("18");
-  const [customColorId, setCustomColorId] = useState("red");
+  // Custom mode state: number & color are linked via selected circle ID
+  const [customRatingId, setCustomRatingId] = useState<string>("18");
   const [customChips, setCustomChips] = useState<DisplayWarningChip[]>([
     {
       key: "sexual",
@@ -214,10 +185,15 @@ export function LiquidGlassRatingBar({
 
   const timersRef = useRef<number[]>([]);
   const soundEnabledRef = useRef(soundEnabled);
+  const soundProfileRef = useRef(soundProfile);
 
   useEffect(() => {
     soundEnabledRef.current = soundEnabled;
   }, [soundEnabled]);
+
+  useEffect(() => {
+    soundProfileRef.current = soundProfile;
+  }, [soundProfile]);
 
   const activeMode = variant === "compact" ? "catalog" : barMode;
 
@@ -244,21 +220,13 @@ export function LiquidGlassRatingBar({
 
   const ratingStyle: RatingCircleStyle = useMemo(() => {
     if (activeMode === "custom") {
-      const preset =
-        COLOR_PRESETS.find((c) => c.id === customColorId) ?? COLOR_PRESETS[0];
-      const cleaned = customNumber.trim().slice(0, 3) || "18";
-      const parsedNum = parseInt(cleaned.replace(/\D/g, ""), 10);
-      return {
-        numberText: cleaned,
-        numericValue: Number.isNaN(parsedNum) ? 16 : parsedNum,
-        gradient: preset.gradient,
-        glow: preset.glow,
-        orbColor: preset.orbColor,
-        label: `Clasificación personalizada: ${cleaned}`,
-      };
+      return (
+        LINKED_RATING_CIRCLES.find((c) => c.id === customRatingId) ??
+        LINKED_RATING_CIRCLES[5]
+      );
     }
     return getRatingCircleStyle(item.ageRating);
-  }, [activeMode, customColorId, customNumber, item.ageRating]);
+  }, [activeMode, customRatingId, item.ageRating]);
 
   const clearTimers = useCallback(() => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
@@ -277,7 +245,10 @@ export function LiquidGlassRatingBar({
         window.setTimeout(() => {
           setShowCircle(true);
           if (withSound && soundEnabledRef.current) {
-            soundEngine.playCirclePop(ratingStyle.numericValue);
+            soundEngine.playCirclePop(
+              ratingStyle.numericValue,
+              soundProfileRef.current
+            );
           }
         }, 60)
       );
@@ -286,7 +257,7 @@ export function LiquidGlassRatingBar({
         window.setTimeout(() => {
           setShowCapsule(true);
           if (withSound && soundEnabledRef.current) {
-            soundEngine.playGlassExpand();
+            soundEngine.playGlassExpand(soundProfileRef.current);
           }
         }, 320)
       );
@@ -296,7 +267,11 @@ export function LiquidGlassRatingBar({
           window.setTimeout(() => {
             setVisibleWarningsCount(index + 1);
             if (withSound && soundEnabledRef.current) {
-              soundEngine.playWarningChime(index, chip.severity);
+              soundEngine.playWarningChime(
+                index,
+                chip.severity,
+                soundProfileRef.current
+              );
             }
           }, 600 + index * 310)
         );
@@ -306,7 +281,7 @@ export function LiquidGlassRatingBar({
       timersRef.current.push(
         window.setTimeout(() => {
           if (withSound && soundEnabledRef.current) {
-            soundEngine.playCompleteChord();
+            soundEngine.playCompleteChord(soundProfileRef.current);
           }
         }, finishDelay)
       );
@@ -316,8 +291,8 @@ export function LiquidGlassRatingBar({
 
   const animationSignature =
     activeMode === "custom"
-      ? `custom-${customNumber}-${customColorId}-${customChips.map((c) => c.key).join(",")}-${playCount}`
-      : `${item.id}-${playCount}`;
+      ? `custom-${customRatingId}-${soundProfile}-${customChips.map((c) => c.key).join(",")}-${playCount}`
+      : `${item.id}-${soundProfile}-${playCount}`;
 
   useEffect(() => {
     runSequence(playCount > 0 || variant === "compact");
@@ -411,7 +386,7 @@ export function LiquidGlassRatingBar({
                 "--circle-glow": ratingStyle.glow,
               } as React.CSSProperties
             }
-            className={`liquid-glass-circle animate-lg-circle relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${ratingStyle.gradient} text-white font-black tracking-tighter text-base select-none`}
+            className={`liquid-glass-circle animate-lg-circle relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-linear-to-br ${ratingStyle.gradient} text-white font-black tracking-tighter text-base select-none`}
           >
             <span className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
               {ratingStyle.numberText}
@@ -425,7 +400,7 @@ export function LiquidGlassRatingBar({
         {showCapsule && displayChips.length > 0 && (
           <div
             aria-hidden="true"
-            className="h-6 w-px shrink-0 bg-gradient-to-b from-transparent via-white/30 to-transparent"
+            className="h-6 w-px shrink-0 bg-linear-to-b from-transparent via-white/30 to-transparent"
           />
         )}
 
@@ -506,7 +481,7 @@ export function LiquidGlassRatingBar({
   return (
     <section
       aria-label="Animación Liquid Glass de advertencias de contenido"
-      className="relative mb-8 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-zinc-900/80 via-[#0f131d]/90 to-zinc-950/90 p-5 shadow-2xl shadow-black/50"
+      className="relative mb-8 overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-zinc-900/80 via-[#0f131d]/90 to-zinc-950/90 p-5 shadow-2xl shadow-black/50"
     >
       {/* Decorative subtle background glow */}
       <div
@@ -518,7 +493,6 @@ export function LiquidGlassRatingBar({
       {/* Top bar: mode switch + obra selector + sound/replay controls */}
       <div className="relative z-10 mb-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
-          {/* Catalog vs Custom Mode Switch */}
           <div className="inline-flex rounded-xl border border-white/10 bg-zinc-950/80 p-0.5 text-xs">
             <button
               type="button"
@@ -561,54 +535,57 @@ export function LiquidGlassRatingBar({
           ) : (
             <span className="inline-flex items-center gap-1 text-xs text-amber-200/90">
               <Sparkles className="h-3.5 w-3.5" />
-              Diseña tu propia barra en tiempo real
+              {ratingStyle.label}
             </span>
           )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {barMode === "catalog" && catalog && catalog.length > 1 && onSelectItem && (
-            <div className="inline-flex items-center rounded-xl border border-zinc-800 bg-zinc-950/80 p-0.5">
-              <button
-                type="button"
-                onClick={() => handleStepItem(-1)}
-                aria-label="Obra anterior"
-                className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white transition-colors cursor-pointer"
-              >
-                <ChevronLeft className="h-3.5 w-3.5" />
-              </button>
-              <select
-                aria-label="Elegir obra para la animación"
-                value={item.id}
-                onChange={(e) => {
-                  const found = catalog.find((c) => c.id === e.target.value);
-                  if (found) {
-                    setPlayCount((c) => c + 1);
-                    onSelectItem(found);
-                  }
-                }}
-                className="max-w-[190px] bg-transparent px-2 py-1 text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer"
-              >
-                {catalog.map((c) => (
-                  <option
-                    key={c.id}
-                    value={c.id}
-                    className="bg-zinc-900 text-zinc-100"
-                  >
-                    {MEDIA_TYPE_META[c.type].emoji} {c.title}
-                  </option>
-                ))}
-              </select>
-              <button
-                type="button"
-                onClick={() => handleStepItem(1)}
-                aria-label="Siguiente obra"
-                className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white transition-colors cursor-pointer"
-              >
-                <ChevronRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          )}
+          {barMode === "catalog" &&
+            catalog &&
+            catalog.length > 1 &&
+            onSelectItem && (
+              <div className="inline-flex items-center rounded-xl border border-zinc-800 bg-zinc-950/80 p-0.5">
+                <button
+                  type="button"
+                  onClick={() => handleStepItem(-1)}
+                  aria-label="Obra anterior"
+                  className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                </button>
+                <select
+                  aria-label="Elegir obra para la animación"
+                  value={item.id}
+                  onChange={(e) => {
+                    const found = catalog.find((c) => c.id === e.target.value);
+                    if (found) {
+                      setPlayCount((c) => c + 1);
+                      onSelectItem(found);
+                    }
+                  }}
+                  className="max-w-47.5 bg-transparent px-2 py-1 text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer"
+                >
+                  {catalog.map((c) => (
+                    <option
+                      key={c.id}
+                      value={c.id}
+                      className="bg-zinc-900 text-zinc-100"
+                    >
+                      {MEDIA_TYPE_META[c.type].emoji} {c.title}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  onClick={() => handleStepItem(1)}
+                  aria-label="Siguiente obra"
+                  className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
 
           <button
             type="button"
@@ -650,61 +627,75 @@ export function LiquidGlassRatingBar({
       {/* Custom Mode Builder Controls */}
       {barMode === "custom" && (
         <div className="relative z-10 mt-4 space-y-4 rounded-2xl border border-white/10 bg-zinc-950/65 p-4">
-          <div className="flex flex-wrap items-center gap-5">
-            {/* Circle Number */}
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-medium text-zinc-400">Número:</span>
-              <div className="flex items-center gap-1">
-                {["0", "7", "12", "14", "16", "18"].map((num) => (
-                  <button
-                    key={num}
-                    type="button"
-                    onClick={() => {
-                      setCustomNumber(num);
-                      setPlayCount((c) => c + 1);
-                    }}
-                    className={`h-7 w-7 rounded-full border text-xs font-bold transition-all cursor-pointer ${
-                      customNumber === num
-                        ? "border-white/50 bg-white/20 text-white"
-                        : "border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-zinc-200"
-                    }`}
-                  >
-                    {num}
-                  </button>
-                ))}
-                <input
-                  type="text"
-                  maxLength={3}
-                  aria-label="Número personalizado"
-                  value={customNumber}
-                  onChange={(e) => setCustomNumber(e.target.value)}
-                  placeholder="21"
-                  className="ml-1 w-12 rounded-lg border border-zinc-800 bg-zinc-900 px-2 py-1 text-center text-xs font-bold text-white focus:border-amber-400/60 focus:outline-none"
-                />
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            {/* Linked Number + Color Circles */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="text-xs font-medium text-zinc-400">
+                Círculo de edad y color:
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                {LINKED_RATING_CIRCLES.map((circle) => {
+                  const isSelected = customRatingId === circle.id;
+                  return (
+                    <button
+                      key={circle.id}
+                      type="button"
+                      title={circle.label}
+                      aria-label={circle.label}
+                      onClick={() => {
+                        setCustomRatingId(circle.id);
+                        setPlayCount((c) => c + 1);
+                      }}
+                      style={
+                        {
+                          "--circle-glow": circle.glow,
+                        } as React.CSSProperties
+                      }
+                      className={`liquid-glass-circle flex h-9 w-9 items-center justify-center rounded-full bg-linear-to-br ${circle.gradient} text-xs font-black text-white transition-all duration-300 cursor-pointer ${
+                        isSelected
+                          ? "scale-110 ring-2 ring-white ring-offset-2 ring-offset-zinc-950"
+                          : "opacity-70 hover:opacity-100 hover:scale-105"
+                      }`}
+                    >
+                      <span className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
+                        {circle.numberText}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Circle Color */}
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-medium text-zinc-400">Color:</span>
-              <div className="flex items-center gap-1.5">
-                {COLOR_PRESETS.map((preset) => (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    title={preset.name}
-                    aria-label={`Color ${preset.name}`}
-                    onClick={() => {
-                      setCustomColorId(preset.id);
-                      setPlayCount((c) => c + 1);
-                    }}
-                    className={`h-6 w-6 rounded-full ${preset.swatch} transition-transform cursor-pointer ${
-                      customColorId === preset.id
-                        ? "scale-110 ring-2 ring-white ring-offset-2 ring-offset-zinc-950"
-                        : "opacity-70 hover:opacity-100"
-                    }`}
-                  />
-                ))}
+            {/* Sound Profile Selector */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-zinc-400">
+                <Music2 className="h-3.5 w-3.5 text-amber-300" />
+                Sonido:
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {SOUND_PROFILES.map((prof) => {
+                  const active = soundProfile === prof.id;
+                  return (
+                    <button
+                      key={prof.id}
+                      type="button"
+                      title={prof.description}
+                      onClick={() => {
+                        setSoundProfile(prof.id);
+                        if (!soundEnabled) setSoundEnabled(true);
+                        setPlayCount((c) => c + 1);
+                      }}
+                      className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs font-medium transition-all cursor-pointer ${
+                        active
+                          ? "border-amber-400/50 bg-amber-500/20 text-amber-100"
+                          : "border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
+                      }`}
+                    >
+                      <span aria-hidden="true">{prof.emoji}</span>
+                      {prof.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -755,7 +746,7 @@ export function LiquidGlassRatingBar({
               value={newCustomMeaning}
               onChange={(e) => setNewCustomMeaning(e.target.value)}
               placeholder="Ej. Intriga política, Velocidad, Esclavitud..."
-              className="min-w-[200px] flex-1 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+              className="min-w-50 flex-1 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
             />
             <button
               type="submit"
