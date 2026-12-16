@@ -7,6 +7,7 @@ import {
   SEVERITY_META,
 } from "@/data/emojiWarnings";
 import { MediaItem } from "@/types/content";
+import { LiquidGlassRatingBar } from "./LiquidGlassRatingBar";
 import {
   Check,
   Copy,
@@ -118,6 +119,9 @@ export function MediaDetailModal({
         <p className="mt-4 text-sm leading-relaxed text-zinc-300">
           {item.synopsis}
         </p>
+
+        {/* Single-line Liquid Glass animated rating bar */}
+        <LiquidGlassRatingBar item={item} variant="compact" />
 
         {/* Shareable emoji strip */}
         <div className="mt-5 flex flex-col gap-2 rounded-2xl border border-zinc-800 bg-zinc-950/80 p-3.5 sm:flex-row sm:items-center sm:justify-between">

@@ -10,6 +10,7 @@ import { INITIAL_MEDIA_CATALOG } from "@/data/mediaCatalog";
 import { EmojiGroupId, MediaItem, MediaType, Severity } from "@/types/content";
 import { AddMediaModal } from "./AddMediaModal";
 import { EmojiGlossary } from "./EmojiGlossary";
+import { LiquidGlassRatingBar } from "./LiquidGlassRatingBar";
 import { MediaCard } from "./MediaCard";
 import { MediaDetailModal } from "./MediaDetailModal";
 import {
@@ -46,6 +47,9 @@ export function EmojiCatalogApp() {
   >({});
 
   const [activeItem, setActiveItem] = useState<MediaItem | null>(null);
+  const [featuredItemId, setFeaturedItemId] = useState<string>(
+    INITIAL_MEDIA_CATALOG[2]?.id ?? INITIAL_MEDIA_CATALOG[0].id
+  );
   const [isAddOpen, setIsAddOpen] = useState(false);
 
   // Load user-added works from localStorage
@@ -66,6 +70,11 @@ export function EmojiCatalogApp() {
   const catalog = useMemo(
     () => [...customItems, ...INITIAL_MEDIA_CATALOG],
     [customItems]
+  );
+
+  const featuredItem = useMemo(
+    () => catalog.find((i) => i.id === featuredItemId) ?? catalog[0],
+    [catalog, featuredItemId]
   );
 
   const handleAddItem = (newItem: MediaItem) => {
@@ -235,7 +244,7 @@ export function EmojiCatalogApp() {
           </div>
           <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
             SeñalEmoji{" "}
-            <span className="bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-transparent">
               Cine, Series y Novelas
             </span>
           </h1>
@@ -265,6 +274,16 @@ export function EmojiCatalogApp() {
           </button>
         </div>
       </header>
+
+      {/* Liquid Glass Single-Line Animated Rating Bar */}
+      {featuredItem && (
+        <LiquidGlassRatingBar
+          item={featuredItem}
+          catalog={catalog}
+          onSelectItem={(selected) => setFeaturedItemId(selected.id)}
+          variant="showcase"
+        />
+      )}
 
       {/* Main View Tabs */}
       <nav
@@ -494,7 +513,7 @@ export function EmojiCatalogApp() {
               return (
                 <section
                   key={category.id}
-                  className={`overflow-hidden rounded-3xl border bg-gradient-to-b ${category.cardBorderClasses} bg-zinc-950/40`}
+                  className={`overflow-hidden rounded-3xl border bg-linear-to-b ${category.cardBorderClasses} bg-zinc-950/40`}
                 >
                   {/* Group header */}
                   <button
@@ -505,7 +524,7 @@ export function EmojiCatalogApp() {
                         [category.id]: !prev[category.id],
                       }))
                     }
-                    className="flex w-full items-center justify-between gap-4 p-5 text-left transition-colors hover:bg-white/[0.02] cursor-pointer"
+                    className="flex w-full items-center justify-between gap-4 p-5 text-left transition-colors hover:bg-white/2 cursor-pointer"
                   >
                     <div className="flex items-center gap-4 min-w-0">
                       <span

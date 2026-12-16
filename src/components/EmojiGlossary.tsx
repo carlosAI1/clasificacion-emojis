@@ -74,7 +74,7 @@ export function EmojiGlossary({
           return (
             <div
               key={cat.id}
-              className={`flex flex-col justify-between rounded-3xl border bg-gradient-to-br p-5 ${cat.cardBorderClasses}`}
+              className={`flex flex-col justify-between rounded-3xl border bg-linear-to-br p-5 ${cat.cardBorderClasses}`}
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
