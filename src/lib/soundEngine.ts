@@ -27,34 +27,34 @@ class LiquidGlassSoundEngine {
     if (!ctx) return;
     const now = ctx.currentTime;
 
-    // Subtle deep body thump
+    // Soft warm body pulse
     const subOsc = ctx.createOscillator();
     const subGain = ctx.createGain();
     subOsc.type = "sine";
-    const baseFreq = ageNumber >= 18 ? 110 : ageNumber >= 16 ? 130 : 155;
-    subOsc.frequency.setValueAtTime(baseFreq * 1.4, now);
-    subOsc.frequency.exponentialRampToValueAtTime(baseFreq * 0.7, now + 0.16);
+    const baseFreq = ageNumber >= 18 ? 115 : ageNumber >= 16 ? 132 : 155;
+    subOsc.frequency.setValueAtTime(baseFreq * 1.25, now);
+    subOsc.frequency.exponentialRampToValueAtTime(baseFreq * 0.8, now + 0.24);
     subGain.gain.setValueAtTime(0.001, now);
-    subGain.gain.linearRampToValueAtTime(0.16, now + 0.015);
-    subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+    subGain.gain.linearRampToValueAtTime(0.12, now + 0.035);
+    subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
     subOsc.connect(subGain);
     subGain.connect(ctx.destination);
     subOsc.start(now);
-    subOsc.stop(now + 0.22);
+    subOsc.stop(now + 0.32);
 
-    // Glass harmonic ping
+    // Velvety glass harmonic chime
     const pingOsc = ctx.createOscillator();
     const pingGain = ctx.createGain();
-    pingOsc.type = "triangle";
-    pingOsc.frequency.setValueAtTime(587.33, now); // D5
-    pingOsc.frequency.exponentialRampToValueAtTime(880, now + 0.08); // A5
+    pingOsc.type = "sine";
+    pingOsc.frequency.setValueAtTime(523.25, now); // C5
+    pingOsc.frequency.exponentialRampToValueAtTime(659.25, now + 0.14); // E5
     pingGain.gain.setValueAtTime(0.001, now);
-    pingGain.gain.linearRampToValueAtTime(0.1, now + 0.01);
-    pingGain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+    pingGain.gain.linearRampToValueAtTime(0.075, now + 0.03);
+    pingGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
     pingOsc.connect(pingGain);
     pingGain.connect(ctx.destination);
     pingOsc.start(now);
-    pingOsc.stop(now + 0.34);
+    pingOsc.stop(now + 0.48);
   }
 
   /** Soft liquid glass expansion shimmer */

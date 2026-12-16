@@ -662,4 +662,158 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
       },
     ],
   },
+  {
+    id: "novela-pole-position",
+    title: "Pole Position",
+    type: "novela",
+    year: 2025,
+    creator: "Rebecca J. Caffery",
+    genres: ["Romance contemporáneo", "Deporte / F1", "Queer"],
+    ageRating: "+18",
+    synopsis:
+      "Un piloto debutante y el campeón estrella de una escudería de Fórmula 1 fingen una relación frente a la prensa mientras compiten por la cima del campeonato.",
+    warnings: [
+      {
+        categoryId: "sexual",
+        severity: "intenso",
+        summary: "Escenas sexuales explícitas y alta tensión romántica.",
+      },
+      {
+        categoryId: "lenguaje",
+        severity: "intenso",
+        summary: "Lenguaje explícito frecuente en el entorno competitivo del paddock.",
+      },
+      {
+        categoryId: "social",
+        severity: "moderado",
+        summary: "Homofobia en el deporte, escrutinio mediático y presión por salir del armario.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "moderado",
+        summary: "Ansiedad por rendimiento, presión familiar y relaciones parentales tensas.",
+      },
+      {
+        categoryId: "sustancias",
+        severity: "leve",
+        summary: "Consumo social de alcohol en celebraciones y eventos.",
+      },
+    ],
+  },
+  {
+    id: "novela-principe-cautivo-1",
+    title: "El príncipe cautivo (Libro 1)",
+    originalTitle: "Captive Prince",
+    type: "novela",
+    year: 2013,
+    creator: "C. S. Pacat",
+    genres: ["Fantasía", "Intriga política", "Romance oscuro"],
+    ageRating: "+18",
+    synopsis:
+      "Traicionado por su medio hermano, el príncipe Damen es despojado de su identidad y enviado como esclavo al príncipe Laurent de una nación enemiga.",
+    warnings: [
+      {
+        categoryId: "sexual",
+        severity: "extremo",
+        summary: "Esclavitud sexual institucionalizada, coerción y escenas de agresión sexual.",
+        spoilerContext:
+          "El entorno cortesano de Vere normaliza la servidumbre sexual; incluye escenas explícitas de falta de consentimiento.",
+      },
+      {
+        categoryId: "violencia",
+        severity: "intenso",
+        summary: "Castigos físicos, azotes, peleas en la arena y crueldad cortesana.",
+      },
+      {
+        categoryId: "social",
+        severity: "extremo",
+        summary: "Esclavitud, deshumanización, dinámicas extremas de poder y traición política.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "intenso",
+        summary: "Humillación sistemática, trauma psicológico y duelo reprimido.",
+      },
+    ],
+  },
+  {
+    id: "novela-principe-cautivo-2",
+    title: "El gambito del príncipe (El príncipe cautivo #2)",
+    originalTitle: "Prince's Gambit",
+    type: "novela",
+    year: 2015,
+    creator: "C. S. Pacat",
+    genres: ["Fantasía", "Intriga política", "Fantasía bélica"],
+    ageRating: "+18",
+    synopsis:
+      "Con la guerra inminente en la frontera, Damen y Laurent deben formar una frágil alianza mientras enfrentan traiciones y secretos ocultos.",
+    warnings: [
+      {
+        categoryId: "violencia",
+        severity: "extremo",
+        summary: "Batallas medievales, emboscadas, ejecuciones y heridas de guerra.",
+      },
+      {
+        categoryId: "sexual",
+        severity: "intenso",
+        summary: "Contenido sexual explícito y referencias a abuso infantil del pasado.",
+        spoilerContext:
+          "Se revelan detalles sobre el trauma y abuso sufrido por un protagonista en su juventud.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "extremo",
+        summary: "Trauma profundo por abuso pasado, manipulación emocional y desconfianza extrema.",
+      },
+      {
+        categoryId: "social",
+        severity: "intenso",
+        summary: "Esclavitud, intrigas palaciegas y corrupción del poder.",
+      },
+      {
+        categoryId: "perdida",
+        severity: "moderado",
+        summary: "Bajas en combate y secuelas emocionales del duelo.",
+      },
+    ],
+  },
+  {
+    id: "novela-principe-cautivo-3",
+    title: "Reyes en ascenso (El príncipe cautivo #3)",
+    originalTitle: "Kings Rising",
+    type: "novela",
+    year: 2016,
+    creator: "C. S. Pacat",
+    genres: ["Fantasía", "Intriga política", "Romance"],
+    ageRating: "+18",
+    synopsis:
+      "Con su verdadera identidad al descubierto, Damen debe reclamar su trono y enfrentarse junto a Laurent a la batalla definitiva por ambos reinos.",
+    warnings: [
+      {
+        categoryId: "violencia",
+        severity: "extremo",
+        summary: "Guerra abierta, asedios, tortura, duelos mortales y violencia gráfica.",
+      },
+      {
+        categoryId: "sexual",
+        severity: "intenso",
+        summary: "Escenas sexuales explícitas y menciones a abusos sexuales previos.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "intenso",
+        summary: "Confrontación directa con un abusador del pasado, culpa y secuelas traumáticas.",
+      },
+      {
+        categoryId: "perdida",
+        severity: "intenso",
+        summary: "Muertes importantes en batalla y sacrificio político.",
+      },
+      {
+        categoryId: "social",
+        severity: "intenso",
+        summary: "Abolición y conflicto en torno a la esclavitud y luchas dinásticas.",
+      },
+    ],
+  },
 ];
