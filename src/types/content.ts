@@ -12,7 +12,15 @@ export type EmojiGroupId =
   | "animales"
   | "sensorial"
   | "lenguaje"
-  | "perdida";
+  | "perdida"
+  | "cautiverio"
+  | "guerra"
+  | "relaciones-toxicas"
+  | "desastres"
+  | "medico"
+  | "fobias"
+  | "poder"
+  | "accidentes";
 
 export interface EmojiWarningCategory {
   id: EmojiGroupId;

@@ -2,41 +2,69 @@
 
 import { Severity } from "@/types/content";
 
-export type SoundProfileId = "crystal" | "cinema" | "arcade" | "minimal";
+export type AgeBracket = 0 | 7 | 12 | 14 | 16 | 18 | 21;
 
-export interface SoundProfileMeta {
-  id: SoundProfileId;
-  label: string;
+export interface AgeSoundMeta {
+  bracket: AgeBracket;
+  name: string;
   emoji: string;
   description: string;
 }
 
-export const SOUND_PROFILES: SoundProfileMeta[] = [
-  {
-    id: "crystal",
-    label: "Cristal",
-    emoji: "🫧",
-    description: "Gotas de cristal y brillo suave",
-  },
-  {
-    id: "cinema",
-    label: "Cine",
-    emoji: "🎬",
-    description: "Graves cálidos y campana cinematográfica",
-  },
-  {
-    id: "arcade",
-    label: "Synth",
-    emoji: "🎹",
-    description: "Arpegio sintético brillante",
-  },
-  {
-    id: "minimal",
-    label: "Minimal",
+export const AGE_SOUND_META: Record<AgeBracket, AgeSoundMeta> = {
+  0: {
+    bracket: 0,
+    name: "Arpa luminosa",
     emoji: "✨",
-    description: "Pulsos táctiles suaves y discretos",
+    description: "Arpegio cristalino y ligero para todos los públicos",
   },
-];
+  7: {
+    bracket: 7,
+    name: "Kalimba suave",
+    emoji: "🪵",
+    description: "Doble pulso cálido de madera y notas alegres",
+  },
+  12: {
+    bracket: 12,
+    name: "Campana cristal",
+    emoji: "🔔",
+    description: "Timbre limpio de vidrio con armónicos nítidos",
+  },
+  14: {
+    bracket: 14,
+    name: "Pulso ámbar",
+    emoji: "🌊",
+    description: "Acorde sintético suave con calidez envolvente",
+  },
+  16: {
+    bracket: 16,
+    name: "Tensión moderna",
+    emoji: "⚡",
+    description: "Pulso firme con armónico menor de advertencia",
+  },
+  18: {
+    bracket: 18,
+    name: "Sub-grave cine",
+    emoji: "🎬",
+    description: "Impacto grave cinematográfico y campana oscura",
+  },
+  21: {
+    bracket: 21,
+    name: "Eco profundo",
+    emoji: "🌑",
+    description: "Doble sub-grave resonante y brillo metálico intenso",
+  },
+};
+
+export function normalizeAgeBracket(ageNumber: number): AgeBracket {
+  if (ageNumber >= 21) return 21;
+  if (ageNumber >= 18) return 18;
+  if (ageNumber >= 16) return 16;
+  if (ageNumber >= 14) return 14;
+  if (ageNumber >= 12) return 12;
+  if (ageNumber >= 7) return 7;
+  return 0;
+}
 
 class LiquidGlassSoundEngine {
   private ctx: AudioContext | null = null;
@@ -57,135 +85,209 @@ class LiquidGlassSoundEngine {
     return this.ctx;
   }
 
-  /** Plays a distinct pitch/timbre when the colored numbered circle enters */
-  playCirclePop(ageNumber: number, profile: SoundProfileId = "crystal") {
+  /** Plays a unique signature sound linked to each age rating circle */
+  playCirclePop(ageNumber: number) {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
+    const bracket = normalizeAgeBracket(ageNumber);
 
-    // Distinct tonal root per age bracket: higher/lighter for 0-7, deeper/richer for 18-21
-    const rootFreq =
-      ageNumber >= 21
-        ? 98.0 // G2
-        : ageNumber >= 18
-          ? 110.0 // A2
-          : ageNumber >= 16
-            ? 130.81 // C3
-            : ageNumber >= 14
-              ? 146.83 // D3
-              : ageNumber >= 12
-                ? 164.81 // E3
-                : ageNumber >= 7
-                  ? 196.0 // G3
-                  : 220.0; // A3
+    switch (bracket) {
+      case 0: {
+        // Arpa luminosa: bright 3-note ascending celesta triad (C5-E5-G5)
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          const start = now + i * 0.055;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.08, start + 0.018);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.36);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.38);
+        });
+        break;
+      }
 
-    if (profile === "cinema") {
-      // Deep warm cinema sub-swell + low brass-like triangle harmonic
-      const sub = ctx.createOscillator();
-      const subGain = ctx.createGain();
-      sub.type = "sine";
-      sub.frequency.setValueAtTime(rootFreq * 0.9, now);
-      sub.frequency.exponentialRampToValueAtTime(rootFreq * 0.55, now + 0.45);
-      subGain.gain.setValueAtTime(0.001, now);
-      subGain.gain.linearRampToValueAtTime(0.18, now + 0.06);
-      subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-      sub.connect(subGain);
-      subGain.connect(ctx.destination);
-      sub.start(now);
-      sub.stop(now + 0.58);
+      case 7: {
+        // Kalimba suave: bouncy woody double-tap (G4 -> D5)
+        [392.0, 587.33].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          const start = now + i * 0.075;
+          osc.frequency.setValueAtTime(freq, start);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.99, start + 0.22);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.11, start + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.26);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.28);
+        });
+        break;
+      }
 
-      const bell = ctx.createOscillator();
-      const bellGain = ctx.createGain();
-      bell.type = "triangle";
-      bell.frequency.setValueAtTime(rootFreq * 3, now);
-      bellGain.gain.setValueAtTime(0.001, now);
-      bellGain.gain.linearRampToValueAtTime(0.07, now + 0.04);
-      bellGain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
-      bell.connect(bellGain);
-      bellGain.connect(ctx.destination);
-      bell.start(now);
-      bell.stop(now + 0.62);
-      return;
+      case 12: {
+        // Campana cristal: clear translucent glass bell with high harmonic
+        const main = ctx.createOscillator();
+        const harmonic = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const hGain = ctx.createGain();
+        main.type = "sine";
+        harmonic.type = "sine";
+        main.frequency.setValueAtTime(587.33, now); // D5
+        harmonic.frequency.setValueAtTime(1760.0, now); // A6
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.1, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+        hGain.gain.setValueAtTime(0.001, now);
+        hGain.gain.linearRampToValueAtTime(0.035, now + 0.01);
+        hGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        main.connect(gain);
+        harmonic.connect(hGain);
+        gain.connect(ctx.destination);
+        hGain.connect(ctx.destination);
+        main.start(now);
+        harmonic.start(now);
+        main.stop(now + 0.5);
+        harmonic.stop(now + 0.24);
+        break;
+      }
+
+      case 14: {
+        // Pulso ámbar: warm dual-detuned synth fifth (D4 + A4)
+        [293.66, 295.2, 440.0].forEach((freq) => {
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(1100, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.055, now + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.55);
+        });
+        break;
+      }
+
+      case 16: {
+        // Tensión moderna: crisp minor tension ping + tight sub pulse
+        const sub = ctx.createOscillator();
+        const subGain = ctx.createGain();
+        sub.type = "sine";
+        sub.frequency.setValueAtTime(146.83, now);
+        sub.frequency.exponentialRampToValueAtTime(98.0, now + 0.24);
+        subGain.gain.setValueAtTime(0.001, now);
+        subGain.gain.linearRampToValueAtTime(0.14, now + 0.02);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        sub.connect(subGain);
+        subGain.connect(ctx.destination);
+        sub.start(now);
+        sub.stop(now + 0.32);
+
+        [329.63, 392.0].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          const start = now + i * 0.04;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.06, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.4);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.42);
+        });
+        break;
+      }
+
+      case 18: {
+        // Sub-grave cine: deep cinematic boom + dark bell
+        const sub = ctx.createOscillator();
+        const subGain = ctx.createGain();
+        sub.type = "sine";
+        sub.frequency.setValueAtTime(110.0, now);
+        sub.frequency.exponentialRampToValueAtTime(55.0, now + 0.48);
+        subGain.gain.setValueAtTime(0.001, now);
+        subGain.gain.linearRampToValueAtTime(0.19, now + 0.045);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+        sub.connect(subGain);
+        subGain.connect(ctx.destination);
+        sub.start(now);
+        sub.stop(now + 0.6);
+
+        const bell = ctx.createOscillator();
+        const bellGain = ctx.createGain();
+        bell.type = "triangle";
+        bell.frequency.setValueAtTime(220.0, now);
+        bellGain.gain.setValueAtTime(0.001, now);
+        bellGain.gain.linearRampToValueAtTime(0.075, now + 0.03);
+        bellGain.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
+        bell.connect(bellGain);
+        bellGain.connect(ctx.destination);
+        bell.start(now);
+        bell.stop(now + 0.65);
+        break;
+      }
+
+      case 21: {
+        // Eco profundo: dual-octave dark drop + eerie metallic resonance
+        [82.41, 123.47].forEach((freq) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.62, now + 0.56);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.14, now + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.7);
+        });
+
+        const metal = ctx.createOscillator();
+        const metalGain = ctx.createGain();
+        metal.type = "sine";
+        metal.frequency.setValueAtTime(622.25, now + 0.03); // Eb5 tension
+        metalGain.gain.setValueAtTime(0.001, now + 0.03);
+        metalGain.gain.linearRampToValueAtTime(0.045, now + 0.06);
+        metalGain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+        metal.connect(metalGain);
+        metalGain.connect(ctx.destination);
+        metal.start(now + 0.03);
+        metal.stop(now + 0.58);
+        break;
+      }
     }
-
-    if (profile === "arcade") {
-      // Crisp two-step synth chirp
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(rootFreq * 2.5, now);
-      osc.frequency.setValueAtTime(rootFreq * 3.75, now + 0.07);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.09, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.26);
-      return;
-    }
-
-    if (profile === "minimal") {
-      // Subtle warm wood/tactile tap
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(rootFreq * 2.8, now);
-      osc.frequency.exponentialRampToValueAtTime(rootFreq * 1.4, now + 0.09);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.11, now + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.14);
-      return;
-    }
-
-    // Default: "crystal" — velvety liquid glass pulse + harmonic shimmer
-    const subOsc = ctx.createOscillator();
-    const subGain = ctx.createGain();
-    subOsc.type = "sine";
-    subOsc.frequency.setValueAtTime(rootFreq * 1.25, now);
-    subOsc.frequency.exponentialRampToValueAtTime(rootFreq * 0.8, now + 0.24);
-    subGain.gain.setValueAtTime(0.001, now);
-    subGain.gain.linearRampToValueAtTime(0.12, now + 0.035);
-    subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-    subOsc.connect(subGain);
-    subGain.connect(ctx.destination);
-    subOsc.start(now);
-    subOsc.stop(now + 0.32);
-
-    const pingOsc = ctx.createOscillator();
-    const pingGain = ctx.createGain();
-    pingOsc.type = "sine";
-    pingOsc.frequency.setValueAtTime(rootFreq * 4, now);
-    pingOsc.frequency.exponentialRampToValueAtTime(rootFreq * 5, now + 0.14);
-    pingGain.gain.setValueAtTime(0.001, now);
-    pingGain.gain.linearRampToValueAtTime(0.075, now + 0.03);
-    pingGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-    pingOsc.connect(pingGain);
-    pingGain.connect(ctx.destination);
-    pingOsc.start(now);
-    pingOsc.stop(now + 0.48);
   }
 
-  /** Soft expansion shimmer matching the selected sound profile */
-  playGlassExpand(profile: SoundProfileId = "crystal") {
+  /** Soft glass expansion whoosh tuned to the age bracket */
+  playGlassExpand(ageNumber: number) {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
+    const bracket = normalizeAgeBracket(ageNumber);
 
-    if (profile === "minimal") {
-      return; // Keep minimal profile ultra-clean without noise sweep
-    }
-
-    const duration = profile === "cinema" ? 0.38 : 0.28;
+    const duration = bracket >= 18 ? 0.36 : 0.26;
     const bufferSize = Math.floor(ctx.sampleRate * duration);
     const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
     const data = buffer.getChannelData(0);
     for (let i = 0; i < bufferSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * 0.45;
+      data[i] = (Math.random() * 2 - 1) * 0.42;
     }
 
     const noise = ctx.createBufferSource();
@@ -193,19 +295,15 @@ class LiquidGlassSoundEngine {
 
     const filter = ctx.createBiquadFilter();
     filter.type = "bandpass";
-    filter.Q.setValueAtTime(profile === "cinema" ? 2.0 : 3.2, now);
-    filter.frequency.setValueAtTime(
-      profile === "cinema" ? 320 : profile === "arcade" ? 900 : 600,
-      now
-    );
-    filter.frequency.exponentialRampToValueAtTime(
-      profile === "cinema" ? 1200 : profile === "arcade" ? 3200 : 2200,
-      now + duration * 0.85
-    );
+    filter.Q.setValueAtTime(bracket >= 18 ? 2.2 : 3.4, now);
+    const startFreq = bracket >= 18 ? 300 : bracket >= 12 ? 580 : 900;
+    const endFreq = bracket >= 18 ? 1150 : bracket >= 12 ? 2100 : 3000;
+    filter.frequency.setValueAtTime(startFreq, now);
+    filter.frequency.exponentialRampToValueAtTime(endFreq, now + duration * 0.85);
 
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.05, now + 0.06);
+    gain.gain.linearRampToValueAtTime(0.045, now + 0.05);
     gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
     noise.connect(filter);
@@ -215,79 +313,48 @@ class LiquidGlassSoundEngine {
     noise.stop(now + duration + 0.02);
   }
 
-  /** Rising musical chime for each warning (emoji + meaning) */
-  playWarningChime(
-    index: number,
-    severity: Severity,
-    profile: SoundProfileId = "crystal"
-  ) {
+  /** Warning chime whose scale & timbre match the linked age rating */
+  playWarningChime(index: number, severity: Severity, ageNumber: number) {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
+    const bracket = normalizeAgeBracket(ageNumber);
 
-    const scales: Record<SoundProfileId, number[]> = {
-      crystal: [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66],
-      cinema: [293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25],
-      arcade: [587.33, 739.99, 880.0, 1108.73, 1174.66, 1479.98, 1760.0],
-      minimal: [440.0, 493.88, 554.37, 659.25, 739.99, 880.0, 987.77],
+    const scalesByAge: Record<AgeBracket, number[]> = {
+      0: [659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51], // Bright C major high
+      7: [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5], // Warm C pentatonic
+      12: [493.88, 587.33, 659.25, 739.99, 880.0, 987.77], // Crisp D major
+      14: [392.0, 440.0, 493.88, 587.33, 659.25, 783.99], // Mellow G pentatonic
+      16: [329.63, 392.0, 440.0, 493.88, 587.33, 659.25], // E minor modern
+      18: [261.63, 293.66, 311.13, 392.0, 440.0, 523.25], // C minor cinematic
+      21: [220.0, 246.94, 261.63, 311.13, 329.63, 392.0], // Deep dark minor
     };
 
-    const scale = scales[profile];
+    const scale = scalesByAge[bracket];
     const freq = scale[index % scale.length];
-
-    if (profile === "minimal") {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.065, now + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.12);
-      return;
-    }
-
-    if (profile === "arcade") {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(freq, now);
-      osc.frequency.exponentialRampToValueAtTime(freq * 1.03, now + 0.14);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.075, now + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.24);
-      return;
-    }
 
     const osc = ctx.createOscillator();
     const overtone = ctx.createOscillator();
     const gain = ctx.createGain();
     const overtoneGain = ctx.createGain();
 
-    osc.type = profile === "cinema" ? "triangle" : "sine";
+    osc.type = bracket === 7 || bracket >= 16 ? "triangle" : "sine";
     osc.frequency.setValueAtTime(freq, now);
 
     overtone.type = "sine";
     const overtoneMult = severity === "extremo" ? 2.0 : 3.0;
     overtone.frequency.setValueAtTime(freq * overtoneMult, now);
 
-    const peakGain = severity === "extremo" ? 0.095 : 0.075;
-    const decay = profile === "cinema" ? 0.48 : 0.36;
+    const peakGain = severity === "extremo" ? 0.09 : 0.072;
+    const decay = bracket >= 18 ? 0.44 : bracket <= 7 ? 0.3 : 0.36;
 
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(peakGain, now + 0.02);
+    gain.gain.linearRampToValueAtTime(peakGain, now + 0.018);
     gain.gain.exponentialRampToValueAtTime(0.001, now + decay);
 
     overtoneGain.gain.setValueAtTime(0.001, now);
-    overtoneGain.gain.linearRampToValueAtTime(peakGain * 0.25, now + 0.015);
-    overtoneGain.gain.exponentialRampToValueAtTime(0.001, now + decay * 0.5);
+    overtoneGain.gain.linearRampToValueAtTime(peakGain * 0.24, now + 0.014);
+    overtoneGain.gain.exponentialRampToValueAtTime(0.001, now + decay * 0.45);
 
     osc.connect(gain);
     overtone.connect(overtoneGain);
@@ -297,39 +364,40 @@ class LiquidGlassSoundEngine {
     osc.start(now);
     overtone.start(now);
     osc.stop(now + decay + 0.02);
-    overtone.stop(now + decay * 0.5 + 0.02);
+    overtone.stop(now + decay * 0.45 + 0.02);
   }
 
-  /** Soft resolving chord when the full single-line strip finishes */
-  playCompleteChord(profile: SoundProfileId = "crystal") {
+  /** Resolving chord tailored to the age bracket */
+  playCompleteChord(ageNumber: number) {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
+    const bracket = normalizeAgeBracket(ageNumber);
 
-    const chords: Record<SoundProfileId, number[]> = {
-      crystal: [523.25, 659.25, 783.99],
-      cinema: [293.66, 440.0, 587.33],
-      arcade: [587.33, 880.0, 1174.66],
-      minimal: [659.25, 880.0],
+    const chordsByAge: Record<AgeBracket, number[]> = {
+      0: [523.25, 659.25, 783.99, 1046.5],
+      7: [523.25, 659.25, 783.99],
+      12: [440.0, 587.33, 739.99],
+      14: [392.0, 493.88, 587.33],
+      16: [329.63, 392.0, 493.88],
+      18: [261.63, 311.13, 392.0],
+      21: [220.0, 261.63, 329.63],
     };
 
-    const notes = chords[profile];
-    const duration = profile === "minimal" ? 0.25 : 0.58;
-
+    const notes = chordsByAge[bracket];
     notes.forEach((freq, i) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = profile === "arcade" ? "triangle" : "sine";
-      osc.frequency.setValueAtTime(freq, now + i * 0.025);
-
-      gain.gain.setValueAtTime(0.001, now + i * 0.025);
-      gain.gain.linearRampToValueAtTime(0.032, now + i * 0.025 + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
+      osc.type = "sine";
+      const start = now + i * 0.025;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(0.03, start + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.56);
       osc.connect(gain);
       gain.connect(ctx.destination);
-      osc.start(now + i * 0.025);
-      osc.stop(now + duration + 0.03);
+      osc.start(start);
+      osc.stop(start + 0.6);
     });
   }
 }

@@ -8,9 +8,10 @@ import {
   SEVERITY_META,
 } from "@/data/emojiWarnings";
 import {
-  SOUND_PROFILES,
+  AGE_SOUND_META,
+  AgeBracket,
+  normalizeAgeBracket,
   soundEngine,
-  SoundProfileId,
 } from "@/lib/soundEngine";
 import { EmojiGroupId, MediaItem, Severity } from "@/types/content";
 import {
@@ -30,7 +31,7 @@ import {
 interface RatingCircleStyle {
   id: string;
   numberText: string;
-  numericValue: number;
+  numericValue: AgeBracket;
   name: string;
   gradient: string;
   glow: string;
@@ -111,6 +112,15 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
   },
 ];
 
+const SEVERITY_CHIP_CLASS: Record<Severity, string> = {
+  leve: "liquid-glass-chip-leve",
+  moderado: "liquid-glass-chip-moderado",
+  intenso: "liquid-glass-chip-intenso",
+  extremo: "liquid-glass-chip-extremo",
+};
+
+const SEVERITY_ORDER: Severity[] = ["leve", "moderado", "intenso", "extremo"];
+
 interface DisplayWarningChip {
   key: string;
   emoji: string;
@@ -122,14 +132,11 @@ interface DisplayWarningChip {
 function getRatingCircleStyle(ageRating: string): RatingCircleStyle {
   const digits = ageRating.replace(/\D/g, "");
   const num = digits ? parseInt(digits, 10) : 0;
-
-  if (num >= 21) return LINKED_RATING_CIRCLES[6];
-  if (num >= 18) return LINKED_RATING_CIRCLES[5];
-  if (num >= 16) return LINKED_RATING_CIRCLES[4];
-  if (num >= 14) return LINKED_RATING_CIRCLES[3];
-  if (num >= 12) return LINKED_RATING_CIRCLES[2];
-  if (num >= 7) return LINKED_RATING_CIRCLES[1];
-  return LINKED_RATING_CIRCLES[0];
+  const bracket = normalizeAgeBracket(num);
+  return (
+    LINKED_RATING_CIRCLES.find((c) => c.numericValue === bracket) ??
+    LINKED_RATING_CIRCLES[0]
+  );
 }
 
 interface LiquidGlassRatingBarProps {
@@ -149,13 +156,13 @@ export function LiquidGlassRatingBar({
 }: LiquidGlassRatingBarProps) {
   const [barMode, setBarMode] = useState<"catalog" | "custom">("catalog");
   const [soundEnabled, setSoundEnabled] = useState(defaultSoundEnabled);
-  const [soundProfile, setSoundProfile] = useState<SoundProfileId>("crystal");
   const [playCount, setPlayCount] = useState(0);
   const [showCircle, setShowCircle] = useState(false);
   const [showCapsule, setShowCapsule] = useState(false);
   const [visibleWarningsCount, setVisibleWarningsCount] = useState(0);
+  const [collapseLabels, setCollapseLabels] = useState(false);
 
-  // Custom mode state: number & color are linked via selected circle ID
+  // Custom mode state: number, color & signature sound are linked via circle ID
   const [customRatingId, setCustomRatingId] = useState<string>("18");
   const [customChips, setCustomChips] = useState<DisplayWarningChip[]>([
     {
@@ -166,34 +173,31 @@ export function LiquidGlassRatingBar({
       tooltip: "Contenido sexual explícito",
     },
     {
-      key: "violencia",
-      emoji: "🩸",
-      meaning: "Violencia",
-      severity: "intenso",
-      tooltip: "Violencia intensa",
+      key: "cautiverio",
+      emoji: "⛓️",
+      meaning: "Cautiverio",
+      severity: "extremo",
+      tooltip: "Esclavitud y cautiverio",
     },
     {
-      key: "salud-mental",
-      emoji: "🧠",
-      meaning: "Salud mental",
-      severity: "moderado",
-      tooltip: "Temáticas de salud mental",
+      key: "poder",
+      emoji: "👑",
+      meaning: "Poder",
+      severity: "intenso",
+      tooltip: "Abuso de poder e intriga política",
     },
   ]);
   const [newCustomEmoji, setNewCustomEmoji] = useState("🏎️");
   const [newCustomMeaning, setNewCustomMeaning] = useState("");
+  const [newCustomSeverity, setNewCustomSeverity] =
+    useState<Severity>("intenso");
 
   const timersRef = useRef<number[]>([]);
   const soundEnabledRef = useRef(soundEnabled);
-  const soundProfileRef = useRef(soundProfile);
 
   useEffect(() => {
     soundEnabledRef.current = soundEnabled;
   }, [soundEnabled]);
-
-  useEffect(() => {
-    soundProfileRef.current = soundProfile;
-  }, [soundProfile]);
 
   const activeMode = variant === "compact" ? "catalog" : barMode;
 
@@ -228,6 +232,8 @@ export function LiquidGlassRatingBar({
     return getRatingCircleStyle(item.ageRating);
   }, [activeMode, customRatingId, item.ageRating]);
 
+  const ageSoundMeta = AGE_SOUND_META[ratingStyle.numericValue];
+
   const clearTimers = useCallback(() => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
     timersRef.current = [];
@@ -239,16 +245,15 @@ export function LiquidGlassRatingBar({
       setShowCircle(false);
       setShowCapsule(false);
       setVisibleWarningsCount(0);
+      setCollapseLabels(false);
 
-      // Smooth choreographed beats
+      const ageNum = ratingStyle.numericValue;
+
       timersRef.current.push(
         window.setTimeout(() => {
           setShowCircle(true);
           if (withSound && soundEnabledRef.current) {
-            soundEngine.playCirclePop(
-              ratingStyle.numericValue,
-              soundProfileRef.current
-            );
+            soundEngine.playCirclePop(ageNum);
           }
         }, 60)
       );
@@ -257,7 +262,7 @@ export function LiquidGlassRatingBar({
         window.setTimeout(() => {
           setShowCapsule(true);
           if (withSound && soundEnabledRef.current) {
-            soundEngine.playGlassExpand(soundProfileRef.current);
+            soundEngine.playGlassExpand(ageNum);
           }
         }, 320)
       );
@@ -267,11 +272,7 @@ export function LiquidGlassRatingBar({
           window.setTimeout(() => {
             setVisibleWarningsCount(index + 1);
             if (withSound && soundEnabledRef.current) {
-              soundEngine.playWarningChime(
-                index,
-                chip.severity,
-                soundProfileRef.current
-              );
+              soundEngine.playWarningChime(index, chip.severity, ageNum);
             }
           }, 600 + index * 310)
         );
@@ -281,18 +282,27 @@ export function LiquidGlassRatingBar({
       timersRef.current.push(
         window.setTimeout(() => {
           if (withSound && soundEnabledRef.current) {
-            soundEngine.playCompleteChord(soundProfileRef.current);
+            soundEngine.playCompleteChord(ageNum);
           }
         }, finishDelay)
       );
+
+      // Smoothly hide text labels after a brief reading pause, leaving intensity-colored emojis
+      if (displayChips.length > 0) {
+        timersRef.current.push(
+          window.setTimeout(() => {
+            setCollapseLabels(true);
+          }, finishDelay + 2200)
+        );
+      }
     },
     [clearTimers, displayChips, ratingStyle.numericValue]
   );
 
   const animationSignature =
     activeMode === "custom"
-      ? `custom-${customRatingId}-${soundProfile}-${customChips.map((c) => c.key).join(",")}-${playCount}`
-      : `${item.id}-${soundProfile}-${playCount}`;
+      ? `custom-${customRatingId}-${customChips.map((c) => c.key).join(",")}-${playCount}`
+      : `${item.id}-${playCount}`;
 
   useEffect(() => {
     runSequence(playCount > 0 || variant === "compact");
@@ -345,11 +355,28 @@ export function LiquidGlassRatingBar({
         key: `custom-${Date.now()}`,
         emoji,
         meaning,
-        severity: "moderado",
-        tooltip: `${emoji} ${meaning}`,
+        severity: newCustomSeverity,
+        tooltip: `${emoji} ${meaning} (${SEVERITY_META[newCustomSeverity].label})`,
       },
     ]);
     setNewCustomMeaning("");
+  };
+
+  const cycleChipSeverity = (key: string) => {
+    setPlayCount((c) => c + 1);
+    setCustomChips((prev) =>
+      prev.map((chip) => {
+        if (chip.key !== key) return chip;
+        const nextIdx =
+          (SEVERITY_ORDER.indexOf(chip.severity) + 1) % SEVERITY_ORDER.length;
+        const nextSev = SEVERITY_ORDER[nextIdx];
+        return {
+          ...chip,
+          severity: nextSev,
+          tooltip: `${chip.emoji} ${chip.meaning} (${SEVERITY_META[nextSev].label})`,
+        };
+      })
+    );
   };
 
   const removeCustomChip = (key: string) => {
@@ -359,7 +386,6 @@ export function LiquidGlassRatingBar({
 
   const singleLineCapsule = (
     <div className="relative overflow-x-auto no-scrollbar py-2.5">
-      {/* Ambient refraction orb behind the glass */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-6 top-1/2 h-16 w-52 -translate-y-1/2 rounded-full blur-2xl animate-lg-orb transition-colors duration-700"
@@ -376,17 +402,16 @@ export function LiquidGlassRatingBar({
       >
         {showCapsule && <div className="liquid-glass-sheen" aria-hidden="true" />}
 
-        {/* Colored circle with number inside */}
         {showCircle ? (
           <div
-            title={ratingStyle.label}
+            title={`${ratingStyle.label} · Sonido: ${ageSoundMeta.name}`}
             aria-label={ratingStyle.label}
             style={
               {
                 "--circle-glow": ratingStyle.glow,
               } as React.CSSProperties
             }
-            className={`liquid-glass-circle animate-lg-circle relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-linear-to-br ${ratingStyle.gradient} text-white font-black tracking-tighter text-base select-none`}
+            className={`liquid-glass-circle animate-lg-circle relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${ratingStyle.gradient} text-white font-black tracking-tighter text-base select-none`}
           >
             <span className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
               {ratingStyle.numberText}
@@ -396,15 +421,13 @@ export function LiquidGlassRatingBar({
           <div className="h-11 w-11 shrink-0 rounded-full opacity-0" />
         )}
 
-        {/* Frosted vertical divider */}
         {showCapsule && displayChips.length > 0 && (
           <div
             aria-hidden="true"
-            className="h-6 w-px shrink-0 bg-linear-to-b from-transparent via-white/30 to-transparent"
+            className="h-6 w-px shrink-0 bg-gradient-to-b from-transparent via-white/30 to-transparent"
           />
         )}
 
-        {/* Single-line warnings: emoji + meaning */}
         <div className="relative z-10 flex items-center flex-nowrap whitespace-nowrap gap-2 pr-2">
           {displayChips.length === 0 && showCapsule ? (
             <span className="px-2 text-xs italic text-zinc-400">
@@ -413,18 +436,38 @@ export function LiquidGlassRatingBar({
           ) : (
             displayChips.slice(0, visibleWarningsCount).map((chip) => {
               const sev = SEVERITY_META[chip.severity];
+              const chipTintClass = SEVERITY_CHIP_CLASS[chip.severity];
               return (
                 <span
                   key={chip.key}
                   title={chip.tooltip}
-                  className="liquid-glass-chip animate-lg-warning inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-white/95"
+                  onClick={
+                    activeMode === "custom"
+                      ? () => cycleChipSeverity(chip.key)
+                      : undefined
+                  }
+                  className={`${chipTintClass} animate-lg-warning group/chip inline-flex shrink-0 items-center rounded-full py-1.5 text-xs font-medium transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    collapseLabels ? "px-2.5 gap-0 hover:px-3 hover:gap-1.5" : "px-3 gap-1.5"
+                  } ${activeMode === "custom" ? "cursor-pointer" : ""}`}
                 >
                   <span className="text-base leading-none" aria-hidden="true">
                     {chip.emoji}
                   </span>
-                  <span className="tracking-tight">{chip.meaning}</span>
                   <span
-                    className={`h-1.5 w-1.5 rounded-full ${sev.dotClasses}`}
+                    className={`overflow-hidden whitespace-nowrap tracking-tight transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                      collapseLabels
+                        ? "max-w-0 opacity-0 group-hover/chip:max-w-[160px] group-hover/chip:opacity-100"
+                        : "max-w-[160px] opacity-100"
+                    }`}
+                  >
+                    {chip.meaning}
+                  </span>
+                  <span
+                    className={`h-1.5 w-1.5 shrink-0 rounded-full transition-all duration-500 ${sev.dotClasses} ${
+                      collapseLabels
+                        ? "ml-0.5 opacity-90"
+                        : "opacity-100"
+                    }`}
                     aria-label={sev.label}
                   />
                 </span>
@@ -442,7 +485,7 @@ export function LiquidGlassRatingBar({
         <div className="mb-1.5 flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-400">
             <Sparkles className="h-3 w-3 text-amber-300" />
-            Bumper Liquid Glass
+            Bumper Liquid Glass · {ageSoundMeta.emoji} {ageSoundMeta.name}
           </span>
           <div className="flex items-center gap-1.5">
             <button
@@ -481,16 +524,14 @@ export function LiquidGlassRatingBar({
   return (
     <section
       aria-label="Animación Liquid Glass de advertencias de contenido"
-      className="relative mb-8 overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-zinc-900/80 via-[#0f131d]/90 to-zinc-950/90 p-5 shadow-2xl shadow-black/50"
+      className="relative mb-6 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-zinc-900/80 via-[#0f131d]/90 to-zinc-950/90 p-5 shadow-2xl shadow-black/50"
     >
-      {/* Decorative subtle background glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-25 blur-3xl transition-colors duration-700"
         style={{ backgroundColor: ratingStyle.orbColor }}
       />
 
-      {/* Top bar: mode switch + obra selector + sound/replay controls */}
       <div className="relative z-10 mb-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="inline-flex rounded-xl border border-white/10 bg-zinc-950/80 p-0.5 text-xs">
@@ -533,9 +574,10 @@ export function LiquidGlassRatingBar({
               {item.year})
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 text-xs text-amber-200/90">
-              <Sparkles className="h-3.5 w-3.5" />
-              {ratingStyle.label}
+            <span className="inline-flex items-center gap-1.5 text-xs text-amber-200/90">
+              <Music2 className="h-3.5 w-3.5" />
+              {ageSoundMeta.emoji} {ageSoundMeta.name} —{" "}
+              <span className="text-zinc-400">{ageSoundMeta.description}</span>
             </span>
           )}
         </div>
@@ -564,7 +606,7 @@ export function LiquidGlassRatingBar({
                       onSelectItem(found);
                     }
                   }}
-                  className="max-w-47.5 bg-transparent px-2 py-1 text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer"
+                  className="max-w-[190px] bg-transparent px-2 py-1 text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer"
                 >
                   {catalog.map((c) => (
                     <option
@@ -627,83 +669,63 @@ export function LiquidGlassRatingBar({
       {/* Custom Mode Builder Controls */}
       {barMode === "custom" && (
         <div className="relative z-10 mt-4 space-y-4 rounded-2xl border border-white/10 bg-zinc-950/65 p-4">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            {/* Linked Number + Color Circles */}
+          {/* Linked Number + Color + Unique Sound Circles */}
+          <div>
+            <p className="mb-2.5 text-xs font-medium text-zinc-400">
+              Elige un círculo de edad (cada edad tiene su propio color y sonido
+              vinculado):
+            </p>
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="text-xs font-medium text-zinc-400">
-                Círculo de edad y color:
-              </span>
-              <div className="flex flex-wrap items-center gap-2">
-                {LINKED_RATING_CIRCLES.map((circle) => {
-                  const isSelected = customRatingId === circle.id;
-                  return (
-                    <button
-                      key={circle.id}
-                      type="button"
-                      title={circle.label}
-                      aria-label={circle.label}
-                      onClick={() => {
-                        setCustomRatingId(circle.id);
-                        setPlayCount((c) => c + 1);
-                      }}
+              {LINKED_RATING_CIRCLES.map((circle) => {
+                const isSelected = customRatingId === circle.id;
+                const soundMeta = AGE_SOUND_META[circle.numericValue];
+                return (
+                  <button
+                    key={circle.id}
+                    type="button"
+                    title={`${circle.label} — Sonido: ${soundMeta.name}`}
+                    onClick={() => {
+                      setCustomRatingId(circle.id);
+                      if (!soundEnabled) setSoundEnabled(true);
+                      setPlayCount((c) => c + 1);
+                    }}
+                    className={`group flex items-center gap-2 rounded-full border px-2 py-1.5 pr-3 text-left transition-all duration-300 cursor-pointer ${
+                      isSelected
+                        ? "border-white/35 bg-white/12 shadow-lg"
+                        : "border-zinc-800/90 bg-zinc-900/60 hover:border-zinc-700 hover:bg-zinc-900"
+                    }`}
+                  >
+                    <span
                       style={
                         {
                           "--circle-glow": circle.glow,
                         } as React.CSSProperties
                       }
-                      className={`liquid-glass-circle flex h-9 w-9 items-center justify-center rounded-full bg-linear-to-br ${circle.gradient} text-xs font-black text-white transition-all duration-300 cursor-pointer ${
-                        isSelected
-                          ? "scale-110 ring-2 ring-white ring-offset-2 ring-offset-zinc-950"
-                          : "opacity-70 hover:opacity-100 hover:scale-105"
-                      }`}
+                      className={`liquid-glass-circle flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${circle.gradient} text-xs font-black text-white`}
                     >
                       <span className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
                         {circle.numberText}
                       </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Sound Profile Selector */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-zinc-400">
-                <Music2 className="h-3.5 w-3.5 text-amber-300" />
-                Sonido:
-              </span>
-              <div className="flex flex-wrap items-center gap-1.5">
-                {SOUND_PROFILES.map((prof) => {
-                  const active = soundProfile === prof.id;
-                  return (
-                    <button
-                      key={prof.id}
-                      type="button"
-                      title={prof.description}
-                      onClick={() => {
-                        setSoundProfile(prof.id);
-                        if (!soundEnabled) setSoundEnabled(true);
-                        setPlayCount((c) => c + 1);
-                      }}
-                      className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs font-medium transition-all cursor-pointer ${
-                        active
-                          ? "border-amber-400/50 bg-amber-500/20 text-amber-100"
-                          : "border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
-                      }`}
-                    >
-                      <span aria-hidden="true">{prof.emoji}</span>
-                      {prof.label}
-                    </button>
-                  );
-                })}
-              </div>
+                    </span>
+                    <span className="leading-tight">
+                      <span className="block text-[11px] font-semibold text-zinc-100">
+                        {soundMeta.emoji} {soundMeta.name}
+                      </span>
+                      <span className="block text-[10px] text-zinc-400">
+                        {circle.name}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Preset emoji warnings toggles */}
+          {/* Preset emoji warnings toggles (all 18 categories) */}
           <div>
             <p className="mb-2 text-xs font-medium text-zinc-400">
-              Advertencias rápidas (clic para añadir o quitar):
+              Advertencias rápidas ({EMOJI_CATEGORIES.length} emojis · haz clic
+              en un chip de la barra superior para cambiar su intensidad):
             </p>
             <div className="flex flex-wrap gap-1.5">
               {EMOJI_CATEGORIES.map((cat) => {
@@ -745,9 +767,20 @@ export function LiquidGlassRatingBar({
               type="text"
               value={newCustomMeaning}
               onChange={(e) => setNewCustomMeaning(e.target.value)}
-              placeholder="Ej. Intriga política, Velocidad, Esclavitud..."
-              className="min-w-50 flex-1 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+              placeholder="Ej. Velocidad, Esclavitud, Intriga..."
+              className="min-w-[180px] flex-1 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
             />
+            <select
+              aria-label="Intensidad de la advertencia"
+              value={newCustomSeverity}
+              onChange={(e) => setNewCustomSeverity(e.target.value as Severity)}
+              className="rounded-xl border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs text-zinc-200 focus:border-amber-400/60 focus:outline-none cursor-pointer"
+            >
+              <option value="leve">🟢 Leve</option>
+              <option value="moderado">🟡 Moderado</option>
+              <option value="intenso">🟠 Intenso</option>
+              <option value="extremo">🔴 Extremo</option>
+            </select>
             <button
               type="submit"
               className="inline-flex items-center gap-1 rounded-xl bg-amber-500/20 border border-amber-500/40 px-3 py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-500/30 transition-colors cursor-pointer"
@@ -757,7 +790,6 @@ export function LiquidGlassRatingBar({
             </button>
           </form>
 
-          {/* Active custom chips with quick remove */}
           {customChips.some((c) => c.key.startsWith("custom-")) && (
             <div className="flex flex-wrap items-center gap-1.5">
               {customChips

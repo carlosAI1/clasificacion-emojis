@@ -37,6 +37,11 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         severity: "moderado",
         summary: "Represión fascista y abuso de autoridad militar.",
       },
+      {
+        categoryId: "guerra",
+        severity: "intenso",
+        summary: "Conflicto armado de posguerra y enfrentamientos guerrilleros.",
+      },
     ],
   },
   {
@@ -118,6 +123,11 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         severity: "moderado",
         summary: "Imágenes de un oso sacrificado y disecado.",
       },
+      {
+        categoryId: "relaciones-toxicas",
+        severity: "intenso",
+        summary: "Relación de pareja profundamente desgastada, negligencia emocional y codependencia.",
+      },
     ],
   },
   {
@@ -178,6 +188,21 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "terror",
         severity: "moderado",
         summary: "Claustrofobia severa durante una avalancha dentro del fuselaje.",
+      },
+      {
+        categoryId: "desastres",
+        severity: "extremo",
+        summary: "Supervivencia extrema en la cordillera bajo frío glacial y avalanchas.",
+      },
+      {
+        categoryId: "accidentes",
+        severity: "extremo",
+        summary: "Impacto aéreo muy realista y lesiones múltiples.",
+      },
+      {
+        categoryId: "fobias",
+        severity: "intenso",
+        summary: "Claustrofobia intensa al quedar sepultados dentro del avión.",
       },
     ],
   },
@@ -279,6 +304,11 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "salud-mental",
         severity: "intenso",
         summary: "Manipulación psicológica, narcisismo y deterioro familiar severo.",
+      },
+      {
+        categoryId: "medico",
+        severity: "moderado",
+        summary: "Quimioterapia, cirugías y escenas hospitalarias prolongadas.",
       },
     ],
   },
@@ -388,6 +418,21 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         severity: "moderado",
         summary: "Suicidio al inicio de la serie y angustia extrema.",
       },
+      {
+        categoryId: "desastres",
+        severity: "extremo",
+        summary: "Explosión nuclear catastrófica, evacuación masiva y contaminación ambiental.",
+      },
+      {
+        categoryId: "medico",
+        severity: "extremo",
+        summary: "Lesiones agudas por radiación y deterioro físico muy explícito en hospital.",
+      },
+      {
+        categoryId: "poder",
+        severity: "intenso",
+        summary: "Ocultamiento político y decisiones burocráticas que agravan la tragedia.",
+      },
     ],
   },
   {
@@ -459,6 +504,11 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         severity: "extremo",
         summary: "Lenguaje altamente explícito en casi todos los diálogos.",
       },
+      {
+        categoryId: "relaciones-toxicas",
+        severity: "extremo",
+        summary: "Relaciones abusivas, chantaje emocional, celos violentos y control.",
+      },
     ],
   },
 
@@ -494,6 +544,16 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         severity: "moderado",
         summary: "Uso de fobias extremas (ratas) como método de tortura.",
       },
+      {
+        categoryId: "fobias",
+        severity: "intenso",
+        summary: "Tortura basada en fobia extrema a roedores y encierro en la Habitación 101.",
+      },
+      {
+        categoryId: "poder",
+        severity: "extremo",
+        summary: "Control absoluto del Estado, vigilancia y manipulación histórica.",
+      },
     ],
   },
   {
@@ -527,6 +587,11 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "violencia",
         severity: "intenso",
         summary: "Ejecuciones públicas, castigos corporales y mutilación.",
+      },
+      {
+        categoryId: "cautiverio",
+        severity: "extremo",
+        summary: "Servidumbre forzada, confinamiento doméstico y pérdida total de libertad.",
       },
     ],
   },
@@ -698,6 +763,11 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         severity: "leve",
         summary: "Consumo social de alcohol en celebraciones y eventos.",
       },
+      {
+        categoryId: "accidentes",
+        severity: "moderado",
+        summary: "Riesgo constante en pista de Fórmula 1 y choques a alta velocidad.",
+      },
     ],
   },
   {
@@ -733,6 +803,16 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "salud-mental",
         severity: "intenso",
         summary: "Humillación sistemática, trauma psicológico y duelo reprimido.",
+      },
+      {
+        categoryId: "cautiverio",
+        severity: "extremo",
+        summary: "Protagonista reducido a esclavo personal con collares y castigos físicos.",
+      },
+      {
+        categoryId: "poder",
+        severity: "extremo",
+        summary: "Conspiraciones palaciegas, usurpación del trono y juegos de poder crueles.",
       },
     ],
   },
@@ -775,6 +855,21 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         severity: "moderado",
         summary: "Bajas en combate y secuelas emocionales del duelo.",
       },
+      {
+        categoryId: "guerra",
+        severity: "extremo",
+        summary: "Campaña militar fronteriza, emboscadas y estrategia bélica constante.",
+      },
+      {
+        categoryId: "cautiverio",
+        severity: "intenso",
+        summary: "Secuelas del cautiverio y prisioneros de guerra.",
+      },
+      {
+        categoryId: "poder",
+        severity: "extremo",
+        summary: "Traiciones políticas, alianzas forzadas y manipulación cortesana.",
+      },
     ],
   },
   {
@@ -813,6 +908,16 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "social",
         severity: "intenso",
         summary: "Abolición y conflicto en torno a la esclavitud y luchas dinásticas.",
+      },
+      {
+        categoryId: "guerra",
+        severity: "extremo",
+        summary: "Batalla decisiva entre reinos, asedios y duelos a muerte.",
+      },
+      {
+        categoryId: "poder",
+        severity: "extremo",
+        summary: "Disputa final por dos tronos y desenmascaramiento de conspiraciones.",
       },
     ],
   },

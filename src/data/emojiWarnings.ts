@@ -180,6 +180,150 @@ export const EMOJI_CATEGORIES: EmojiWarningCategory[] = [
       "bg-slate-400/15 text-slate-200 border-slate-400/35 hover:bg-slate-400/25",
     cardBorderClasses: "border-slate-400/30 from-slate-400/10 to-transparent",
   },
+  {
+    id: "cautiverio",
+    emoji: "⛓️",
+    label: "Esclavitud y Cautiverio",
+    shortLabel: "Cautiverio",
+    description:
+      "Privación de libertad, esclavitud, secuestro, encierro forzado o pérdida de autonomía personal.",
+    examples: [
+      "Esclavitud o servidumbre forzada",
+      "Secuestro y confinamiento",
+      "Pérdida de libertad individual",
+      "Prisiones y castigos corporales",
+    ],
+    accentHex: "#71717a",
+    pillClasses:
+      "bg-zinc-400/15 text-zinc-200 border-zinc-400/35 hover:bg-zinc-400/25",
+    cardBorderClasses: "border-zinc-400/30 from-zinc-400/10 to-transparent",
+  },
+  {
+    id: "guerra",
+    emoji: "🗡️",
+    label: "Guerra y Combate Bélico",
+    shortLabel: "Guerra",
+    description:
+      "Conflictos armados, batallas campales, asedios, ocupación militar y secuelas de la guerra.",
+    examples: [
+      "Batallas y enfrentamientos armados",
+      "Asedios y destrucción bélica",
+      "Ocupación militar y posguerra",
+      "Duelos con armas blancas",
+    ],
+    accentHex: "#dc2626",
+    pillClasses:
+      "bg-rose-500/15 text-rose-200 border-rose-500/35 hover:bg-rose-500/25",
+    cardBorderClasses: "border-rose-500/30 from-rose-500/10 to-transparent",
+  },
+  {
+    id: "relaciones-toxicas",
+    emoji: "💔",
+    label: "Relaciones Tóxicas y Abuso",
+    shortLabel: "Rel. tóxicas",
+    description:
+      "Dependencia emocional severa, celos patológicos, chantaje afectivo, infidelidad destructiva o maltrato en pareja.",
+    examples: [
+      "Manipulación sentimental",
+      "Codependencia y control",
+      "Violencia o abuso en la pareja",
+      "Dinámicas familiares destructivas",
+    ],
+    accentHex: "#f43f5e",
+    pillClasses:
+      "bg-rose-400/15 text-rose-200 border-rose-400/35 hover:bg-rose-400/25",
+    cardBorderClasses: "border-rose-400/30 from-rose-400/10 to-transparent",
+  },
+  {
+    id: "desastres",
+    emoji: "🔥",
+    label: "Desastres y Supervivencia Extrema",
+    shortLabel: "Desastres",
+    description:
+      "Catástrofes naturales o nucleares, incendios, avalanchas, hambruna y situaciones límite de supervivencia.",
+    examples: [
+      "Catástrofes nucleares o ambientales",
+      "Avalanchas, frío extremo y hambruna",
+      "Incendios y colapso urbano",
+      "Aislamiento en entornos hostiles",
+    ],
+    accentHex: "#ea580c",
+    pillClasses:
+      "bg-orange-500/15 text-orange-200 border-orange-500/35 hover:bg-orange-500/25",
+    cardBorderClasses: "border-orange-500/30 from-orange-500/10 to-transparent",
+  },
+  {
+    id: "medico",
+    emoji: "🩺",
+    label: "Contenido Médico y Hospitalario",
+    shortLabel: "Médico",
+    description:
+      "Procedimientos quirúrgicos, agujas, tratamientos agresivos, deterioro físico severo o entornos hospitalarios intensos.",
+    examples: [
+      "Hospitalizaciones y cuidados intensivos",
+      "Cirugías, heridas abiertas o agujas",
+      "Envenenamiento o radiación aguda",
+      "Complicaciones de parto o salud",
+    ],
+    accentHex: "#06b6d4",
+    pillClasses:
+      "bg-cyan-500/15 text-cyan-200 border-cyan-500/35 hover:bg-cyan-500/25",
+    cardBorderClasses: "border-cyan-500/30 from-cyan-500/10 to-transparent",
+  },
+  {
+    id: "fobias",
+    emoji: "🕷️",
+    label: "Fobias Específicas",
+    shortLabel: "Fobias",
+    description:
+      "Claustrofobia, insectos, roedores, alturas extremas, oscuridad opresiva o tripofobia.",
+    examples: [
+      "Claustrofobia y espacios cerrados",
+      "Insectos, arañas o roedores",
+      "Alturas y vértigo",
+      "Horror corporal o parásitos",
+    ],
+    accentHex: "#84cc16",
+    pillClasses:
+      "bg-lime-500/15 text-lime-200 border-lime-500/35 hover:bg-lime-500/25",
+    cardBorderClasses: "border-lime-500/30 from-lime-500/10 to-transparent",
+  },
+  {
+    id: "poder",
+    emoji: "👑",
+    label: "Abuso de Poder e Intriga Política",
+    shortLabel: "Poder",
+    description:
+      "Conspiraciones cortesanas o estatales, traiciones, corrupción institucional, chantaje político y autoritarismo.",
+    examples: [
+      "Intrigas palaciegas y traición",
+      "Corrupción y encubrimiento estatal",
+      "Vigilancia y control autoritario",
+      "Desigualdad de jerarquías",
+    ],
+    accentHex: "#eab308",
+    pillClasses:
+      "bg-amber-400/15 text-amber-200 border-amber-400/35 hover:bg-amber-400/25",
+    cardBorderClasses: "border-amber-400/30 from-amber-400/10 to-transparent",
+  },
+  {
+    id: "accidentes",
+    emoji: "🏎️",
+    label: "Accidentes y Peligro Extremo",
+    shortLabel: "Accidentes",
+    description:
+      "Choques automovilísticos o aéreos, alta velocidad con riesgo mortal, caídas y lesiones deportivas graves.",
+    examples: [
+      "Accidentes de tráfico o competición",
+      "Siniestros aéreos",
+      "Riesgo físico a alta velocidad",
+      "Lesiones deportivas severas",
+    ],
+    accentHex: "#3b82f6",
+    pillClasses:
+      "bg-blue-500/15 text-blue-200 border-blue-500/35 hover:bg-blue-500/25",
+    cardBorderClasses: "border-blue-500/30 from-blue-500/10 to-transparent",
+  },
 ];
 
 export const EMOJI_CATEGORY_MAP = Object.fromEntries(

@@ -62,7 +62,7 @@ export function EmojiGlossary({
       </section>
 
       {/* Emoji category cards */}
-      <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         {EMOJI_CATEGORIES.map((cat) => {
           const matching = catalog.filter((item) =>
             item.warnings.some((w) => w.categoryId === cat.id)
