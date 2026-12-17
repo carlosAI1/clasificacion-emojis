@@ -2,12 +2,21 @@ export type MediaType = "cine" | "serie" | "novela";
 
 export type Severity = "leve" | "moderado" | "intenso" | "extremo";
 
+export type EmojiClusterId =
+  | "accion"
+  | "terror-oscuridad"
+  | "emocional-romance"
+  | "sociedad-poder"
+  | "cuerpo-entorno";
+
 export type EmojiGroupId =
   | "violencia"
   | "salud-mental"
+  | "spicy"
   | "sexual"
   | "sustancias"
   | "terror"
+  | "sobrenatural"
   | "social"
   | "animales"
   | "sensorial"
@@ -22,8 +31,15 @@ export type EmojiGroupId =
   | "poder"
   | "accidentes";
 
+export interface EmojiCluster {
+  id: EmojiClusterId;
+  label: string;
+  description: string;
+}
+
 export interface EmojiWarningCategory {
   id: EmojiGroupId;
+  clusterId: EmojiClusterId;
   emoji: string;
   label: string;
   shortLabel: string;

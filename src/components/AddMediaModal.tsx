@@ -3,6 +3,7 @@
 import { useState } from "react";
 import {
   EMOJI_CATEGORIES,
+  EMOJI_CLUSTERS,
   MEDIA_TYPE_META,
   SEVERITY_META,
 } from "@/data/emojiWarnings";
@@ -284,25 +285,42 @@ export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
             <label className="mb-2 block text-xs font-medium text-zinc-300">
               Selecciona los emojis de advertencia *
             </label>
-            <div className="flex flex-wrap gap-2">
-              {EMOJI_CATEGORIES.map((cat) => {
-                const isSelected = Boolean(selectedWarnings[cat.id]);
+            <div className="space-y-3">
+              {EMOJI_CLUSTERS.map((cluster) => {
+                const clusterCats = EMOJI_CATEGORIES.filter(
+                  (c) => c.clusterId === cluster.id
+                );
                 return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => toggleCategory(cat.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-all cursor-pointer ${
-                      isSelected
-                        ? `${cat.pillClasses} ring-1 ring-white/30`
-                        : "border-zinc-800 bg-zinc-900/70 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
-                    }`}
-                  >
-                    <span className="text-base leading-none" aria-hidden="true">
-                      {cat.emoji}
-                    </span>
-                    {cat.shortLabel}
-                  </button>
+                  <div key={cluster.id}>
+                    <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                      {cluster.label}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {clusterCats.map((cat) => {
+                        const isSelected = Boolean(selectedWarnings[cat.id]);
+                        return (
+                          <button
+                            key={cat.id}
+                            type="button"
+                            onClick={() => toggleCategory(cat.id)}
+                            className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-medium transition-all cursor-pointer ${
+                              isSelected
+                                ? `${cat.pillClasses} ring-1 ring-white/30`
+                                : "border-zinc-800 bg-zinc-900/70 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
+                            }`}
+                          >
+                            <span
+                              className="text-base leading-none"
+                              aria-hidden="true"
+                            >
+                              {cat.emoji}
+                            </span>
+                            {cat.shortLabel}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                 );
               })}
             </div>

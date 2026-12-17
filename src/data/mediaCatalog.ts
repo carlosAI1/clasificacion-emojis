@@ -42,6 +42,11 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         severity: "intenso",
         summary: "Conflicto armado de posguerra y enfrentamientos guerrilleros.",
       },
+      {
+        categoryId: "sobrenatural",
+        severity: "intenso",
+        summary: "Fauno, hadas y el Hombre Pálido con estética de fantasía oscura.",
+      },
     ],
   },
   {
@@ -262,6 +267,11 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "salud-mental",
         severity: "leve",
         summary: "Angustia por separación familiar y pérdida de identidad.",
+      },
+      {
+        categoryId: "sobrenatural",
+        severity: "moderado",
+        summary: "Espíritus, dioses y criaturas mágicas en una casa de baños sobrenatural.",
       },
     ],
   },
@@ -500,6 +510,11 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         summary: "Criaturas con horror corporal (hongos) y secuencias tensas en espacios cerrados.",
       },
       {
+        categoryId: "sobrenatural",
+        severity: "intenso",
+        summary: "Infectados mutados por Cordyceps y horror biológico.",
+      },
+      {
         categoryId: "salud-mental",
         severity: "intenso",
         summary: "TEPT, culpa del sobreviviente y mención de suicidio.",
@@ -578,6 +593,11 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         summary: "Monstruos, sustos repentinos (jumpscares) y posesiones sobrenaturales.",
       },
       {
+        categoryId: "sobrenatural",
+        severity: "extremo",
+        summary: "Demogorgons, el Mundo del Revés, telequinesis y posesiones.",
+      },
+      {
         categoryId: "sensorial",
         severity: "intenso",
         summary: "Luces parpadeantes frecuentes en escenas del Mundo del Revés y tormentas.",
@@ -634,6 +654,11 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "relaciones-toxicas",
         severity: "extremo",
         summary: "Relaciones abusivas, chantaje emocional, celos violentos y control.",
+      },
+      {
+        categoryId: "spicy",
+        severity: "intenso",
+        summary: "Escenas pasionales y tensión romántica explícita.",
       },
     ],
   },
@@ -776,6 +801,11 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         summary: "Atmósfera espectral, murmullos de ultratumba y confusión entre vivos y muertos.",
       },
       {
+        categoryId: "sobrenatural",
+        severity: "moderado",
+        summary: "Pueblo habitado por espectros y voces del más allá.",
+      },
+      {
         categoryId: "social",
         severity: "intenso",
         summary: "Caciquismo, abuso de poder, impunidad y despojo de tierras.",
@@ -868,6 +898,11 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "sexual",
         severity: "intenso",
         summary: "Escenas sexuales explícitas y alta tensión romántica.",
+      },
+      {
+        categoryId: "spicy",
+        severity: "extremo",
+        summary: "Alto nivel spicy: química enemies-to-lovers y escenas apasionadas detalladas.",
       },
       {
         categoryId: "lenguaje",
@@ -967,6 +1002,11 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
           "Se revelan detalles sobre el trauma y abuso sufrido por un protagonista en su juventud.",
       },
       {
+        categoryId: "spicy",
+        severity: "intenso",
+        summary: "Slow burn de altísima tensión romántica y escenas apasionadas.",
+      },
+      {
         categoryId: "salud-mental",
         severity: "extremo",
         summary: "Trauma profundo por abuso pasado, manipulación emocional y desconfianza extrema.",
@@ -1019,6 +1059,11 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "sexual",
         severity: "intenso",
         summary: "Escenas sexuales explícitas y menciones a abusos sexuales previos.",
+      },
+      {
+        categoryId: "spicy",
+        severity: "extremo",
+        summary: "Escenas románticas muy intensas y explícitas entre los protagonistas.",
       },
       {
         categoryId: "salud-mental",

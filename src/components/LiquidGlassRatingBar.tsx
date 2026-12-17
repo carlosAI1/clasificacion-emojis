@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   EMOJI_CATEGORIES,
   EMOJI_CATEGORY_MAP,
+  EMOJI_CLUSTERS,
   MEDIA_TYPE_META,
   SEVERITY_META,
 } from "@/data/emojiWarnings";
@@ -182,25 +183,25 @@ export function LiquidGlassRatingBar({
   const [customRatingId, setCustomRatingId] = useState<string>("18");
   const [customChips, setCustomChips] = useState<DisplayWarningChip[]>([
     {
-      key: "sexual",
-      emoji: "🔞",
-      meaning: "Sexual",
+      key: "spicy",
+      emoji: "🌶️",
+      meaning: "Spicy",
       severity: "intenso",
-      tooltip: "Contenido sexual explícito",
+      tooltip: "Spicy y romance intenso",
     },
     {
-      key: "cautiverio",
-      emoji: "⛓️",
-      meaning: "Cautiverio",
-      severity: "extremo",
-      tooltip: "Esclavitud y cautiverio",
+      key: "terror",
+      emoji: "😱",
+      meaning: "Terror",
+      severity: "intenso",
+      tooltip: "Terror y suspenso",
     },
     {
-      key: "poder",
-      emoji: "👑",
-      meaning: "Poder",
-      severity: "intenso",
-      tooltip: "Abuso de poder e intriga política",
+      key: "violencia",
+      emoji: "🔪",
+      meaning: "Violencia",
+      severity: "moderado",
+      tooltip: "Violencia y gore",
     },
   ]);
   const [newCustomEmoji, setNewCustomEmoji] = useState("🏎️");
@@ -1019,29 +1020,48 @@ export function LiquidGlassRatingBar({
             </div>
           </div>
 
-          {/* Preset emoji warnings toggles (all 18 categories) */}
-          <div>
-            <p className="mb-2 text-xs font-medium text-zinc-400">
-              Advertencias rápidas ({EMOJI_CATEGORIES.length} emojis · haz clic
-              en un chip de la barra superior para cambiar su intensidad):
+          {/* Decentralized emoji warnings by thematic cluster */}
+          <div className="space-y-3">
+            <p className="text-xs font-medium text-zinc-400">
+              Advertencias por bloque ({EMOJI_CATEGORIES.length} emojis · haz
+              clic en un chip de la barra superior para cambiar su intensidad):
             </p>
-            <div className="flex flex-wrap gap-1.5">
-              {EMOJI_CATEGORIES.map((cat) => {
-                const active = customChips.some((c) => c.key === cat.id);
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {EMOJI_CLUSTERS.map((cluster) => {
+                const clusterCats = EMOJI_CATEGORIES.filter(
+                  (c) => c.clusterId === cluster.id
+                );
                 return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => togglePresetCategory(cat.id)}
-                    className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs transition-all cursor-pointer ${
-                      active
-                        ? `${cat.pillClasses} ring-1 ring-white/25 font-medium`
-                        : "border-zinc-800 bg-zinc-900/70 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
-                    }`}
+                  <div
+                    key={cluster.id}
+                    className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-2.5"
                   >
-                    <span>{cat.emoji}</span>
-                    <span>{cat.shortLabel}</span>
-                  </button>
+                    <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+                      {cluster.label}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {clusterCats.map((cat) => {
+                        const active = customChips.some(
+                          (c) => c.key === cat.id
+                        );
+                        return (
+                          <button
+                            key={cat.id}
+                            type="button"
+                            onClick={() => togglePresetCategory(cat.id)}
+                            className={`inline-flex items-center gap-1 rounded-xl border px-2 py-1 text-xs transition-all cursor-pointer ${
+                              active
+                                ? `${cat.pillClasses} ring-1 ring-white/25 font-medium`
+                                : "border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
+                            }`}
+                          >
+                            <span>{cat.emoji}</span>
+                            <span>{cat.shortLabel}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                 );
               })}
             </div>

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   EMOJI_CATEGORIES,
+  EMOJI_CLUSTERS,
   MEDIA_TYPE_META,
   SEVERITY_META,
 } from "@/data/emojiWarnings";
@@ -507,42 +508,60 @@ export function EmojiCatalogApp() {
                   : "Marca emojis que prefieres ocultar:"}
               </p>
 
-              <div className="flex flex-wrap gap-1.5">
-                {EMOJI_CATEGORIES.map((cat) => {
-                  const isSelected = selectedEmojis.includes(cat.id);
-                  const count = catalog.filter(
-                    (item) =>
-                      (mediaFilter === "todos" || item.type === mediaFilter) &&
-                      item.warnings.some((w) => w.categoryId === cat.id)
-                  ).length;
-
-                  let buttonStyle =
-                    "border-zinc-800 bg-zinc-950/75 text-zinc-300 hover:border-zinc-700 hover:bg-zinc-900";
-                  if (isSelected && emojiFilterMode === "include") {
-                    buttonStyle = `${cat.pillClasses} ring-1 ring-white/30 font-semibold`;
-                  } else if (isSelected && emojiFilterMode === "exclude") {
-                    buttonStyle =
-                      "border-emerald-500/45 bg-emerald-500/15 text-emerald-200 line-through decoration-emerald-400/70";
-                  }
-
+              <div className="space-y-3">
+                {EMOJI_CLUSTERS.map((cluster) => {
+                  const clusterCats = EMOJI_CATEGORIES.filter(
+                    (c) => c.clusterId === cluster.id
+                  );
                   return (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      onClick={() => toggleEmoji(cat.id)}
-                      className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs transition-all cursor-pointer ${buttonStyle}`}
-                    >
-                      <span
-                        className="text-sm leading-none"
-                        aria-hidden="true"
-                      >
-                        {cat.emoji}
-                      </span>
-                      <span>{cat.shortLabel}</span>
-                      <span className="rounded bg-black/30 px-1 py-0.5 text-[10px] text-zinc-400">
-                        {count}
-                      </span>
-                    </button>
+                    <div key={cluster.id}>
+                      <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                        {cluster.label}
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {clusterCats.map((cat) => {
+                          const isSelected = selectedEmojis.includes(cat.id);
+                          const count = catalog.filter(
+                            (item) =>
+                              (mediaFilter === "todos" ||
+                                item.type === mediaFilter) &&
+                              item.warnings.some((w) => w.categoryId === cat.id)
+                          ).length;
+
+                          let buttonStyle =
+                            "border-zinc-800 bg-zinc-950/75 text-zinc-300 hover:border-zinc-700 hover:bg-zinc-900";
+                          if (isSelected && emojiFilterMode === "include") {
+                            buttonStyle = `${cat.pillClasses} ring-1 ring-white/30 font-semibold`;
+                          } else if (
+                            isSelected &&
+                            emojiFilterMode === "exclude"
+                          ) {
+                            buttonStyle =
+                              "border-emerald-500/45 bg-emerald-500/15 text-emerald-200 line-through decoration-emerald-400/70";
+                          }
+
+                          return (
+                            <button
+                              key={cat.id}
+                              type="button"
+                              onClick={() => toggleEmoji(cat.id)}
+                              className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs transition-all cursor-pointer ${buttonStyle}`}
+                            >
+                              <span
+                                className="text-sm leading-none"
+                                aria-hidden="true"
+                              >
+                                {cat.emoji}
+                              </span>
+                              <span>{cat.shortLabel}</span>
+                              <span className="rounded bg-black/30 px-1 py-0.5 text-[10px] text-zinc-400">
+                                {count}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
                   );
                 })}
               </div>
