@@ -2,9 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  AGE_RATING_RULES,
   EMOJI_CATEGORIES,
   EMOJI_CATEGORY_MAP,
   EMOJI_CLUSTERS,
+  getMinAgeForCategory,
   MEDIA_TYPE_META,
   SEVERITY_META,
 } from "@/data/emojiWarnings";
@@ -275,6 +277,50 @@ export function LiquidGlassRatingBar({
     );
   }, [activeMode, customRatingId, currentPhase, item.ageRating]);
 
+  const customAgeBracket: AgeBracket = useMemo(() => {
+    const found = LINKED_RATING_CIRCLES.find((c) => c.id === customRatingId);
+    return found ? found.numericValue : 18;
+  }, [customRatingId]);
+
+  const customAgeRule = AGE_RATING_RULES[customAgeBracket];
+  const allowedSeverities: Severity[] = useMemo(() => {
+    const maxRank = SEVERITY_META[customAgeRule.maxSeverity].rank;
+    return SEVERITY_ORDER.filter((s) => SEVERITY_META[s].rank <= maxRank);
+  }, [customAgeRule.maxSeverity]);
+
+  const clampSeverityToAge = useCallback(
+    (sev: Severity, bracket: AgeBracket): Severity => {
+      const maxSev = AGE_RATING_RULES[bracket].maxSeverity;
+      return SEVERITY_META[sev].rank > SEVERITY_META[maxSev].rank
+        ? maxSev
+        : sev;
+    },
+    []
+  );
+
+  const handleSelectCustomAge = (circle: RatingCircleStyle) => {
+    const nextBracket = circle.numericValue;
+    const nextRule = AGE_RATING_RULES[nextBracket];
+    setCustomRatingId(circle.id);
+    setCustomChips((prev) =>
+      prev
+        .filter((chip) => {
+          // Keep user-typed custom chips, filter preset categories by age rule
+          if (chip.key.startsWith("custom-")) return true;
+          return nextRule.allowedCategories.includes(chip.key as EmojiGroupId);
+        })
+        .map((chip) => {
+          const clamped = clampSeverityToAge(chip.severity, nextBracket);
+          return clamped === chip.severity
+            ? chip
+            : { ...chip, severity: clamped };
+        })
+    );
+    setNewCustomSeverity((prev) => clampSeverityToAge(prev, nextBracket));
+    if (!soundEnabled) setSoundEnabled(true);
+    setPlayCount((c) => c + 1);
+  };
+
   const ageSoundMeta = AGE_SOUND_META[ratingStyle.numericValue];
 
   const clearTimers = useCallback(() => {
@@ -430,6 +476,7 @@ export function LiquidGlassRatingBar({
   };
 
   const togglePresetCategory = (categoryId: EmojiGroupId) => {
+    if (!customAgeRule.allowedCategories.includes(categoryId)) return;
     setPlayCount((c) => c + 1);
     setCustomChips((prev) => {
       const exists = prev.some((c) => c.key === categoryId);
@@ -437,13 +484,14 @@ export function LiquidGlassRatingBar({
         return prev.filter((c) => c.key !== categoryId);
       }
       const cat = EMOJI_CATEGORY_MAP[categoryId];
+      const defaultSev = clampSeverityToAge("moderado", customAgeBracket);
       return [
         ...prev,
         {
           key: categoryId,
           emoji: cat.emoji,
           meaning: cat.shortLabel,
-          severity: "moderado",
+          severity: defaultSev,
           tooltip: cat.label,
         },
       ];
@@ -455,6 +503,10 @@ export function LiquidGlassRatingBar({
     const emoji = newCustomEmoji.trim() || "⚠️";
     const meaning = newCustomMeaning.trim();
     if (!meaning) return;
+    const safeSeverity = clampSeverityToAge(
+      newCustomSeverity,
+      customAgeBracket
+    );
     setPlayCount((c) => c + 1);
     setCustomChips((prev) => [
       ...prev,
@@ -462,21 +514,23 @@ export function LiquidGlassRatingBar({
         key: `custom-${Date.now()}`,
         emoji,
         meaning,
-        severity: newCustomSeverity,
-        tooltip: `${emoji} ${meaning} (${SEVERITY_META[newCustomSeverity].label})`,
+        severity: safeSeverity,
+        tooltip: `${emoji} ${meaning} (${SEVERITY_META[safeSeverity].label})`,
       },
     ]);
     setNewCustomMeaning("");
   };
 
   const cycleChipSeverity = (key: string) => {
+    if (allowedSeverities.length <= 1) return;
     setPlayCount((c) => c + 1);
     setCustomChips((prev) =>
       prev.map((chip) => {
         if (chip.key !== key) return chip;
+        const currIdx = allowedSeverities.indexOf(chip.severity);
         const nextIdx =
-          (SEVERITY_ORDER.indexOf(chip.severity) + 1) % SEVERITY_ORDER.length;
-        const nextSev = SEVERITY_ORDER[nextIdx];
+          currIdx === -1 ? 0 : (currIdx + 1) % allowedSeverities.length;
+        const nextSev = allowedSeverities[nextIdx];
         return {
           ...chip,
           severity: nextSev,
@@ -910,10 +964,10 @@ export function LiquidGlassRatingBar({
               className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-black/20"
             />
 
-            {/* Top-left compact, discreet Liquid Glass rating bar */}
+            {/* Top-left ultra-compact legible Liquid Glass rating bar */}
             {!isBarGone && (
               <div
-                className={`tv-broadcast-bar absolute left-2.5 right-2.5 top-1.5 z-20 origin-top-left scale-[0.72] sm:left-4 sm:top-3 sm:scale-[0.76] md:scale-[0.8] ${
+                className={`tv-broadcast-bar absolute left-2 right-2 top-1 z-20 origin-top-left scale-[0.58] sm:left-3.5 sm:top-2 sm:scale-[0.62] md:scale-[0.66] ${
                   isBarExiting ? "animate-lg-dissolve pointer-events-none" : ""
                 }`}
               >
@@ -1048,11 +1102,7 @@ export function LiquidGlassRatingBar({
                     key={circle.id}
                     type="button"
                     title={`${circle.label} — Sonido: ${soundMeta.name}`}
-                    onClick={() => {
-                      setCustomRatingId(circle.id);
-                      if (!soundEnabled) setSoundEnabled(true);
-                      setPlayCount((c) => c + 1);
-                    }}
+                    onClick={() => handleSelectCustomAge(circle)}
                     className={`group flex items-center gap-2 rounded-full border px-2 py-1.5 pr-3 text-left transition-all duration-300 cursor-pointer ${
                       isSelected
                         ? "border-white/35 bg-white/12 shadow-lg"
@@ -1087,11 +1137,28 @@ export function LiquidGlassRatingBar({
             </div>
           </div>
 
-          {/* Decentralized emoji warnings by thematic cluster */}
+          {/* Decentralized emoji warnings by thematic cluster (filtered by selected age) */}
           <div className="space-y-3">
-            <p className="text-xs font-medium text-zinc-400">
-              {t.lgQuickWarnings}
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-medium text-zinc-400">
+                {t.lgQuickWarnings}
+              </p>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-zinc-900/90 px-2.5 py-0.5 text-[11px] font-medium text-zinc-300">
+                <span>
+                  {customAgeBracket === 0 ? "TP (0)" : `+${customAgeBracket}`}
+                </span>
+                <span className="text-zinc-600">·</span>
+                <span>
+                  {SEVERITY_META[customAgeRule.maxSeverity].emoji}{" "}
+                  {t.severities[customAgeRule.maxSeverity].label}
+                </span>
+                <span className="text-zinc-600">·</span>
+                <span>
+                  {customAgeRule.allowedCategories.length}/
+                  {EMOJI_CATEGORIES.length}
+                </span>
+              </span>
+            </div>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
               {EMOJI_CLUSTERS.map((cluster) => {
                 const clusterCats = EMOJI_CATEGORIES.filter(
@@ -1107,22 +1174,37 @@ export function LiquidGlassRatingBar({
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {clusterCats.map((cat) => {
-                        const active = customChips.some(
-                          (c) => c.key === cat.id
-                        );
+                        const isAllowed =
+                          customAgeRule.allowedCategories.includes(cat.id);
+                        const active =
+                          isAllowed && customChips.some((c) => c.key === cat.id);
+                        const minAge = getMinAgeForCategory(cat.id);
                         return (
                           <button
                             key={cat.id}
                             type="button"
+                            disabled={!isAllowed}
+                            title={
+                              isAllowed
+                                ? t.emojiShortLabels[cat.id]
+                                : `+${minAge}`
+                            }
                             onClick={() => togglePresetCategory(cat.id)}
-                            className={`inline-flex items-center gap-1 rounded-xl border px-2 py-1 text-xs transition-all cursor-pointer ${
-                              active
-                                ? `${cat.pillClasses} ring-1 ring-white/25 font-medium`
-                                : "border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
+                            className={`inline-flex items-center gap-1 rounded-xl border px-2 py-1 text-xs transition-all ${
+                              !isAllowed
+                                ? "border-zinc-800/50 bg-zinc-950/30 text-zinc-600 opacity-40 cursor-not-allowed"
+                                : active
+                                  ? `${cat.pillClasses} ring-1 ring-white/25 font-medium cursor-pointer`
+                                  : "border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200 cursor-pointer"
                             }`}
                           >
                             <span>{cat.emoji}</span>
                             <span>{t.emojiShortLabels[cat.id]}</span>
+                            {!isAllowed && (
+                              <span className="text-[9px] font-semibold text-zinc-500">
+                                +{minAge}
+                              </span>
+                            )}
                           </button>
                         );
                       })}
@@ -1159,16 +1241,17 @@ export function LiquidGlassRatingBar({
             <div className="flex items-center gap-2">
               <select
                 aria-label={t.minIntensity}
-                value={newCustomSeverity}
+                value={clampSeverityToAge(newCustomSeverity, customAgeBracket)}
                 onChange={(e) =>
                   setNewCustomSeverity(e.target.value as Severity)
                 }
                 className="flex-1 sm:flex-none rounded-xl border border-zinc-800 bg-zinc-900 px-2.5 py-2 sm:py-1.5 text-xs text-zinc-200 focus:border-amber-400/60 focus:outline-none cursor-pointer"
               >
-                <option value="leve">🟢 {t.severities.leve.label}</option>
-                <option value="moderado">🟡 {t.severities.moderado.label}</option>
-                <option value="intenso">🟠 {t.severities.intenso.label}</option>
-                <option value="extremo">🔴 {t.severities.extremo.label}</option>
+                {allowedSeverities.map((sev) => (
+                  <option key={sev} value={sev}>
+                    {SEVERITY_META[sev].emoji} {t.severities[sev].label}
+                  </option>
+                ))}
               </select>
               <button
                 type="submit"
