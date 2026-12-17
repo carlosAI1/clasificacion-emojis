@@ -452,6 +452,19 @@ const MEDIA_EN: Record<string, LocalizedMediaPatch> = {
       accidentes: "Constant Formula 1 track danger and high-speed crashes.",
     },
   },
+  "novela-first-to-finish": {
+    genres: ["Contemporary romance", "Sports / F1", "Queer"],
+    synopsis:
+      "Second entry in Rebecca J. Caffery's Formula 1 world: championship pressure, paddock rivalries, and public scrutiny push a passionate relationship to the edge.",
+    warnings: {
+      spicy: "High spicy level with passionate, highly explicit romantic scenes.",
+      sexual: "Explicit, consensual sex scenes.",
+      lenguaje: "Frequent strong language in the competitive Formula 1 paddock.",
+      accidentes: "High-speed crashes, track tension, and real racing danger.",
+      "salud-mental": "Competitive anxiety, relentless media pressure, and imposter syndrome.",
+      social: "Homophobia in motorsport, tabloid scrutiny, and public-image pressure.",
+    },
+  },
   "novela-principe-cautivo-1": {
     title: "Captive Prince (Book 1)",
     genres: ["Fantasy", "Political intrigue", "Dark romance"],
@@ -757,6 +770,11 @@ const MEDIA_FR: Record<string, LocalizedMediaPatch> = {
     genres: ["Romance contemporaine", "Sport / F1", "Queer"],
     synopsis:
       "Un pilote débutant et le champion vedette d'une écurie de Formule 1 simulent une relation devant la presse tout en visant le titre.",
+  },
+  "novela-first-to-finish": {
+    genres: ["Romance contemporaine", "Sport / F1", "Queer"],
+    synopsis:
+      "Deuxième volet dans l'univers de la Formule 1 de Rebecca J. Caffery : la pression du championnat et les rivalités du paddock mettent une relation passionnée à rude épreuve.",
   },
   "novela-principe-cautivo-1": {
     title: "Prince Captif (Tome 1)",

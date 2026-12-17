@@ -1376,6 +1376,49 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
     ],
   },
   {
+    id: "novela-first-to-finish",
+    title: "First to Finish",
+    type: "novela",
+    year: 2026,
+    creator: "Rebecca J. Caffery",
+    genres: ["Romance contemporáneo", "Deporte / F1", "Queer"],
+    ageRating: "+18",
+    synopsis:
+      "Segunda entrega en el universo de Fórmula 1 de Rebecca J. Caffery: la presión del campeonato mundial, las rivalidades en el paddock y el escrutinio público ponen a prueba una relación apasionada al límite.",
+    warnings: [
+      {
+        categoryId: "spicy",
+        severity: "extremo",
+        summary: "Alto nivel spicy con escenas románticas apasionadas y muy explícitas.",
+      },
+      {
+        categoryId: "sexual",
+        severity: "intenso",
+        summary: "Escenas sexuales explícitas y consensuadas.",
+      },
+      {
+        categoryId: "lenguaje",
+        severity: "intenso",
+        summary: "Lenguaje explícito frecuente en el ambiente competitivo de la Fórmula 1.",
+      },
+      {
+        categoryId: "accidentes",
+        severity: "intenso",
+        summary: "Choques a alta velocidad, tensión en circuito y riesgo físico real en carrera.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "moderado",
+        summary: "Ansiedad competitiva, presión mediática constante y síndrome del impostor.",
+      },
+      {
+        categoryId: "social",
+        severity: "moderado",
+        summary: "Homofobia en el automovilismo, prensa sensacionalista y presión por la imagen pública.",
+      },
+    ],
+  },
+  {
     id: "novela-principe-cautivo-1",
     title: "El príncipe cautivo (Libro 1)",
     originalTitle: "Captive Prince",

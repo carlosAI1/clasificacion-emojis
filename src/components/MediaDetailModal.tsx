@@ -8,7 +8,6 @@ import {
 } from "@/data/emojiWarnings";
 import { MediaItem } from "@/types/content";
 import { useI18n } from "@/lib/i18n";
-import { LiquidGlassRatingBar } from "./LiquidGlassRatingBar";
 import {
   Check,
   Copy,
@@ -61,7 +60,7 @@ export function MediaDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-0 sm:items-center sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -123,9 +122,6 @@ export function MediaDetailModal({
         <p className="mt-4 text-sm leading-relaxed text-zinc-300">
           {item.synopsis}
         </p>
-
-        {/* Single-line Liquid Glass animated rating bar */}
-        <LiquidGlassRatingBar item={item} variant="compact" />
 
         {/* Tonal Shift Comparison (when item has distinct eras/seasons) */}
         {item.phases && item.phases.length > 1 && (

@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import {
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useState,
+  useTransition,
+} from "react";
 import {
   EMOJI_CATEGORIES,
   EMOJI_CLUSTERS,
@@ -51,9 +58,12 @@ export function EmojiCatalogApp() {
   const [emojiFilterMode, setEmojiFilterMode] =
     useState<EmojiFilterMode>("include");
   const [minSeverity, setMinSeverity] = useState<Severity | "todas">("todas");
-  const [collapsedGroups, setCollapsedGroups] = useState<
+  // Accordions closed by default for fast rendering & clean scanning
+  const [expandedGroups, setExpandedGroups] = useState<
     Record<string, boolean>
   >({});
+  const [, startTransition] = useTransition();
+  const deferredSearchQuery = useDeferredValue(searchQuery);
 
   const [activeItem, setActiveItem] = useState<MediaItem | null>(null);
   const [featuredItemId, setFeaturedItemId] = useState<string>(
@@ -114,18 +124,26 @@ export function EmojiCatalogApp() {
     }
   };
 
+  const handleSelectItem = useCallback((item: MediaItem) => {
+    setActiveItem(item);
+  }, []);
+
   const toggleEmoji = (id: EmojiGroupId) => {
-    setSelectedEmojis((prev) =>
-      prev.includes(id) ? prev.filter((e) => e !== id) : [...prev, id]
-    );
+    startTransition(() => {
+      setSelectedEmojis((prev) =>
+        prev.includes(id) ? prev.filter((e) => e !== id) : [...prev, id]
+      );
+    });
   };
 
   const resetFilters = () => {
-    setMediaFilter("todos");
     setSearchQuery("");
-    setSelectedEmojis([]);
-    setEmojiFilterMode("include");
-    setMinSeverity("todas");
+    startTransition(() => {
+      setMediaFilter("todos");
+      setSelectedEmojis([]);
+      setEmojiFilterMode("include");
+      setMinSeverity("todas");
+    });
   };
 
   const hasActiveFilters =
@@ -144,7 +162,7 @@ export function EmojiCatalogApp() {
     minSeverity === "todas" ? 0 : SEVERITY_META[minSeverity].rank;
 
   const filteredItems = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = deferredSearchQuery.trim().toLowerCase();
 
     return catalog.filter((item) => {
       if (mediaFilter !== "todos" && item.type !== mediaFilter) {
@@ -194,7 +212,7 @@ export function EmojiCatalogApp() {
   }, [
     catalog,
     mediaFilter,
-    searchQuery,
+    deferredSearchQuery,
     minSeverityRank,
     selectedEmojis,
     emojiFilterMode,
@@ -257,9 +275,12 @@ export function EmojiCatalogApp() {
   }, [catalog, mediaFilter]);
 
   const handleExploreFromGlossary = (categoryId: EmojiGroupId) => {
-    setEmojiFilterMode("include");
-    setSelectedEmojis([categoryId]);
-    setViewMode("grouped");
+    startTransition(() => {
+      setEmojiFilterMode("include");
+      setSelectedEmojis([categoryId]);
+      setExpandedGroups((prev) => ({ ...prev, [categoryId]: true }));
+      setViewMode("grouped");
+    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -329,7 +350,7 @@ export function EmojiCatalogApp() {
           >
             <button
               type="button"
-              onClick={() => setViewMode("grouped")}
+              onClick={() => startTransition(() => setViewMode("grouped"))}
               className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-all cursor-pointer sm:px-3 sm:py-1.5 ${
                 viewMode === "grouped"
                   ? "bg-zinc-100 text-zinc-950 shadow-sm"
@@ -341,7 +362,7 @@ export function EmojiCatalogApp() {
             </button>
             <button
               type="button"
-              onClick={() => setViewMode("catalog")}
+              onClick={() => startTransition(() => setViewMode("catalog"))}
               className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-all cursor-pointer sm:px-3 sm:py-1.5 ${
                 viewMode === "catalog"
                   ? "bg-zinc-100 text-zinc-950 shadow-sm"
@@ -355,7 +376,7 @@ export function EmojiCatalogApp() {
             </button>
             <button
               type="button"
-              onClick={() => setViewMode("glossary")}
+              onClick={() => startTransition(() => setViewMode("glossary"))}
               className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-all cursor-pointer sm:px-3 sm:py-1.5 ${
                 viewMode === "glossary"
                   ? "bg-zinc-100 text-zinc-950 shadow-sm"
@@ -657,7 +678,7 @@ export function EmojiCatalogApp() {
                 </div>
               ) : (
                 emojiGroups.map(({ category, items }) => {
-                  const isCollapsed = !!collapsedGroups[category.id];
+                  const isExpanded = !!expandedGroups[category.id];
                   const cineCount = items.filter((i) => i.type === "cine").length;
                   const serieCount = items.filter(
                     (i) => i.type === "serie"
@@ -674,7 +695,7 @@ export function EmojiCatalogApp() {
                       <button
                         type="button"
                         onClick={() =>
-                          setCollapsedGroups((prev) => ({
+                          setExpandedGroups((prev) => ({
                             ...prev,
                             [category.id]: !prev[category.id],
                           }))
@@ -715,16 +736,16 @@ export function EmojiCatalogApp() {
                             {novelaCount > 0 && <span>📖 {novelaCount}</span>}
                           </div>
                           <span className="rounded-xl border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-400">
-                            {isCollapsed ? (
-                              <ChevronDown className="h-4 w-4" />
-                            ) : (
+                            {isExpanded ? (
                               <ChevronUp className="h-4 w-4" />
+                            ) : (
+                              <ChevronDown className="h-4 w-4" />
                             )}
                           </span>
                         </div>
                       </button>
 
-                      {!isCollapsed && (
+                      {isExpanded && (
                         <div className="border-t border-zinc-800/60 p-3.5 sm:p-5 pt-4">
                           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3 2xl:grid-cols-4">
                             {items.map((item) => (
@@ -732,7 +753,7 @@ export function EmojiCatalogApp() {
                                 key={`${category.id}-${item.id}`}
                                 item={item}
                                 highlightedCategoryId={category.id}
-                                onSelect={setActiveItem}
+                                onSelect={handleSelectItem}
                               />
                             ))}
                           </div>
@@ -773,7 +794,7 @@ export function EmojiCatalogApp() {
                     <MediaCard
                       key={item.id}
                       item={item}
-                      onSelect={setActiveItem}
+                      onSelect={handleSelectItem}
                     />
                   ))}
                 </div>
