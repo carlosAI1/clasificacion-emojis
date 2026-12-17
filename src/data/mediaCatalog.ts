@@ -275,6 +275,153 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
       },
     ],
   },
+  {
+    id: "cine-hereditary",
+    title: "Hereditary",
+    type: "cine",
+    year: 2018,
+    creator: "Ari Aster",
+    genres: ["Terror psicológico", "Sobrenatural"],
+    ageRating: "+18",
+    synopsis:
+      "Tras la muerte de la matriarca de la familia Graham, su hija y sus nietos comienzan a descubrir secretos aterradores sobre su linaje.",
+    warnings: [
+      {
+        categoryId: "terror",
+        severity: "extremo",
+        summary: "Tensión insoportable, secta oculta e imágenes profundamente perturbadoras.",
+      },
+      {
+        categoryId: "sobrenatural",
+        severity: "extremo",
+        summary: "Posesiones demoníacas, rituales de invocación y apariciones.",
+      },
+      {
+        categoryId: "perdida",
+        severity: "extremo",
+        summary: "Muerte repentina de un menor y duelo familiar devastador.",
+        spoilerContext:
+          "Un accidente automovilístico en el primer acto desencadena una espiral de culpa y horror.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "extremo",
+        summary: "Crisis psicóticas, sonambulismo peligroso, culpa extrema y autolesiones.",
+      },
+      {
+        categoryId: "violencia",
+        severity: "intenso",
+        summary: "Decapitaciones, mutilación y cuerpos en llamas.",
+      },
+      {
+        categoryId: "accidentes",
+        severity: "intenso",
+        summary: "Accidente de tráfico gráfico que marca el rumbo de la película.",
+      },
+    ],
+  },
+  {
+    id: "cine-dune-2",
+    title: "Dune: Parte Dos",
+    originalTitle: "Dune: Part Two",
+    type: "cine",
+    year: 2024,
+    creator: "Denis Villeneuve",
+    genres: ["Ciencia ficción", "Épica"],
+    ageRating: "+12",
+    synopsis:
+      "Paul Atreides se une a Chani y a los Fremen mientras busca venganza contra los conspiradores que destruyeron a su familia.",
+    warnings: [
+      {
+        categoryId: "guerra",
+        severity: "intenso",
+        summary: "Batallas a gran escala, explosiones nucleares y guerra santa.",
+      },
+      {
+        categoryId: "poder",
+        severity: "intenso",
+        summary: "Manipulación religiosa, fanatismo mesiánico e intrigas imperiales.",
+      },
+      {
+        categoryId: "violencia",
+        severity: "moderado",
+        summary: "Duelos con cuchillos, ejecuciones en la arena y combates intensos.",
+      },
+      {
+        categoryId: "sustancias",
+        severity: "moderado",
+        summary: "Ingesta ritual del Agua de la Vida con visiones alucinógenas.",
+      },
+      {
+        categoryId: "desastres",
+        severity: "moderado",
+        summary: "Tormentas de arena extremas y supervivencia en el desierto de Arrakis.",
+      },
+    ],
+  },
+  {
+    id: "cine-la-sustancia",
+    title: "La sustancia",
+    originalTitle: "The Substance",
+    type: "cine",
+    year: 2024,
+    creator: "Coralie Fargeat",
+    genres: ["Horror corporal", "Sátira"],
+    ageRating: "+18",
+    synopsis:
+      "Una celebridad en declive prueba una droga clandestina que genera una versión más joven de sí misma, con consecuencias monstruosas si rompe el equilibrio.",
+    warnings: [
+      {
+        categoryId: "medico",
+        severity: "extremo",
+        summary: "Inyecciones repetidas, agujas, suturas explícitas y deformación corporal.",
+      },
+      {
+        categoryId: "violencia",
+        severity: "extremo",
+        summary: "Gore extremo, sangre abundante y mutilación corporal en el clímax.",
+      },
+      {
+        categoryId: "sobrenatural",
+        severity: "extremo",
+        summary: "Horror corporal surrealista y transformación monstruosa.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "intenso",
+        summary: "Dismorfia corporal, autodesprecio extremo y obsesión por la juventud.",
+      },
+      {
+        categoryId: "sexual",
+        severity: "intenso",
+        summary: "Desnudez frontal prolongada y cosificación mediática.",
+      },
+      {
+        categoryId: "sensorial",
+        severity: "moderado",
+        summary: "Sonidos amplificados muy incómodos y montaje frenético.",
+      },
+    ],
+  },
+  {
+    id: "cine-del-reves-2",
+    title: "Del revés 2",
+    originalTitle: "Inside Out 2",
+    type: "cine",
+    year: 2024,
+    creator: "Kelsey Mann",
+    genres: ["Animación", "Comedia dramática"],
+    ageRating: "TP",
+    synopsis:
+      "Al entrar en la adolescencia, la mente de Riley recibe nuevas emociones encabezadas por Ansiedad, revolucionando su cuartel general.",
+    warnings: [
+      {
+        categoryId: "salud-mental",
+        severity: "leve",
+        summary: "Representación muy fiel pero apta para todos de un ataque de ansiedad adolescente.",
+      },
+    ],
+  },
 
   // ================= SERIES =================
   {
@@ -659,6 +806,213 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "spicy",
         severity: "intenso",
         summary: "Escenas pasionales y tensión romántica explícita.",
+      },
+    ],
+  },
+  {
+    id: "serie-arcane",
+    title: "Arcane",
+    type: "serie",
+    year: 2021,
+    creator: "Christian Linke y Alex Yee",
+    genres: ["Animación", "Steampunk", "Drama"],
+    ageRating: "+16",
+    synopsis:
+      "En medio de la creciente brecha entre la utópica Piltover y la oprimida Zaun, dos hermanas terminan luchando en bandos opuestos.",
+    warnings: [
+      {
+        categoryId: "salud-mental",
+        severity: "extremo",
+        summary: "Alucinaciones auditivas y visuales, TEPT severo, culpa y crisis psicóticas.",
+      },
+      {
+        categoryId: "violencia",
+        severity: "intenso",
+        summary: "Combates brutales, explosiones, heridas graves y muertes trágicas.",
+      },
+      {
+        categoryId: "social",
+        severity: "intenso",
+        summary: "Desigualdad extrema, brutalidad policial y opresión de clase.",
+      },
+      {
+        categoryId: "sustancias",
+        severity: "intenso",
+        summary: "Adicción al Shimmer, mutación física y consumo compulsivo.",
+      },
+      {
+        categoryId: "poder",
+        severity: "intenso",
+        summary: "Corrupción del consejo, manipulación política y carrera armamentística.",
+      },
+      {
+        categoryId: "sensorial",
+        severity: "moderado",
+        summary: "Secuencias de combate con destellos rápidos y montaje estroboscópico.",
+      },
+    ],
+  },
+  {
+    id: "serie-bridgerton",
+    title: "Los Bridgerton",
+    originalTitle: "Bridgerton",
+    type: "serie",
+    year: 2020,
+    creator: "Chris Van Dusen",
+    genres: ["Romance de época", "Drama"],
+    ageRating: "+16",
+    synopsis:
+      "Los ocho hermanos de la influyente familia Bridgerton buscan el amor y la felicidad entre los bailes y escándalos de la alta sociedad londinense.",
+    warnings: [
+      {
+        categoryId: "spicy",
+        severity: "extremo",
+        summary: "Alto contenido spicy, química apasionada y múltiples escenas íntimas prolongadas.",
+      },
+      {
+        categoryId: "sexual",
+        severity: "intenso",
+        summary: "Escenas sexuales explícitas y desnudez parcial frecuente.",
+      },
+      {
+        categoryId: "poder",
+        severity: "moderado",
+        summary: "Chantaje social, reputación y presión aristocrática.",
+      },
+      {
+        categoryId: "relaciones-toxicas",
+        severity: "moderado",
+        summary: "Engaños sentimentales, matrimonios por interés y heridas familiares.",
+      },
+      {
+        categoryId: "perdida",
+        severity: "moderado",
+        summary: "Duelo paterno y complicaciones médicas en partos de época.",
+      },
+    ],
+  },
+  {
+    id: "serie-hill-house",
+    title: "La maldición de Hill House",
+    originalTitle: "The Haunting of Hill House",
+    type: "serie",
+    year: 2018,
+    creator: "Mike Flanagan",
+    genres: ["Terror gótico", "Drama familiar"],
+    ageRating: "+16",
+    synopsis:
+      "Cinco hermanos marcados por el verano que pasaron en una mansión embrujada deben reunirse años después tras una nueva tragedia.",
+    warnings: [
+      {
+        categoryId: "terror",
+        severity: "extremo",
+        summary: "Sustos repentinos muy efectivos, parálisis del sueño y atmósfera opresiva.",
+      },
+      {
+        categoryId: "sobrenatural",
+        severity: "extremo",
+        summary: "Fantasmas ocultos en el fondo, apariciones grotescas y casa maldita.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "extremo",
+        summary: "Suicidio, depresión severa, trauma infantil y deterioro emocional.",
+      },
+      {
+        categoryId: "perdida",
+        severity: "extremo",
+        summary: "Funerales, muerte de familiares y duelo irresuelto durante décadas.",
+      },
+      {
+        categoryId: "sustancias",
+        severity: "intenso",
+        summary: "Adicción grave a la heroína, recaídas y síndrome de abstinencia.",
+      },
+    ],
+  },
+  {
+    id: "serie-hora-aventuras",
+    title: "Hora de Aventuras",
+    originalTitle: "Adventure Time",
+    type: "serie",
+    year: 2010,
+    creator: "Pendleton Ward",
+    genres: ["Animación", "Fantasía", "Postapocalíptico"],
+    ageRating: "+12",
+    synopsis:
+      "Finn el humano y Jake el perro recorren la colorida Tierra de Ooo, aunque con el avance de las temporadas la serie revela un trasfondo postapocalíptico, filosófico y emocionalmente complejo.",
+    warnings: [
+      {
+        categoryId: "sobrenatural",
+        severity: "moderado",
+        summary: "Entidades cósmicas (El Lich), dimensiones oscuras y criaturas surrealistas.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "moderado",
+        summary: "Demencia progresiva del Rey Hielo, abandono paterno y crisis existenciales.",
+      },
+      {
+        categoryId: "desastres",
+        severity: "moderado",
+        summary: "Trasfondo de guerra nuclear (La Guerra de los Champiñones) y mundo destruido.",
+      },
+      {
+        categoryId: "terror",
+        severity: "leve",
+        summary: "Episodios puntuales con imágenes inquietantes y terror existencial.",
+      },
+    ],
+    phases: [
+      {
+        id: "at-t1-t4",
+        label: "Temporadas 1–4",
+        years: "2010–2012",
+        ageRating: "+7",
+        toneNote:
+          "Etapa ligera y surrealista: humor absurdo, mazmorras coloridas y aventuras autoconclusivas.",
+        warnings: [
+          {
+            categoryId: "sobrenatural",
+            severity: "leve",
+            summary: "Monstruos cómicos y magia fantástica apta para público infantil.",
+          },
+          {
+            categoryId: "violencia",
+            severity: "leve",
+            summary: "Acción caricaturesca de espadas y monstruos.",
+          },
+        ],
+      },
+      {
+        id: "at-t5-t10",
+        label: "Temporadas 5–10",
+        years: "2012–2018",
+        ageRating: "+12",
+        toneNote:
+          "Madurez emocional y lore oscuro: guerra nuclear pasada, demencia, pérdida de extremidad y terror cósmico.",
+        warnings: [
+          {
+            categoryId: "salud-mental",
+            severity: "intenso",
+            summary: "Pérdida de memoria, soledad, depresión y trauma por abandono.",
+          },
+          {
+            categoryId: "sobrenatural",
+            severity: "moderado",
+            summary: "El Lich, entidades primordiales y horror existencial.",
+          },
+          {
+            categoryId: "desastres",
+            severity: "moderado",
+            summary: "Ruinas nucleares, mutantes y extinción global en flashbacks.",
+          },
+          {
+            categoryId: "terror",
+            severity: "moderado",
+            summary: "Secuencias surrealistas inquietantes y posesiones.",
+          },
+        ],
       },
     ],
   },
@@ -1089,6 +1443,170 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "poder",
         severity: "extremo",
         summary: "Disputa final por dos tronos y desenmascaramiento de conspiraciones.",
+      },
+    ],
+  },
+  {
+    id: "novela-alas-de-sangre",
+    title: "Alas de sangre",
+    originalTitle: "Fourth Wing",
+    type: "novela",
+    year: 2023,
+    creator: "Rebecca Yarros",
+    genres: ["Romantasy", "Fantasía épica"],
+    ageRating: "+18",
+    synopsis:
+      "Violet Sorrengail es obligada a ingresar en el brutal Cuadrante de Jinetes de dragones, donde sobrevivir al entrenamiento es tan difícil como resistirse a su mayor rival.",
+    warnings: [
+      {
+        categoryId: "spicy",
+        severity: "extremo",
+        summary: "Romantasy con alto nivel spicy, tensión constante y escenas explícitas.",
+      },
+      {
+        categoryId: "violencia",
+        severity: "intenso",
+        summary: "Combates mortales entre cadetes, ejecuciones y heridas frecuentes.",
+      },
+      {
+        categoryId: "guerra",
+        severity: "intenso",
+        summary: "Entrenamiento militar implacable, batallas con dragones y secretos de guerra.",
+      },
+      {
+        categoryId: "lenguaje",
+        severity: "intenso",
+        summary: "Vocabulario soez habitual en los diálogos.",
+      },
+      {
+        categoryId: "perdida",
+        severity: "moderado",
+        summary: "Muertes repentinas de compañeros durante las pruebas.",
+      },
+      {
+        categoryId: "poder",
+        severity: "moderado",
+        summary: "Censura histórica y manipulación militar del reino.",
+      },
+    ],
+  },
+  {
+    id: "novela-cancion-aquiles",
+    title: "La canción de Aquiles",
+    originalTitle: "The Song of Achilles",
+    type: "novela",
+    year: 2011,
+    creator: "Madeline Miller",
+    genres: ["Mitología", "Romance histórico", "Tragedia"],
+    ageRating: "+16",
+    synopsis:
+      "Narrada por Patroclo, esta reinterpretación de la Ilíada sigue su profundo vínculo con Aquiles desde su juventud hasta la Guerra de Troya.",
+    warnings: [
+      {
+        categoryId: "perdida",
+        severity: "extremo",
+        summary: "Tragedia anunciada, duelo desgarrador y pérdidas devastadoras.",
+      },
+      {
+        categoryId: "guerra",
+        severity: "intenso",
+        summary: "Diez años de asedio en Troya, batallas cruentas y saqueos.",
+      },
+      {
+        categoryId: "spicy",
+        severity: "moderado",
+        summary: "Escenas íntimas apasionadas y líricas entre los protagonistas.",
+      },
+      {
+        categoryId: "violencia",
+        severity: "moderado",
+        summary: "Muertes en combate y profanación de cadáveres propia del mito.",
+      },
+      {
+        categoryId: "cautiverio",
+        severity: "moderado",
+        summary: "Mujeres tomadas como botín de guerra en el campamento griego.",
+      },
+    ],
+  },
+  {
+    id: "novela-nuestra-parte-de-noche",
+    title: "Nuestra parte de noche",
+    type: "novela",
+    year: 2019,
+    creator: "Mariana Enríquez",
+    genres: ["Terror literario", "Gótico latinoamericano"],
+    ageRating: "+18",
+    synopsis:
+      "Un padre médium y su hijo recorren Argentina durante la dictadura intentando escapar de una poderosa orden secreta que adora a la Oscuridad.",
+    warnings: [
+      {
+        categoryId: "terror",
+        severity: "extremo",
+        summary: "Horror inquietante, secta aristocrática y rituales de sangre.",
+      },
+      {
+        categoryId: "sobrenatural",
+        severity: "extremo",
+        summary: "Mediumnidad, entidades oscuras, casas devoradoras y maldiciones.",
+      },
+      {
+        categoryId: "violencia",
+        severity: "extremo",
+        summary: "Mutilaciones rituales, tortura y violencia política de la dictadura.",
+      },
+      {
+        categoryId: "poder",
+        severity: "intenso",
+        summary: "Terrorismo de Estado, desaparecidos y élites impunes.",
+      },
+      {
+        categoryId: "perdida",
+        severity: "intenso",
+        summary: "Enfermedad cardíaca grave, muerte materna y dolor generacional.",
+      },
+      {
+        categoryId: "medico",
+        severity: "moderado",
+        summary: "Deterioro físico extremo del médium y episodios hospitalarios.",
+      },
+    ],
+  },
+  {
+    id: "novela-heated-rivalry",
+    title: "Heated Rivalry",
+    type: "novela",
+    year: 2019,
+    creator: "Rachel Reid",
+    genres: ["Romance deportivo", "Queer", "Hockey"],
+    ageRating: "+18",
+    synopsis:
+      "Dos estrellas rivales de la liga profesional de hockey mantienen durante años una intensa relación secreta marcada por la competencia y el miedo al escrutinio público.",
+    warnings: [
+      {
+        categoryId: "spicy",
+        severity: "extremo",
+        summary: "Muy alto contenido spicy con escenas explícitas frecuentes a lo largo de la novela.",
+      },
+      {
+        categoryId: "sexual",
+        severity: "intenso",
+        summary: "Sexualidad adulta explícita y consensuada.",
+      },
+      {
+        categoryId: "lenguaje",
+        severity: "intenso",
+        summary: "Lenguaje explícito habitual en vestuarios y rivalidad deportiva.",
+      },
+      {
+        categoryId: "social",
+        severity: "moderado",
+        summary: "Homofobia en el deporte profesional y presión por mantenerse en el armario.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "moderado",
+        summary: "Ansiedad, presión familiar y soledad emocional.",
       },
     ],
   },
