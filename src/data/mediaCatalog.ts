@@ -103,11 +103,6 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         severity: "moderado",
         summary: "Deudas asfixiantes, estafas y precariedad económica desesperada.",
       },
-      {
-        categoryId: "agua",
-        severity: "moderado",
-        summary: "Inundación nocturna que anega por completo la vivienda subterránea.",
-      },
     ],
   },
   {
@@ -707,11 +702,6 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "sexual",
         severity: "moderado",
         summary: "Referencias sexuales frecuentes y dinámicas de abuso de poder.",
-      },
-      {
-        categoryId: "agua",
-        severity: "intenso",
-        summary: "Escenas simbólicas y literales de ahogamiento en una piscina.",
       },
     ],
   },

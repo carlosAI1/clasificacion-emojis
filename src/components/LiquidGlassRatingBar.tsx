@@ -176,6 +176,9 @@ export function LiquidGlassRatingBar({
   const [activePhaseIndex, setActivePhaseIndex] = useState(0);
   const [autoAdvancePhase, setAutoAdvancePhase] = useState(false);
   const [isPlayerMode, setIsPlayerMode] = useState(false);
+  const [viewerPreset, setViewerPreset] = useState<"tv" | "streaming" | "cine">(
+    "tv"
+  );
   const [isBarExiting, setIsBarExiting] = useState(false);
   const [isBarGone, setIsBarGone] = useState(false);
 
@@ -378,8 +381,8 @@ export function LiquidGlassRatingBar({
 
   const animationSignature =
     activeMode === "custom"
-      ? `custom-${customRatingId}-${customChips.map((c) => c.key).join(",")}-${isPlayerMode ? "p" : "n"}-${playCount}`
-      : `${item.id}-${currentPhase?.id ?? "all"}-${isPlayerMode ? "p" : "n"}-${playCount}`;
+      ? `custom-${customRatingId}-${customChips.map((c) => c.key).join(",")}-${isPlayerMode ? viewerPreset : "n"}-${playCount}`
+      : `${item.id}-${currentPhase?.id ?? "all"}-${isPlayerMode ? viewerPreset : "n"}-${playCount}`;
 
   useEffect(() => {
     runSequence(playCount > 0 || variant === "compact");
@@ -805,7 +808,7 @@ export function LiquidGlassRatingBar({
             >
               <Clapperboard className="h-3.5 w-3.5 shrink-0" />
               <span className="truncate">
-                {isPlayerMode ? "Salir TV" : "Ver en TV"}
+                {isPlayerMode ? "Salir vista" : "Ver pantalla"}
               </span>
             </button>
 
@@ -847,114 +850,205 @@ export function LiquidGlassRatingBar({
       {/* Phase / Tone-Shift selector when the work has multiple tonal eras */}
       {phaseSwitcherBar}
 
-      {/* Standard bar OR Simulated TV Broadcast showing La 1 watermark & subtle bar fade-out */}
+      {/* Standard bar OR Simulated TV / Streaming / Cinema Viewport */}
       {isPlayerMode ? (
-        <div
-          key={`player-${animationSignature}`}
-          className="relative mt-2 aspect-video max-h-105 w-full overflow-hidden rounded-2xl border border-white/10 bg-linear-to-br from-[#0e1522] via-[#090d16] to-[#06080e] shadow-2xl"
-        >
-          {/* Subtle realistic TV broadcast scene lighting (calm, non-distracting) */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(148,163,184,0.09),transparent_65%)]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-black/25"
-          />
-
-          {/* Top-left TV safe-area: discreet, refined Liquid Glass rating bar */}
-          {!isBarGone && (
-            <div
-              className={`tv-broadcast-bar absolute left-3 right-3 top-2 z-20 origin-top-left scale-[0.86] sm:left-6 sm:top-4 sm:scale-[0.9] ${
-                isBarExiting ? "animate-lg-dissolve pointer-events-none" : ""
-              }`}
-            >
-              {singleLineCapsule}
+        <div className="mt-2 space-y-2.5">
+          {/* Viewer mode selector: TV (La 1) | Streaming | Películas */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex rounded-xl border border-white/10 bg-zinc-950/85 p-0.5 text-[11px]">
+              {(
+                [
+                  { id: "tv", label: "📺 TV · La 1" },
+                  { id: "streaming", label: "▶️ Streaming" },
+                  { id: "cine", label: "🎬 Películas" },
+                ] as const
+              ).map((preset) => (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => {
+                    setViewerPreset(preset.id);
+                    setPlayCount((c) => c + 1);
+                  }}
+                  className={`rounded-lg px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+                    viewerPreset === preset.id
+                      ? "bg-white/15 text-white shadow-sm"
+                      : "text-zinc-400 hover:text-zinc-200"
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              ))}
             </div>
-          )}
+            <span className="text-[11px] text-zinc-500">
+              {viewerPreset === "tv"
+                ? "Emisión TV: la edad queda anclada junto a La 1"
+                : viewerPreset === "streaming"
+                  ? "Plataforma streaming: aviso discreto que desaparece"
+                  : "Formato cine 2.39:1: pre-roll limpio con letterbox"}
+            </span>
+          </div>
 
-          {/* Bottom-right TV Broadcast Watermark ("Mosca" de La 1 + docked age circle after fade-out) */}
           <div
-            aria-label="Logo de La 1 y calificación fija (simulación de emisión)"
-            className="tv-broadcast-bar pointer-events-none absolute bottom-12 right-4 z-20 flex items-center gap-2 select-none opacity-85 sm:bottom-14 sm:right-6"
+            key={`player-${animationSignature}`}
+            className={`relative aspect-video max-h-105 w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl ${
+              viewerPreset === "cine"
+                ? "bg-linear-to-b from-[#07090f] via-[#0c101a] to-[#05070c]"
+                : viewerPreset === "streaming"
+                  ? "bg-linear-to-br from-[#10131e] via-[#0a0d15] to-[#06070c]"
+                  : "bg-linear-to-br from-[#0e1522] via-[#090d16] to-[#06080e]"
+            }`}
           >
-            {(isBarExiting || isBarGone) && (
+            {/* Cinema letterbox bars (only in Películas mode) */}
+            {viewerPreset === "cine" && (
+              <>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 z-10 h-6 bg-black/95 sm:h-8"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-6 bg-black/95 sm:h-8"
+                />
+              </>
+            )}
+
+            {/* Subtle realistic scene lighting */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,rgba(148,163,184,0.08),transparent_65%)]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-black/20"
+            />
+
+            {/* Top-left compact, discreet Liquid Glass rating bar */}
+            {!isBarGone && (
               <div
-                title={ratingStyle.label}
-                style={
-                  {
-                    "--circle-neon": ratingStyle.neonBorder,
-                    "--circle-tint": ratingStyle.neonTint,
-                    "--circle-glow": ratingStyle.glow,
-                  } as React.CSSProperties
-                }
-                className="liquid-glass-circle animate-lg-dock-in flex h-8 w-8 items-center justify-center rounded-full font-quicksand text-xs font-bold sm:h-9 sm:w-9 sm:text-sm"
+                className={`tv-broadcast-bar absolute left-2.5 right-2.5 z-20 origin-top-left scale-[0.72] sm:left-4 sm:scale-[0.76] md:scale-[0.8] ${
+                  viewerPreset === "cine" ? "top-6 sm:top-9" : "top-1.5 sm:top-3"
+                } ${
+                  isBarExiting ? "animate-lg-dissolve pointer-events-none" : ""
+                }`}
               >
-                <span className="lg-neon-number">
-                  {ratingStyle.numberText}
-                </span>
+                {singleLineCapsule}
               </div>
             )}
 
-            {/* Logo oficial en PNG de La 1 de RTVE (época 2026) */}
-            <div className="flex items-end gap-1.5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/la1-rtve-2026.png"
-                alt="La 1 de RTVE"
-                className="h-8 w-auto object-contain opacity-90 drop-shadow-[0_2px_8px_rgba(0,115,255,0.4)] sm:h-9"
-              />
-            </div>
-          </div>
+            {/* TV Mode ONLY: Bottom-right La 1 RTVE PNG watermark + docked compact age circle */}
+            {viewerPreset === "tv" && (
+              <div
+                aria-label="Logo de La 1 y calificación fija (simulación de emisión)"
+                className="tv-broadcast-bar pointer-events-none absolute bottom-11 right-4 z-20 flex items-center gap-2 select-none opacity-85 sm:bottom-13 sm:right-5"
+              >
+                {(isBarExiting || isBarGone) && (
+                  <div
+                    title={ratingStyle.label}
+                    style={
+                      {
+                        "--circle-neon": ratingStyle.neonBorder,
+                        "--circle-tint": ratingStyle.neonTint,
+                        "--circle-glow": ratingStyle.glow,
+                      } as React.CSSProperties
+                    }
+                    className="liquid-glass-circle animate-lg-dock-in flex h-7 w-7 items-center justify-center rounded-full font-quicksand text-[11px] font-bold sm:h-8 sm:w-8 sm:text-xs"
+                  >
+                    <span className="lg-neon-number">
+                      {ratingStyle.numberText}
+                    </span>
+                  </div>
+                )}
 
-          {/* Calm broadcast scene center title */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center select-none">
-            <span className="text-[10px] font-medium uppercase tracking-[0.26em] text-zinc-500">
-              {activeMode === "custom"
-                ? "Emisión en prueba · Personalizado"
-                : `${MEDIA_TYPE_META[item.type].label} · ${item.year}`}
-            </span>
-            <h3 className="mt-1.5 text-lg font-semibold tracking-tight text-white/85 sm:text-2xl">
-              {activeMode === "custom" ? "Tu contenido en emisión" : item.title}
-            </h3>
-            <p className="mt-2 text-[11px] text-zinc-400/90">
-              {isBarGone
-                ? "Calificación fija junto a La 1 · Pantalla despejada"
-                : isBarExiting
-                  ? "Anclando edad junto al logo de La 1..."
-                  : collapseLabels
-                    ? "Mostrando solo iconos antes de retirarse..."
-                    : "Mostrando calificación y advertencias..."}
-            </p>
-          </div>
+                <div className="flex items-end gap-1.5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/la1-rtve-2026.png"
+                    alt="La 1 de RTVE"
+                    className="h-7 w-auto object-contain opacity-90 drop-shadow-[0_2px_8px_rgba(0,115,255,0.4)] sm:h-8"
+                  />
+                </div>
+              </div>
+            )}
 
-          {/* Discreet bottom TV control strip */}
-          <div className="absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-black/75 via-black/30 to-transparent px-4 pb-2.5 pt-6">
-            <div className="mb-2 h-0.5 w-full overflow-hidden rounded-full bg-white/15">
-              <div className="animate-lg-cinema-progress h-full w-full rounded-full bg-sky-400/70" />
-            </div>
-            <div className="flex items-center justify-between gap-2 text-[11px] text-zinc-400">
-              <span className="truncate font-medium text-zinc-300/90">
-                📺 Simulación TV · La 1
+            {/* Center scene title & subtle status */}
+            <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center select-none">
+              <span className="text-[10px] font-medium uppercase tracking-[0.26em] text-zinc-500">
+                {viewerPreset === "tv"
+                  ? "Emisión TV · La 1"
+                  : viewerPreset === "streaming"
+                    ? `${MEDIA_TYPE_META[item.type].label} · T1 E1 · 4K HDR`
+                    : `Proyección Cine · ${item.year}`}
               </span>
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={handleReplay}
-                  className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/8 px-2.5 py-1 text-zinc-200 hover:bg-white/15 transition-colors cursor-pointer"
-                >
-                  <RotateCcw className="h-3 w-3" />
-                  Repetir
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsPlayerMode(false)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-zinc-900/70 px-2.5 py-1 text-zinc-300 hover:text-white transition-colors cursor-pointer"
-                >
-                  <X className="h-3 w-3" />
-                  Cerrar
-                </button>
+              <h3 className="mt-1 text-lg font-semibold tracking-tight text-white/85 sm:text-2xl">
+                {activeMode === "custom" ? "Tu contenido" : item.title}
+              </h3>
+              <p className="mt-1.5 text-[11px] text-zinc-400/85">
+                {isBarGone
+                  ? viewerPreset === "tv"
+                    ? "Calificación fija junto a La 1 · Pantalla despejada"
+                    : "Aviso retirado · Pantalla completamente limpia"
+                  : isBarExiting
+                    ? viewerPreset === "tv"
+                      ? "Anclando edad junto al logo de La 1..."
+                      : "Desvaneciendo aviso de contenido..."
+                    : collapseLabels
+                      ? "Mostrando solo iconos antes de retirarse..."
+                      : "Mostrando calificación y advertencias..."}
+              </p>
+            </div>
+
+            {/* Bottom control strip */}
+            <div className="absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-black/80 via-black/35 to-transparent px-4 pb-2.5 pt-6">
+              <div className="mb-2 flex items-center gap-2.5">
+                {viewerPreset === "streaming" && (
+                  <span className="font-mono text-[10px] text-zinc-400">
+                    00:08
+                  </span>
+                )}
+                <div className="h-0.5 flex-1 overflow-hidden rounded-full bg-white/15">
+                  <div
+                    className={`animate-lg-cinema-progress h-full w-full rounded-full ${
+                      viewerPreset === "tv"
+                        ? "bg-sky-400/75"
+                        : viewerPreset === "streaming"
+                          ? "bg-amber-400/85"
+                          : "bg-white/75"
+                    }`}
+                  />
+                </div>
+                {viewerPreset === "streaming" && (
+                  <span className="font-mono text-[10px] text-zinc-500">
+                    54:20
+                  </span>
+                )}
+              </div>
+              <div className="flex items-center justify-between gap-2 text-[11px] text-zinc-400">
+                <span className="truncate font-medium text-zinc-300/90">
+                  {viewerPreset === "tv"
+                    ? "📺 TV · La 1"
+                    : viewerPreset === "streaming"
+                      ? "▶️ Streaming · Reproduciendo"
+                      : "🎬 Sala de Cine · 2.39:1"}
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={handleReplay}
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/8 px-2.5 py-1 text-zinc-200 hover:bg-white/15 transition-colors cursor-pointer"
+                  >
+                    <RotateCcw className="h-3 w-3" />
+                    Repetir
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsPlayerMode(false)}
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-zinc-900/70 px-2.5 py-1 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                  >
+                    <X className="h-3 w-3" />
+                    Cerrar
+                  </button>
+                </div>
               </div>
             </div>
           </div>

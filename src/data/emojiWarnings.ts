@@ -29,7 +29,7 @@ export const EMOJI_CLUSTERS: EmojiCluster[] = [
   {
     id: "psicologia-vulnerabilidad",
     label: "Psicología y Vulnerabilidad",
-    description: "Manipulación, peligro a menores, embarazo, deudas y asfixia/agua.",
+    description: "Manipulación, peligro a menores, embarazo y deudas.",
   },
   {
     id: "cuerpo-entorno",
@@ -559,25 +559,6 @@ export const EMOJI_CATEGORIES: EmojiWarningCategory[] = [
     pillClasses:
       "bg-yellow-400/15 text-yellow-200 border-yellow-400/35 hover:bg-yellow-400/25",
     cardBorderClasses: "border-yellow-400/30 from-yellow-400/10 to-transparent",
-  },
-  {
-    id: "agua",
-    clusterId: "psicologia-vulnerabilidad",
-    emoji: "🌊",
-    label: "Ahogamiento y Agua Profunda",
-    shortLabel: "Agua/Asfixia",
-    description:
-      "Escenas de ahogamiento, asfixia, talasofobia, inmersión prolongada o inundaciones peligrosas.",
-    examples: [
-      "Ahogamiento o falta de aire",
-      "Talasofobia y aguas oscuras",
-      "Inundaciones y naufragios",
-      "Asfixia o atrapamiento bajo agua",
-    ],
-    accentHex: "#0284c7",
-    pillClasses:
-      "bg-sky-500/15 text-sky-200 border-sky-500/35 hover:bg-sky-500/25",
-    cardBorderClasses: "border-sky-500/30 from-sky-500/10 to-transparent",
   },
   {
     id: "alimentacion",

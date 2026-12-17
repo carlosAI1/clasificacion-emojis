@@ -39,7 +39,6 @@ export type EmojiGroupId =
   | "canibalismo"
   | "armas"
   | "embarazo"
-  | "agua"
   | "apuestas";
 
 export interface EmojiCluster {
