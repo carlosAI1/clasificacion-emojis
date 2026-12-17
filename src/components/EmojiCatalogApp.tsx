@@ -244,6 +244,18 @@ export function EmojiCatalogApp() {
     [catalog]
   );
 
+  // Pre-compute category counts once per catalog/mediaFilter for faster mobile renders
+  const countsByCategory = useMemo(() => {
+    const counts = {} as Record<EmojiGroupId, number>;
+    for (const item of catalog) {
+      if (mediaFilter !== "todos" && item.type !== mediaFilter) continue;
+      for (const w of item.warnings) {
+        counts[w.categoryId] = (counts[w.categoryId] ?? 0) + 1;
+      }
+    }
+    return counts;
+  }, [catalog, mediaFilter]);
+
   const handleExploreFromGlossary = (categoryId: EmojiGroupId) => {
     setEmojiFilterMode("include");
     setSelectedEmojis([categoryId]);
@@ -566,12 +578,7 @@ export function EmojiCatalogApp() {
                       <div className="flex flex-wrap gap-1.5">
                         {clusterCats.map((cat) => {
                           const isSelected = selectedEmojis.includes(cat.id);
-                          const count = catalog.filter(
-                            (item) =>
-                              (mediaFilter === "todos" ||
-                                item.type === mediaFilter) &&
-                              item.warnings.some((w) => w.categoryId === cat.id)
-                          ).length;
+                          const count = countsByCategory[cat.id] ?? 0;
 
                           let buttonStyle =
                             "border-zinc-800 bg-zinc-950/75 text-zinc-300 hover:border-zinc-700 hover:bg-zinc-900";
@@ -663,7 +670,7 @@ export function EmojiCatalogApp() {
                   return (
                     <section
                       key={category.id}
-                      className={`overflow-hidden rounded-3xl border bg-linear-to-b ${category.cardBorderClasses} bg-zinc-950/40`}
+                      className={`cv-auto overflow-hidden rounded-3xl border bg-linear-to-b ${category.cardBorderClasses} bg-zinc-950/40`}
                     >
                       <button
                         type="button"

@@ -24,6 +24,8 @@ import {
   ChevronRight,
   Clapperboard,
   Library,
+  Maximize2,
+  Minimize2,
   Music2,
   Play,
   Plus,
@@ -181,6 +183,7 @@ export function LiquidGlassRatingBar({
   const [autoAdvancePhase, setAutoAdvancePhase] = useState(false);
   const [isPlayerMode, setIsPlayerMode] = useState(false);
   const [viewerPreset, setViewerPreset] = useState<"tv" | "streaming">("tv");
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [isBarExiting, setIsBarExiting] = useState(false);
   const [isBarGone, setIsBarGone] = useState(false);
 
@@ -216,7 +219,50 @@ export function LiquidGlassRatingBar({
 
   const timersRef = useRef<number[]>([]);
   const chipsScrollRef = useRef<HTMLDivElement | null>(null);
+  const playerContainerRef = useRef<HTMLDivElement | null>(null);
   const soundEnabledRef = useRef(soundEnabled);
+
+  useEffect(() => {
+    const onFsChange = () => {
+      if (!document.fullscreenElement) {
+        setIsFullscreen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsFullscreen(false);
+      }
+    };
+    document.addEventListener("fullscreenchange", onFsChange);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("fullscreenchange", onFsChange);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
+  const toggleFullscreen = async () => {
+    const el = playerContainerRef.current;
+    if (!isFullscreen) {
+      setIsFullscreen(true);
+      try {
+        if (el?.requestFullscreen) {
+          await el.requestFullscreen();
+        }
+      } catch {
+        // Fallback to CSS fixed fullscreen on mobile Safari / restricted contexts
+      }
+    } else {
+      setIsFullscreen(false);
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+      } catch {
+        // Ignore
+      }
+    }
+  };
 
   useEffect(() => {
     soundEnabledRef.current = soundEnabled;
@@ -945,8 +991,13 @@ export function LiquidGlassRatingBar({
           </div>
 
           <div
+            ref={playerContainerRef}
             key={`player-${animationSignature}`}
-            className={`relative aspect-video max-h-105 w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl ${
+            className={`overflow-hidden border border-white/10 shadow-2xl ${
+              isFullscreen
+                ? "fixed inset-0 z-50 h-dvh w-screen rounded-none border-0"
+                : "relative aspect-video max-h-105 w-full rounded-2xl"
+            } ${
               viewerPreset === "streaming"
                 ? "bg-linear-to-br from-[#10131e] via-[#0a0d15] to-[#06070c]"
                 : "bg-linear-to-br from-[#0e1522] via-[#090d16] to-[#06080e]"
@@ -1060,6 +1111,18 @@ export function LiquidGlassRatingBar({
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
+                    onClick={toggleFullscreen}
+                    aria-label="Fullscreen"
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/8 px-2 py-1 text-zinc-200 hover:bg-white/15 transition-colors cursor-pointer"
+                  >
+                    {isFullscreen ? (
+                      <Minimize2 className="h-3 w-3" />
+                    ) : (
+                      <Maximize2 className="h-3 w-3" />
+                    )}
+                  </button>
+                  <button
+                    type="button"
                     onClick={handleReplay}
                     className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/8 px-2.5 py-1 text-zinc-200 hover:bg-white/15 transition-colors cursor-pointer"
                   >
@@ -1068,7 +1131,12 @@ export function LiquidGlassRatingBar({
                   </button>
                   <button
                     type="button"
-                    onClick={() => setIsPlayerMode(false)}
+                    onClick={() => {
+                      if (isFullscreen) {
+                        void toggleFullscreen();
+                      }
+                      setIsPlayerMode(false);
+                    }}
                     className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-zinc-900/70 px-2.5 py-1 text-zinc-300 hover:text-white transition-colors cursor-pointer"
                   >
                     <X className="h-3 w-3" />

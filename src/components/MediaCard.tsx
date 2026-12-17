@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import {
   EMOJI_CATEGORY_MAP,
   MEDIA_TYPE_META,
@@ -15,7 +16,7 @@ interface MediaCardProps {
   onSelect: (item: MediaItem) => void;
 }
 
-export function MediaCard({
+export const MediaCard = memo(function MediaCard({
   item,
   highlightedCategoryId,
   onSelect,
@@ -150,4 +151,4 @@ export function MediaCard({
       </div>
     </article>
   );
-}
+});

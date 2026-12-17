@@ -1710,4 +1710,53 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
       },
     ],
   },
+  {
+    id: "novela-por-los-fans",
+    title: "Por los fans",
+    originalTitle: "For the Fans",
+    type: "novela",
+    year: 2022,
+    creator: "Nyla K.",
+    genres: ["Romance contemporáneo", "Queer", "Deporte universitario"],
+    ageRating: "+18",
+    synopsis:
+      "Dos hermanastros rivales —un artista solitario con deudas y la estrella de fútbol universitario— unen fuerzas en secreto para crear contenido para adultos en internet y salir adelante.",
+    warnings: [
+      {
+        categoryId: "spicy",
+        severity: "extremo",
+        summary: "Nivel spicy muy alto con escenas apasionadas frecuentes y creación de contenido adulto.",
+      },
+      {
+        categoryId: "sexual",
+        severity: "extremo",
+        summary: "Contenido sexual muy explícito y consensuado a lo largo de toda la novela.",
+      },
+      {
+        categoryId: "lenguaje",
+        severity: "intenso",
+        summary: "Lenguaje explícito constante en los diálogos.",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "intenso",
+        summary: "Inseguridad emocional, depresión, presión académica y heridas familiares.",
+      },
+      {
+        categoryId: "social",
+        severity: "moderado",
+        summary: "Homofobia en el deporte universitario y miedo al escrutinio público.",
+      },
+      {
+        categoryId: "apuestas",
+        severity: "moderado",
+        summary: "Deudas económicas urgentes y precariedad estudiantil.",
+      },
+      {
+        categoryId: "relaciones-toxicas",
+        severity: "moderado",
+        summary: "Hostilidad inicial y tensiones familiares complicadas.",
+      },
+    ],
+  },
 ];

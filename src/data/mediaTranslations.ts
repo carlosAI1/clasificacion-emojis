@@ -554,6 +554,21 @@ const MEDIA_EN: Record<string, LocalizedMediaPatch> = {
       "salud-mental": "Anxiety, family pressure, and emotional loneliness.",
     },
   },
+  "novela-por-los-fans": {
+    title: "For the Fans",
+    genres: ["Contemporary romance", "Queer", "College sports"],
+    synopsis:
+      "Two rival stepbrothers—a struggling artist buried in debt and a college football star—secretly team up to create adult content online to make ends meet.",
+    warnings: {
+      spicy: "Very high spice level with frequent passionate scenes and adult content creation.",
+      sexual: "Highly explicit, consensual adult sexual scenes throughout.",
+      lenguaje: "Constant strong profanity in dialogue.",
+      "salud-mental": "Emotional insecurity, depression, academic pressure, and family wounds.",
+      social: "Homophobia in college sports and fear of public exposure.",
+      apuestas: "Urgent financial debt and student precarity.",
+      "relaciones-toxicas": "Initial hostility and complicated blended-family tension.",
+    },
+  },
 };
 
 const MEDIA_FR: Record<string, LocalizedMediaPatch> = {
@@ -784,6 +799,12 @@ const MEDIA_FR: Record<string, LocalizedMediaPatch> = {
     genres: ["Romance sportive", "Queer", "Hockey"],
     synopsis:
       "Deux stars rivales du hockey professionnel entretiennent pendant des années une relation secrète intense.",
+  },
+  "novela-por-los-fans": {
+    title: "For the Fans",
+    genres: ["Romance contemporaine", "Queer", "Sport universitaire"],
+    synopsis:
+      "Deux demi-frères rivaux — un artiste endetté et une star du football universitaire — s'associent en secret pour créer du contenu adulte en ligne.",
   },
 };
 
