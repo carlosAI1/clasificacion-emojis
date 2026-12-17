@@ -15,6 +15,7 @@ import {
 } from "@/lib/soundEngine";
 import { EmojiGroupId, MediaItem, Severity } from "@/types/content";
 import {
+  ArrowRightLeft,
   ChevronLeft,
   ChevronRight,
   Library,
@@ -161,6 +162,8 @@ export function LiquidGlassRatingBar({
   const [showCapsule, setShowCapsule] = useState(false);
   const [visibleWarningsCount, setVisibleWarningsCount] = useState(0);
   const [collapseLabels, setCollapseLabels] = useState(false);
+  const [activePhaseIndex, setActivePhaseIndex] = useState(0);
+  const [autoAdvancePhase, setAutoAdvancePhase] = useState(false);
 
   // Custom mode state: number, color & signature sound are linked via circle ID
   const [customRatingId, setCustomRatingId] = useState<string>("18");
@@ -200,12 +203,24 @@ export function LiquidGlassRatingBar({
   }, [soundEnabled]);
 
   const activeMode = variant === "compact" ? "catalog" : barMode;
+  const phases =
+    activeMode === "catalog" && item.phases && item.phases.length > 1
+      ? item.phases
+      : null;
+  const currentPhase = phases ? phases[activePhaseIndex] ?? phases[0] : null;
+
+  // Reset phase index when switching to a different work
+  useEffect(() => {
+    setActivePhaseIndex(0);
+    setAutoAdvancePhase(false);
+  }, [item.id]);
 
   const displayChips: DisplayWarningChip[] = useMemo(() => {
     if (activeMode === "custom") {
       return customChips;
     }
-    return [...item.warnings]
+    const sourceWarnings = currentPhase ? currentPhase.warnings : item.warnings;
+    return [...sourceWarnings]
       .sort(
         (a, b) => SEVERITY_META[b.severity].rank - SEVERITY_META[a.severity].rank
       )
@@ -220,7 +235,7 @@ export function LiquidGlassRatingBar({
           tooltip: `${cat.label} (${sev.label}): ${w.summary}`,
         };
       });
-  }, [activeMode, customChips, item.warnings]);
+  }, [activeMode, customChips, currentPhase, item.warnings]);
 
   const ratingStyle: RatingCircleStyle = useMemo(() => {
     if (activeMode === "custom") {
@@ -229,8 +244,10 @@ export function LiquidGlassRatingBar({
         LINKED_RATING_CIRCLES[5]
       );
     }
-    return getRatingCircleStyle(item.ageRating);
-  }, [activeMode, customRatingId, item.ageRating]);
+    return getRatingCircleStyle(
+      currentPhase ? currentPhase.ageRating : item.ageRating
+    );
+  }, [activeMode, customRatingId, currentPhase, item.ageRating]);
 
   const ageSoundMeta = AGE_SOUND_META[ratingStyle.numericValue];
 
@@ -287,22 +304,46 @@ export function LiquidGlassRatingBar({
         }, finishDelay)
       );
 
-      // Smoothly hide text labels after a brief reading pause, leaving intensity-colored emojis
-      if (displayChips.length > 0) {
+      // If playing a live tonal-shift sequence and there is a next phase, transition smoothly!
+      if (autoAdvancePhase && phases && activePhaseIndex < phases.length - 1) {
         timersRef.current.push(
           window.setTimeout(() => {
-            setCollapseLabels(true);
-          }, finishDelay + 2200)
+            setActivePhaseIndex((idx) => idx + 1);
+            setPlayCount((c) => c + 1);
+          }, finishDelay + 1500)
         );
+      } else {
+        if (autoAdvancePhase) {
+          timersRef.current.push(
+            window.setTimeout(() => {
+              setAutoAdvancePhase(false);
+            }, finishDelay + 300)
+          );
+        }
+        // Smoothly hide text labels after a brief reading pause, leaving intensity-colored emojis
+        if (displayChips.length > 0) {
+          timersRef.current.push(
+            window.setTimeout(() => {
+              setCollapseLabels(true);
+            }, finishDelay + 2200)
+          );
+        }
       }
     },
-    [clearTimers, displayChips, ratingStyle.numericValue]
+    [
+      clearTimers,
+      displayChips,
+      ratingStyle.numericValue,
+      autoAdvancePhase,
+      phases,
+      activePhaseIndex,
+    ]
   );
 
   const animationSignature =
     activeMode === "custom"
       ? `custom-${customRatingId}-${customChips.map((c) => c.key).join(",")}-${playCount}`
-      : `${item.id}-${playCount}`;
+      : `${item.id}-${currentPhase?.id ?? "all"}-${playCount}`;
 
   useEffect(() => {
     runSequence(playCount > 0 || variant === "compact");
@@ -310,6 +351,14 @@ export function LiquidGlassRatingBar({
   }, [animationSignature, runSequence, clearTimers, playCount, variant]);
 
   const handleReplay = () => {
+    setAutoAdvancePhase(false);
+    setPlayCount((c) => c + 1);
+  };
+
+  const handlePlayToneShift = () => {
+    if (!phases) return;
+    setActivePhaseIndex(0);
+    setAutoAdvancePhase(true);
     setPlayCount((c) => c + 1);
   };
 
@@ -479,6 +528,63 @@ export function LiquidGlassRatingBar({
     </div>
   );
 
+  const phaseSwitcherBar = phases ? (
+    <div className="relative z-10 mb-2 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-400/20 bg-zinc-950/65 px-3 py-2">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-semibold text-amber-300">
+          <ArrowRightLeft className="h-3.5 w-3.5" />
+          Cambio de tono:
+        </span>
+        {phases.map((phase, idx) => {
+          const active = idx === activePhaseIndex;
+          return (
+            <button
+              key={phase.id}
+              type="button"
+              onClick={() => {
+                setAutoAdvancePhase(false);
+                setActivePhaseIndex(idx);
+                setPlayCount((c) => c + 1);
+              }}
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1 text-[11px] font-medium transition-all cursor-pointer ${
+                active
+                  ? "border-white/30 bg-white/15 text-white shadow-sm"
+                  : "border-zinc-800 bg-zinc-900/70 text-zinc-400 hover:text-zinc-200"
+              }`}
+            >
+              <span>{phase.label}</span>
+              <span className="rounded bg-black/40 px-1.5 py-0.5 text-[10px] font-bold text-amber-200">
+                {phase.ageRating}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <button
+        type="button"
+        onClick={handlePlayToneShift}
+        className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1 text-[11px] font-semibold transition-all cursor-pointer ${
+          autoAdvancePhase
+            ? "border-amber-400/60 bg-amber-500/25 text-amber-100 animate-pulse"
+            : "border-amber-500/35 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25"
+        }`}
+      >
+        <Play className="h-3 w-3 fill-current" />
+        {autoAdvancePhase ? "Evolucionando..." : "Ver evolución T1–T2 → T3–T4"}
+      </button>
+
+      {currentPhase && (
+        <p className="w-full text-[11px] text-zinc-400">
+          <strong className="text-zinc-200">
+            {currentPhase.label} ({currentPhase.years}):
+          </strong>{" "}
+          {currentPhase.toneNote}
+        </p>
+      )}
+    </div>
+  ) : null;
+
   if (variant === "compact") {
     return (
       <div className="mt-4">
@@ -514,6 +620,7 @@ export function LiquidGlassRatingBar({
             </button>
           </div>
         </div>
+        {phaseSwitcherBar}
         {singleLineCapsule}
       </div>
     );
@@ -662,6 +769,9 @@ export function LiquidGlassRatingBar({
           </button>
         </div>
       </div>
+
+      {/* Phase / Tone-Shift selector when the work has multiple tonal eras */}
+      {phaseSwitcherBar}
 
       {/* The single-line Liquid Glass animated capsule */}
       {singleLineCapsule}

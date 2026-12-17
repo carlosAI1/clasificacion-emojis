@@ -268,6 +268,132 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
 
   // ================= SERIES =================
   {
+    id: "serie-young-justice",
+    title: "Young Justice",
+    originalTitle: "Justicia Joven",
+    type: "serie",
+    year: 2010,
+    creator: "Brandon Vietti y Greg Weisman",
+    genres: ["Animación", "Superhéroes", "Espionaje"],
+    ageRating: "+16",
+    synopsis:
+      "Un equipo encubierto de jóvenes héroes de DC ejecuta misiones secretas mientras crece y afronta amenazas cada vez más oscuras. Sus dos primeras temporadas mantienen un tono juvenil, pero las temporadas 3 y 4 dan un salto notable hacia un drama mucho más crudo y adulto.",
+    warnings: [
+      {
+        categoryId: "violencia",
+        severity: "intenso",
+        summary:
+          "Salto brusco: de combate estilizado en T1–T2 a violencia gráfica, sangre y desmembramientos en T3–T4.",
+        spoilerContext:
+          "En las temporadas 3 y 4 aparecen muertes explícitas, heridas sangrientas y daño corporal repetido (especialmente con Halo y el origen de Cyborg).",
+      },
+      {
+        categoryId: "salud-mental",
+        severity: "intenso",
+        summary:
+          "Depresión clínica, trauma postraumático, culpa del sobreviviente y duelo prolongado en T3–T4.",
+        spoilerContext:
+          "La temporada 4 dedica un arco muy realista a la depresión severa y el aislamiento de Chico Bestia.",
+      },
+      {
+        categoryId: "cautiverio",
+        severity: "intenso",
+        summary:
+          "Tráfico de metahumanos adolescentes, experimentación forzada y control mental en T3–T4.",
+      },
+      {
+        categoryId: "poder",
+        severity: "intenso",
+        summary:
+          "Conspiraciones geopolíticas, manipulación mediática y guerras secretas de La Luz.",
+      },
+      {
+        categoryId: "social",
+        severity: "intenso",
+        summary:
+          "Xenofobia, discriminación sistémica, crisis de refugiados y conflictos religiosos/culturales en T3–T4.",
+      },
+      {
+        categoryId: "perdida",
+        severity: "intenso",
+        summary:
+          "Pérdida de compañeros, funerales y secuelas emocionales duraderas.",
+      },
+    ],
+    phases: [
+      {
+        id: "yj-t1-t2",
+        label: "Temporadas 1–2",
+        years: "2010–2013",
+        ageRating: "+12",
+        toneNote:
+          "Etapa juvenil (Cartoon Network): acción estilizada sin sangre explícita, espionaje ágil y drama adolescente contenido.",
+        warnings: [
+          {
+            categoryId: "violencia",
+            severity: "leve",
+            summary: "Combate de superhéroes dinámico y estilizado sin sangre gráfica.",
+          },
+          {
+            categoryId: "poder",
+            severity: "moderado",
+            summary: "Espionaje, secretos entre mentores y conspiraciones de La Luz.",
+          },
+          {
+            categoryId: "salud-mental",
+            severity: "moderado",
+            summary: "Crisis de identidad, presión familiar y terapia tras misiones difíciles.",
+          },
+          {
+            categoryId: "perdida",
+            severity: "leve",
+            summary: "Pérdidas puntuales tratadas con tono apto para público juvenil.",
+          },
+        ],
+      },
+      {
+        id: "yj-t3-t4",
+        label: "Temporadas 3–4",
+        years: "2019–2022",
+        ageRating: "+16",
+        toneNote:
+          "Salto maduro (streaming): violencia sangrienta explícita, tráfico de jóvenes, depresión clínica y temas sociopolíticos crudos.",
+        warnings: [
+          {
+            categoryId: "violencia",
+            severity: "extremo",
+            summary: "Sangre explícita, desmembramientos, quemaduras y muertes crudas en pantalla.",
+          },
+          {
+            categoryId: "salud-mental",
+            severity: "intenso",
+            summary: "Depresión clínica severa, TEPT, crisis emocionales y duelo profundo.",
+          },
+          {
+            categoryId: "cautiverio",
+            severity: "intenso",
+            summary: "Tráfico ilegal de adolescentes metahumanos y experimentación forzada.",
+          },
+          {
+            categoryId: "social",
+            severity: "intenso",
+            summary: "Racismo sistémico, xenofobia marciana y manipulación política global.",
+          },
+          {
+            categoryId: "perdida",
+            severity: "intenso",
+            summary: "Duelo persistente, funerales y consecuencias permanentes de la muerte.",
+          },
+          {
+            categoryId: "terror",
+            severity: "moderado",
+            summary: "Horror corporal (tecnología alienígena) y secuencias perturbadoras.",
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: "serie-breaking-bad",
     title: "Breaking Bad",
     type: "serie",

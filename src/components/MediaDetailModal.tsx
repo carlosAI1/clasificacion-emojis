@@ -123,6 +123,57 @@ export function MediaDetailModal({
         {/* Single-line Liquid Glass animated rating bar */}
         <LiquidGlassRatingBar item={item} variant="compact" />
 
+        {/* Tonal Shift Comparison (when item has distinct eras/seasons) */}
+        {item.phases && item.phases.length > 1 && (
+          <div className="mt-5">
+            <h3 className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-amber-300">
+              Comparativa de cambio de tono
+            </h3>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {item.phases.map((phase) => (
+                <div
+                  key={phase.id}
+                  className="rounded-2xl border border-zinc-800 bg-zinc-950/75 p-4"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <h4 className="text-sm font-bold text-white">
+                        {phase.label}
+                      </h4>
+                      <p className="text-[11px] text-zinc-500">{phase.years}</p>
+                    </div>
+                    <span className="rounded-lg border border-amber-400/35 bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-200">
+                      {phase.ageRating}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                    {phase.toneNote}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {phase.warnings.map((w) => {
+                      const cat = EMOJI_CATEGORY_MAP[w.categoryId];
+                      const sev = SEVERITY_META[w.severity];
+                      return (
+                        <span
+                          key={w.categoryId}
+                          title={`${cat.label} (${sev.label}): ${w.summary}`}
+                          className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 px-2 py-1 text-[11px] text-zinc-200"
+                        >
+                          <span>{cat.emoji}</span>
+                          <span>{cat.shortLabel}</span>
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full ${sev.dotClasses}`}
+                          />
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Shareable emoji strip */}
         <div className="mt-5 flex flex-col gap-2 rounded-2xl border border-zinc-800 bg-zinc-950/80 p-3.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">

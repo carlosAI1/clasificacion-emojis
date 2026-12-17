@@ -52,9 +52,19 @@ export function MediaCard({
           </span>
           <div className="flex items-center gap-2 text-xs text-zinc-400">
             <span>{item.year}</span>
-            <span className="rounded-md border border-zinc-700/80 bg-zinc-800/80 px-1.5 py-0.5 font-semibold text-zinc-200">
-              {item.ageRating}
-            </span>
+            {item.phases && item.phases.length > 1 ? (
+              <span
+                title="Esta obra cambia de tono entre etapas"
+                className="rounded-md border border-amber-400/40 bg-amber-500/15 px-1.5 py-0.5 font-semibold text-amber-200"
+              >
+                {item.phases[0].ageRating} →{" "}
+                {item.phases[item.phases.length - 1].ageRating}
+              </span>
+            ) : (
+              <span className="rounded-md border border-zinc-700/80 bg-zinc-800/80 px-1.5 py-0.5 font-semibold text-zinc-200">
+                {item.ageRating}
+              </span>
+            )}
           </div>
         </div>
 

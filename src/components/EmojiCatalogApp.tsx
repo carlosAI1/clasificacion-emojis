@@ -48,7 +48,7 @@ export function EmojiCatalogApp() {
 
   const [activeItem, setActiveItem] = useState<MediaItem | null>(null);
   const [featuredItemId, setFeaturedItemId] = useState<string>(
-    INITIAL_MEDIA_CATALOG[2]?.id ?? INITIAL_MEDIA_CATALOG[0].id
+    "serie-young-justice"
   );
   const [isAddOpen, setIsAddOpen] = useState(false);
 

@@ -41,6 +41,15 @@ export interface MediaWarning {
   spoilerContext?: string;
 }
 
+export interface MediaPhase {
+  id: string;
+  label: string;
+  years: string;
+  ageRating: string;
+  toneNote: string;
+  warnings: MediaWarning[];
+}
+
 export interface MediaItem {
   id: string;
   title: string;
@@ -52,5 +61,6 @@ export interface MediaItem {
   ageRating: string;
   synopsis: string;
   warnings: MediaWarning[];
+  phases?: MediaPhase[];
   isCustom?: boolean;
 }
