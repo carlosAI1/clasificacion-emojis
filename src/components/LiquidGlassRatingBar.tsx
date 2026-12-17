@@ -18,10 +18,12 @@ import {
   ArrowRightLeft,
   ChevronLeft,
   ChevronRight,
+  Clapperboard,
   Library,
   Music2,
   Play,
   Plus,
+  RotateCcw,
   SlidersHorizontal,
   Sparkles,
   Volume2,
@@ -34,7 +36,8 @@ interface RatingCircleStyle {
   numberText: string;
   numericValue: AgeBracket;
   name: string;
-  gradient: string;
+  neonBorder: string;
+  neonTint: string;
   glow: string;
   orbColor: string;
   label: string;
@@ -46,9 +49,10 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
     numberText: "0",
     numericValue: 0,
     name: "Turquesa (TP)",
-    gradient: "from-teal-400 to-cyan-500",
-    glow: "rgba(20, 184, 166, 0.42)",
-    orbColor: "rgba(20, 184, 166, 0.24)",
+    neonBorder: "rgba(45, 212, 191, 0.95)",
+    neonTint: "rgba(20, 184, 166, 0.34)",
+    glow: "rgba(45, 212, 191, 0.72)",
+    orbColor: "rgba(20, 184, 166, 0.28)",
     label: "Apto para todos los públicos (0)",
   },
   {
@@ -56,9 +60,10 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
     numberText: "7",
     numericValue: 7,
     name: "Verde (+7)",
-    gradient: "from-emerald-400 to-green-500",
-    glow: "rgba(16, 185, 129, 0.42)",
-    orbColor: "rgba(16, 185, 129, 0.24)",
+    neonBorder: "rgba(52, 211, 153, 0.95)",
+    neonTint: "rgba(16, 185, 129, 0.34)",
+    glow: "rgba(52, 211, 153, 0.72)",
+    orbColor: "rgba(16, 185, 129, 0.28)",
     label: "Mayores de 7 años (+7)",
   },
   {
@@ -66,9 +71,10 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
     numberText: "12",
     numericValue: 12,
     name: "Azul (+12)",
-    gradient: "from-sky-400 to-blue-500",
-    glow: "rgba(56, 189, 248, 0.44)",
-    orbColor: "rgba(56, 189, 248, 0.24)",
+    neonBorder: "rgba(56, 189, 248, 0.96)",
+    neonTint: "rgba(14, 165, 233, 0.36)",
+    glow: "rgba(56, 189, 248, 0.78)",
+    orbColor: "rgba(56, 189, 248, 0.3)",
     label: "Mayores de 12 años (+12)",
   },
   {
@@ -76,9 +82,10 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
     numberText: "14",
     numericValue: 14,
     name: "Ámbar (+14)",
-    gradient: "from-amber-300 to-amber-500",
-    glow: "rgba(245, 158, 11, 0.44)",
-    orbColor: "rgba(245, 158, 11, 0.24)",
+    neonBorder: "rgba(251, 191, 36, 0.96)",
+    neonTint: "rgba(245, 158, 11, 0.36)",
+    glow: "rgba(251, 191, 36, 0.76)",
+    orbColor: "rgba(245, 158, 11, 0.28)",
     label: "Mayores de 14 años (+14)",
   },
   {
@@ -86,9 +93,10 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
     numberText: "16",
     numericValue: 16,
     name: "Naranja (+16)",
-    gradient: "from-orange-400 to-orange-500",
-    glow: "rgba(249, 115, 22, 0.46)",
-    orbColor: "rgba(249, 115, 22, 0.25)",
+    neonBorder: "rgba(251, 146, 60, 0.98)",
+    neonTint: "rgba(249, 115, 22, 0.38)",
+    glow: "rgba(249, 115, 22, 0.8)",
+    orbColor: "rgba(249, 115, 22, 0.3)",
     label: "Mayores de 16 años (+16)",
   },
   {
@@ -96,9 +104,10 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
     numberText: "18",
     numericValue: 18,
     name: "Rojo (+18)",
-    gradient: "from-rose-400 to-red-500",
-    glow: "rgba(239, 68, 68, 0.48)",
-    orbColor: "rgba(239, 68, 68, 0.26)",
+    neonBorder: "rgba(251, 113, 133, 0.98)",
+    neonTint: "rgba(239, 68, 68, 0.4)",
+    glow: "rgba(244, 63, 94, 0.84)",
+    orbColor: "rgba(239, 68, 68, 0.32)",
     label: "Solo adultos (+18)",
   },
   {
@@ -106,9 +115,10 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
     numberText: "21",
     numericValue: 21,
     name: "Violeta (+21)",
-    gradient: "from-violet-400 to-purple-600",
-    glow: "rgba(168, 85, 247, 0.48)",
-    orbColor: "rgba(168, 85, 247, 0.26)",
+    neonBorder: "rgba(192, 132, 252, 0.98)",
+    neonTint: "rgba(168, 85, 247, 0.4)",
+    glow: "rgba(192, 132, 252, 0.84)",
+    orbColor: "rgba(168, 85, 247, 0.32)",
     label: "Contenido extremo (+21)",
   },
 ];
@@ -164,6 +174,9 @@ export function LiquidGlassRatingBar({
   const [collapseLabels, setCollapseLabels] = useState(false);
   const [activePhaseIndex, setActivePhaseIndex] = useState(0);
   const [autoAdvancePhase, setAutoAdvancePhase] = useState(false);
+  const [isPlayerMode, setIsPlayerMode] = useState(false);
+  const [isBarExiting, setIsBarExiting] = useState(false);
+  const [isBarGone, setIsBarGone] = useState(false);
 
   // Custom mode state: number, color & signature sound are linked via circle ID
   const [customRatingId, setCustomRatingId] = useState<string>("18");
@@ -264,6 +277,8 @@ export function LiquidGlassRatingBar({
       setShowCapsule(false);
       setVisibleWarningsCount(0);
       setCollapseLabels(false);
+      setIsBarExiting(false);
+      setIsBarGone(false);
 
       const ageNum = ratingStyle.numericValue;
 
@@ -326,7 +341,25 @@ export function LiquidGlassRatingBar({
           timersRef.current.push(
             window.setTimeout(() => {
               setCollapseLabels(true);
-            }, finishDelay + 2200)
+            }, finishDelay + 2000)
+          );
+        }
+
+        // In "Ver contenido" player mode, smoothly dissolve the entire bar away
+        if (isPlayerMode) {
+          const exitStart = finishDelay + (displayChips.length > 0 ? 4100 : 2400);
+          timersRef.current.push(
+            window.setTimeout(() => {
+              setIsBarExiting(true);
+              if (withSound && soundEnabledRef.current) {
+                soundEngine.playGlassExit();
+              }
+            }, exitStart)
+          );
+          timersRef.current.push(
+            window.setTimeout(() => {
+              setIsBarGone(true);
+            }, exitStart + 980)
           );
         }
       }
@@ -338,13 +371,14 @@ export function LiquidGlassRatingBar({
       autoAdvancePhase,
       phases,
       activePhaseIndex,
+      isPlayerMode,
     ]
   );
 
   const animationSignature =
     activeMode === "custom"
-      ? `custom-${customRatingId}-${customChips.map((c) => c.key).join(",")}-${playCount}`
-      : `${item.id}-${currentPhase?.id ?? "all"}-${playCount}`;
+      ? `custom-${customRatingId}-${customChips.map((c) => c.key).join(",")}-${isPlayerMode ? "p" : "n"}-${playCount}`
+      : `${item.id}-${currentPhase?.id ?? "all"}-${isPlayerMode ? "p" : "n"}-${playCount}`;
 
   useEffect(() => {
     runSequence(playCount > 0 || variant === "compact");
@@ -469,14 +503,14 @@ export function LiquidGlassRatingBar({
             aria-label={ratingStyle.label}
             style={
               {
+                "--circle-neon": ratingStyle.neonBorder,
+                "--circle-tint": ratingStyle.neonTint,
                 "--circle-glow": ratingStyle.glow,
               } as React.CSSProperties
             }
-            className={`liquid-glass-circle animate-lg-circle relative z-10 flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-linear-to-b ${ratingStyle.gradient} font-quicksand text-white font-bold tracking-tight text-base sm:text-lg select-none`}
+            className="liquid-glass-circle animate-lg-circle relative z-10 flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full font-quicksand font-bold tracking-tight text-base sm:text-lg select-none"
           >
-            <span className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.28)]">
-              {ratingStyle.numberText}
-            </span>
+            <span className="lg-neon-number">{ratingStyle.numberText}</span>
           </div>
         ) : (
           <div className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-full opacity-0" />
@@ -755,21 +789,39 @@ export function LiquidGlassRatingBar({
               </div>
             )}
 
-          <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
+          <div className="grid w-full grid-cols-3 gap-1.5 sm:flex sm:w-auto sm:gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setIsPlayerMode((prev) => !prev);
+                setPlayCount((c) => c + 1);
+              }}
+              className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-2.5 sm:px-3 py-2 sm:py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                isPlayerMode
+                  ? "border-cyan-400/50 bg-cyan-500/20 text-cyan-100"
+                  : "border-white/15 bg-white/5 text-zinc-200 hover:bg-white/15"
+              }`}
+            >
+              <Clapperboard className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">
+                {isPlayerMode ? "Salir" : "Ver contenido"}
+              </span>
+            </button>
+
             <button
               type="button"
               onClick={handleReplay}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-2 sm:py-1.5 text-xs font-semibold text-white backdrop-blur-md hover:bg-white/20 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-2.5 sm:px-3 py-2 sm:py-1.5 text-xs font-semibold text-white backdrop-blur-md hover:bg-white/20 transition-colors cursor-pointer"
             >
-              <Play className="h-3.5 w-3.5 fill-current" />
-              Reproducir
+              <Play className="h-3.5 w-3.5 shrink-0 fill-current" />
+              <span className="truncate">Reproducir</span>
             </button>
 
             <button
               type="button"
               onClick={() => setSoundEnabled((s) => !s)}
               aria-label={soundEnabled ? "Silenciar sonidos" : "Activar sonidos"}
-              className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 sm:py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-2.5 sm:px-3 py-2 sm:py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 soundEnabled
                   ? "border-amber-400/40 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25"
                   : "border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-zinc-200"
@@ -777,13 +829,13 @@ export function LiquidGlassRatingBar({
             >
               {soundEnabled ? (
                 <>
-                  <Volume2 className="h-3.5 w-3.5" />
-                  Sonido
+                  <Volume2 className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">Sonido</span>
                 </>
               ) : (
                 <>
-                  <VolumeX className="h-3.5 w-3.5" />
-                  Silencio
+                  <VolumeX className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">Silencio</span>
                 </>
               )}
             </button>
@@ -794,8 +846,88 @@ export function LiquidGlassRatingBar({
       {/* Phase / Tone-Shift selector when the work has multiple tonal eras */}
       {phaseSwitcherBar}
 
-      {/* The single-line Liquid Glass animated capsule */}
-      {singleLineCapsule}
+      {/* Standard bar OR Simulated Cinema Player showing how the bar disappears */}
+      {isPlayerMode ? (
+        <div
+          key={`player-${animationSignature}`}
+          className="relative mt-2 aspect-video max-h-[360px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#05070c] shadow-inner"
+        >
+          {/* Ambient cinematic scene backdrop */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_65%_40%,rgba(255,255,255,0.06),transparent_60%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-16 -right-10 h-64 w-64 rounded-full opacity-25 blur-3xl animate-lg-orb"
+            style={{ backgroundColor: ratingStyle.orbColor }}
+          />
+
+          {/* Top-left floating Liquid Glass rating bar that dissolves away */}
+          {!isBarGone && (
+            <div
+              className={`absolute left-3 right-3 top-2 z-20 sm:left-5 sm:top-4 ${
+                isBarExiting ? "animate-lg-dissolve pointer-events-none" : ""
+              }`}
+            >
+              {singleLineCapsule}
+            </div>
+          )}
+
+          {/* Simulated center content title */}
+          <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center select-none">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-zinc-500">
+              {activeMode === "custom"
+                ? "Vista previa personalizada"
+                : `${MEDIA_TYPE_META[item.type].label} · ${item.year}`}
+            </span>
+            <h3 className="mt-1.5 text-xl font-bold tracking-tight text-white/90 sm:text-3xl">
+              {activeMode === "custom" ? "Tu contenido" : item.title}
+            </h3>
+            <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-zinc-300 backdrop-blur-md">
+              {isBarGone
+                ? "✓ Aviso desvanecido — pantalla limpia"
+                : isBarExiting
+                  ? "Desvaneciendo barra de advertencias..."
+                  : collapseLabels
+                    ? "Nombres contraídos — esperando salida..."
+                    : "Mostrando clasificación y advertencias..."}
+            </p>
+          </div>
+
+          {/* Bottom cinema player bar */}
+          <div className="absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-black/85 via-black/40 to-transparent px-4 pb-3 pt-8">
+            <div className="mb-2.5 h-1 w-full overflow-hidden rounded-full bg-white/15">
+              <div className="animate-lg-cinema-progress h-full w-full rounded-full bg-white/80" />
+            </div>
+            <div className="flex items-center justify-between gap-2 text-[11px] text-zinc-300">
+              <span className="truncate font-medium">
+                ▶ Reproduciendo inicio
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleReplay}
+                  className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  Repetir intro
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsPlayerMode(false)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-zinc-900/80 px-2.5 py-1 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                >
+                  <X className="h-3 w-3" />
+                  Cerrar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        singleLineCapsule
+      )}
 
       {/* Custom Mode Builder Controls */}
       {barMode === "custom" && (
@@ -829,12 +961,14 @@ export function LiquidGlassRatingBar({
                     <span
                       style={
                         {
+                          "--circle-neon": circle.neonBorder,
+                          "--circle-tint": circle.neonTint,
                           "--circle-glow": circle.glow,
                         } as React.CSSProperties
                       }
-                      className={`liquid-glass-circle flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-linear-to-b ${circle.gradient} font-quicksand text-sm font-bold text-white`}
+                      className="liquid-glass-circle flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-quicksand text-sm font-bold"
                     >
-                      <span className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.25)]">
+                      <span className="lg-neon-number">
                         {circle.numberText}
                       </span>
                     </span>
