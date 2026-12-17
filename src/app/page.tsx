@@ -1,9 +1,12 @@
 import { EmojiCatalogApp } from "@/components/EmojiCatalogApp";
+import { LocaleProvider } from "@/lib/i18n";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen">
-      <EmojiCatalogApp />
-    </main>
+    <LocaleProvider>
+      <main className="min-h-screen">
+        <EmojiCatalogApp />
+      </main>
+    </LocaleProvider>
   );
 }

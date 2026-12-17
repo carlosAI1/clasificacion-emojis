@@ -14,6 +14,7 @@ import {
   normalizeAgeBracket,
   soundEngine,
 } from "@/lib/soundEngine";
+import { useI18n } from "@/lib/i18n";
 import { EmojiGroupId, MediaItem, Severity } from "@/types/content";
 import {
   ArrowRightLeft,
@@ -166,6 +167,7 @@ export function LiquidGlassRatingBar({
   variant = "showcase",
   defaultSoundEnabled = true,
 }: LiquidGlassRatingBarProps) {
+  const { t } = useI18n();
   const [barMode, setBarMode] = useState<"catalog" | "custom">("catalog");
   const [soundEnabled, setSoundEnabled] = useState(defaultSoundEnabled);
   const [playCount, setPlayCount] = useState(0);
@@ -176,9 +178,7 @@ export function LiquidGlassRatingBar({
   const [activePhaseIndex, setActivePhaseIndex] = useState(0);
   const [autoAdvancePhase, setAutoAdvancePhase] = useState(false);
   const [isPlayerMode, setIsPlayerMode] = useState(false);
-  const [viewerPreset, setViewerPreset] = useState<"tv" | "streaming" | "cine">(
-    "tv"
-  );
+  const [viewerPreset, setViewerPreset] = useState<"tv" | "streaming">("tv");
   const [isBarExiting, setIsBarExiting] = useState(false);
   const [isBarGone, setIsBarGone] = useState(false);
 
@@ -235,7 +235,15 @@ export function LiquidGlassRatingBar({
 
   const displayChips: DisplayWarningChip[] = useMemo(() => {
     if (activeMode === "custom") {
-      return customChips;
+      return customChips.map((chip) => {
+        if (chip.key in t.emojiShortLabels) {
+          return {
+            ...chip,
+            meaning: t.emojiShortLabels[chip.key as EmojiGroupId],
+          };
+        }
+        return chip;
+      });
     }
     const sourceWarnings = currentPhase ? currentPhase.warnings : item.warnings;
     return [...sourceWarnings]
@@ -244,16 +252,16 @@ export function LiquidGlassRatingBar({
       )
       .map((w) => {
         const cat = EMOJI_CATEGORY_MAP[w.categoryId];
-        const sev = SEVERITY_META[w.severity];
+        const sevLabel = t.severities[w.severity].label;
         return {
           key: w.categoryId,
           emoji: cat.emoji,
-          meaning: cat.shortLabel,
+          meaning: t.emojiShortLabels[w.categoryId],
           severity: w.severity,
-          tooltip: `${cat.label} (${sev.label}): ${w.summary}`,
+          tooltip: `${t.emojiShortLabels[w.categoryId]} (${sevLabel}): ${w.summary}`,
         };
       });
-  }, [activeMode, customChips, currentPhase, item.warnings]);
+  }, [activeMode, customChips, currentPhase, item.warnings, t]);
 
   const ratingStyle: RatingCircleStyle = useMemo(() => {
     if (activeMode === "custom") {
@@ -533,7 +541,7 @@ export function LiquidGlassRatingBar({
         >
           {displayChips.length === 0 && showCapsule ? (
             <span className="px-2 text-xs italic text-zinc-400">
-              Elige al menos una advertencia abajo...
+              {t.lgEmptyCustomHint}
             </span>
           ) : (
             displayChips.slice(0, visibleWarningsCount).map((chip) => {
@@ -586,7 +594,7 @@ export function LiquidGlassRatingBar({
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-semibold text-amber-300">
           <ArrowRightLeft className="h-3.5 w-3.5" />
-          Cambio de tono:
+          {t.lgToneShift}
         </span>
         {phases.map((phase, idx) => {
           const active = idx === activePhaseIndex;
@@ -624,7 +632,7 @@ export function LiquidGlassRatingBar({
         }`}
       >
         <Play className="h-3 w-3 fill-current" />
-        {autoAdvancePhase ? "Evolucionando..." : "Ver evolución T1–T2 → T3–T4"}
+        {autoAdvancePhase ? t.lgEvolving : t.lgWatchEvolution}
       </button>
 
       {currentPhase && (
@@ -653,7 +661,7 @@ export function LiquidGlassRatingBar({
               className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900/90 px-2 py-1 text-[11px] font-medium text-zinc-200 hover:border-zinc-700 hover:text-white transition-colors cursor-pointer"
             >
               <Play className="h-3 w-3 fill-current" />
-              Repetir
+              {t.lgReplay}
             </button>
             <button
               type="button"
@@ -708,7 +716,7 @@ export function LiquidGlassRatingBar({
               }`}
             >
               <Library className="h-3.5 w-3.5" />
-              Catálogo
+              {t.lgCatalog}
             </button>
             <button
               type="button"
@@ -723,7 +731,7 @@ export function LiquidGlassRatingBar({
               }`}
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
-              Personalizado
+              {t.lgCustom}
             </button>
           </div>
 
@@ -808,7 +816,7 @@ export function LiquidGlassRatingBar({
             >
               <Clapperboard className="h-3.5 w-3.5 shrink-0" />
               <span className="truncate">
-                {isPlayerMode ? "Salir vista" : "Ver pantalla"}
+                {isPlayerMode ? t.lgExitView : t.lgWatchScreen}
               </span>
             </button>
 
@@ -818,13 +826,13 @@ export function LiquidGlassRatingBar({
               className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-2.5 sm:px-3 py-2 sm:py-1.5 text-xs font-semibold text-white backdrop-blur-md hover:bg-white/20 transition-colors cursor-pointer"
             >
               <Play className="h-3.5 w-3.5 shrink-0 fill-current" />
-              <span className="truncate">Reproducir</span>
+              <span className="truncate">{t.lgPlay}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setSoundEnabled((s) => !s)}
-              aria-label={soundEnabled ? "Silenciar sonidos" : "Activar sonidos"}
+              aria-label={soundEnabled ? t.lgMute : t.lgSound}
               className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-2.5 sm:px-3 py-2 sm:py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 soundEnabled
                   ? "border-amber-400/40 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25"
@@ -834,12 +842,12 @@ export function LiquidGlassRatingBar({
               {soundEnabled ? (
                 <>
                   <Volume2 className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">Sonido</span>
+                  <span className="truncate">{t.lgSound}</span>
                 </>
               ) : (
                 <>
                   <VolumeX className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">Silencio</span>
+                  <span className="truncate">{t.lgMute}</span>
                 </>
               )}
             </button>
@@ -850,17 +858,16 @@ export function LiquidGlassRatingBar({
       {/* Phase / Tone-Shift selector when the work has multiple tonal eras */}
       {phaseSwitcherBar}
 
-      {/* Standard bar OR Simulated TV / Streaming / Cinema Viewport */}
+      {/* Standard bar OR Simulated TV / Streaming Viewport */}
       {isPlayerMode ? (
         <div className="mt-2 space-y-2.5">
-          {/* Viewer mode selector: TV (La 1) | Streaming | Películas */}
+          {/* Viewer mode selector: TV (La 1) | Streaming */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="inline-flex rounded-xl border border-white/10 bg-zinc-950/85 p-0.5 text-[11px]">
               {(
                 [
-                  { id: "tv", label: "📺 TV · La 1" },
-                  { id: "streaming", label: "▶️ Streaming" },
-                  { id: "cine", label: "🎬 Películas" },
+                  { id: "tv", label: t.lgTvMode },
+                  { id: "streaming", label: t.lgStreamingMode },
                 ] as const
               ).map((preset) => (
                 <button
@@ -881,38 +888,18 @@ export function LiquidGlassRatingBar({
               ))}
             </div>
             <span className="text-[11px] text-zinc-500">
-              {viewerPreset === "tv"
-                ? "Emisión TV: la edad queda anclada junto a La 1"
-                : viewerPreset === "streaming"
-                  ? "Plataforma streaming: aviso discreto que desaparece"
-                  : "Formato cine 2.39:1: pre-roll limpio con letterbox"}
+              {viewerPreset === "tv" ? t.lgTvDesc : t.lgStreamingDesc}
             </span>
           </div>
 
           <div
             key={`player-${animationSignature}`}
             className={`relative aspect-video max-h-105 w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl ${
-              viewerPreset === "cine"
-                ? "bg-linear-to-b from-[#07090f] via-[#0c101a] to-[#05070c]"
-                : viewerPreset === "streaming"
-                  ? "bg-linear-to-br from-[#10131e] via-[#0a0d15] to-[#06070c]"
-                  : "bg-linear-to-br from-[#0e1522] via-[#090d16] to-[#06080e]"
+              viewerPreset === "streaming"
+                ? "bg-linear-to-br from-[#10131e] via-[#0a0d15] to-[#06070c]"
+                : "bg-linear-to-br from-[#0e1522] via-[#090d16] to-[#06080e]"
             }`}
           >
-            {/* Cinema letterbox bars (only in Películas mode) */}
-            {viewerPreset === "cine" && (
-              <>
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 z-10 h-6 bg-black/95 sm:h-8"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-6 bg-black/95 sm:h-8"
-                />
-              </>
-            )}
-
             {/* Subtle realistic scene lighting */}
             <div
               aria-hidden="true"
@@ -926,9 +913,7 @@ export function LiquidGlassRatingBar({
             {/* Top-left compact, discreet Liquid Glass rating bar */}
             {!isBarGone && (
               <div
-                className={`tv-broadcast-bar absolute left-2.5 right-2.5 z-20 origin-top-left scale-[0.72] sm:left-4 sm:scale-[0.76] md:scale-[0.8] ${
-                  viewerPreset === "cine" ? "top-6 sm:top-9" : "top-1.5 sm:top-3"
-                } ${
+                className={`tv-broadcast-bar absolute left-2.5 right-2.5 top-1.5 z-20 origin-top-left scale-[0.72] sm:left-4 sm:top-3 sm:scale-[0.76] md:scale-[0.8] ${
                   isBarExiting ? "animate-lg-dissolve pointer-events-none" : ""
                 }`}
               >
@@ -936,12 +921,18 @@ export function LiquidGlassRatingBar({
               </div>
             )}
 
-            {/* TV Mode ONLY: Bottom-right La 1 RTVE PNG watermark + docked compact age circle */}
+            {/* TV Mode ONLY: La 1 RTVE PNG logo + VERY SMALL age circle docked to its RIGHT */}
             {viewerPreset === "tv" && (
               <div
-                aria-label="Logo de La 1 y calificación fija (simulación de emisión)"
-                className="tv-broadcast-bar pointer-events-none absolute bottom-11 right-4 z-20 flex items-center gap-2 select-none opacity-85 sm:bottom-13 sm:right-5"
+                aria-label="La 1 RTVE"
+                className="tv-broadcast-bar pointer-events-none absolute bottom-11 right-4 z-20 flex items-end gap-1.5 select-none opacity-85 sm:bottom-13 sm:right-5"
               >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/la1-rtve-2026.png"
+                  alt="La 1 de RTVE"
+                  className="h-7 w-auto object-contain opacity-90 drop-shadow-[0_2px_8px_rgba(0,115,255,0.4)] sm:h-8"
+                />
                 {(isBarExiting || isBarGone) && (
                   <div
                     title={ratingStyle.label}
@@ -952,22 +943,13 @@ export function LiquidGlassRatingBar({
                         "--circle-glow": ratingStyle.glow,
                       } as React.CSSProperties
                     }
-                    className="liquid-glass-circle animate-lg-dock-in flex h-7 w-7 items-center justify-center rounded-full font-quicksand text-[11px] font-bold sm:h-8 sm:w-8 sm:text-xs"
+                    className="liquid-glass-circle animate-lg-dock-in mb-0.5 flex h-4 w-4 items-center justify-center rounded-full font-quicksand text-[8px] font-bold leading-none sm:h-5 sm:w-5 sm:text-[9px]"
                   >
                     <span className="lg-neon-number">
                       {ratingStyle.numberText}
                     </span>
                   </div>
                 )}
-
-                <div className="flex items-end gap-1.5">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/la1-rtve-2026.png"
-                    alt="La 1 de RTVE"
-                    className="h-7 w-auto object-contain opacity-90 drop-shadow-[0_2px_8px_rgba(0,115,255,0.4)] sm:h-8"
-                  />
-                </div>
               </div>
             )}
 
@@ -975,26 +957,24 @@ export function LiquidGlassRatingBar({
             <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center select-none">
               <span className="text-[10px] font-medium uppercase tracking-[0.26em] text-zinc-500">
                 {viewerPreset === "tv"
-                  ? "Emisión TV · La 1"
-                  : viewerPreset === "streaming"
-                    ? `${MEDIA_TYPE_META[item.type].label} · T1 E1 · 4K HDR`
-                    : `Proyección Cine · ${item.year}`}
+                  ? t.lgTvMode
+                  : `${t.mediaTypes[item.type].label} · T1 E1 · 4K HDR`}
               </span>
               <h3 className="mt-1 text-lg font-semibold tracking-tight text-white/85 sm:text-2xl">
-                {activeMode === "custom" ? "Tu contenido" : item.title}
+                {activeMode === "custom" ? t.lgCustom : item.title}
               </h3>
               <p className="mt-1.5 text-[11px] text-zinc-400/85">
                 {isBarGone
                   ? viewerPreset === "tv"
-                    ? "Calificación fija junto a La 1 · Pantalla despejada"
-                    : "Aviso retirado · Pantalla completamente limpia"
+                    ? t.lgStatusDocked
+                    : t.lgStatusClean
                   : isBarExiting
                     ? viewerPreset === "tv"
-                      ? "Anclando edad junto al logo de La 1..."
-                      : "Desvaneciendo aviso de contenido..."
+                      ? t.lgStatusDocking
+                      : t.lgStatusFading
                     : collapseLabels
-                      ? "Mostrando solo iconos antes de retirarse..."
-                      : "Mostrando calificación y advertencias..."}
+                      ? t.lgStatusIconsOnly
+                      : t.lgStatusShowing}
               </p>
             </div>
 
@@ -1011,9 +991,7 @@ export function LiquidGlassRatingBar({
                     className={`animate-lg-cinema-progress h-full w-full rounded-full ${
                       viewerPreset === "tv"
                         ? "bg-sky-400/75"
-                        : viewerPreset === "streaming"
-                          ? "bg-amber-400/85"
-                          : "bg-white/75"
+                        : "bg-amber-400/85"
                     }`}
                   />
                 </div>
@@ -1025,11 +1003,7 @@ export function LiquidGlassRatingBar({
               </div>
               <div className="flex items-center justify-between gap-2 text-[11px] text-zinc-400">
                 <span className="truncate font-medium text-zinc-300/90">
-                  {viewerPreset === "tv"
-                    ? "📺 TV · La 1"
-                    : viewerPreset === "streaming"
-                      ? "▶️ Streaming · Reproduciendo"
-                      : "🎬 Sala de Cine · 2.39:1"}
+                  {viewerPreset === "tv" ? t.lgTvMode : t.lgStreamingMode}
                 </span>
                 <div className="flex items-center gap-1.5">
                   <button
@@ -1038,7 +1012,7 @@ export function LiquidGlassRatingBar({
                     className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/8 px-2.5 py-1 text-zinc-200 hover:bg-white/15 transition-colors cursor-pointer"
                   >
                     <RotateCcw className="h-3 w-3" />
-                    Repetir
+                    {t.lgReplay}
                   </button>
                   <button
                     type="button"
@@ -1046,7 +1020,7 @@ export function LiquidGlassRatingBar({
                     className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-zinc-900/70 px-2.5 py-1 text-zinc-300 hover:text-white transition-colors cursor-pointer"
                   >
                     <X className="h-3 w-3" />
-                    Cerrar
+                    {t.lgClose}
                   </button>
                 </div>
               </div>
@@ -1063,8 +1037,7 @@ export function LiquidGlassRatingBar({
           {/* Linked Number + Color + Unique Sound Circles */}
           <div>
             <p className="mb-2.5 text-xs font-medium text-zinc-400">
-              Elige un círculo de edad (cada edad tiene su propio color y sonido
-              vinculado):
+              {t.lgPickAgeCircle}
             </p>
             <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
               {LINKED_RATING_CIRCLES.map((circle) => {
@@ -1117,8 +1090,7 @@ export function LiquidGlassRatingBar({
           {/* Decentralized emoji warnings by thematic cluster */}
           <div className="space-y-3">
             <p className="text-xs font-medium text-zinc-400">
-              Advertencias por bloque ({EMOJI_CATEGORIES.length} emojis · haz
-              clic en un chip de la barra superior para cambiar su intensidad):
+              {t.lgQuickWarnings}
             </p>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
               {EMOJI_CLUSTERS.map((cluster) => {
@@ -1131,7 +1103,7 @@ export function LiquidGlassRatingBar({
                     className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-2.5"
                   >
                     <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
-                      {cluster.label}
+                      {t.clusters[cluster.id].label}
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {clusterCats.map((cat) => {
@@ -1150,7 +1122,7 @@ export function LiquidGlassRatingBar({
                             }`}
                           >
                             <span>{cat.emoji}</span>
-                            <span>{cat.shortLabel}</span>
+                            <span>{t.emojiShortLabels[cat.id]}</span>
                           </button>
                         );
                       })}
@@ -1166,44 +1138,44 @@ export function LiquidGlassRatingBar({
             onSubmit={handleAddCustomChip}
             className="flex flex-col gap-2 border-t border-zinc-800/80 pt-3 sm:flex-row sm:flex-wrap sm:items-center"
           >
-            <span className="text-xs text-zinc-400">Añadir propia:</span>
+            <span className="text-xs text-zinc-400">{t.lgAddOwn}</span>
             <div className="flex items-center gap-2 sm:flex-1">
               <input
                 type="text"
                 maxLength={4}
                 value={newCustomEmoji}
                 onChange={(e) => setNewCustomEmoji(e.target.value)}
-                aria-label="Emoji personalizado"
+                aria-label="Emoji"
                 className="w-12 shrink-0 rounded-xl border border-zinc-800 bg-zinc-900 px-2 py-2 sm:py-1.5 text-center text-sm focus:border-amber-400/60 focus:outline-none"
               />
               <input
                 type="text"
                 value={newCustomMeaning}
                 onChange={(e) => setNewCustomMeaning(e.target.value)}
-                placeholder="Ej. Velocidad, Esclavitud, Intriga..."
+                placeholder={t.lgAddPlaceholder}
                 className="min-w-0 flex-1 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 sm:py-1.5 text-xs text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
               />
             </div>
             <div className="flex items-center gap-2">
               <select
-                aria-label="Intensidad de la advertencia"
+                aria-label={t.minIntensity}
                 value={newCustomSeverity}
                 onChange={(e) =>
                   setNewCustomSeverity(e.target.value as Severity)
                 }
                 className="flex-1 sm:flex-none rounded-xl border border-zinc-800 bg-zinc-900 px-2.5 py-2 sm:py-1.5 text-xs text-zinc-200 focus:border-amber-400/60 focus:outline-none cursor-pointer"
               >
-                <option value="leve">🟢 Leve</option>
-                <option value="moderado">🟡 Moderado</option>
-                <option value="intenso">🟠 Intenso</option>
-                <option value="extremo">🔴 Extremo</option>
+                <option value="leve">🟢 {t.severities.leve.label}</option>
+                <option value="moderado">🟡 {t.severities.moderado.label}</option>
+                <option value="intenso">🟠 {t.severities.intenso.label}</option>
+                <option value="extremo">🔴 {t.severities.extremo.label}</option>
               </select>
               <button
                 type="submit"
                 className="inline-flex items-center justify-center gap-1 rounded-xl bg-amber-500/20 border border-amber-500/40 px-3.5 py-2 sm:py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-500/30 transition-colors cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
-                Añadir
+                {t.lgAdd}
               </button>
             </div>
           </form>

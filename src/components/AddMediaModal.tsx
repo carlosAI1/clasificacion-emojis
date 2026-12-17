@@ -14,6 +14,7 @@ import {
   MediaWarning,
   Severity,
 } from "@/types/content";
+import { useI18n } from "@/lib/i18n";
 import { Plus, X } from "lucide-react";
 
 interface AddMediaModalProps {
@@ -26,6 +27,7 @@ const SEVERITIES: Severity[] = ["leve", "moderado", "intenso", "extremo"];
 const MEDIA_TYPES: MediaType[] = ["cine", "serie", "novela"];
 
 export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
+  const { t } = useI18n();
   const [title, setTitle] = useState("");
   const [type, setType] = useState<MediaType>("cine");
   const [year, setYear] = useState("2024");
@@ -150,12 +152,9 @@ export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
               id="add-modal-title"
               className="text-xl font-bold text-white"
             >
-              Clasificar nueva obra con emojis
+              {t.addModalTitle}
             </h2>
-            <p className="text-xs text-zinc-400">
-              Agrega una película, serie o novela y se agrupará automáticamente
-              en cada emoji seleccionado.
-            </p>
+            <p className="text-xs text-zinc-400">{t.addModalDesc}</p>
           </div>
           <button
             type="button"
@@ -293,7 +292,7 @@ export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
                 return (
                   <div key={cluster.id}>
                     <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
-                      {cluster.label}
+                      {t.clusters[cluster.id].label}
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {clusterCats.map((cat) => {
@@ -315,7 +314,7 @@ export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
                             >
                               {cat.emoji}
                             </span>
-                            {cat.shortLabel}
+                            {t.emojiShortLabels[cat.id]}
                           </button>
                         );
                       })}
@@ -391,14 +390,14 @@ export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
               onClick={onClose}
               className="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-2 text-xs font-medium text-zinc-300 hover:text-white cursor-pointer"
             >
-              Cancelar
+              {t.cancel}
             </button>
             <button
               type="submit"
               className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-amber-400 transition-colors cursor-pointer"
             >
               <Plus className="h-4 w-4" />
-              Guardar obra
+              {t.saveWork}
             </button>
           </div>
         </form>

@@ -6,6 +6,7 @@ import {
   SEVERITY_META,
 } from "@/data/emojiWarnings";
 import { EmojiGroupId, MediaItem } from "@/types/content";
+import { useI18n } from "@/lib/i18n";
 import { ChevronRight } from "lucide-react";
 
 interface MediaCardProps {
@@ -19,6 +20,7 @@ export function MediaCard({
   highlightedCategoryId,
   onSelect,
 }: MediaCardProps) {
+  const { t } = useI18n();
   const typeMeta = MEDIA_TYPE_META[item.type];
   const highlightedWarning = highlightedCategoryId
     ? item.warnings.find((w) => w.categoryId === highlightedCategoryId)
@@ -48,7 +50,7 @@ export function MediaCard({
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${typeMeta.badgeClasses}`}
           >
             <span aria-hidden="true">{typeMeta.emoji}</span>
-            {typeMeta.label}
+            {t.mediaTypes[item.type].label}
           </span>
           <div className="flex items-center gap-2 text-xs text-zinc-400">
             <span>{item.year}</span>
@@ -76,7 +78,7 @@ export function MediaCard({
           {item.creator}
           {item.isCustom && (
             <span className="ml-2 rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-medium text-amber-300">
-              Añadida por ti
+              {t.addedByYou}
             </span>
           )}
         </p>
@@ -86,7 +88,7 @@ export function MediaCard({
           <div className="mt-3 rounded-xl border border-zinc-800 bg-zinc-950/70 p-3">
             <div className="mb-1 flex items-center justify-between gap-2">
               <span className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-                Nivel en esta categoría
+                {t.levelInCategory}
               </span>
               <span
                 className={`inline-flex items-center gap-1 text-xs font-semibold ${SEVERITY_META[highlightedWarning.severity].textClasses}`}
@@ -94,7 +96,7 @@ export function MediaCard({
                 <span aria-hidden="true">
                   {SEVERITY_META[highlightedWarning.severity].emoji}
                 </span>
-                {SEVERITY_META[highlightedWarning.severity].label}
+                {t.severities[highlightedWarning.severity].label}
               </span>
             </div>
             <p className="text-xs leading-relaxed text-zinc-300">
@@ -141,7 +143,7 @@ export function MediaCard({
         <div className="mt-3 flex items-center justify-between text-xs text-zinc-500">
           <span className="truncate">{item.genres.slice(0, 2).join(" · ")}</span>
           <span className="inline-flex items-center gap-0.5 font-medium text-zinc-400 group-hover:text-amber-300 transition-colors shrink-0">
-            Ver detalle
+            {t.viewDetails}
             <ChevronRight className="h-3.5 w-3.5" />
           </span>
         </div>

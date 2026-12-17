@@ -6,6 +6,7 @@ import {
   SEVERITY_META,
 } from "@/data/emojiWarnings";
 import { EmojiGroupId, MediaItem, Severity } from "@/types/content";
+import { useI18n } from "@/lib/i18n";
 import { ArrowRight } from "lucide-react";
 
 interface EmojiGlossaryProps {
@@ -19,30 +20,18 @@ export function EmojiGlossary({
   catalog,
   onExploreCategory,
 }: EmojiGlossaryProps) {
+  const { locale, t } = useI18n();
   return (
     <div className="space-y-8">
       {/* Severity scale legend */}
       <section className="rounded-3xl border border-zinc-800/90 bg-zinc-900/50 p-6">
         <h2 className="text-lg font-semibold text-white">
-          Escala de intensidad por color
+          {t.glossaryScaleTitle}
         </h2>
-        <p className="mt-1 text-sm text-zinc-400">
-          Cada emoji de advertencia se acompaña de un indicador de intensidad
-          para ayudarte a decidir rápidamente si una obra se ajusta a tu
-          sensibilidad.
-        </p>
+        <p className="mt-1 text-sm text-zinc-400">{t.glossaryScaleDesc}</p>
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {SEVERITY_ORDER.map((sevKey) => {
             const sev = SEVERITY_META[sevKey];
-            const descriptions: Record<Severity, string> = {
-              leve: "Menciones breves, referencias indirectas o escenas muy estilizadas.",
-              moderado:
-                "Presencia notable en escenas puntuales, sin excesivo detalle gráfico.",
-              intenso:
-                "Escenas frecuentes, emocionalmente duras o visualmente explícitas.",
-              extremo:
-                "Tema central, contenido muy gráfico o potencialmente muy perturbador.",
-            };
             return (
               <div
                 key={sevKey}
@@ -53,11 +42,11 @@ export function EmojiGlossary({
                     {sev.emoji}
                   </span>
                   <span className={`text-sm font-semibold ${sev.textClasses}`}>
-                    {sev.label}
+                    {t.severities[sevKey].label}
                   </span>
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-zinc-400">
-                  {descriptions[sevKey]}
+                  {t.severities[sevKey].description}
                 </p>
               </div>
             );
@@ -75,9 +64,11 @@ export function EmojiGlossary({
             <section key={cluster.id} className="space-y-3.5">
               <div>
                 <h2 className="text-base font-bold text-white sm:text-lg">
-                  {cluster.label}
+                  {t.clusters[cluster.id].label}
                 </h2>
-                <p className="text-xs text-zinc-400">{cluster.description}</p>
+                <p className="text-xs text-zinc-400">
+                  {t.clusters[cluster.id].description}
+                </p>
               </div>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
                 {clusterCats.map((cat) => {
@@ -110,12 +101,16 @@ export function EmojiGlossary({
                             </span>
                             <div>
                               <h3 className="text-base font-bold text-white">
-                                {cat.label}
+                                {locale === "es"
+                                  ? cat.label
+                                  : t.emojiShortLabels[cat.id]}
                               </h3>
                               <p className="text-xs text-zinc-400">
                                 {matching.length}{" "}
-                                {matching.length === 1 ? "obra" : "obras"} en el
-                                catálogo
+                                {matching.length === 1
+                                  ? t.workSingular
+                                  : t.workPlural}{" "}
+                                {t.glossaryInCatalog}
                               </p>
                             </div>
                           </div>
@@ -148,7 +143,7 @@ export function EmojiGlossary({
                           onClick={() => onExploreCategory(cat.id)}
                           className="inline-flex items-center gap-1 text-xs font-semibold text-amber-300 hover:text-amber-200 transition-colors cursor-pointer"
                         >
-                          Ver grupo
+                          {t.glossaryViewGroup}
                           <ArrowRight className="h-3.5 w-3.5" />
                         </button>
                       </div>
