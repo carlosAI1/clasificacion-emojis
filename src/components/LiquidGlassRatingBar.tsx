@@ -850,7 +850,7 @@ export function LiquidGlassRatingBar({
       {isPlayerMode ? (
         <div
           key={`player-${animationSignature}`}
-          className="relative mt-2 aspect-video max-h-[420px] w-full overflow-hidden rounded-2xl border border-white/10 bg-linear-to-br from-[#0e1522] via-[#090d16] to-[#06080e] shadow-2xl"
+          className="relative mt-2 aspect-video max-h-105 w-full overflow-hidden rounded-2xl border border-white/10 bg-linear-to-br from-[#0e1522] via-[#090d16] to-[#06080e] shadow-2xl"
         >
           {/* Subtle realistic TV broadcast scene lighting (calm, non-distracting) */}
           <div
@@ -896,15 +896,14 @@ export function LiquidGlassRatingBar({
               </div>
             )}
 
-            <div className="flex items-center gap-1">
-              <div className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-linear-to-br from-[#1b86e6]/85 via-[#0e62c7]/80 to-[#083b8a]/85 shadow-[0_2px_10px_rgba(14,98,199,0.35)] ring-1 ring-white/25 backdrop-blur-md sm:h-9 sm:w-9">
-                <span className="font-sans text-lg font-extrabold leading-none tracking-tighter text-white/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)] sm:text-xl">
-                  1
-                </span>
-              </div>
-              <span className="rounded bg-white/10 px-1 py-0.5 text-[8px] font-semibold tracking-wider text-white/70 backdrop-blur-sm">
-                HD
-              </span>
+            {/* Logo oficial en PNG de La 1 de RTVE (época 2026) */}
+            <div className="flex items-end gap-1.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/la1-rtve-2026.png"
+                alt="La 1 de RTVE"
+                className="h-8 w-auto object-contain opacity-90 drop-shadow-[0_2px_8px_rgba(0,115,255,0.4)] sm:h-9"
+              />
             </div>
           </div>
 
