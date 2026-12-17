@@ -129,18 +129,17 @@ body {
   position: relative;
   background: radial-gradient(
     circle at 32% 28%,
-    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.28) 0%,
     var(--circle-tint, rgba(239, 68, 68, 0.28)) 48%,
-    rgba(8, 10, 16, 0.45) 100%
+    rgba(8, 10, 16, 0.5) 100%
   );
-  backdrop-filter: blur(14px) saturate(200%);
-  -webkit-backdrop-filter: blur(14px) saturate(200%);
-  border: 1.5px solid var(--circle-neon, rgba(248, 113, 113, 0.92));
+  backdrop-filter: blur(14px) saturate(190%);
+  -webkit-backdrop-filter: blur(14px) saturate(190%);
+  border: 1.5px solid var(--circle-neon, rgba(248, 113, 113, 0.9));
   box-shadow:
-    0 0 12px -1px var(--circle-glow, rgba(239, 68, 68, 0.72)),
-    0 0 26px -4px var(--circle-glow, rgba(239, 68, 68, 0.55)),
-    inset 0 0 14px -2px var(--circle-glow, rgba(239, 68, 68, 0.65)),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.65);
+    0 0 6px -1px var(--circle-glow, rgba(239, 68, 68, 0.45)),
+    inset 0 0 10px -2px var(--circle-glow, rgba(239, 68, 68, 0.55)),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
 }
 
 .liquid-glass-circle::after {
@@ -179,64 +178,60 @@ body {
 .liquid-glass-chip-leve {
   background: linear-gradient(
     145deg,
-    rgba(16, 185, 129, 0.32) 0%,
+    rgba(16, 185, 129, 0.28) 0%,
     rgba(16, 185, 129, 0.1) 100%
   );
-  backdrop-filter: blur(12px) saturate(180%);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
-  border: 1px solid rgba(52, 211, 153, 0.52);
+  backdrop-filter: blur(12px) saturate(170%);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  border: 1px solid rgba(52, 211, 153, 0.48);
   box-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.38),
-    inset 0 -1px 1px rgba(16, 185, 129, 0.2),
-    0 4px 14px -4px rgba(16, 185, 129, 0.42);
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.32),
+    inset 0 -1px 1px rgba(16, 185, 129, 0.18);
   color: #ecfdf5;
 }
 
 .liquid-glass-chip-moderado {
   background: linear-gradient(
     145deg,
-    rgba(250, 204, 21, 0.32) 0%,
-    rgba(234, 179, 8, 0.11) 100%
+    rgba(250, 204, 21, 0.28) 0%,
+    rgba(234, 179, 8, 0.1) 100%
   );
-  backdrop-filter: blur(12px) saturate(180%);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
-  border: 1px solid rgba(253, 224, 71, 0.55);
+  backdrop-filter: blur(12px) saturate(170%);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  border: 1px solid rgba(253, 224, 71, 0.5);
   box-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.4),
-    inset 0 -1px 1px rgba(234, 179, 8, 0.2),
-    0 4px 14px -4px rgba(234, 179, 8, 0.42);
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 1px rgba(234, 179, 8, 0.18);
   color: #fefce8;
 }
 
 .liquid-glass-chip-intenso {
   background: linear-gradient(
     145deg,
-    rgba(249, 115, 22, 0.36) 0%,
-    rgba(234, 88, 12, 0.13) 100%
+    rgba(249, 115, 22, 0.32) 0%,
+    rgba(234, 88, 12, 0.12) 100%
   );
-  backdrop-filter: blur(12px) saturate(180%);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
-  border: 1px solid rgba(251, 146, 60, 0.62);
+  backdrop-filter: blur(12px) saturate(170%);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  border: 1px solid rgba(251, 146, 60, 0.56);
   box-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.38),
-    inset 0 -1px 1px rgba(234, 88, 12, 0.22),
-    0 4px 16px -4px rgba(249, 115, 22, 0.5);
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.32),
+    inset 0 -1px 1px rgba(234, 88, 12, 0.2);
   color: #fff7ed;
 }
 
 .liquid-glass-chip-extremo {
   background: linear-gradient(
     145deg,
-    rgba(239, 68, 68, 0.42) 0%,
-    rgba(185, 28, 28, 0.18) 100%
+    rgba(239, 68, 68, 0.36) 0%,
+    rgba(185, 28, 28, 0.16) 100%
   );
-  backdrop-filter: blur(12px) saturate(180%);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
-  border: 1px solid rgba(248, 113, 113, 0.72);
+  backdrop-filter: blur(12px) saturate(170%);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  border: 1px solid rgba(248, 113, 113, 0.64);
   box-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.4),
-    inset 0 -1px 1px rgba(239, 68, 68, 0.25),
-    0 4px 18px -4px rgba(239, 68, 68, 0.6);
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 1px rgba(239, 68, 68, 0.22);
   color: #fef2f2;
 }
 

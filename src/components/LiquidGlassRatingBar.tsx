@@ -24,8 +24,6 @@ import {
   ChevronRight,
   Clapperboard,
   Library,
-  Maximize2,
-  Minimize2,
   Music2,
   Play,
   Plus,
@@ -183,7 +181,6 @@ export function LiquidGlassRatingBar({
   const [autoAdvancePhase, setAutoAdvancePhase] = useState(false);
   const [isPlayerMode, setIsPlayerMode] = useState(false);
   const [viewerPreset, setViewerPreset] = useState<"tv" | "streaming">("tv");
-  const [isFullscreen, setIsFullscreen] = useState(false);
   const [isBarExiting, setIsBarExiting] = useState(false);
   const [isBarGone, setIsBarGone] = useState(false);
 
@@ -219,50 +216,7 @@ export function LiquidGlassRatingBar({
 
   const timersRef = useRef<number[]>([]);
   const chipsScrollRef = useRef<HTMLDivElement | null>(null);
-  const playerContainerRef = useRef<HTMLDivElement | null>(null);
   const soundEnabledRef = useRef(soundEnabled);
-
-  useEffect(() => {
-    const onFsChange = () => {
-      if (!document.fullscreenElement) {
-        setIsFullscreen(false);
-      }
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setIsFullscreen(false);
-      }
-    };
-    document.addEventListener("fullscreenchange", onFsChange);
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("fullscreenchange", onFsChange);
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, []);
-
-  const toggleFullscreen = async () => {
-    const el = playerContainerRef.current;
-    if (!isFullscreen) {
-      setIsFullscreen(true);
-      try {
-        if (el?.requestFullscreen) {
-          await el.requestFullscreen();
-        }
-      } catch {
-        // Fallback to CSS fixed fullscreen on mobile Safari / restricted contexts
-      }
-    } else {
-      setIsFullscreen(false);
-      try {
-        if (document.fullscreenElement && document.exitFullscreen) {
-          await document.exitFullscreen();
-        }
-      } catch {
-        // Ignore
-      }
-    }
-  };
 
   useEffect(() => {
     soundEnabledRef.current = soundEnabled;
@@ -592,13 +546,7 @@ export function LiquidGlassRatingBar({
   };
 
   const singleLineCapsule = (
-    <div className="relative w-full max-w-full py-2.5">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-6 top-1/2 h-16 w-52 -translate-y-1/2 rounded-full blur-2xl animate-lg-orb transition-colors duration-700"
-        style={{ backgroundColor: ratingStyle.orbColor }}
-      />
-
+    <div className="relative w-full max-w-full py-2">
       <div
         key={animationSignature}
         className={`relative inline-flex max-w-full items-center flex-nowrap rounded-full transition-all duration-700 ${
@@ -792,12 +740,6 @@ export function LiquidGlassRatingBar({
       aria-label="Animación Liquid Glass de advertencias de contenido"
       className="relative mb-5 sm:mb-6 overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-linear-to-br from-zinc-900/80 via-[#0f131d]/90 to-zinc-950/90 p-3.5 sm:p-5 shadow-2xl shadow-black/50"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-25 blur-3xl transition-colors duration-700"
-        style={{ backgroundColor: ratingStyle.orbColor }}
-      />
-
       <div className="relative z-10 mb-3 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:justify-between">
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           <div className="grid w-full grid-cols-2 rounded-xl border border-white/10 bg-zinc-950/80 p-0.5 text-xs sm:inline-flex sm:w-auto">
@@ -991,13 +933,8 @@ export function LiquidGlassRatingBar({
           </div>
 
           <div
-            ref={playerContainerRef}
             key={`player-${animationSignature}`}
-            className={`overflow-hidden border border-white/10 shadow-2xl ${
-              isFullscreen
-                ? "fixed inset-0 z-50 h-dvh w-screen rounded-none border-0"
-                : "relative aspect-video max-h-105 w-full rounded-2xl"
-            } ${
+            className={`relative aspect-video max-h-105 w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl ${
               viewerPreset === "streaming"
                 ? "bg-linear-to-br from-[#10131e] via-[#0a0d15] to-[#06070c]"
                 : "bg-linear-to-br from-[#0e1522] via-[#090d16] to-[#06080e]"
@@ -1111,18 +1048,6 @@ export function LiquidGlassRatingBar({
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
-                    onClick={toggleFullscreen}
-                    aria-label="Fullscreen"
-                    className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/8 px-2 py-1 text-zinc-200 hover:bg-white/15 transition-colors cursor-pointer"
-                  >
-                    {isFullscreen ? (
-                      <Minimize2 className="h-3 w-3" />
-                    ) : (
-                      <Maximize2 className="h-3 w-3" />
-                    )}
-                  </button>
-                  <button
-                    type="button"
                     onClick={handleReplay}
                     className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/8 px-2.5 py-1 text-zinc-200 hover:bg-white/15 transition-colors cursor-pointer"
                   >
@@ -1131,12 +1056,7 @@ export function LiquidGlassRatingBar({
                   </button>
                   <button
                     type="button"
-                    onClick={() => {
-                      if (isFullscreen) {
-                        void toggleFullscreen();
-                      }
-                      setIsPlayerMode(false);
-                    }}
+                    onClick={() => setIsPlayerMode(false)}
                     className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-zinc-900/70 px-2.5 py-1 text-zinc-300 hover:text-white transition-colors cursor-pointer"
                   >
                     <X className="h-3 w-3" />
