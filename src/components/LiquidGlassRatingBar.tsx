@@ -591,7 +591,6 @@ export function LiquidGlassRatingBar({
             className="relative z-10 flex min-w-0 flex-1 items-center flex-nowrap whitespace-nowrap gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pr-2"
           >
             {displayChips.slice(0, visibleWarningsCount).map((chip) => {
-              const sev = SEVERITY_META[chip.severity];
               const chipTintClass = SEVERITY_CHIP_CLASS[chip.severity];
               return (
                 <span
@@ -618,14 +617,6 @@ export function LiquidGlassRatingBar({
                   >
                     {chip.meaning}
                   </span>
-                  <span
-                    className={`h-1.5 w-1.5 shrink-0 rounded-full transition-all duration-500 ${sev.dotClasses} ${
-                      collapseLabels
-                        ? "ml-0.5 opacity-90"
-                        : "opacity-100"
-                    }`}
-                    aria-label={sev.label}
-                  />
                 </span>
               );
             })}

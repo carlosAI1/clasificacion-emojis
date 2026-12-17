@@ -132,10 +132,6 @@ export const MediaCard = memo(function MediaCard({
                 <span className="text-sm leading-none" aria-hidden="true">
                   {cat.emoji}
                 </span>
-                <span
-                  className={`h-1.5 w-1.5 rounded-full ${sev.dotClasses}`}
-                  aria-label={sev.label}
-                />
               </span>
             );
           })}

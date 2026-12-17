@@ -164,10 +164,7 @@ export function MediaDetailModal({
                           className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 px-2 py-1 text-[11px] text-zinc-200"
                         >
                           <span>{cat.emoji}</span>
-                          <span>{cat.shortLabel}</span>
-                          <span
-                            className={`h-1.5 w-1.5 rounded-full ${sev.dotClasses}`}
-                          />
+                          <span>{t.emojiShortLabels[w.categoryId]}</span>
                         </span>
                       );
                     })}

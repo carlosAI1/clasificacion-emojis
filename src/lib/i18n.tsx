@@ -25,6 +25,7 @@ export const LOCALES: { id: Locale; label: string; flag: string }[] = [
 const STORAGE_KEY = "senalemoji_locale_v1";
 
 export interface Dictionary {
+  appTitle: string;
   headerBadgeSuffix: string;
   headerSubtitleStart: string;
   safeModeHighlight: string;
@@ -125,6 +126,7 @@ export interface Dictionary {
 }
 
 const ES: Dictionary = {
+  appTitle: "SeñalEmoji",
   headerBadgeSuffix: "Cine, Series y Novelas",
   headerSubtitleStart:
     "Clasificación visual por emojis de advertencias de contenido con",
@@ -311,6 +313,7 @@ const ES: Dictionary = {
 };
 
 const EN: Dictionary = {
+  appTitle: "EmojiSignal",
   headerBadgeSuffix: "Movies, Series & Novels",
   headerSubtitleStart:
     "Visual emoji classification of content warnings with",
@@ -488,6 +491,7 @@ const EN: Dictionary = {
 };
 
 const FR: Dictionary = {
+  appTitle: "SignalEmoji",
   headerBadgeSuffix: "Cinéma, Séries et Romans",
   headerSubtitleStart:
     "Classification visuelle par emojis des avertissements de contenu avec",
@@ -698,6 +702,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
       document.documentElement.lang = next;
+      document.title = `${DICTIONARIES[next].appTitle} — ${DICTIONARIES[next].headerBadgeSuffix}`;
     } catch {
       // ignore
     }

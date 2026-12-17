@@ -271,7 +271,7 @@ export function EmojiCatalogApp() {
           <div className="flex flex-col gap-1">
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <h1 className="text-xl font-extrabold tracking-tight text-white sm:text-3xl">
-                SeñalEmoji
+                {t.appTitle}
               </h1>
               <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-200 sm:px-2.5 sm:text-[11px]">
                 <Sparkles className="h-3 w-3 shrink-0" />
