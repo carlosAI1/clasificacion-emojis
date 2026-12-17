@@ -133,14 +133,14 @@ export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="add-modal-title"
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-zinc-800 bg-[#11141c] p-6 shadow-2xl shadow-black/70"
+        className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-zinc-800 bg-[#11141c] p-4 shadow-2xl shadow-black/70 sm:max-h-[90vh] sm:rounded-3xl sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-5 flex items-center justify-between">
@@ -223,7 +223,7 @@ export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div>
               <label className="mb-1 block text-xs font-medium text-zinc-300">
                 Año
@@ -252,7 +252,7 @@ export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
                 <option value="+18">+18</option>
               </select>
             </div>
-            <div>
+            <div className="col-span-2 sm:col-span-1">
               <label className="mb-1 block text-xs font-medium text-zinc-300">
                 Géneros (comas)
               </label>

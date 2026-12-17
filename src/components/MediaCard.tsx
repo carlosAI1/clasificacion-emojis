@@ -39,7 +39,7 @@ export function MediaCard({
           onSelect(item);
         }
       }}
-      className="group relative flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-zinc-900/65 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-700 hover:bg-zinc-900/95 hover:shadow-xl hover:shadow-black/40 cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-400/60"
+      className="group relative flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-zinc-900/65 p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-700 hover:bg-zinc-900/95 hover:shadow-xl hover:shadow-black/40 cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-400/60"
     >
       <div>
         {/* Top metadata row */}

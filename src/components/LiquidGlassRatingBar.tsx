@@ -196,6 +196,7 @@ export function LiquidGlassRatingBar({
     useState<Severity>("intenso");
 
   const timersRef = useRef<number[]>([]);
+  const chipsScrollRef = useRef<HTMLDivElement | null>(null);
   const soundEnabledRef = useRef(soundEnabled);
 
   useEffect(() => {
@@ -350,6 +351,17 @@ export function LiquidGlassRatingBar({
     return clearTimers;
   }, [animationSignature, runSequence, clearTimers, playCount, variant]);
 
+  // Smoothly auto-scroll the internal warnings strip on tablets/phones when many chips enter
+  useEffect(() => {
+    const el = chipsScrollRef.current;
+    if (!el) return;
+    if (collapseLabels) {
+      el.scrollTo({ left: 0, behavior: "smooth" });
+    } else if (visibleWarningsCount > 0 && el.scrollWidth > el.clientWidth) {
+      el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+    }
+  }, [visibleWarningsCount, collapseLabels]);
+
   const handleReplay = () => {
     setAutoAdvancePhase(false);
     setPlayCount((c) => c + 1);
@@ -434,7 +446,7 @@ export function LiquidGlassRatingBar({
   };
 
   const singleLineCapsule = (
-    <div className="relative overflow-x-auto no-scrollbar py-2.5">
+    <div className="relative w-full max-w-full py-2.5">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-6 top-1/2 h-16 w-52 -translate-y-1/2 rounded-full blur-2xl animate-lg-orb transition-colors duration-700"
@@ -443,7 +455,7 @@ export function LiquidGlassRatingBar({
 
       <div
         key={animationSignature}
-        className={`relative inline-flex items-center flex-nowrap whitespace-nowrap gap-2.5 rounded-full px-2.5 py-2 transition-all duration-700 ${
+        className={`relative inline-flex max-w-full items-center flex-nowrap gap-2 sm:gap-2.5 rounded-full px-2.5 py-2 transition-all duration-700 ${
           showCapsule
             ? "liquid-glass-capsule animate-lg-capsule"
             : "border border-transparent bg-transparent"
@@ -460,14 +472,14 @@ export function LiquidGlassRatingBar({
                 "--circle-glow": ratingStyle.glow,
               } as React.CSSProperties
             }
-            className={`liquid-glass-circle animate-lg-circle relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-linear-to-b ${ratingStyle.gradient} font-quicksand text-white font-bold tracking-tight text-lg select-none`}
+            className={`liquid-glass-circle animate-lg-circle relative z-10 flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-linear-to-b ${ratingStyle.gradient} font-quicksand text-white font-bold tracking-tight text-base sm:text-lg select-none`}
           >
             <span className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.28)]">
               {ratingStyle.numberText}
             </span>
           </div>
         ) : (
-          <div className="h-11 w-11 shrink-0 rounded-full opacity-0" />
+          <div className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-full opacity-0" />
         )}
 
         {showCapsule && displayChips.length > 0 && (
@@ -477,7 +489,10 @@ export function LiquidGlassRatingBar({
           />
         )}
 
-        <div className="relative z-10 flex items-center flex-nowrap whitespace-nowrap gap-2 pr-2">
+        <div
+          ref={chipsScrollRef}
+          className="relative z-10 flex min-w-0 flex-1 items-center flex-nowrap whitespace-nowrap gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pr-2"
+        >
           {displayChips.length === 0 && showCapsule ? (
             <span className="px-2 text-xs italic text-zinc-400">
               Elige al menos una advertencia abajo...
@@ -564,7 +579,7 @@ export function LiquidGlassRatingBar({
       <button
         type="button"
         onClick={handlePlayToneShift}
-        className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1 text-[11px] font-semibold transition-all cursor-pointer ${
+        className={`inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 sm:py-1 text-[11px] font-semibold transition-all cursor-pointer ${
           autoAdvancePhase
             ? "border-amber-400/60 bg-amber-500/25 text-amber-100 animate-pulse"
             : "border-amber-500/35 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25"
@@ -631,7 +646,7 @@ export function LiquidGlassRatingBar({
   return (
     <section
       aria-label="Animación Liquid Glass de advertencias de contenido"
-      className="relative mb-6 overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-zinc-900/80 via-[#0f131d]/90 to-zinc-950/90 p-5 shadow-2xl shadow-black/50"
+      className="relative mb-5 sm:mb-6 overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-linear-to-br from-zinc-900/80 via-[#0f131d]/90 to-zinc-950/90 p-3.5 sm:p-5 shadow-2xl shadow-black/50"
     >
       <div
         aria-hidden="true"
@@ -639,16 +654,16 @@ export function LiquidGlassRatingBar({
         style={{ backgroundColor: ratingStyle.orbColor }}
       />
 
-      <div className="relative z-10 mb-3 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex rounded-xl border border-white/10 bg-zinc-950/80 p-0.5 text-xs">
+      <div className="relative z-10 mb-3 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:justify-between">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <div className="grid w-full grid-cols-2 rounded-xl border border-white/10 bg-zinc-950/80 p-0.5 text-xs sm:inline-flex sm:w-auto">
             <button
               type="button"
               onClick={() => {
                 setBarMode("catalog");
                 setPlayCount((c) => c + 1);
               }}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 sm:py-1 font-medium transition-colors cursor-pointer ${
                 barMode === "catalog"
                   ? "bg-white/15 text-white"
                   : "text-zinc-400 hover:text-zinc-200"
@@ -663,7 +678,7 @@ export function LiquidGlassRatingBar({
                 setBarMode("custom");
                 setPlayCount((c) => c + 1);
               }}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 sm:py-1 font-medium transition-colors cursor-pointer ${
                 barMode === "custom"
                   ? "bg-amber-500/20 text-amber-200"
                   : "text-zinc-400 hover:text-zinc-200"
@@ -681,10 +696,14 @@ export function LiquidGlassRatingBar({
               {item.year})
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 text-xs text-amber-200/90">
-              <Music2 className="h-3.5 w-3.5" />
-              {ageSoundMeta.emoji} {ageSoundMeta.name} —{" "}
-              <span className="text-zinc-400">{ageSoundMeta.description}</span>
+            <span className="inline-flex flex-wrap items-center gap-1 text-xs text-amber-200/90">
+              <Music2 className="h-3.5 w-3.5 shrink-0" />
+              <span>
+                {ageSoundMeta.emoji} {ageSoundMeta.name}
+              </span>
+              <span className="hidden sm:inline text-zinc-400">
+                — {ageSoundMeta.description}
+              </span>
             </span>
           )}
         </div>
@@ -694,12 +713,12 @@ export function LiquidGlassRatingBar({
             catalog &&
             catalog.length > 1 &&
             onSelectItem && (
-              <div className="inline-flex items-center rounded-xl border border-zinc-800 bg-zinc-950/80 p-0.5">
+              <div className="flex w-full sm:w-auto items-center rounded-xl border border-zinc-800 bg-zinc-950/80 p-0.5">
                 <button
                   type="button"
                   onClick={() => handleStepItem(-1)}
                   aria-label="Obra anterior"
-                  className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white transition-colors cursor-pointer"
+                  className="rounded-lg p-2 sm:p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
                 </button>
@@ -713,7 +732,7 @@ export function LiquidGlassRatingBar({
                       onSelectItem(found);
                     }
                   }}
-                  className="max-w-47.5 bg-transparent px-2 py-1 text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer"
+                  className="min-w-0 flex-1 sm:flex-none sm:max-w-50 bg-transparent px-2 py-1.5 sm:py-1 text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer"
                 >
                   {catalog.map((c) => (
                     <option
@@ -729,44 +748,46 @@ export function LiquidGlassRatingBar({
                   type="button"
                   onClick={() => handleStepItem(1)}
                   aria-label="Siguiente obra"
-                  className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white transition-colors cursor-pointer"
+                  className="rounded-lg p-2 sm:p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white transition-colors cursor-pointer"
                 >
                   <ChevronRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             )}
 
-          <button
-            type="button"
-            onClick={handleReplay}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md hover:bg-white/20 transition-colors cursor-pointer"
-          >
-            <Play className="h-3.5 w-3.5 fill-current" />
-            Reproducir
-          </button>
+          <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
+            <button
+              type="button"
+              onClick={handleReplay}
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-2 sm:py-1.5 text-xs font-semibold text-white backdrop-blur-md hover:bg-white/20 transition-colors cursor-pointer"
+            >
+              <Play className="h-3.5 w-3.5 fill-current" />
+              Reproducir
+            </button>
 
-          <button
-            type="button"
-            onClick={() => setSoundEnabled((s) => !s)}
-            aria-label={soundEnabled ? "Silenciar sonidos" : "Activar sonidos"}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-              soundEnabled
-                ? "border-amber-400/40 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25"
-                : "border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-zinc-200"
-            }`}
-          >
-            {soundEnabled ? (
-              <>
-                <Volume2 className="h-3.5 w-3.5" />
-                Sonido
-              </>
-            ) : (
-              <>
-                <VolumeX className="h-3.5 w-3.5" />
-                Silencio
-              </>
-            )}
-          </button>
+            <button
+              type="button"
+              onClick={() => setSoundEnabled((s) => !s)}
+              aria-label={soundEnabled ? "Silenciar sonidos" : "Activar sonidos"}
+              className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 sm:py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                soundEnabled
+                  ? "border-amber-400/40 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25"
+                  : "border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-zinc-200"
+              }`}
+            >
+              {soundEnabled ? (
+                <>
+                  <Volume2 className="h-3.5 w-3.5" />
+                  Sonido
+                </>
+              ) : (
+                <>
+                  <VolumeX className="h-3.5 w-3.5" />
+                  Silencio
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -785,7 +806,7 @@ export function LiquidGlassRatingBar({
               Elige un círculo de edad (cada edad tiene su propio color y sonido
               vinculado):
             </p>
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
               {LINKED_RATING_CIRCLES.map((circle) => {
                 const isSelected = customRatingId === circle.id;
                 const soundMeta = AGE_SOUND_META[circle.numericValue];
@@ -862,42 +883,48 @@ export function LiquidGlassRatingBar({
           {/* Add custom emoji + meaning */}
           <form
             onSubmit={handleAddCustomChip}
-            className="flex flex-wrap items-center gap-2 border-t border-zinc-800/80 pt-3"
+            className="flex flex-col gap-2 border-t border-zinc-800/80 pt-3 sm:flex-row sm:flex-wrap sm:items-center"
           >
             <span className="text-xs text-zinc-400">Añadir propia:</span>
-            <input
-              type="text"
-              maxLength={4}
-              value={newCustomEmoji}
-              onChange={(e) => setNewCustomEmoji(e.target.value)}
-              aria-label="Emoji personalizado"
-              className="w-12 rounded-xl border border-zinc-800 bg-zinc-900 px-2 py-1.5 text-center text-sm focus:border-amber-400/60 focus:outline-none"
-            />
-            <input
-              type="text"
-              value={newCustomMeaning}
-              onChange={(e) => setNewCustomMeaning(e.target.value)}
-              placeholder="Ej. Velocidad, Esclavitud, Intriga..."
-              className="min-w-45 flex-1 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
-            />
-            <select
-              aria-label="Intensidad de la advertencia"
-              value={newCustomSeverity}
-              onChange={(e) => setNewCustomSeverity(e.target.value as Severity)}
-              className="rounded-xl border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs text-zinc-200 focus:border-amber-400/60 focus:outline-none cursor-pointer"
-            >
-              <option value="leve">🟢 Leve</option>
-              <option value="moderado">🟡 Moderado</option>
-              <option value="intenso">🟠 Intenso</option>
-              <option value="extremo">🔴 Extremo</option>
-            </select>
-            <button
-              type="submit"
-              className="inline-flex items-center gap-1 rounded-xl bg-amber-500/20 border border-amber-500/40 px-3 py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-500/30 transition-colors cursor-pointer"
-            >
-              <Plus className="h-3.5 w-3.5" />
-              Añadir
-            </button>
+            <div className="flex items-center gap-2 sm:flex-1">
+              <input
+                type="text"
+                maxLength={4}
+                value={newCustomEmoji}
+                onChange={(e) => setNewCustomEmoji(e.target.value)}
+                aria-label="Emoji personalizado"
+                className="w-12 shrink-0 rounded-xl border border-zinc-800 bg-zinc-900 px-2 py-2 sm:py-1.5 text-center text-sm focus:border-amber-400/60 focus:outline-none"
+              />
+              <input
+                type="text"
+                value={newCustomMeaning}
+                onChange={(e) => setNewCustomMeaning(e.target.value)}
+                placeholder="Ej. Velocidad, Esclavitud, Intriga..."
+                className="min-w-0 flex-1 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 sm:py-1.5 text-xs text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+              />
+            </div>
+            <div className="flex items-center gap-2">
+              <select
+                aria-label="Intensidad de la advertencia"
+                value={newCustomSeverity}
+                onChange={(e) =>
+                  setNewCustomSeverity(e.target.value as Severity)
+                }
+                className="flex-1 sm:flex-none rounded-xl border border-zinc-800 bg-zinc-900 px-2.5 py-2 sm:py-1.5 text-xs text-zinc-200 focus:border-amber-400/60 focus:outline-none cursor-pointer"
+              >
+                <option value="leve">🟢 Leve</option>
+                <option value="moderado">🟡 Moderado</option>
+                <option value="intenso">🟠 Intenso</option>
+                <option value="extremo">🔴 Extremo</option>
+              </select>
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-1 rounded-xl bg-amber-500/20 border border-amber-500/40 px-3.5 py-2 sm:py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-500/30 transition-colors cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                Añadir
+              </button>
+            </div>
           </form>
 
           {customChips.some((c) => c.key.startsWith("custom-")) && (

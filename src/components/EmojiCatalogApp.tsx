@@ -25,7 +25,9 @@ import {
   Search,
   ShieldAlert,
   ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
+  X,
 } from "lucide-react";
 
 type ViewMode = "grouped" | "catalog" | "glossary";
@@ -51,6 +53,7 @@ export function EmojiCatalogApp() {
     "serie-young-justice"
   );
   const [isAddOpen, setIsAddOpen] = useState(false);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -115,6 +118,12 @@ export function EmojiCatalogApp() {
     searchQuery.trim() !== "" ||
     selectedEmojis.length > 0 ||
     minSeverity !== "todas";
+
+  const activeFilterCount =
+    (mediaFilter !== "todos" ? 1 : 0) +
+    (searchQuery.trim() !== "" ? 1 : 0) +
+    (minSeverity !== "todas" ? 1 : 0) +
+    selectedEmojis.length;
 
   const minSeverityRank =
     minSeverity === "todas" ? 0 : SEVERITY_META[minSeverity].rank;
@@ -228,71 +237,83 @@ export function EmojiCatalogApp() {
   };
 
   return (
-    <div className="w-full px-4 py-6 sm:px-6 lg:px-8 xl:px-10">
-      {/* Full-width top bar */}
-      <header className="mb-6 flex flex-col gap-4 border-b border-zinc-800/80 pb-5 xl:flex-row xl:items-center xl:justify-between">
-        <div className="flex flex-col gap-1.5">
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-              SeñalEmoji
-            </h1>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-200">
-              <Sparkles className="h-3 w-3" />
-              {EMOJI_CATEGORIES.length} emojis · Cine, Series y Novelas
-            </span>
+    <div className="w-full px-3 py-4 sm:px-6 sm:py-6 lg:px-8 xl:px-10">
+      {/* Full-width responsive top bar */}
+      <header className="mb-5 flex flex-col gap-3.5 border-b border-zinc-800/80 pb-4 sm:mb-6 sm:gap-4 sm:pb-5 xl:flex-row xl:items-center xl:justify-between">
+        <div className="flex items-start justify-between gap-3 xl:block">
+          <div className="flex flex-col gap-1">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <h1 className="text-xl font-extrabold tracking-tight text-white sm:text-3xl">
+                SeñalEmoji
+              </h1>
+              <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-200 sm:px-2.5 sm:text-[11px]">
+                <Sparkles className="h-3 w-3 shrink-0" />
+                {EMOJI_CATEGORIES.length} emojis · Cine, Series y Novelas
+              </span>
+            </div>
+            <p className="text-xs leading-relaxed text-zinc-400 sm:text-sm">
+              Clasificación visual por emojis de advertencias de contenido con{" "}
+              <span className="font-medium text-emerald-300">Modo Seguro</span> y
+              barra Liquid Glass con sonido por edad.
+            </p>
           </div>
-          <p className="text-xs text-zinc-400 sm:text-sm">
-            Clasificación visual por emojis de advertencias de contenido con{" "}
-            <span className="font-medium text-emerald-300">Modo Seguro</span> y
-            barra Liquid Glass con sonido por edad.
-          </p>
+
+          {/* Mobile quick CTA */}
+          <button
+            type="button"
+            onClick={() => setIsAddOpen(true)}
+            className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-amber-500 px-3 py-2 text-xs font-semibold text-zinc-950 shadow-lg shadow-amber-500/20 hover:bg-amber-400 transition-colors cursor-pointer sm:hidden"
+          >
+            <Plus className="h-4 w-4" />
+            Añadir
+          </button>
         </div>
 
-        {/* Navigation tabs + CTA */}
-        <div className="flex flex-wrap items-center gap-2.5">
+        {/* Navigation tabs + stats + desktop CTA */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5 xl:justify-end">
           <nav
             aria-label="Modos de visualización"
-            className="inline-flex flex-wrap items-center gap-1 rounded-2xl border border-zinc-800 bg-zinc-900/80 p-1"
+            className="grid w-full grid-cols-3 gap-1 rounded-2xl border border-zinc-800 bg-zinc-900/80 p-1 sm:inline-flex sm:w-auto"
           >
             <button
               type="button"
               onClick={() => setViewMode("grouped")}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-all cursor-pointer sm:px-3 sm:py-1.5 ${
                 viewMode === "grouped"
                   ? "bg-zinc-100 text-zinc-950 shadow-sm"
                   : "text-zinc-400 hover:text-zinc-100"
               }`}
             >
-              <Layers className="h-3.5 w-3.5" />
-              Por Emoji
+              <Layers className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">Por Emoji</span>
             </button>
             <button
               type="button"
               onClick={() => setViewMode("catalog")}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-all cursor-pointer sm:px-3 sm:py-1.5 ${
                 viewMode === "catalog"
                   ? "bg-zinc-100 text-zinc-950 shadow-sm"
                   : "text-zinc-400 hover:text-zinc-100"
               }`}
             >
-              <Grid2x2 className="h-3.5 w-3.5" />
-              Catálogo ({filteredItems.length})
+              <Grid2x2 className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">Catálogo ({filteredItems.length})</span>
             </button>
             <button
               type="button"
               onClick={() => setViewMode("glossary")}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-all cursor-pointer sm:px-3 sm:py-1.5 ${
                 viewMode === "glossary"
                   ? "bg-zinc-100 text-zinc-950 shadow-sm"
                   : "text-zinc-400 hover:text-zinc-100"
               }`}
             >
-              <BookOpen className="h-3.5 w-3.5" />
-              Glosario
+              <BookOpen className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">Glosario</span>
             </button>
           </nav>
 
-          <div className="hidden items-center gap-2 rounded-2xl border border-zinc-800 bg-zinc-900/60 px-3 py-2 text-xs text-zinc-300 sm:flex">
+          <div className="hidden items-center gap-2 rounded-2xl border border-zinc-800 bg-zinc-900/60 px-3 py-2 text-xs text-zinc-300 md:flex">
             <span>🎬 {countsByMedium.cine}</span>
             <span className="text-zinc-700">·</span>
             <span>📺 {countsByMedium.serie}</span>
@@ -303,7 +324,7 @@ export function EmojiCatalogApp() {
           <button
             type="button"
             onClick={() => setIsAddOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-2xl bg-amber-500 px-3.5 py-2 text-xs font-semibold text-zinc-950 shadow-lg shadow-amber-500/20 hover:bg-amber-400 transition-colors cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-2xl bg-amber-500 px-3.5 py-2 text-xs font-semibold text-zinc-950 shadow-lg shadow-amber-500/20 hover:bg-amber-400 transition-colors cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             Clasificar obra
@@ -311,36 +332,83 @@ export function EmojiCatalogApp() {
         </div>
       </header>
 
-      {/* Decentralized Asymmetric Layout: Left Sticky Filter Sidebar + Wide Main Canvas */}
+      {/* Mobile & Tablet compact quick-filter bar (hidden on lg+ where sidebar is always visible) */}
+      {viewMode !== "glossary" && (
+        <div className="mb-4 flex items-center gap-2 lg:hidden">
+          <div className="relative flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Buscar título, autor o aviso..."
+              className="w-full rounded-2xl border border-zinc-800 bg-zinc-900/80 py-2.5 pl-9 pr-3 text-xs text-zinc-100 placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => setMobileFiltersOpen((o) => !o)}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-2xl border px-3.5 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+              mobileFiltersOpen || activeFilterCount > 0
+                ? "border-amber-400/50 bg-amber-500/15 text-amber-200"
+                : "border-zinc-800 bg-zinc-900/80 text-zinc-200 hover:border-zinc-700"
+            }`}
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            Filtros
+            {activeFilterCount > 0 && (
+              <span className="rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-bold leading-none text-zinc-950">
+                {activeFilterCount}
+              </span>
+            )}
+          </button>
+        </div>
+      )}
+
+      {/* Decentralized Asymmetric Layout: Left Sticky Filter Sidebar on lg+ / Collapsible on Mobile & Tablet */}
       <div
         className={
           viewMode === "glossary"
             ? "w-full"
-            : "grid grid-cols-1 gap-6 lg:grid-cols-[295px_minmax(0,1fr)] xl:grid-cols-[320px_minmax(0,1fr)] items-start"
+            : "grid grid-cols-1 gap-5 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[310px_minmax(0,1fr)] lg:gap-6 items-start"
         }
       >
-        {/* LEFT SIDEBAR: Filters & 18 Emoji Categories */}
+        {/* LEFT SIDEBAR: Always visible on lg+, collapsible drawer on phones & tablets */}
         {viewMode !== "glossary" && (
-          <aside className="space-y-4 rounded-3xl border border-zinc-800/90 bg-zinc-900/50 p-4 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto">
+          <aside
+            className={`${
+              mobileFiltersOpen ? "block" : "hidden"
+            } lg:block space-y-4 rounded-3xl border border-zinc-800/90 bg-zinc-900/60 p-4 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto`}
+          >
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-300">
                 <Filter className="h-3.5 w-3.5 text-amber-300" />
                 Filtros
               </span>
-              {hasActiveFilters && (
+              <div className="flex items-center gap-2">
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-300 hover:text-amber-200 cursor-pointer"
+                  >
+                    <RotateCcw className="h-3 w-3" />
+                    Limpiar
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={resetFilters}
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-300 hover:text-amber-200 cursor-pointer"
+                  onClick={() => setMobileFiltersOpen(false)}
+                  aria-label="Cerrar filtros"
+                  className="rounded-lg border border-zinc-800 bg-zinc-950 p-1 text-zinc-400 hover:text-white lg:hidden cursor-pointer"
                 >
-                  <RotateCcw className="h-3 w-3" />
-                  Limpiar
+                  <X className="h-3.5 w-3.5" />
                 </button>
-              )}
+              </div>
             </div>
 
-            {/* Search */}
-            <div className="relative">
+            {/* Search (hidden on < lg because quick-filter bar already shows it) */}
+            <div className="relative hidden lg:block">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
               <input
                 type="text"
@@ -351,54 +419,57 @@ export function EmojiCatalogApp() {
               />
             </div>
 
-            {/* Medium */}
-            <div>
-              <p className="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
-                Formato
-              </p>
-              <div className="grid grid-cols-2 gap-1.5">
-                {(["todos", "cine", "serie", "novela"] as const).map((m) => {
-                  const active = mediaFilter === m;
-                  const label =
-                    m === "todos"
-                      ? "Todos"
-                      : `${MEDIA_TYPE_META[m].emoji} ${MEDIA_TYPE_META[m].plural}`;
-                  return (
-                    <button
-                      key={m}
-                      type="button"
-                      onClick={() => setMediaFilter(m)}
-                      className={`rounded-xl border px-2.5 py-1.5 text-xs font-medium transition-all cursor-pointer ${
-                        active
-                          ? "border-amber-400/50 bg-amber-500/15 text-amber-100"
-                          : "border-zinc-800 bg-zinc-950/60 text-zinc-400 hover:text-zinc-200"
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  );
-                })}
+            {/* Responsive 2-col layout on tablets for Format + Severity */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
+              {/* Medium */}
+              <div>
+                <p className="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+                  Formato
+                </p>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {(["todos", "cine", "serie", "novela"] as const).map((m) => {
+                    const active = mediaFilter === m;
+                    const label =
+                      m === "todos"
+                        ? "Todos"
+                        : `${MEDIA_TYPE_META[m].emoji} ${MEDIA_TYPE_META[m].plural}`;
+                    return (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => setMediaFilter(m)}
+                        className={`rounded-xl border px-2.5 py-2 text-xs font-medium transition-all cursor-pointer lg:py-1.5 ${
+                          active
+                            ? "border-amber-400/50 bg-amber-500/15 text-amber-100"
+                            : "border-zinc-800 bg-zinc-950/60 text-zinc-400 hover:text-zinc-200"
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
 
-            {/* Minimum Severity */}
-            <div>
-              <p className="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
-                Intensidad mínima
-              </p>
-              <select
-                aria-label="Intensidad mínima"
-                value={minSeverity}
-                onChange={(e) =>
-                  setMinSeverity(e.target.value as Severity | "todas")
-                }
-                className="w-full rounded-xl border border-zinc-800 bg-zinc-950/90 px-3 py-2 text-xs font-medium text-zinc-200 focus:border-amber-400/60 focus:outline-none cursor-pointer"
-              >
-                <option value="todas">Todas las intensidades</option>
-                <option value="moderado">🟡 Moderado o superior</option>
-                <option value="intenso">🟠 Intenso o superior</option>
-                <option value="extremo">🔴 Solo Extremo</option>
-              </select>
+              {/* Minimum Severity */}
+              <div>
+                <p className="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+                  Intensidad mínima
+                </p>
+                <select
+                  aria-label="Intensidad mínima"
+                  value={minSeverity}
+                  onChange={(e) =>
+                    setMinSeverity(e.target.value as Severity | "todas")
+                  }
+                  className="w-full rounded-xl border border-zinc-800 bg-zinc-950/90 px-3 py-2 text-xs font-medium text-zinc-200 focus:border-amber-400/60 focus:outline-none cursor-pointer"
+                >
+                  <option value="todas">Todas las intensidades</option>
+                  <option value="moderado">🟡 Moderado o superior</option>
+                  <option value="intenso">🟠 Intenso o superior</option>
+                  <option value="extremo">🔴 Solo Extremo</option>
+                </select>
+              </div>
             </div>
 
             {/* Include vs Safe Mode */}
@@ -538,7 +609,7 @@ export function EmojiCatalogApp() {
                             [category.id]: !prev[category.id],
                           }))
                         }
-                        className="flex w-full items-center justify-between gap-4 p-4 sm:p-5 text-left transition-colors hover:bg-white/[0.02] cursor-pointer"
+                        className="flex w-full items-center justify-between gap-4 p-4 sm:p-5 text-left transition-colors hover:bg-white/2 cursor-pointer"
                       >
                         <div className="flex items-center gap-3.5 min-w-0">
                           <span
@@ -580,8 +651,8 @@ export function EmojiCatalogApp() {
                       </button>
 
                       {!isCollapsed && (
-                        <div className="border-t border-zinc-800/60 p-4 sm:p-5 pt-4">
-                          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+                        <div className="border-t border-zinc-800/60 p-3.5 sm:p-5 pt-4">
+                          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3 2xl:grid-cols-4">
                             {items.map((item) => (
                               <MediaCard
                                 key={`${category.id}-${item.id}`}
@@ -624,7 +695,7 @@ export function EmojiCatalogApp() {
                   </button>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3 2xl:grid-cols-4">
                   {filteredItems.map((item) => (
                     <MediaCard
                       key={item.id}

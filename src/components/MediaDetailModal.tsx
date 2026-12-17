@@ -59,14 +59,14 @@ export function MediaDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-zinc-800 bg-[#11141c] p-6 shadow-2xl shadow-black/70"
+        className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-zinc-800 bg-[#11141c] p-4 shadow-2xl shadow-black/70 sm:max-h-[90vh] sm:rounded-3xl sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
