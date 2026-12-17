@@ -83,10 +83,6 @@ export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
       setError("Por favor completa el título y el director/autor.");
       return;
     }
-    if (warningEntries.length === 0) {
-      setError("Selecciona al menos un emoji de advertencia de contenido.");
-      return;
-    }
 
     const warnings: MediaWarning[] = warningEntries.map(
       ([categoryId, data]) => {
@@ -170,7 +166,7 @@ export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
           {/* Medium selector */}
           <div>
             <label className="mb-2 block text-xs font-medium text-zinc-300">
-              Tipo de obra
+              {t.mediaTypeLabel}
             </label>
             <div className="grid grid-cols-3 gap-2">
               {MEDIA_TYPES.map((m) => {
@@ -188,7 +184,7 @@ export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
                     }`}
                   >
                     <span aria-hidden="true">{meta.emoji}</span>
-                    {meta.label}
+                    {t.mediaTypes[m].label}
                   </button>
                 );
               })}
@@ -199,25 +195,25 @@ export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <label className="mb-1 block text-xs font-medium text-zinc-300">
-                Título *
+                {t.titleLabel}
               </label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Ej. Dune, Dark, Rayuela..."
+                placeholder="Dune, Dark, Rayuela..."
                 className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
               />
             </div>
             <div>
               <label className="mb-1 block text-xs font-medium text-zinc-300">
-                Director / Creador / Autor *
+                {t.creatorLabel}
               </label>
               <input
                 type="text"
                 value={creator}
                 onChange={(e) => setCreator(e.target.value)}
-                placeholder="Nombre del creador"
+                placeholder="Name..."
                 className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
               />
             </div>
@@ -226,7 +222,7 @@ export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div>
               <label className="mb-1 block text-xs font-medium text-zinc-300">
-                Año
+                {t.yearLabel}
               </label>
               <input
                 type="number"
@@ -237,7 +233,7 @@ export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
             </div>
             <div>
               <label className="mb-1 block text-xs font-medium text-zinc-300">
-                Edad
+                {t.ageLabel}
               </label>
               <select
                 value={ageRating}
@@ -254,7 +250,7 @@ export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
             </div>
             <div className="col-span-2 sm:col-span-1">
               <label className="mb-1 block text-xs font-medium text-zinc-300">
-                Géneros (comas)
+                {t.genresLabel}
               </label>
               <input
                 type="text"
@@ -268,13 +264,13 @@ export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
 
           <div>
             <label className="mb-1 block text-xs font-medium text-zinc-300">
-              Sinopsis breve
+              {t.synopsisLabel}
             </label>
             <textarea
               rows={2}
               value={synopsis}
               onChange={(e) => setSynopsis(e.target.value)}
-              placeholder="Descripción sin spoilers de la obra..."
+              placeholder="..."
               className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
             />
           </div>
@@ -282,7 +278,7 @@ export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
           {/* Emoji warnings picker */}
           <div>
             <label className="mb-2 block text-xs font-medium text-zinc-300">
-              Selecciona los emojis de advertencia *
+              {t.selectWarningsLabel}
             </label>
             <div className="space-y-3">
               {EMOJI_CLUSTERS.map((cluster) => {

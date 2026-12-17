@@ -5,6 +5,7 @@ import {
   EMOJI_CLUSTERS,
   SEVERITY_META,
 } from "@/data/emojiWarnings";
+import { localizeCategoryDescription } from "@/data/mediaTranslations";
 import { EmojiGroupId, MediaItem, Severity } from "@/types/content";
 import { useI18n } from "@/lib/i18n";
 import { ArrowRight } from "lucide-react";
@@ -117,7 +118,7 @@ export function EmojiGlossary({
                         </div>
 
                         <p className="mt-3 text-sm leading-relaxed text-zinc-300">
-                          {cat.description}
+                          {localizeCategoryDescription(cat, locale)}
                         </p>
 
                         <div className="mt-4 flex flex-wrap gap-1.5">

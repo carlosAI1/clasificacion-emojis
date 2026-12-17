@@ -555,7 +555,9 @@ export function LiquidGlassRatingBar({
 
       <div
         key={animationSignature}
-        className={`relative inline-flex max-w-full items-center flex-nowrap gap-2 sm:gap-2.5 rounded-full px-2.5 py-2 transition-all duration-700 ${
+        className={`relative inline-flex max-w-full items-center flex-nowrap rounded-full transition-all duration-700 ${
+          displayChips.length === 0 ? "gap-0 p-1.5" : "gap-2 sm:gap-2.5 px-2.5 py-2"
+        } ${
           showCapsule
             ? "liquid-glass-capsule animate-lg-capsule"
             : "border border-transparent bg-transparent"
@@ -589,16 +591,12 @@ export function LiquidGlassRatingBar({
           />
         )}
 
-        <div
-          ref={chipsScrollRef}
-          className="relative z-10 flex min-w-0 flex-1 items-center flex-nowrap whitespace-nowrap gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pr-2"
-        >
-          {displayChips.length === 0 && showCapsule ? (
-            <span className="px-2 text-xs italic text-zinc-400">
-              {t.lgEmptyCustomHint}
-            </span>
-          ) : (
-            displayChips.slice(0, visibleWarningsCount).map((chip) => {
+        {displayChips.length > 0 && (
+          <div
+            ref={chipsScrollRef}
+            className="relative z-10 flex min-w-0 flex-1 items-center flex-nowrap whitespace-nowrap gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pr-2"
+          >
+            {displayChips.slice(0, visibleWarningsCount).map((chip) => {
               const sev = SEVERITY_META[chip.severity];
               const chipTintClass = SEVERITY_CHIP_CLASS[chip.severity];
               return (
@@ -636,9 +634,9 @@ export function LiquidGlassRatingBar({
                   />
                 </span>
               );
-            })
-          )}
-        </div>
+            })}
+          </div>
+        )}
       </div>
     </div>
   );

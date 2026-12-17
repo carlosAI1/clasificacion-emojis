@@ -8,6 +8,10 @@ import {
   SEVERITY_META,
 } from "@/data/emojiWarnings";
 import { INITIAL_MEDIA_CATALOG } from "@/data/mediaCatalog";
+import {
+  localizeCategoryDescription,
+  localizeMediaItem,
+} from "@/data/mediaTranslations";
 import { EmojiGroupId, MediaItem, MediaType, Severity } from "@/types/content";
 import { LOCALES, useI18n } from "@/lib/i18n";
 import { AddMediaModal } from "./AddMediaModal";
@@ -73,8 +77,16 @@ export function EmojiCatalogApp() {
   }, []);
 
   const catalog = useMemo(
-    () => [...customItems, ...INITIAL_MEDIA_CATALOG],
-    [customItems]
+    () =>
+      [...customItems, ...INITIAL_MEDIA_CATALOG].map((item) =>
+        localizeMediaItem(item, locale)
+      ),
+    [customItems, locale]
+  );
+
+  const activeItemLocalized = useMemo(
+    () => (activeItem ? localizeMediaItem(activeItem, locale) : null),
+    [activeItem, locale]
   );
 
   const featuredItem = useMemo(
@@ -685,7 +697,7 @@ export function EmojiCatalogApp() {
                               </span>
                             </div>
                             <p className="mt-0.5 line-clamp-1 text-xs text-zinc-400">
-                              {category.description}
+                              {localizeCategoryDescription(category, locale)}
                             </p>
                           </div>
                         </div>
@@ -776,7 +788,7 @@ export function EmojiCatalogApp() {
 
       {/* Modals */}
       <MediaDetailModal
-        item={activeItem}
+        item={activeItemLocalized}
         onClose={() => setActiveItem(null)}
         onDeleteCustom={handleDeleteCustom}
       />
