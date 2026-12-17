@@ -314,7 +314,7 @@ const ES: Dictionary = {
   },
   ageSounds: {
     eri: { name: "Caja musical", description: "Melodía dulce especialmente recomendada para la infancia", colorName: "Rosa (ERI)" },
-    0: { name: "Arpa luminosa", description: "Arpegio cristalino y ligero para todos los públicos", colorName: "Verde (0)" },
+    0: { name: "Arpa luminosa", description: "Arpegio cristalino y ligero para todos los públicos", colorName: "Verde (TP)" },
     7: { name: "Kalimba suave", description: "Doble pulso cálido de madera y notas alegres", colorName: "Azul (+7)" },
     12: { name: "Campana cristal", description: "Timbre limpio de vidrio con armónicos nítidos", colorName: "Amarillo (+12)" },
     16: { name: "Tensión moderna", description: "Pulso firme con armónico menor de advertencia", colorName: "Naranja (+16)" },
@@ -502,7 +502,7 @@ const EN: Dictionary = {
   },
   ageSounds: {
     eri: { name: "Music Box", description: "Gentle chime especially recommended for children", colorName: "Pink (ERI)" },
-    0: { name: "Bright Harp", description: "Light crystalline arpeggio for all audiences", colorName: "Green (0)" },
+    0: { name: "Bright Harp", description: "Light crystalline arpeggio for all audiences", colorName: "Green (TP)" },
     7: { name: "Soft Kalimba", description: "Warm wooden double-tap with upbeat notes", colorName: "Blue (+7)" },
     12: { name: "Crystal Bell", description: "Clean glass bell tone with crisp harmonics", colorName: "Yellow (+12)" },
     16: { name: "Modern Tension", description: "Firm pulse with minor warning harmonic", colorName: "Orange (+16)" },
@@ -691,7 +691,7 @@ const FR: Dictionary = {
   },
   ageSounds: {
     eri: { name: "Boîte à musique", description: "Mélodie douce spécialement recommandée pour l'enfance", colorName: "Rose (ERI)" },
-    0: { name: "Harpe lumineuse", description: "Arpège cristallin et léger tout public", colorName: "Vert (0)" },
+    0: { name: "Harpe lumineuse", description: "Arpège cristallin et léger tout public", colorName: "Vert (TP)" },
     7: { name: "Kalimba douce", description: "Double impulsion boisée aux notes joyeuses", colorName: "Bleu (+7)" },
     12: { name: "Cloche cristal", description: "Timbre pur de verre aux harmoniques nettes", colorName: "Jaune (+12)" },
     16: { name: "Tension moderne", description: "Impulsion ferme aux harmoniques mineures", colorName: "Orange (+16)" },

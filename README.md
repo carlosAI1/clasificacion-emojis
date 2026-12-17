@@ -13,7 +13,7 @@ Aplicación web en **Next.js (Turbopack)** para agrupar, explorar y filtrar adve
   - **📺 TV · La 1**: Barra ultracompacta arriba a la izquierda que se desvanece suavemente y deja un **círculo de edad miniatura fijo a la derecha del logo oficial PNG de La 1 de RTVE (2026)** en la esquina inferior derecha.
   - **▶️ Streaming**: Reproductor OTT (`4K HDR` y línea de tiempo) donde el aviso ultracompacto desaparece dejando la pantalla limpia.
 - **Modo Personalizado con límites por edad**:
-  - Cada franja de edad (`ERI`, `0`, `+7`, `+12`, `+16`, `+18`, `+21`) habilita únicamente los emojis y niveles de intensidad coherentes con esa calificación y dispara su propio timbre sintetizado con **Web Audio API**.
+  - Cada franja de edad (`ERI`, `TP`, `+7`, `+12`, `+16`, `+18`, `+21`) habilita únicamente los emojis y niveles de intensidad coherentes con esa calificación y dispara su propio timbre sintetizado con **Web Audio API**.
   - Permite cambiar la intensidad al clic sobre cada chip o añadir emojis y significados propios.
 - **Cambio de tono por etapas**: Series como *Young Justice* (`+12 → +16`) y *Hora de Aventuras* (`+7 → +12`) incluyen selector de etapas, evolución en vivo y comparativa en el detalle.
 - **Modo Seguro (Evitar) y obras propias**: Oculta obras con temáticas que prefieras evitar, añade tus propias obras en `localStorage` (incluso sin advertencias) y copia el resumen en emojis con un clic.
@@ -24,7 +24,7 @@ Aplicación web en **Next.js (Turbopack)** para agrupar, explorar y filtrar adve
 | Calificación | Color del círculo | Descripción | Intensidad máx. | Sonido vinculado |
 | :---: | :--- | :--- | :---: | :--- |
 | **ERI** | 🌸 Rosa | Especialmente recomendada para la infancia | 🟢 Leve | 🎀 *Caja musical* |
-| **0 (TP)** | 🟢 Verde | Apto para todos los públicos | 🟢 Leve | ✨ *Arpa luminosa* |
+| **TP** | 🟢 Verde | Apto para todos los públicos | 🟢 Leve | ✨ *Arpa luminosa* |
 | **+7** | 🔵 Azul | Mayores de 7 años | 🟢 Leve | 🪵 *Kalimba suave* |
 | **+12** | 🟡 Amarillo | Mayores de 12 años | 🟡 Moderado | 🔔 *Campana cristal* |
 | **+16** | 🟠 Naranja | Mayores de 16 años | 🟠 Intenso | ⚡ *Tensión moderna* |

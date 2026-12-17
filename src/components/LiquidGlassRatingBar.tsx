@@ -63,15 +63,15 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
   },
   {
     id: "0",
-    numberText: "0",
+    numberText: "TP",
     numericValue: 0,
-    name: "Verde (0)",
+    name: "Verde (TP)",
     neonBorder: "rgba(110, 231, 183, 0.98)",
     neonTint: "rgba(16, 185, 129, 0.92)",
     neonDeep: "rgba(4, 120, 87, 0.95)",
     glow: "rgba(52, 211, 153, 0.68)",
     orbColor: "rgba(16, 185, 129, 0.28)",
-    label: "Apto para todos los públicos (0)",
+    label: "Apto para todos los públicos (TP)",
   },
   {
     id: "7",
@@ -1146,7 +1146,7 @@ export function LiquidGlassRatingBar({
                   {customAgeBracket === "eri"
                     ? "ERI"
                     : customAgeBracket === 0
-                      ? "TP (0)"
+                      ? "TP"
                       : `+${customAgeBracket}`}
                 </span>
                 <span className="text-zinc-600">·</span>
