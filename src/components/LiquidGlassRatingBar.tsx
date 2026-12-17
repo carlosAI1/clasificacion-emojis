@@ -411,7 +411,7 @@ export function LiquidGlassRatingBar({
                 "--circle-glow": ratingStyle.glow,
               } as React.CSSProperties
             }
-            className={`liquid-glass-circle animate-lg-circle relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-b ${ratingStyle.gradient} font-quicksand text-white font-bold tracking-tight text-lg select-none`}
+            className={`liquid-glass-circle animate-lg-circle relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-linear-to-b ${ratingStyle.gradient} font-quicksand text-white font-bold tracking-tight text-lg select-none`}
           >
             <span className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.28)]">
               {ratingStyle.numberText}
@@ -424,7 +424,7 @@ export function LiquidGlassRatingBar({
         {showCapsule && displayChips.length > 0 && (
           <div
             aria-hidden="true"
-            className="h-6 w-px shrink-0 bg-gradient-to-b from-transparent via-white/30 to-transparent"
+            className="h-6 w-px shrink-0 bg-linear-to-b from-transparent via-white/30 to-transparent"
           />
         )}
 
@@ -456,8 +456,8 @@ export function LiquidGlassRatingBar({
                   <span
                     className={`overflow-hidden whitespace-nowrap tracking-tight transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                       collapseLabels
-                        ? "max-w-0 opacity-0 group-hover/chip:max-w-[160px] group-hover/chip:opacity-100"
-                        : "max-w-[160px] opacity-100"
+                        ? "max-w-0 opacity-0 group-hover/chip:max-w-40 group-hover/chip:opacity-100"
+                        : "max-w-40 opacity-100"
                     }`}
                   >
                     {chip.meaning}
@@ -524,7 +524,7 @@ export function LiquidGlassRatingBar({
   return (
     <section
       aria-label="Animación Liquid Glass de advertencias de contenido"
-      className="relative mb-6 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-zinc-900/80 via-[#0f131d]/90 to-zinc-950/90 p-5 shadow-2xl shadow-black/50"
+      className="relative mb-6 overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-zinc-900/80 via-[#0f131d]/90 to-zinc-950/90 p-5 shadow-2xl shadow-black/50"
     >
       <div
         aria-hidden="true"
@@ -606,7 +606,7 @@ export function LiquidGlassRatingBar({
                       onSelectItem(found);
                     }
                   }}
-                  className="max-w-[190px] bg-transparent px-2 py-1 text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer"
+                  className="max-w-47.5 bg-transparent px-2 py-1 text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer"
                 >
                   {catalog.map((c) => (
                     <option
@@ -701,7 +701,7 @@ export function LiquidGlassRatingBar({
                           "--circle-glow": circle.glow,
                         } as React.CSSProperties
                       }
-                      className={`liquid-glass-circle flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-b ${circle.gradient} font-quicksand text-sm font-bold text-white`}
+                      className={`liquid-glass-circle flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-linear-to-b ${circle.gradient} font-quicksand text-sm font-bold text-white`}
                     >
                       <span className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.25)]">
                         {circle.numberText}
@@ -768,7 +768,7 @@ export function LiquidGlassRatingBar({
               value={newCustomMeaning}
               onChange={(e) => setNewCustomMeaning(e.target.value)}
               placeholder="Ej. Velocidad, Esclavitud, Intriga..."
-              className="min-w-[180px] flex-1 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+              className="min-w-45 flex-1 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
             />
             <select
               aria-label="Intensidad de la advertencia"
