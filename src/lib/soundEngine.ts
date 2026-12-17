@@ -2,7 +2,7 @@
 
 import { Severity } from "@/types/content";
 
-export type AgeBracket = 0 | 7 | 12 | 16 | 18 | 21;
+export type AgeBracket = "eri" | 0 | 7 | 12 | 16 | 18 | 21;
 
 export interface AgeSoundMeta {
   bracket: AgeBracket;
@@ -12,6 +12,12 @@ export interface AgeSoundMeta {
 }
 
 export const AGE_SOUND_META: Record<AgeBracket, AgeSoundMeta> = {
+  eri: {
+    bracket: "eri",
+    name: "Caja musical",
+    emoji: "🎀",
+    description: "Melodía dulce y cristalina especialmente para la infancia",
+  },
   0: {
     bracket: 0,
     name: "Arpa luminosa",
@@ -50,12 +56,19 @@ export const AGE_SOUND_META: Record<AgeBracket, AgeSoundMeta> = {
   },
 };
 
-export function normalizeAgeBracket(ageNumber: number): AgeBracket {
-  if (ageNumber >= 21) return 21;
-  if (ageNumber >= 18) return 18;
-  if (ageNumber >= 16) return 16;
-  if (ageNumber >= 12) return 12;
-  if (ageNumber >= 7) return 7;
+export function normalizeAgeBracket(ageInput: number | string): AgeBracket {
+  if (typeof ageInput === "string") {
+    const upper = ageInput.trim().toUpperCase();
+    if (upper === "ERI") return "eri";
+    const digits = upper.replace(/\D/g, "");
+    const num = digits ? parseInt(digits, 10) : 0;
+    return normalizeAgeBracket(num);
+  }
+  if (ageInput >= 21) return 21;
+  if (ageInput >= 18) return 18;
+  if (ageInput >= 16) return 16;
+  if (ageInput >= 12) return 12;
+  if (ageInput >= 7) return 7;
   return 0;
 }
 
@@ -79,13 +92,32 @@ class LiquidGlassSoundEngine {
   }
 
   /** Plays a unique signature sound linked to each age rating circle */
-  playCirclePop(ageNumber: number) {
+  playCirclePop(ageInput: AgeBracket | number | string) {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    const bracket = normalizeAgeBracket(ageNumber);
+    const bracket = normalizeAgeBracket(ageInput);
 
     switch (bracket) {
+      case "eri": {
+        // Caja musical: delicate music-box chime (G5 -> B5 -> D6 -> G6)
+        [783.99, 987.77, 1174.66, 1567.98].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          const start = now + i * 0.05;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.065, start + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.34);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.36);
+        });
+        break;
+      }
+
       case 0: {
         // Arpa luminosa: bright 3-note ascending celesta triad (C5-E5-G5)
         [523.25, 659.25, 783.99].forEach((freq, i) => {
@@ -247,13 +279,14 @@ class LiquidGlassSoundEngine {
   }
 
   /** Soft glass expansion whoosh tuned to the age bracket */
-  playGlassExpand(ageNumber: number) {
+  playGlassExpand(ageInput: AgeBracket | number | string) {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    const bracket = normalizeAgeBracket(ageNumber);
+    const bracket = normalizeAgeBracket(ageInput);
+    const numericRank = bracket === "eri" ? -1 : bracket;
 
-    const duration = bracket >= 18 ? 0.36 : 0.26;
+    const duration = numericRank >= 18 ? 0.36 : 0.26;
     const bufferSize = Math.floor(ctx.sampleRate * duration);
     const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
     const data = buffer.getChannelData(0);
@@ -266,9 +299,9 @@ class LiquidGlassSoundEngine {
 
     const filter = ctx.createBiquadFilter();
     filter.type = "bandpass";
-    filter.Q.setValueAtTime(bracket >= 18 ? 2.2 : 3.4, now);
-    const startFreq = bracket >= 18 ? 300 : bracket >= 12 ? 580 : 900;
-    const endFreq = bracket >= 18 ? 1150 : bracket >= 12 ? 2100 : 3000;
+    filter.Q.setValueAtTime(numericRank >= 18 ? 2.2 : 3.4, now);
+    const startFreq = numericRank >= 18 ? 300 : numericRank >= 12 ? 580 : 950;
+    const endFreq = numericRank >= 18 ? 1150 : numericRank >= 12 ? 2100 : 3100;
     filter.frequency.setValueAtTime(startFreq, now);
     filter.frequency.exponentialRampToValueAtTime(endFreq, now + duration * 0.85);
 
@@ -285,13 +318,19 @@ class LiquidGlassSoundEngine {
   }
 
   /** Warning chime whose scale & timbre match the linked age rating */
-  playWarningChime(index: number, severity: Severity, ageNumber: number) {
+  playWarningChime(
+    index: number,
+    severity: Severity,
+    ageInput: AgeBracket | number | string
+  ) {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    const bracket = normalizeAgeBracket(ageNumber);
+    const bracket = normalizeAgeBracket(ageInput);
+    const numericRank = bracket === "eri" ? -1 : bracket;
 
     const scalesByAge: Record<AgeBracket, number[]> = {
+      eri: [783.99, 880.0, 987.77, 1174.66, 1318.51, 1567.98], // Sweet G major music-box
       0: [659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51], // Bright C major high
       7: [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5], // Warm C pentatonic
       12: [493.88, 587.33, 659.25, 739.99, 880.0, 987.77], // Crisp D major
@@ -308,7 +347,7 @@ class LiquidGlassSoundEngine {
     const gain = ctx.createGain();
     const overtoneGain = ctx.createGain();
 
-    osc.type = bracket === 7 || bracket >= 16 ? "triangle" : "sine";
+    osc.type = numericRank === 7 || numericRank >= 16 ? "triangle" : "sine";
     osc.frequency.setValueAtTime(freq, now);
 
     overtone.type = "sine";
@@ -316,7 +355,7 @@ class LiquidGlassSoundEngine {
     overtone.frequency.setValueAtTime(freq * overtoneMult, now);
 
     const peakGain = severity === "extremo" ? 0.09 : 0.072;
-    const decay = bracket >= 18 ? 0.44 : bracket <= 7 ? 0.3 : 0.36;
+    const decay = numericRank >= 18 ? 0.44 : numericRank <= 7 ? 0.3 : 0.36;
 
     gain.gain.setValueAtTime(0.001, now);
     gain.gain.linearRampToValueAtTime(peakGain, now + 0.018);
@@ -338,13 +377,14 @@ class LiquidGlassSoundEngine {
   }
 
   /** Resolving chord tailored to the age bracket */
-  playCompleteChord(ageNumber: number) {
+  playCompleteChord(ageInput: AgeBracket | number | string) {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    const bracket = normalizeAgeBracket(ageNumber);
+    const bracket = normalizeAgeBracket(ageInput);
 
     const chordsByAge: Record<AgeBracket, number[]> = {
+      eri: [783.99, 987.77, 1174.66],
       0: [523.25, 659.25, 783.99, 1046.5],
       7: [523.25, 659.25, 783.99],
       12: [440.0, 587.33, 739.99],

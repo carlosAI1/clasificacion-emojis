@@ -240,7 +240,8 @@ export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
                 onChange={(e) => setAgeRating(e.target.value)}
                 className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-amber-400/60 focus:outline-none"
               >
-                <option value="TP">TP</option>
+                <option value="ERI">ERI</option>
+                <option value="TP">TP (0)</option>
                 <option value="+7">+7</option>
                 <option value="+12">+12</option>
                 <option value="+16">+16</option>

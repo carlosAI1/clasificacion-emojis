@@ -50,39 +50,51 @@ interface RatingCircleStyle {
 
 const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
   {
+    id: "eri",
+    numberText: "ERI",
+    numericValue: "eri",
+    name: "Rosa (ERI)",
+    neonBorder: "rgba(249, 168, 212, 0.98)",
+    neonTint: "rgba(236, 72, 153, 0.92)",
+    neonDeep: "rgba(157, 23, 77, 0.96)",
+    glow: "rgba(236, 72, 153, 0.7)",
+    orbColor: "rgba(236, 72, 153, 0.28)",
+    label: "Especialmente recomendada para la infancia (ERI)",
+  },
+  {
     id: "0",
     numberText: "0",
     numericValue: 0,
-    name: "Turquesa (TP)",
-    neonBorder: "rgba(94, 234, 212, 0.98)",
-    neonTint: "rgba(20, 184, 166, 0.88)",
-    neonDeep: "rgba(13, 118, 110, 0.94)",
-    glow: "rgba(45, 212, 191, 0.65)",
-    orbColor: "rgba(20, 184, 166, 0.28)",
+    name: "Verde (0)",
+    neonBorder: "rgba(110, 231, 183, 0.98)",
+    neonTint: "rgba(16, 185, 129, 0.92)",
+    neonDeep: "rgba(4, 120, 87, 0.95)",
+    glow: "rgba(52, 211, 153, 0.68)",
+    orbColor: "rgba(16, 185, 129, 0.28)",
     label: "Apto para todos los públicos (0)",
   },
   {
     id: "7",
     numberText: "7",
     numericValue: 7,
-    name: "Verde (+7)",
-    neonBorder: "rgba(110, 231, 183, 0.98)",
-    neonTint: "rgba(16, 185, 129, 0.9)",
-    neonDeep: "rgba(4, 120, 87, 0.94)",
-    glow: "rgba(52, 211, 153, 0.65)",
-    orbColor: "rgba(16, 185, 129, 0.28)",
+    name: "Azul (+7)",
+    neonBorder: "rgba(125, 211, 252, 0.98)",
+    neonTint: "rgba(14, 165, 233, 0.92)",
+    neonDeep: "rgba(3, 105, 161, 0.95)",
+    glow: "rgba(56, 189, 248, 0.7)",
+    orbColor: "rgba(56, 189, 248, 0.3)",
     label: "Mayores de 7 años (+7)",
   },
   {
     id: "12",
     numberText: "12",
     numericValue: 12,
-    name: "Azul (+12)",
-    neonBorder: "rgba(125, 211, 252, 0.98)",
-    neonTint: "rgba(14, 165, 233, 0.9)",
-    neonDeep: "rgba(3, 105, 161, 0.95)",
-    glow: "rgba(56, 189, 248, 0.7)",
-    orbColor: "rgba(56, 189, 248, 0.3)",
+    name: "Amarillo (+12)",
+    neonBorder: "rgba(254, 240, 138, 0.98)",
+    neonTint: "rgba(234, 179, 8, 0.94)",
+    neonDeep: "rgba(161, 98, 7, 0.96)",
+    glow: "rgba(250, 204, 21, 0.72)",
+    orbColor: "rgba(234, 179, 8, 0.28)",
     label: "Mayores de 12 años (+12)",
   },
   {
@@ -141,12 +153,10 @@ interface DisplayWarningChip {
 }
 
 function getRatingCircleStyle(ageRating: string): RatingCircleStyle {
-  const digits = ageRating.replace(/\D/g, "");
-  const num = digits ? parseInt(digits, 10) : 0;
-  const bracket = normalizeAgeBracket(num);
+  const bracket = normalizeAgeBracket(ageRating);
   return (
     LINKED_RATING_CIRCLES.find((c) => c.numericValue === bracket) ??
-    LINKED_RATING_CIRCLES[0]
+    LINKED_RATING_CIRCLES[1]
   );
 }
 
@@ -568,7 +578,11 @@ export function LiquidGlassRatingBar({
                 "--circle-glow": ratingStyle.glow,
               } as React.CSSProperties
             }
-            className="liquid-glass-circle animate-lg-circle relative z-10 flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full font-quicksand font-bold tracking-tight text-base sm:text-lg select-none"
+            className={`liquid-glass-circle animate-lg-circle relative z-10 flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full font-quicksand font-bold tracking-tight select-none ${
+              ratingStyle.numberText.length >= 3
+                ? "text-xs sm:text-sm"
+                : "text-base sm:text-lg"
+            }`}
           >
             <span className="lg-neon-number">{ratingStyle.numberText}</span>
           </div>
@@ -973,7 +987,11 @@ export function LiquidGlassRatingBar({
                         "--circle-glow": ratingStyle.glow,
                       } as React.CSSProperties
                     }
-                    className="liquid-glass-circle animate-lg-dock-in mb-0.5 flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center rounded-full font-quicksand text-[8px] sm:text-[9px] font-bold leading-none"
+                    className={`liquid-glass-circle animate-lg-dock-in mb-0.5 flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center rounded-full font-quicksand font-bold leading-none ${
+                      ratingStyle.numberText.length >= 3
+                        ? "text-[6px] sm:text-[7px]"
+                        : "text-[8px] sm:text-[9px]"
+                    }`}
                   >
                     <span className="lg-neon-number">
                       {ratingStyle.numberText}
@@ -1095,7 +1113,9 @@ export function LiquidGlassRatingBar({
                           "--circle-glow": circle.glow,
                         } as React.CSSProperties
                       }
-                      className="liquid-glass-circle flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-quicksand text-sm font-bold"
+                      className={`liquid-glass-circle flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-quicksand font-bold ${
+                        circle.numberText.length >= 3 ? "text-[10px]" : "text-sm"
+                      }`}
                     >
                       <span className="lg-neon-number">
                         {circle.numberText}
@@ -1123,7 +1143,11 @@ export function LiquidGlassRatingBar({
               </p>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-zinc-900/90 px-2.5 py-0.5 text-[11px] font-medium text-zinc-300">
                 <span>
-                  {customAgeBracket === 0 ? "TP (0)" : `+${customAgeBracket}`}
+                  {customAgeBracket === "eri"
+                    ? "ERI"
+                    : customAgeBracket === 0
+                      ? "TP (0)"
+                      : `+${customAgeBracket}`}
                 </span>
                 <span className="text-zinc-600">·</span>
                 <span>
@@ -1165,7 +1189,9 @@ export function LiquidGlassRatingBar({
                             title={
                               isAllowed
                                 ? t.emojiShortLabels[cat.id]
-                                : `+${minAge}`
+                                : minAge === "eri"
+                                  ? "ERI"
+                                  : `+${minAge}`
                             }
                             onClick={() => togglePresetCategory(cat.id)}
                             className={`inline-flex items-center gap-1 rounded-xl border px-2 py-1 text-xs transition-all ${
@@ -1180,7 +1206,7 @@ export function LiquidGlassRatingBar({
                             <span>{t.emojiShortLabels[cat.id]}</span>
                             {!isAllowed && (
                               <span className="text-[9px] font-semibold text-zinc-500">
-                                +{minAge}
+                                {minAge === "eri" ? "ERI" : `+${minAge}`}
                               </span>
                             )}
                           </button>

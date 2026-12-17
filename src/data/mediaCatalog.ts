@@ -471,7 +471,7 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
     year: 2024,
     creator: "Kelsey Mann",
     genres: ["Animación", "Comedia dramática"],
-    ageRating: "TP",
+    ageRating: "ERI",
     synopsis:
       "Al entrar en la adolescencia, la mente de Riley recibe nuevas emociones encabezadas por Ansiedad, revolucionando su cuartel general.",
     warnings: [
