@@ -804,7 +804,7 @@ export function LiquidGlassRatingBar({
             >
               <Clapperboard className="h-3.5 w-3.5 shrink-0" />
               <span className="truncate">
-                {isPlayerMode ? "Salir" : "Ver contenido"}
+                {isPlayerMode ? "Salir TV" : "Ver en TV"}
               </span>
             </button>
 
@@ -846,27 +846,26 @@ export function LiquidGlassRatingBar({
       {/* Phase / Tone-Shift selector when the work has multiple tonal eras */}
       {phaseSwitcherBar}
 
-      {/* Standard bar OR Simulated Cinema Player showing how the bar disappears */}
+      {/* Standard bar OR Simulated TV Broadcast showing La 1 watermark & subtle bar fade-out */}
       {isPlayerMode ? (
         <div
           key={`player-${animationSignature}`}
-          className="relative mt-2 aspect-video max-h-[360px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#05070c] shadow-inner"
+          className="relative mt-2 aspect-video max-h-[420px] w-full overflow-hidden rounded-2xl border border-white/10 bg-linear-to-br from-[#0e1522] via-[#090d16] to-[#06080e] shadow-2xl"
         >
-          {/* Ambient cinematic scene backdrop */}
+          {/* Subtle realistic TV broadcast scene lighting (calm, non-distracting) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_65%_40%,rgba(255,255,255,0.06),transparent_60%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(148,163,184,0.09),transparent_65%)]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-16 -right-10 h-64 w-64 rounded-full opacity-25 blur-3xl animate-lg-orb"
-            style={{ backgroundColor: ratingStyle.orbColor }}
+            className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-black/25"
           />
 
-          {/* Top-left floating Liquid Glass rating bar that dissolves away */}
+          {/* Top-left TV safe-area: discreet, refined Liquid Glass rating bar */}
           {!isBarGone && (
             <div
-              className={`absolute left-3 right-3 top-2 z-20 sm:left-5 sm:top-4 ${
+              className={`tv-broadcast-bar absolute left-3 right-3 top-2 z-20 origin-top-left scale-[0.86] sm:left-6 sm:top-4 sm:scale-[0.9] ${
                 isBarExiting ? "animate-lg-dissolve pointer-events-none" : ""
               }`}
             >
@@ -874,49 +873,84 @@ export function LiquidGlassRatingBar({
             </div>
           )}
 
-          {/* Simulated center content title */}
+          {/* Bottom-right TV Broadcast Watermark ("Mosca" de La 1 + docked age circle after fade-out) */}
+          <div
+            aria-label="Logo de La 1 y calificación fija (simulación de emisión)"
+            className="tv-broadcast-bar pointer-events-none absolute bottom-12 right-4 z-20 flex items-center gap-2 select-none opacity-85 sm:bottom-14 sm:right-6"
+          >
+            {(isBarExiting || isBarGone) && (
+              <div
+                title={ratingStyle.label}
+                style={
+                  {
+                    "--circle-neon": ratingStyle.neonBorder,
+                    "--circle-tint": ratingStyle.neonTint,
+                    "--circle-glow": ratingStyle.glow,
+                  } as React.CSSProperties
+                }
+                className="liquid-glass-circle animate-lg-dock-in flex h-8 w-8 items-center justify-center rounded-full font-quicksand text-xs font-bold sm:h-9 sm:w-9 sm:text-sm"
+              >
+                <span className="lg-neon-number">
+                  {ratingStyle.numberText}
+                </span>
+              </div>
+            )}
+
+            <div className="flex items-center gap-1">
+              <div className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-linear-to-br from-[#1b86e6]/85 via-[#0e62c7]/80 to-[#083b8a]/85 shadow-[0_2px_10px_rgba(14,98,199,0.35)] ring-1 ring-white/25 backdrop-blur-md sm:h-9 sm:w-9">
+                <span className="font-sans text-lg font-extrabold leading-none tracking-tighter text-white/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)] sm:text-xl">
+                  1
+                </span>
+              </div>
+              <span className="rounded bg-white/10 px-1 py-0.5 text-[8px] font-semibold tracking-wider text-white/70 backdrop-blur-sm">
+                HD
+              </span>
+            </div>
+          </div>
+
+          {/* Calm broadcast scene center title */}
           <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center select-none">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-zinc-500">
+            <span className="text-[10px] font-medium uppercase tracking-[0.26em] text-zinc-500">
               {activeMode === "custom"
-                ? "Vista previa personalizada"
+                ? "Emisión en prueba · Personalizado"
                 : `${MEDIA_TYPE_META[item.type].label} · ${item.year}`}
             </span>
-            <h3 className="mt-1.5 text-xl font-bold tracking-tight text-white/90 sm:text-3xl">
-              {activeMode === "custom" ? "Tu contenido" : item.title}
+            <h3 className="mt-1.5 text-lg font-semibold tracking-tight text-white/85 sm:text-2xl">
+              {activeMode === "custom" ? "Tu contenido en emisión" : item.title}
             </h3>
-            <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-zinc-300 backdrop-blur-md">
+            <p className="mt-2 text-[11px] text-zinc-400/90">
               {isBarGone
-                ? "✓ Aviso desvanecido — pantalla limpia"
+                ? "Calificación fija junto a La 1 · Pantalla despejada"
                 : isBarExiting
-                  ? "Desvaneciendo barra de advertencias..."
+                  ? "Anclando edad junto al logo de La 1..."
                   : collapseLabels
-                    ? "Nombres contraídos — esperando salida..."
-                    : "Mostrando clasificación y advertencias..."}
+                    ? "Mostrando solo iconos antes de retirarse..."
+                    : "Mostrando calificación y advertencias..."}
             </p>
           </div>
 
-          {/* Bottom cinema player bar */}
-          <div className="absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-black/85 via-black/40 to-transparent px-4 pb-3 pt-8">
-            <div className="mb-2.5 h-1 w-full overflow-hidden rounded-full bg-white/15">
-              <div className="animate-lg-cinema-progress h-full w-full rounded-full bg-white/80" />
+          {/* Discreet bottom TV control strip */}
+          <div className="absolute inset-x-0 bottom-0 z-20 bg-linear-to-t from-black/75 via-black/30 to-transparent px-4 pb-2.5 pt-6">
+            <div className="mb-2 h-0.5 w-full overflow-hidden rounded-full bg-white/15">
+              <div className="animate-lg-cinema-progress h-full w-full rounded-full bg-sky-400/70" />
             </div>
-            <div className="flex items-center justify-between gap-2 text-[11px] text-zinc-300">
-              <span className="truncate font-medium">
-                ▶ Reproduciendo inicio
+            <div className="flex items-center justify-between gap-2 text-[11px] text-zinc-400">
+              <span className="truncate font-medium text-zinc-300/90">
+                📺 Simulación TV · La 1
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={handleReplay}
-                  className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/8 px-2.5 py-1 text-zinc-200 hover:bg-white/15 transition-colors cursor-pointer"
                 >
                   <RotateCcw className="h-3 w-3" />
-                  Repetir intro
+                  Repetir
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsPlayerMode(false)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-zinc-900/80 px-2.5 py-1 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-zinc-900/70 px-2.5 py-1 text-zinc-300 hover:text-white transition-colors cursor-pointer"
                 >
                   <X className="h-3 w-3" />
                   Cerrar
