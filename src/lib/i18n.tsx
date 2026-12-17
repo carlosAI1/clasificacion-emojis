@@ -13,6 +13,7 @@ import {
   MediaType,
   Severity,
 } from "@/types/content";
+import { RatingSystem } from "@/lib/ratingSystems";
 
 export type Locale = "es" | "en" | "fr";
 
@@ -22,7 +23,14 @@ export const LOCALES: { id: Locale; label: string; flag: string }[] = [
   { id: "fr", label: "FR", flag: "🇫🇷" },
 ];
 
+export const RATING_SYSTEMS: { id: RatingSystem; label: string; flag: string }[] =
+  [
+    { id: "eu", label: "EU", flag: "🇪🇺" },
+    { id: "us", label: "US", flag: "🇺🇸" },
+  ];
+
 const STORAGE_KEY = "senalemoji_locale_v1";
+const RATING_SYSTEM_KEY = "senalemoji_rating_system_v1";
 
 export interface Dictionary {
   appTitle: string;
@@ -674,23 +682,34 @@ const DICTIONARIES: Record<Locale, Dictionary> = { es: ES, en: EN, fr: FR };
 interface I18nContextValue {
   locale: Locale;
   setLocale: (locale: Locale) => void;
+  ratingSystem: RatingSystem;
+  setRatingSystem: (system: RatingSystem) => void;
   t: Dictionary;
 }
 
 const I18nContext = createContext<I18nContextValue>({
   locale: "es",
   setLocale: () => {},
+  ratingSystem: "eu",
+  setRatingSystem: () => {},
   t: ES,
 });
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("es");
+  const [ratingSystem, setRatingSystemState] = useState<RatingSystem>("eu");
 
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY) as Locale | null;
       if (saved && (saved === "es" || saved === "en" || saved === "fr")) {
         setLocaleState(saved);
+      }
+      const savedSys = window.localStorage.getItem(
+        RATING_SYSTEM_KEY
+      ) as RatingSystem | null;
+      if (savedSys === "eu" || savedSys === "us") {
+        setRatingSystemState(savedSys);
       }
     } catch {
       // ignore
@@ -708,9 +727,24 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const setRatingSystem = (next: RatingSystem) => {
+    setRatingSystemState(next);
+    try {
+      window.localStorage.setItem(RATING_SYSTEM_KEY, next);
+    } catch {
+      // ignore
+    }
+  };
+
   const value = useMemo(
-    () => ({ locale, setLocale, t: DICTIONARIES[locale] }),
-    [locale]
+    () => ({
+      locale,
+      setLocale,
+      ratingSystem,
+      setRatingSystem,
+      t: DICTIONARIES[locale],
+    }),
+    [locale, ratingSystem]
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

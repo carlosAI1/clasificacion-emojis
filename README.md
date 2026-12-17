@@ -1,63 +1,51 @@
-# SeñalEmoji 🎬📺📖
+# SeñalEmoji / EmojiSignal / SignalEmoji 🎬📺📖
 
-Aplicación web en **Next.js** para agrupar, explorar y filtrar advertencias de contenido de **cine, series y novelas** mediante **emojis descentralizados por bloques**, niveles de intensidad y una barra animada **Liquid Glass** con círculos de edad **neón + cristal**, sonidos sintetizados por edad y simulador de visión en **TV, Streaming y Películas**.
+Aplicación web en **Next.js (Turbopack)** para agrupar, explorar y filtrar advertencias de contenido de **cine, series y novelas** mediante **emojis descentralizados por bloques**, niveles de intensidad, **clasificación por edades de Europa (EU) y Estados Unidos (US)** y una barra animada **Liquid Glass** con sonidos sintetizados por edad.
 
 ## ✨ Funcionalidades principales
 
-- **Agrupación visual por 29 emojis en 6 bloques temáticos**: Organiza automáticamente **36 obras iniciales** (cine, series y novelas) con iconos renovados y categorías descentralizadas para localizar cualquier advertencia al instante.
+- **Soporte multi-idioma (`🇪🇸 ES` · `🇬🇧 EN` · `🇫🇷 FR`)**: Traducción completa de la interfaz, bloques temáticos, las **29 categorías de emojis**, intensidades y las **37 obras iniciales** (títulos, géneros, sinopsis, advertencias y etapas de cambio de tono), con persistencia en `localStorage`.
+- **Doble sistema de clasificación (`🇪🇺 EU` · `🇺🇸 US`)**:
+  - **Europa / España**: `0 (TP)`, `+7`, `+12`, `+14`, `+16`, `+18`, `+21`.
+  - **Estados Unidos (MPA / TV Parental Guidelines)**: `G`, `PG`, `PG-13`, `R`, `NC-17` (cine) y `TV-G`, `TV-Y7`, `TV-PG`, `TV-14`, `TV-MA` (series).
 - **Barra animada Liquid Glass en una sola línea**:
-  - Acabado óptico translúcido (`blur(34px) saturate(215%)`) con reflejo especular superior y matiz prismático.
-  - **Círculos de edad Neón + Cristal** con tipografía **Quicksand**, borde neón luminoso y resplandor según la edad (`0` a `21`).
-  - **Chips coloreados por intensidad** (`🟢 Leve`, `🟡 Moderado`, `🟠 Intenso`, `🔴 Extremo`) cuyos significados se contraen suavemente tras unos segundos dejando solo los iconos (al pasar el cursor vuelve a mostrarse el texto).
+  - Acabado óptico translúcido con reflejo especular superior y círculos de edad **neón + cristal** en tipografía **Quicksand**.
+  - Chips coloreados por intensidad (`🟢 Leve`, `🟡 Moderado`, `🟠 Intenso`, `🔴 Extremo`) que contraen suavemente sus nombres tras unos segundos dejando solo los iconos (al pasar el cursor se vuelve a ver el significado).
+  - Si una obra o barra personalizada no tiene advertencias, muestra **únicamente el círculo de edad**.
 - **Modos de visión en pantalla (`Ver pantalla`)**:
-  - **📺 TV · La 1**: Barra compacta en la esquina superior izquierda que se desvanece suavemente y deja fijo el círculo de edad junto al **logo oficial en PNG de La 1 de RTVE (época 2026)** en la esquina inferior derecha.
-  - **▶️ Streaming**: Simulación de plataforma OTT (`4K HDR` y línea de tiempo) donde el aviso desaparece dejando la pantalla completamente limpia.
-  - **🎬 Películas**: Formato panorámico **2.39:1** con franjas *letterbox* superior e inferior y retirada limpia del pre-roll.
-- **Sonidos sintetizados vinculados a cada edad (Web Audio API)**: Sin archivos de audio externos; cada franja de edad tiene su propio timbre, escala musical, acorde de cierre y sonido suave de desvanecimiento.
-- **Modo Personalizado**: Permite diseñar tu propia barra eligiendo el círculo de edad/color/sonido, activando cualquiera de las 29 advertencias rápidas, cambiando su intensidad al clic sobre la barra o añadiendo emojis y significados propios.
-- **Soporte de cambio de tono por etapas**: Series con evolución de tono como *Young Justice* (`+12 → +16`) y *Hora de Aventuras* (`+7 → +12`) incluyen selector de etapas, animación automática en vivo y comparativa en el detalle.
-- **Modo Seguro (Evitar)**: Alterna entre filtrar obras que contienen ciertos emojis o **ocultar** todas las obras con temáticas sensibles que prefieras evitar.
-- **Añadir obras propias**: Modal interactivo con persistencia en `localStorage`, protección de spoilers en el detalle y copia rápida del resumen en emojis.
-- **Diseño responsive**: Adaptado a teléfonos (filtros desplegables y modales *bottom-sheet*), tablets (cuadrículas de 2 columnas y scroll interno automático en la barra Liquid Glass) y ordenadores (barra lateral fija + cuadrículas de hasta 4 columnas).
+  - **📺 TV · La 1**: Barra ultracompacta arriba a la izquierda que se desvanece suavemente y deja un **círculo de edad miniatura fijo a la derecha del logo oficial PNG de La 1 de RTVE (2026)** en la esquina inferior derecha.
+  - **▶️ Streaming**: Reproductor OTT (`4K HDR` y línea de tiempo) donde el aviso ultracompacto desaparece dejando la pantalla limpia.
+- **Modo Personalizado con límites por edad**:
+  - Cada franja de edad (`0` a `21`) habilita únicamente los emojis y niveles de intensidad coherentes con esa calificación y tiene su propio timbre sintetizado con **Web Audio API**.
+  - Permite cambiar la intensidad al clic sobre cada chip o añadir emojis y significados propios.
+- **Cambio de tono por etapas**: Series como *Young Justice* (`+12 → +16` / `TV-PG → TV-MA`) y *Hora de Aventuras* (`+7 → +12` / `TV-Y7 → TV-PG`) incluyen selector de etapas, evolución en vivo y comparativa en el detalle.
+- **Modo Seguro (Evitar) y obras propias**: Oculta obras con temáticas que prefieras evitar, añade tus propias obras en `localStorage` (incluso sin advertencias) y copia el resumen en emojis con un clic.
+- **Optimizado para teléfonos, tablets y ordenadores**: `next dev --turbopack`, filtros desplegables en móvil, `content-visibility: auto`, contadores precalculados, `React.memo` y `backdrop-filter` adaptado a pantallas móviles.
 
-## 🏷️ Bloques y categorías de emojis (29)
+## 🏷️ Clasificaciones por edad (EU vs. US) y sonidos
 
-### 1. Romance, Spicy y Emocional
-`🌶️` Spicy y Romance Intenso · `🔞` Contenido Sexual Explícito · `💔` Relaciones Tóxicas y Abuso · `🌀` Salud Mental y Trauma · `🥀` Duelo, Muerte y Enfermedad
+| Edad (EU) | Cine (US · MPA) | Series (US · TV) | Intensidad máx. | Sonido vinculado |
+| :---: | :---: | :---: | :---: | :--- |
+| **0 (TP)** | `G` | `TV-G` | 🟢 Leve | ✨ *Arpa luminosa* |
+| **+7** | `PG` | `TV-Y7` | 🟢 Leve | 🪵 *Kalimba suave* |
+| **+12** | `PG-13` | `TV-PG` | 🟡 Moderado | 🔔 *Campana cristal* |
+| **+14** | `PG-13` | `TV-14` | 🟡 Moderado | 🌊 *Pulso ámbar* |
+| **+16** | `R` | `TV-MA` | 🟠 Intenso | ⚡ *Tensión moderna* |
+| **+18** | `R` | `TV-MA` | 🔴 Extremo | 🎬 *Sub-grave cine* |
+| **+21** | `NC-17` | `TV-MA` | 🔴 Extremo | 🌑 *Eco profundo* |
 
-### 2. Terror, Cultos y Oscuridad
-`😱` Terror y Suspenso · `👹` Sobrenatural y Criaturas · `🕯️` Sectas y Fanatismo · `🕷️` Fobias Específicas · `⚡` Estímulos Sensoriales
+## 🧩 Bloques y categorías de emojis (29)
 
-### 3. Violencia, Armas y Peligro
-`🔪` Violencia y Gore · `🔫` Armas de Fuego y Tiroteos · `⚔️` Guerra y Combate Bélico · `🌋` Desastres y Supervivencia · `🚨` Accidentes y Peligro Extremo
-
-### 4. Sociedad, Crimen y Poder
-`🪧` Discriminación y Temas Sociales · `♟️` Abuso de Poder e Intriga · `⚖️` Crimen Organizado y Mafias · `⛓️` Esclavitud y Cautiverio · `🤬` Lenguaje Explícito
-
-### 5. Psicología y Vulnerabilidad
-`🎭` Gaslighting y Manipulación · `🧒` Peligro o Daño a Menores · `🤰` Embarazo y Complicaciones · `🎰` Deudas, Estafas y Apuestas
-
-### 6. Cuerpo, Sustancias y Entorno
-`💊` Sustancias y Adicciones · `💉` Contenido Médico y Hospitalario · `🍽️` TCA, Inanición y Dismorfia · `🩸` Canibalismo y Antropofagia · `🐾` Daño a Animales
-
-### Escala de intensidad
-- 🟢 **Leve** — Menciones breves o escenas muy estilizadas.
-- 🟡 **Moderado** — Presencia puntual sin excesivo detalle gráfico.
-- 🟠 **Intenso** — Escenas frecuentes, emocionalmente duras o explícitas.
-- 🔴 **Extremo** — Tema central, muy gráfico o potencialmente perturbador.
-
-### Edades, color neón y sonidos vinculados
-- **0** (Turquesa) — ✨ *Arpa luminosa*
-- **7** (Verde) — 🪵 *Kalimba suave*
-- **12** (Azul) — 🔔 *Campana cristal*
-- **14** (Ámbar) — 🌊 *Pulso ámbar*
-- **16** (Naranja) — ⚡ *Tensión moderna*
-- **18** (Rojo) — 🎬 *Sub-grave cine*
-- **21** (Violeta) — 🌑 *Eco profundo*
+1. **Romance, Spicy y Emocional**: `🌶️` Spicy · `🔞` Sexual · `💔` Rel. tóxicas · `🌀` Salud mental · `🥀` Duelo
+2. **Terror, Cultos y Oscuridad**: `😱` Terror · `👹` Sobrenatural · `🕯️` Sectas · `🕷️` Fobias · `⚡` Sensorial
+3. **Violencia, Armas y Peligro**: `🔪` Violencia · `🔫` Armas · `⚔️` Guerra · `🌋` Desastres · `🚨` Accidentes
+4. **Sociedad, Crimen y Poder**: `🪧` Social · `♟️` Poder · `⚖️` Crimen · `⛓️` Cautiverio · `🤬` Lenguaje
+5. **Psicología y Vulnerabilidad**: `🎭` Manipulación · `🧒` Menores · `🤰` Embarazo · `🎰` Deudas
+6. **Cuerpo, Sustancias y Entorno**: `💊` Sustancias · `💉` Médico · `🍽️` TCA/Cuerpo · `🩸` Canibalismo · `🐾` Animales
 
 ## 🛠️ Tecnologías
 
-- [Next.js 15](https://nextjs.org/) (App Router)
+- [Next.js 15](https://nextjs.org/) (App Router + Turbopack)
 - [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS v4](https://tailwindcss.com/)
 - [Lucide React](https://lucide.dev/)
@@ -67,24 +55,27 @@ Aplicación web en **Next.js** para agrupar, explorar y filtrar advertencias de 
 
 ```text
 public/
-└── la1-rtve-2026.png            # Logo oficial en PNG de La 1 de RTVE (época 2026)
+└── la1-rtve-2026.png            # Logo oficial en PNG de La 1 de RTVE (2026)
 src/
 ├── app/
-│   ├── globals.css              # Liquid Glass, círculos neón + cristal, tintes y animaciones
+│   ├── globals.css              # Liquid Glass, círculos neón + cristal y optimizaciones móvil
 │   ├── layout.tsx               # Layout raíz, metadatos y carga de fuente Quicksand
-│   └── page.tsx                 # Página principal
+│   └── page.tsx                 # Página principal con LocaleProvider
 ├── components/
 │   ├── AddMediaModal.tsx        # Modal para clasificar y guardar nuevas obras
-│   ├── EmojiCatalogApp.tsx      # Vista principal, barra lateral responsive y filtros
-│   ├── EmojiGlossary.tsx        # Glosario descentralizado en 6 bloques y escala
-│   ├── LiquidGlassRatingBar.tsx # Barra Liquid Glass, Modo Personalizado, cambio de tono y modos TV/Streaming/Cine
-│   ├── MediaCard.tsx            # Tarjeta de obra con insignias de emojis y salto de edad
+│   ├── EmojiCatalogApp.tsx      # Vista principal, selectores idioma/región y filtros
+│   ├── EmojiGlossary.tsx        # Glosario descentralizado en 6 bloques
+│   ├── LiquidGlassRatingBar.tsx # Barra Liquid Glass, Modo Personalizado, TV/Streaming y cambio de tono
+│   ├── MediaCard.tsx            # Tarjeta memoizada con insignias y calificaciones EU/US
 │   └── MediaDetailModal.tsx     # Detalle completo, comparativa de tono y copia en emojis
 ├── data/
-│   ├── emojiWarnings.ts         # 6 bloques, 29 categorías de emojis, formatos y severidades
-│   └── mediaCatalog.ts          # Catálogo inicial de 36 obras entre cine, series y novelas
+│   ├── emojiWarnings.ts         # 6 bloques, 29 categorías y reglas por edad
+│   ├── mediaCatalog.ts          # Catálogo inicial de 37 obras (cine, series y novelas)
+│   └── mediaTranslations.ts     # Traducciones EN y FR de obras y categorías
 ├── lib/
-│   └── soundEngine.ts           # Motor de síntesis Web Audio API vinculado a cada edad
+│   ├── i18n.tsx                 # Contexto multi-idioma (ES/EN/FR) y sistema EU/US
+│   ├── ratingSystems.ts         # Conversión de edades EU ↔ US (MPA / TV Guidelines)
+│   └── soundEngine.ts           # Motor de síntesis Web Audio API por edad
 └── types/
     └── content.ts               # Tipos TypeScript
 ```
@@ -97,7 +88,7 @@ Requisitos: **Node.js 20+** y **npm**.
 # 1. Instalar dependencias
 npm install
 
-# 2. Iniciar servidor de desarrollo
+# 2. Iniciar servidor de desarrollo con Turbopack
 npm run dev
 ```
 

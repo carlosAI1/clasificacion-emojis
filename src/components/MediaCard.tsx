@@ -8,6 +8,7 @@ import {
 } from "@/data/emojiWarnings";
 import { EmojiGroupId, MediaItem } from "@/types/content";
 import { useI18n } from "@/lib/i18n";
+import { formatAgeRating } from "@/lib/ratingSystems";
 import { ChevronRight } from "lucide-react";
 
 interface MediaCardProps {
@@ -21,7 +22,7 @@ export const MediaCard = memo(function MediaCard({
   highlightedCategoryId,
   onSelect,
 }: MediaCardProps) {
-  const { t } = useI18n();
+  const { ratingSystem, t } = useI18n();
   const typeMeta = MEDIA_TYPE_META[item.type];
   const highlightedWarning = highlightedCategoryId
     ? item.warnings.find((w) => w.categoryId === highlightedCategoryId)
@@ -60,12 +61,21 @@ export const MediaCard = memo(function MediaCard({
                 title="Esta obra cambia de tono entre etapas"
                 className="rounded-md border border-amber-400/40 bg-amber-500/15 px-1.5 py-0.5 font-semibold text-amber-200"
               >
-                {item.phases[0].ageRating} →{" "}
-                {item.phases[item.phases.length - 1].ageRating}
+                {formatAgeRating(
+                  item.phases[0].ageRating,
+                  item.type,
+                  ratingSystem
+                )}{" "}
+                →{" "}
+                {formatAgeRating(
+                  item.phases[item.phases.length - 1].ageRating,
+                  item.type,
+                  ratingSystem
+                )}
               </span>
             ) : (
               <span className="rounded-md border border-zinc-700/80 bg-zinc-800/80 px-1.5 py-0.5 font-semibold text-zinc-200">
-                {item.ageRating}
+                {formatAgeRating(item.ageRating, item.type, ratingSystem)}
               </span>
             )}
           </div>

@@ -8,6 +8,7 @@ import {
 } from "@/data/emojiWarnings";
 import { MediaItem } from "@/types/content";
 import { useI18n } from "@/lib/i18n";
+import { formatAgeRating } from "@/lib/ratingSystems";
 import { LiquidGlassRatingBar } from "./LiquidGlassRatingBar";
 import {
   Check,
@@ -29,7 +30,7 @@ export function MediaDetailModal({
   onClose,
   onDeleteCustom,
 }: MediaDetailModalProps) {
-  const { locale, t } = useI18n();
+  const { locale, ratingSystem, t } = useI18n();
   const [revealedSpoilers, setRevealedSpoilers] = useState<
     Record<string, boolean>
   >({});
@@ -42,7 +43,8 @@ export function MediaDetailModal({
     (a, b) => SEVERITY_META[b.severity].rank - SEVERITY_META[a.severity].rank
   );
 
-  const emojiSummaryLine = `${typeMeta.emoji} ${item.title} (${item.year}) [${item.ageRating}] — ${sortedWarnings
+  const displayAge = formatAgeRating(item.ageRating, item.type, ratingSystem);
+  const emojiSummaryLine = `${typeMeta.emoji} ${item.title} (${item.year}) [${displayAge}] — ${sortedWarnings
     .map(
       (w) =>
         `${EMOJI_CATEGORY_MAP[w.categoryId].emoji}${SEVERITY_META[w.severity].emoji}`
@@ -82,7 +84,7 @@ export function MediaDetailModal({
                 {t.mediaTypes[item.type].label}
               </span>
               <span className="rounded-md border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-xs font-semibold text-zinc-200">
-                {item.ageRating}
+                {displayAge}
               </span>
               <span className="text-xs text-zinc-400">{item.year}</span>
               {item.genres.map((genre) => (
@@ -147,7 +149,7 @@ export function MediaDetailModal({
                       <p className="text-[11px] text-zinc-500">{phase.years}</p>
                     </div>
                     <span className="rounded-lg border border-amber-400/35 bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-200">
-                      {phase.ageRating}
+                      {formatAgeRating(phase.ageRating, item.type, ratingSystem)}
                     </span>
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-zinc-400">
