@@ -942,7 +942,11 @@ export function localizeMediaItem(item: MediaItem, locale: Locale): MediaItem {
     synopsis: patch.synopsis ?? item.synopsis,
     warnings: item.warnings.map((w) => ({
       ...w,
-      summary: patch.warnings?.[w.categoryId] ?? w.summary,
+      summary:
+        patch.warnings?.[w.categoryId] ??
+        (locale === "fr"
+          ? CATEGORY_DESC_FR[w.categoryId] ?? w.summary
+          : w.summary),
     })),
     phases: item.phases?.map((phase) => {
       const pPatch = patch.phases?.[phase.id];
@@ -953,7 +957,11 @@ export function localizeMediaItem(item: MediaItem, locale: Locale): MediaItem {
         toneNote: pPatch.toneNote ?? phase.toneNote,
         warnings: phase.warnings.map((w) => ({
           ...w,
-          summary: pPatch.warnings?.[w.categoryId] ?? w.summary,
+          summary:
+            pPatch.warnings?.[w.categoryId] ??
+            (locale === "fr"
+              ? CATEGORY_DESC_FR[w.categoryId] ?? w.summary
+              : w.summary),
         })),
       };
     }),

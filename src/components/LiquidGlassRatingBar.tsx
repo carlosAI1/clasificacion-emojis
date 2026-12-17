@@ -17,7 +17,6 @@ import {
   soundEngine,
 } from "@/lib/soundEngine";
 import { useI18n } from "@/lib/i18n";
-import { formatAgeRating, getUsRatingByBracket } from "@/lib/ratingSystems";
 import { EmojiGroupId, MediaItem, Severity } from "@/types/content";
 import {
   ArrowRightLeft,
@@ -43,6 +42,7 @@ interface RatingCircleStyle {
   name: string;
   neonBorder: string;
   neonTint: string;
+  neonDeep: string;
   glow: string;
   orbColor: string;
   label: string;
@@ -54,9 +54,10 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
     numberText: "0",
     numericValue: 0,
     name: "Turquesa (TP)",
-    neonBorder: "rgba(45, 212, 191, 0.95)",
-    neonTint: "rgba(20, 184, 166, 0.34)",
-    glow: "rgba(45, 212, 191, 0.72)",
+    neonBorder: "rgba(94, 234, 212, 0.98)",
+    neonTint: "rgba(20, 184, 166, 0.88)",
+    neonDeep: "rgba(13, 118, 110, 0.94)",
+    glow: "rgba(45, 212, 191, 0.65)",
     orbColor: "rgba(20, 184, 166, 0.28)",
     label: "Apto para todos los públicos (0)",
   },
@@ -65,9 +66,10 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
     numberText: "7",
     numericValue: 7,
     name: "Verde (+7)",
-    neonBorder: "rgba(52, 211, 153, 0.95)",
-    neonTint: "rgba(16, 185, 129, 0.34)",
-    glow: "rgba(52, 211, 153, 0.72)",
+    neonBorder: "rgba(110, 231, 183, 0.98)",
+    neonTint: "rgba(16, 185, 129, 0.9)",
+    neonDeep: "rgba(4, 120, 87, 0.94)",
+    glow: "rgba(52, 211, 153, 0.65)",
     orbColor: "rgba(16, 185, 129, 0.28)",
     label: "Mayores de 7 años (+7)",
   },
@@ -76,31 +78,22 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
     numberText: "12",
     numericValue: 12,
     name: "Azul (+12)",
-    neonBorder: "rgba(56, 189, 248, 0.96)",
-    neonTint: "rgba(14, 165, 233, 0.36)",
-    glow: "rgba(56, 189, 248, 0.78)",
+    neonBorder: "rgba(125, 211, 252, 0.98)",
+    neonTint: "rgba(14, 165, 233, 0.9)",
+    neonDeep: "rgba(3, 105, 161, 0.95)",
+    glow: "rgba(56, 189, 248, 0.7)",
     orbColor: "rgba(56, 189, 248, 0.3)",
     label: "Mayores de 12 años (+12)",
-  },
-  {
-    id: "14",
-    numberText: "14",
-    numericValue: 14,
-    name: "Ámbar (+14)",
-    neonBorder: "rgba(251, 191, 36, 0.96)",
-    neonTint: "rgba(245, 158, 11, 0.36)",
-    glow: "rgba(251, 191, 36, 0.76)",
-    orbColor: "rgba(245, 158, 11, 0.28)",
-    label: "Mayores de 14 años (+14)",
   },
   {
     id: "16",
     numberText: "16",
     numericValue: 16,
     name: "Naranja (+16)",
-    neonBorder: "rgba(251, 146, 60, 0.98)",
-    neonTint: "rgba(249, 115, 22, 0.38)",
-    glow: "rgba(249, 115, 22, 0.8)",
+    neonBorder: "rgba(253, 186, 116, 0.98)",
+    neonTint: "rgba(249, 115, 22, 0.92)",
+    neonDeep: "rgba(194, 65, 12, 0.95)",
+    glow: "rgba(249, 115, 22, 0.72)",
     orbColor: "rgba(249, 115, 22, 0.3)",
     label: "Mayores de 16 años (+16)",
   },
@@ -109,9 +102,10 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
     numberText: "18",
     numericValue: 18,
     name: "Rojo (+18)",
-    neonBorder: "rgba(251, 113, 133, 0.98)",
-    neonTint: "rgba(239, 68, 68, 0.4)",
-    glow: "rgba(244, 63, 94, 0.84)",
+    neonBorder: "rgba(253, 164, 175, 0.98)",
+    neonTint: "rgba(239, 68, 68, 0.92)",
+    neonDeep: "rgba(153, 27, 27, 0.96)",
+    glow: "rgba(244, 63, 94, 0.75)",
     orbColor: "rgba(239, 68, 68, 0.32)",
     label: "Solo adultos (+18)",
   },
@@ -120,9 +114,10 @@ const LINKED_RATING_CIRCLES: RatingCircleStyle[] = [
     numberText: "21",
     numericValue: 21,
     name: "Violeta (+21)",
-    neonBorder: "rgba(192, 132, 252, 0.98)",
-    neonTint: "rgba(168, 85, 247, 0.4)",
-    glow: "rgba(192, 132, 252, 0.84)",
+    neonBorder: "rgba(216, 180, 254, 0.98)",
+    neonTint: "rgba(168, 85, 247, 0.92)",
+    neonDeep: "rgba(107, 33, 168, 0.96)",
+    glow: "rgba(192, 132, 252, 0.75)",
     orbColor: "rgba(168, 85, 247, 0.32)",
     label: "Contenido extremo (+21)",
   },
@@ -170,7 +165,7 @@ export function LiquidGlassRatingBar({
   variant = "showcase",
   defaultSoundEnabled = true,
 }: LiquidGlassRatingBarProps) {
-  const { ratingSystem, t } = useI18n();
+  const { t } = useI18n();
   const [barMode, setBarMode] = useState<"catalog" | "custom">("catalog");
   const [soundEnabled, setSoundEnabled] = useState(defaultSoundEnabled);
   const [playCount, setPlayCount] = useState(0);
@@ -322,17 +317,8 @@ export function LiquidGlassRatingBar({
     setPlayCount((c) => c + 1);
   };
 
-  const circleDisplayText =
-    ratingSystem === "us"
-      ? getUsRatingByBracket(
-          ratingStyle.numericValue,
-          activeMode === "custom" ? "custom" : item.type
-        )
-      : ratingStyle.numberText;
-
-  const isCompactCircleText = circleDisplayText.length >= 3;
-
   const ageSoundMeta = AGE_SOUND_META[ratingStyle.numericValue];
+  const localizedSound = t.ageSounds[ratingStyle.numericValue];
 
   const clearTimers = useCallback(() => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
@@ -572,22 +558,19 @@ export function LiquidGlassRatingBar({
 
         {showCircle ? (
           <div
-            title={`${ratingStyle.label} · Sonido: ${ageSoundMeta.name}`}
-            aria-label={ratingStyle.label}
+            title={`${ratingStyle.numberText} · ${localizedSound.name}`}
+            aria-label={ratingStyle.numberText}
             style={
               {
                 "--circle-neon": ratingStyle.neonBorder,
                 "--circle-tint": ratingStyle.neonTint,
+                "--circle-deep": ratingStyle.neonDeep,
                 "--circle-glow": ratingStyle.glow,
               } as React.CSSProperties
             }
-            className={`liquid-glass-circle animate-lg-circle relative z-10 flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full font-quicksand font-bold tracking-tighter select-none ${
-              isCompactCircleText
-                ? "text-[10px] sm:text-[11px]"
-                : "text-base sm:text-lg"
-            }`}
+            className="liquid-glass-circle animate-lg-circle relative z-10 flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full font-quicksand font-bold tracking-tight text-base sm:text-lg select-none"
           >
-            <span className="lg-neon-number">{circleDisplayText}</span>
+            <span className="lg-neon-number">{ratingStyle.numberText}</span>
           </div>
         ) : (
           <div className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-full opacity-0" />
@@ -667,7 +650,7 @@ export function LiquidGlassRatingBar({
             >
               <span>{phase.label}</span>
               <span className="rounded bg-black/40 px-1.5 py-0.5 text-[10px] font-bold text-amber-200">
-                {formatAgeRating(phase.ageRating, item.type, ratingSystem)}
+                {phase.ageRating}
               </span>
             </button>
           );
@@ -704,7 +687,7 @@ export function LiquidGlassRatingBar({
         <div className="mb-1.5 flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-400">
             <Sparkles className="h-3 w-3 text-amber-300" />
-            Bumper Liquid Glass · {ageSoundMeta.emoji} {ageSoundMeta.name}
+            Liquid Glass · {ageSoundMeta.emoji} {localizedSound.name}
           </span>
           <div className="flex items-center gap-1.5">
             <button
@@ -791,10 +774,10 @@ export function LiquidGlassRatingBar({
             <span className="inline-flex flex-wrap items-center gap-1 text-xs text-amber-200/90">
               <Music2 className="h-3.5 w-3.5 shrink-0" />
               <span>
-                {ageSoundMeta.emoji} {ageSoundMeta.name}
+                {ageSoundMeta.emoji} {localizedSound.name}
               </span>
               <span className="hidden sm:inline text-zinc-400">
-                — {ageSoundMeta.description}
+                — {localizedSound.description}
               </span>
             </span>
           )}
@@ -981,21 +964,20 @@ export function LiquidGlassRatingBar({
                 />
                 {(isBarExiting || isBarGone) && (
                   <div
-                    title={ratingStyle.label}
+                    title={ratingStyle.numberText}
                     style={
                       {
                         "--circle-neon": ratingStyle.neonBorder,
                         "--circle-tint": ratingStyle.neonTint,
+                        "--circle-deep": ratingStyle.neonDeep,
                         "--circle-glow": ratingStyle.glow,
                       } as React.CSSProperties
                     }
-                    className={`liquid-glass-circle animate-lg-dock-in mb-0.5 flex h-4 w-4 items-center justify-center rounded-full font-quicksand font-bold leading-none sm:h-5 sm:w-5 ${
-                      isCompactCircleText
-                        ? "text-[5.5px] sm:text-[6.5px] tracking-tighter"
-                        : "text-[8px] sm:text-[9px]"
-                    }`}
+                    className="liquid-glass-circle animate-lg-dock-in mb-0.5 flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center rounded-full font-quicksand text-[8px] sm:text-[9px] font-bold leading-none"
                   >
-                    <span className="lg-neon-number">{circleDisplayText}</span>
+                    <span className="lg-neon-number">
+                      {ratingStyle.numberText}
+                    </span>
                   </div>
                 )}
               </div>
@@ -1091,11 +1073,12 @@ export function LiquidGlassRatingBar({
               {LINKED_RATING_CIRCLES.map((circle) => {
                 const isSelected = customRatingId === circle.id;
                 const soundMeta = AGE_SOUND_META[circle.numericValue];
+                const locSound = t.ageSounds[circle.numericValue];
                 return (
                   <button
                     key={circle.id}
                     type="button"
-                    title={`${circle.label} — Sonido: ${soundMeta.name}`}
+                    title={`${circle.numberText} — ${locSound.name}`}
                     onClick={() => handleSelectCustomAge(circle)}
                     className={`group flex items-center gap-2 rounded-full border px-2 py-1.5 pr-3 text-left transition-all duration-300 cursor-pointer ${
                       isSelected
@@ -1108,29 +1091,22 @@ export function LiquidGlassRatingBar({
                         {
                           "--circle-neon": circle.neonBorder,
                           "--circle-tint": circle.neonTint,
+                          "--circle-deep": circle.neonDeep,
                           "--circle-glow": circle.glow,
                         } as React.CSSProperties
                       }
-                      className={`liquid-glass-circle flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-quicksand font-bold ${
-                        ratingSystem === "us" &&
-                        getUsRatingByBracket(circle.numericValue, "custom")
-                          .length >= 3
-                          ? "text-[9px] tracking-tighter"
-                          : "text-sm"
-                      }`}
+                      className="liquid-glass-circle flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-quicksand text-sm font-bold"
                     >
                       <span className="lg-neon-number">
-                        {ratingSystem === "us"
-                          ? getUsRatingByBracket(circle.numericValue, "custom")
-                          : circle.numberText}
+                        {circle.numberText}
                       </span>
                     </span>
                     <span className="leading-tight">
                       <span className="block text-[11px] font-semibold text-zinc-100">
-                        {soundMeta.emoji} {soundMeta.name}
+                        {soundMeta.emoji} {locSound.name}
                       </span>
                       <span className="block text-[10px] text-zinc-400">
-                        {circle.name}
+                        {locSound.colorName}
                       </span>
                     </span>
                   </button>
@@ -1147,11 +1123,7 @@ export function LiquidGlassRatingBar({
               </p>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-zinc-900/90 px-2.5 py-0.5 text-[11px] font-medium text-zinc-300">
                 <span>
-                  {ratingSystem === "us"
-                    ? getUsRatingByBracket(customAgeBracket, "custom")
-                    : customAgeBracket === 0
-                      ? "TP (0)"
-                      : `+${customAgeBracket}`}
+                  {customAgeBracket === 0 ? "TP (0)" : `+${customAgeBracket}`}
                 </span>
                 <span className="text-zinc-600">·</span>
                 <span>

@@ -713,15 +713,14 @@ const CATS_12: EmojiGroupId[] = [
   "embarazo",
 ];
 
-const CATS_14: EmojiGroupId[] = [
+const CATS_16: EmojiGroupId[] = [
   ...CATS_12,
   "spicy",
   "cautiverio",
   "sectas",
   "alimentacion",
+  "sexual",
 ];
-
-const CATS_16: EmojiGroupId[] = [...CATS_14, "sexual"];
 
 const CATS_ALL: EmojiGroupId[] = EMOJI_CATEGORIES.map((c) => c.id);
 
@@ -729,14 +728,13 @@ export const AGE_RATING_RULES: Record<AgeBracket, AgeRatingRule> = {
   0: { maxSeverity: "leve", allowedCategories: CATS_0 },
   7: { maxSeverity: "leve", allowedCategories: CATS_7 },
   12: { maxSeverity: "moderado", allowedCategories: CATS_12 },
-  14: { maxSeverity: "moderado", allowedCategories: CATS_14 },
   16: { maxSeverity: "intenso", allowedCategories: CATS_16 },
   18: { maxSeverity: "extremo", allowedCategories: CATS_ALL },
   21: { maxSeverity: "extremo", allowedCategories: CATS_ALL },
 };
 
 export function getMinAgeForCategory(categoryId: EmojiGroupId): AgeBracket {
-  const brackets: AgeBracket[] = [0, 7, 12, 14, 16, 18, 21];
+  const brackets: AgeBracket[] = [0, 7, 12, 16, 18, 21];
   for (const b of brackets) {
     if (AGE_RATING_RULES[b].allowedCategories.includes(categoryId)) {
       return b;

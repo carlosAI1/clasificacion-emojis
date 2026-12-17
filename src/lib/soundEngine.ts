@@ -2,7 +2,7 @@
 
 import { Severity } from "@/types/content";
 
-export type AgeBracket = 0 | 7 | 12 | 14 | 16 | 18 | 21;
+export type AgeBracket = 0 | 7 | 12 | 16 | 18 | 21;
 
 export interface AgeSoundMeta {
   bracket: AgeBracket;
@@ -30,12 +30,6 @@ export const AGE_SOUND_META: Record<AgeBracket, AgeSoundMeta> = {
     emoji: "🔔",
     description: "Timbre limpio de vidrio con armónicos nítidos",
   },
-  14: {
-    bracket: 14,
-    name: "Pulso ámbar",
-    emoji: "🌊",
-    description: "Acorde sintético suave con calidez envolvente",
-  },
   16: {
     bracket: 16,
     name: "Tensión moderna",
@@ -60,7 +54,6 @@ export function normalizeAgeBracket(ageNumber: number): AgeBracket {
   if (ageNumber >= 21) return 21;
   if (ageNumber >= 18) return 18;
   if (ageNumber >= 16) return 16;
-  if (ageNumber >= 14) return 14;
   if (ageNumber >= 12) return 12;
   if (ageNumber >= 7) return 7;
   return 0;
@@ -156,28 +149,6 @@ class LiquidGlassSoundEngine {
         harmonic.start(now);
         main.stop(now + 0.5);
         harmonic.stop(now + 0.24);
-        break;
-      }
-
-      case 14: {
-        // Pulso ámbar: warm dual-detuned synth fifth (D4 + A4)
-        [293.66, 295.2, 440.0].forEach((freq) => {
-          const osc = ctx.createOscillator();
-          const filter = ctx.createBiquadFilter();
-          const gain = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, now);
-          filter.type = "lowpass";
-          filter.frequency.setValueAtTime(1100, now);
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.055, now + 0.06);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
-          osc.connect(filter);
-          filter.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.55);
-        });
         break;
       }
 
@@ -324,7 +295,6 @@ class LiquidGlassSoundEngine {
       0: [659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51], // Bright C major high
       7: [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5], // Warm C pentatonic
       12: [493.88, 587.33, 659.25, 739.99, 880.0, 987.77], // Crisp D major
-      14: [392.0, 440.0, 493.88, 587.33, 659.25, 783.99], // Mellow G pentatonic
       16: [329.63, 392.0, 440.0, 493.88, 587.33, 659.25], // E minor modern
       18: [261.63, 293.66, 311.13, 392.0, 440.0, 523.25], // C minor cinematic
       21: [220.0, 246.94, 261.63, 311.13, 329.63, 392.0], // Deep dark minor
@@ -378,7 +348,6 @@ class LiquidGlassSoundEngine {
       0: [523.25, 659.25, 783.99, 1046.5],
       7: [523.25, 659.25, 783.99],
       12: [440.0, 587.33, 739.99],
-      14: [392.0, 493.88, 587.33],
       16: [329.63, 392.0, 493.88],
       18: [261.63, 311.13, 392.0],
       21: [220.0, 261.63, 329.63],

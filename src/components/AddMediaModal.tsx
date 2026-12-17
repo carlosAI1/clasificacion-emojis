@@ -243,7 +243,6 @@ export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
                 <option value="TP">TP</option>
                 <option value="+7">+7</option>
                 <option value="+12">+12</option>
-                <option value="+14">+14</option>
                 <option value="+16">+16</option>
                 <option value="+18">+18</option>
               </select>

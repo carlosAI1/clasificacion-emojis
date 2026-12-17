@@ -13,7 +13,6 @@ import {
   MediaType,
   Severity,
 } from "@/types/content";
-import { RatingSystem } from "@/lib/ratingSystems";
 
 export type Locale = "es" | "en" | "fr";
 
@@ -23,14 +22,7 @@ export const LOCALES: { id: Locale; label: string; flag: string }[] = [
   { id: "fr", label: "FR", flag: "🇫🇷" },
 ];
 
-export const RATING_SYSTEMS: { id: RatingSystem; label: string; flag: string }[] =
-  [
-    { id: "eu", label: "EU", flag: "🇪🇺" },
-    { id: "us", label: "US", flag: "🇺🇸" },
-  ];
-
 const STORAGE_KEY = "senalemoji_locale_v1";
-const RATING_SYSTEM_KEY = "senalemoji_rating_system_v1";
 
 export interface Dictionary {
   appTitle: string;
@@ -131,6 +123,8 @@ export interface Dictionary {
   severities: Record<Severity, { label: string; description: string }>;
   clusters: Record<EmojiClusterId, { label: string; description: string }>;
   emojiShortLabels: Record<EmojiGroupId, string>;
+  ageSounds: Record<0 | 7 | 12 | 16 | 18 | 21, { name: string; description: string; colorName: string }>;
+  toneShiftTooltip: string;
 }
 
 const ES: Dictionary = {
@@ -318,6 +312,15 @@ const ES: Dictionary = {
     canibalismo: "Canibalismo",
     animales: "Animales",
   },
+  ageSounds: {
+    0: { name: "Arpa luminosa", description: "Arpegio cristalino y ligero para todos los públicos", colorName: "Turquesa (TP)" },
+    7: { name: "Kalimba suave", description: "Doble pulso cálido de madera y notas alegres", colorName: "Verde (+7)" },
+    12: { name: "Campana cristal", description: "Timbre limpio de vidrio con armónicos nítidos", colorName: "Azul (+12)" },
+    16: { name: "Tensión moderna", description: "Pulso firme con armónico menor de advertencia", colorName: "Naranja (+16)" },
+    18: { name: "Sub-grave cine", description: "Impacto grave cinematográfico y campana oscura", colorName: "Rojo (+18)" },
+    21: { name: "Eco profundo", description: "Doble sub-grave resonante y brillo metálico intenso", colorName: "Violeta (+21)" },
+  },
+  toneShiftTooltip: "Esta obra cambia de tono entre etapas",
 };
 
 const EN: Dictionary = {
@@ -496,18 +499,27 @@ const EN: Dictionary = {
     canibalismo: "Cannibalism",
     animales: "Animals",
   },
+  ageSounds: {
+    0: { name: "Bright Harp", description: "Light crystalline arpeggio for all audiences", colorName: "Teal (0)" },
+    7: { name: "Soft Kalimba", description: "Warm wooden double-tap with upbeat notes", colorName: "Green (+7)" },
+    12: { name: "Crystal Bell", description: "Clean glass bell tone with crisp harmonics", colorName: "Blue (+12)" },
+    16: { name: "Modern Tension", description: "Firm pulse with minor warning harmonic", colorName: "Orange (+16)" },
+    18: { name: "Cinema Sub-Bass", description: "Deep cinematic impact with dark bell", colorName: "Red (+18)" },
+    21: { name: "Deep Echo", description: "Dual resonant sub-drop with metallic sheen", colorName: "Violet (+21)" },
+  },
+  toneShiftTooltip: "This work shifts in tone across seasons",
 };
 
 const FR: Dictionary = {
-  appTitle: "SignalEmoji",
+  appTitle: "SignalÉmoji",
   headerBadgeSuffix: "Cinéma, Séries et Romans",
   headerSubtitleStart:
-    "Classification visuelle par emojis des avertissements de contenu avec",
+    "Classification visuelle par émojis des avertissements de contenu avec",
   safeModeHighlight: "Mode Sûr",
-  headerSubtitleEnd: "et barre Liquid Glass sonore par âge.",
+  headerSubtitleEnd: "et barre Liquid Glass sonore selon l'âge.",
   addBtnShort: "Ajouter",
   addBtnFull: "Classer une œuvre",
-  tabByEmoji: "Par Emoji",
+  tabByEmoji: "Par Émoji",
   tabCatalog: "Catalogue",
   tabGlossary: "Glossaire",
   searchPlaceholder: "Rechercher titre, auteur ou avertissement...",
@@ -675,6 +687,15 @@ const FR: Dictionary = {
     canibalismo: "Cannibalisme",
     animales: "Animaux",
   },
+  ageSounds: {
+    0: { name: "Harpe lumineuse", description: "Arpège cristallin et léger tout public", colorName: "Turquoise (0)" },
+    7: { name: "Kalimba douce", description: "Double impulsion boisée aux notes joyeuses", colorName: "Vert (+7)" },
+    12: { name: "Cloche cristal", description: "Timbre pur de verre aux harmoniques nettes", colorName: "Bleu (+12)" },
+    16: { name: "Tension moderne", description: "Impulsion ferme aux harmoniques mineures", colorName: "Orange (+16)" },
+    18: { name: "Sous-grave cinéma", description: "Impact grave cinématographique et cloche sombre", colorName: "Rouge (+18)" },
+    21: { name: "Écho profond", description: "Double sous-grave résonant et éclat métallique", colorName: "Violet (+21)" },
+  },
+  toneShiftTooltip: "Cette œuvre change de ton au fil des saisons",
 };
 
 const DICTIONARIES: Record<Locale, Dictionary> = { es: ES, en: EN, fr: FR };
@@ -682,34 +703,23 @@ const DICTIONARIES: Record<Locale, Dictionary> = { es: ES, en: EN, fr: FR };
 interface I18nContextValue {
   locale: Locale;
   setLocale: (locale: Locale) => void;
-  ratingSystem: RatingSystem;
-  setRatingSystem: (system: RatingSystem) => void;
   t: Dictionary;
 }
 
 const I18nContext = createContext<I18nContextValue>({
   locale: "es",
   setLocale: () => {},
-  ratingSystem: "eu",
-  setRatingSystem: () => {},
   t: ES,
 });
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("es");
-  const [ratingSystem, setRatingSystemState] = useState<RatingSystem>("eu");
 
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY) as Locale | null;
       if (saved && (saved === "es" || saved === "en" || saved === "fr")) {
         setLocaleState(saved);
-      }
-      const savedSys = window.localStorage.getItem(
-        RATING_SYSTEM_KEY
-      ) as RatingSystem | null;
-      if (savedSys === "eu" || savedSys === "us") {
-        setRatingSystemState(savedSys);
       }
     } catch {
       // ignore
@@ -727,24 +737,13 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const setRatingSystem = (next: RatingSystem) => {
-    setRatingSystemState(next);
-    try {
-      window.localStorage.setItem(RATING_SYSTEM_KEY, next);
-    } catch {
-      // ignore
-    }
-  };
-
   const value = useMemo(
     () => ({
       locale,
       setLocale,
-      ratingSystem,
-      setRatingSystem,
       t: DICTIONARIES[locale],
     }),
-    [locale, ratingSystem]
+    [locale]
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

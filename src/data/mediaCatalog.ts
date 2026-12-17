@@ -1230,7 +1230,7 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
     year: 1955,
     creator: "Juan Rulfo",
     genres: ["Realismo mágico", "Literatura mexicana"],
-    ageRating: "+14",
+    ageRating: "+12",
     synopsis:
       "Juan Preciado viaja al pueblo fantasma de Comala para buscar a su padre, un cacique ya muerto cuyas acciones aún resuenan en las voces del lugar.",
     warnings: [
@@ -1301,7 +1301,7 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
     year: 1818,
     creator: "Mary Shelley",
     genres: ["Gótico", "Ciencia ficción"],
-    ageRating: "+14",
+    ageRating: "+12",
     synopsis:
       "Un joven científico logra dar vida a una criatura ensamblada con restos humanos, pero su rechazo desata una tragedia implacable.",
     warnings: [

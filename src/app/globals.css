@@ -129,25 +129,25 @@ body {
   position: relative;
   background:
     radial-gradient(
-      circle at 30% 22%,
-      rgba(255, 255, 255, 0.42) 0%,
-      rgba(255, 255, 255, 0.08) 32%,
-      transparent 58%
+      circle at 30% 20%,
+      rgba(255, 255, 255, 0.48) 0%,
+      rgba(255, 255, 255, 0.08) 30%,
+      transparent 55%
     ),
     radial-gradient(
-      circle at 50% 65%,
-      var(--circle-tint, rgba(239, 68, 68, 0.55)) 0%,
-      rgba(10, 12, 20, 0.52) 100%
+      circle at 50% 62%,
+      var(--circle-tint, rgba(239, 68, 68, 0.88)) 0%,
+      var(--circle-deep, rgba(153, 27, 27, 0.92)) 100%
     );
-  backdrop-filter: blur(16px) saturate(210%);
-  -webkit-backdrop-filter: blur(16px) saturate(210%);
-  border: 1.5px solid var(--circle-neon, rgba(248, 113, 113, 0.95));
+  backdrop-filter: blur(14px) saturate(220%);
+  -webkit-backdrop-filter: blur(14px) saturate(220%);
+  border: 1.5px solid var(--circle-neon, rgba(252, 165, 165, 0.96));
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
-    inset 0 2px 3px rgba(255, 255, 255, 0.48),
-    inset 0 -3px 6px rgba(0, 0, 0, 0.32),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+    inset 0 2px 3px rgba(255, 255, 255, 0.5),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.28),
     0 2px 8px -2px rgba(0, 0, 0, 0.5),
-    0 0 5px -1px var(--circle-glow, rgba(239, 68, 68, 0.4));
+    0 0 5px -1px var(--circle-glow, rgba(239, 68, 68, 0.45));
 }
 
 .liquid-glass-circle::after {

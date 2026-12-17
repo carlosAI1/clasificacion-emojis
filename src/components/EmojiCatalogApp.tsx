@@ -13,7 +13,7 @@ import {
   localizeMediaItem,
 } from "@/data/mediaTranslations";
 import { EmojiGroupId, MediaItem, MediaType, Severity } from "@/types/content";
-import { LOCALES, RATING_SYSTEMS, useI18n } from "@/lib/i18n";
+import { LOCALES, useI18n } from "@/lib/i18n";
 import { AddMediaModal } from "./AddMediaModal";
 import { EmojiGlossary } from "./EmojiGlossary";
 import { LiquidGlassRatingBar } from "./LiquidGlassRatingBar";
@@ -42,7 +42,7 @@ type EmojiFilterMode = "include" | "exclude";
 const STORAGE_KEY = "senalemoji_custom_catalog_v1";
 
 export function EmojiCatalogApp() {
-  const { locale, setLocale, ratingSystem, setRatingSystem, t } = useI18n();
+  const { locale, setLocale, t } = useI18n();
   const [customItems, setCustomItems] = useState<MediaItem[]>([]);
   const [viewMode, setViewMode] = useState<ViewMode>("grouped");
   const [mediaFilter, setMediaFilter] = useState<MediaType | "todos">("todos");
@@ -300,51 +300,27 @@ export function EmojiCatalogApp() {
 
         {/* Navigation tabs + language switcher + stats + desktop CTA */}
         <div className="flex flex-wrap items-center justify-between gap-2.5 xl:justify-end">
-          {/* Language & Rating System Switchers */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <div
-              role="group"
-              aria-label="Language"
-              className="inline-flex items-center rounded-xl border border-zinc-800 bg-zinc-900/80 p-0.5 text-[11px]"
-            >
-              {LOCALES.map((loc) => (
-                <button
-                  key={loc.id}
-                  type="button"
-                  onClick={() => setLocale(loc.id)}
-                  className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 font-semibold transition-colors cursor-pointer ${
-                    locale === loc.id
-                      ? "bg-white/15 text-white"
-                      : "text-zinc-400 hover:text-zinc-200"
-                  }`}
-                >
-                  <span aria-hidden="true">{loc.flag}</span>
-                  <span>{loc.label}</span>
-                </button>
-              ))}
-            </div>
-
-            <div
-              role="group"
-              aria-label="Rating system"
-              className="inline-flex items-center rounded-xl border border-zinc-800 bg-zinc-900/80 p-0.5 text-[11px]"
-            >
-              {RATING_SYSTEMS.map((sys) => (
-                <button
-                  key={sys.id}
-                  type="button"
-                  onClick={() => setRatingSystem(sys.id)}
-                  className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 font-semibold transition-colors cursor-pointer ${
-                    ratingSystem === sys.id
-                      ? "bg-amber-500/20 text-amber-200"
-                      : "text-zinc-400 hover:text-zinc-200"
-                  }`}
-                >
-                  <span aria-hidden="true">{sys.flag}</span>
-                  <span>{sys.label}</span>
-                </button>
-              ))}
-            </div>
+          {/* Language Switcher */}
+          <div
+            role="group"
+            aria-label="Language"
+            className="inline-flex items-center rounded-xl border border-zinc-800 bg-zinc-900/80 p-0.5 text-[11px]"
+          >
+            {LOCALES.map((loc) => (
+              <button
+                key={loc.id}
+                type="button"
+                onClick={() => setLocale(loc.id)}
+                className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 font-semibold transition-colors cursor-pointer ${
+                  locale === loc.id
+                    ? "bg-white/15 text-white"
+                    : "text-zinc-400 hover:text-zinc-200"
+                }`}
+              >
+                <span aria-hidden="true">{loc.flag}</span>
+                <span>{loc.label}</span>
+              </button>
+            ))}
           </div>
 
           <nav
@@ -666,18 +642,17 @@ export function EmojiCatalogApp() {
                     🔍
                   </p>
                   <h2 className="mt-2 text-lg font-semibold text-white">
-                    No hay obras que coincidan con estos filtros
+                    {t.noMatchesTitle}
                   </h2>
                   <p className="mt-1 text-sm text-zinc-400">
-                    Ajusta el formato, la intensidad mínima o los emojis en el
-                    panel lateral.
+                    {t.noMatchesDesc}
                   </p>
                   <button
                     type="button"
                     onClick={resetFilters}
                     className="mt-4 rounded-xl bg-zinc-800 px-4 py-2 text-xs font-semibold text-zinc-100 hover:bg-zinc-700 cursor-pointer"
                   >
-                    Restablecer filtros
+                    {t.resetFilters}
                   </button>
                 </div>
               ) : (
@@ -779,18 +754,17 @@ export function EmojiCatalogApp() {
                     🛡️
                   </p>
                   <h2 className="mt-2 text-lg font-semibold text-white">
-                    Ninguna obra cumple los criterios actuales
+                    {t.noCatalogMatchesTitle}
                   </h2>
                   <p className="mt-1 text-sm text-zinc-400">
-                    Ajusta tu búsqueda o desactiva alguno de los filtros
-                    activos.
+                    {t.noCatalogMatchesDesc}
                   </p>
                   <button
                     type="button"
                     onClick={resetFilters}
                     className="mt-4 rounded-xl bg-zinc-800 px-4 py-2 text-xs font-semibold text-zinc-100 hover:bg-zinc-700 cursor-pointer"
                   >
-                    Restablecer filtros
+                    {t.resetFilters}
                   </button>
                 </div>
               ) : (
