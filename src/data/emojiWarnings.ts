@@ -13,23 +13,28 @@ export const EMOJI_CLUSTERS: EmojiCluster[] = [
   },
   {
     id: "terror-oscuridad",
-    label: "Terror y Oscuridad",
-    description: "Sustos, horror sobrenatural, fobias y estímulos intensos.",
+    label: "Terror, Cultos y Oscuridad",
+    description: "Sustos, horror sobrenatural, sectas, fobias y estímulos intensos.",
   },
   {
     id: "accion",
-    label: "Acción, Guerra y Peligro",
-    description: "Violencia física, combate bélico, desastres y accidentes.",
+    label: "Violencia, Armas y Peligro",
+    description: "Violencia física, tiroteos, combate bélico, desastres y accidentes.",
   },
   {
     id: "sociedad-poder",
-    label: "Sociedad, Poder y Lenguaje",
-    description: "Temáticas sociales, intriga política, cautiverio y vocabulario.",
+    label: "Sociedad, Crimen y Poder",
+    description: "Temáticas sociales, mafias, intriga política, cautiverio y lenguaje.",
+  },
+  {
+    id: "psicologia-vulnerabilidad",
+    label: "Psicología y Vulnerabilidad",
+    description: "Manipulación, peligro a menores, embarazo, deudas y asfixia/agua.",
   },
   {
     id: "cuerpo-entorno",
     label: "Cuerpo, Sustancias y Entorno",
-    description: "Adicciones, contenido médico y bienestar animal.",
+    description: "Adicciones, contenido médico, TCA, canibalismo y bienestar animal.",
   },
 ];
 
@@ -421,6 +426,195 @@ export const EMOJI_CATEGORIES: EmojiWarningCategory[] = [
     pillClasses:
       "bg-emerald-500/15 text-emerald-200 border-emerald-500/35 hover:bg-emerald-500/25",
     cardBorderClasses: "border-emerald-500/30 from-emerald-500/10 to-transparent",
+  },
+  {
+    id: "sectas",
+    clusterId: "terror-oscuridad",
+    emoji: "🕯️",
+    label: "Sectas y Fanatismo",
+    shortLabel: "Sectas",
+    description:
+      "Cultos cerrados, adoctrinamiento religioso extremo, sacrificios rituales y pérdida de voluntad grupal.",
+    examples: [
+      "Sectas y cultos secretos",
+      "Fanatismo religioso extremo",
+      "Rituales y sacrificios",
+      "Adoctrinamiento y aislamiento",
+    ],
+    accentHex: "#d97706",
+    pillClasses:
+      "bg-amber-500/15 text-amber-200 border-amber-500/35 hover:bg-amber-500/25",
+    cardBorderClasses: "border-amber-500/30 from-amber-500/10 to-transparent",
+  },
+  {
+    id: "armas",
+    clusterId: "accion",
+    emoji: "🔫",
+    label: "Armas de Fuego y Tiroteos",
+    shortLabel: "Armas",
+    description:
+      "Tiroteos frecuentes, armas de fuego en primer plano, emboscadas armadas o violencia balística.",
+    examples: [
+      "Tiroteos y balaceras",
+      "Ejecuciones con armas de fuego",
+      "Asaltos armados",
+      "Armamento militar",
+    ],
+    accentHex: "#64748b",
+    pillClasses:
+      "bg-slate-500/15 text-slate-200 border-slate-500/35 hover:bg-slate-500/25",
+    cardBorderClasses: "border-slate-500/30 from-slate-500/10 to-transparent",
+  },
+  {
+    id: "crimen",
+    clusterId: "sociedad-poder",
+    emoji: "⚖️",
+    label: "Crimen Organizado y Mafias",
+    shortLabel: "Crimen",
+    description:
+      "Narcotráfico, cárteles, mafias, robos, estafas, lavado de dinero y submundo criminal.",
+    examples: [
+      "Narcotráfico y cárteles",
+      "Mafias y asesinos a sueldo",
+      "Robos, extorsión y estafas",
+      "Corrupción policial o judicial",
+    ],
+    accentHex: "#6366f1",
+    pillClasses:
+      "bg-indigo-500/15 text-indigo-200 border-indigo-500/35 hover:bg-indigo-500/25",
+    cardBorderClasses: "border-indigo-500/30 from-indigo-500/10 to-transparent",
+  },
+  {
+    id: "manipulacion",
+    clusterId: "psicologia-vulnerabilidad",
+    emoji: "🎭",
+    label: "Gaslighting y Manipulación",
+    shortLabel: "Manipulación",
+    description:
+      "Engaño psicológico sistemático, lavado de cerebro, suplantación de identidad o traición calculada.",
+    examples: [
+      "Gaslighting y luz de gas",
+      "Lavado de cerebro",
+      "Engaños e identidades falsas",
+      "Chantaje emocional o mental",
+    ],
+    accentHex: "#c084fc",
+    pillClasses:
+      "bg-purple-400/15 text-purple-200 border-purple-400/35 hover:bg-purple-400/25",
+    cardBorderClasses: "border-purple-400/30 from-purple-400/10 to-transparent",
+  },
+  {
+    id: "menores",
+    clusterId: "psicologia-vulnerabilidad",
+    emoji: "🧒",
+    label: "Peligro o Daño a Menores",
+    shortLabel: "Menores",
+    description:
+      "Niños o adolescentes en peligro grave, abandono infantil, maltrato o pérdida de menores.",
+    examples: [
+      "Niños en situaciones de riesgo",
+      "Abandono o negligencia infantil",
+      "Desaparición de menores",
+      "Muerte o sufrimiento infantil",
+    ],
+    accentHex: "#fb923c",
+    pillClasses:
+      "bg-orange-400/15 text-orange-200 border-orange-400/35 hover:bg-orange-400/25",
+    cardBorderClasses: "border-orange-400/30 from-orange-400/10 to-transparent",
+  },
+  {
+    id: "embarazo",
+    clusterId: "psicologia-vulnerabilidad",
+    emoji: "🤰",
+    label: "Embarazo y Complicaciones",
+    shortLabel: "Embarazo",
+    description:
+      "Partos traumáticos, complicaciones obstétricas, aborto espontáneo, infertilidad o coerción reproductiva.",
+    examples: [
+      "Partos de alto riesgo",
+      "Pérdida gestacional",
+      "Embarazo forzado",
+      "Complicaciones médicas maternas",
+    ],
+    accentHex: "#f472b6",
+    pillClasses:
+      "bg-pink-400/15 text-pink-200 border-pink-400/35 hover:bg-pink-400/25",
+    cardBorderClasses: "border-pink-400/30 from-pink-400/10 to-transparent",
+  },
+  {
+    id: "apuestas",
+    clusterId: "psicologia-vulnerabilidad",
+    emoji: "🎰",
+    label: "Deudas, Estafas y Apuestas",
+    shortLabel: "Deudas",
+    description:
+      "Ludopatía, deudas asfixiantes, precariedad desesperada, apuestas ilegales o ruina económica.",
+    examples: [
+      "Ludopatía y apuestas ilegales",
+      "Deudas extremas y extorsión",
+      "Estafas financieras",
+      "Pobreza extrema y desesperación",
+    ],
+    accentHex: "#facc15",
+    pillClasses:
+      "bg-yellow-400/15 text-yellow-200 border-yellow-400/35 hover:bg-yellow-400/25",
+    cardBorderClasses: "border-yellow-400/30 from-yellow-400/10 to-transparent",
+  },
+  {
+    id: "agua",
+    clusterId: "psicologia-vulnerabilidad",
+    emoji: "🌊",
+    label: "Ahogamiento y Agua Profunda",
+    shortLabel: "Agua/Asfixia",
+    description:
+      "Escenas de ahogamiento, asfixia, talasofobia, inmersión prolongada o inundaciones peligrosas.",
+    examples: [
+      "Ahogamiento o falta de aire",
+      "Talasofobia y aguas oscuras",
+      "Inundaciones y naufragios",
+      "Asfixia o atrapamiento bajo agua",
+    ],
+    accentHex: "#0284c7",
+    pillClasses:
+      "bg-sky-500/15 text-sky-200 border-sky-500/35 hover:bg-sky-500/25",
+    cardBorderClasses: "border-sky-500/30 from-sky-500/10 to-transparent",
+  },
+  {
+    id: "alimentacion",
+    clusterId: "cuerpo-entorno",
+    emoji: "🍽️",
+    label: "TCA, Inanición y Dismorfia",
+    shortLabel: "TCA/Cuerpo",
+    description:
+      "Trastornos de la conducta alimentaria, dismorfia corporal severa, hambre extrema o relación conflictiva con la comida.",
+    examples: [
+      "Dismorfia corporal extrema",
+      "Trastornos alimenticios (TCA)",
+      "Inanición y hambre prolongada",
+      "Presión estética obsesiva",
+    ],
+    accentHex: "#14b8a6",
+    pillClasses:
+      "bg-teal-500/15 text-teal-200 border-teal-500/35 hover:bg-teal-500/25",
+    cardBorderClasses: "border-teal-500/30 from-teal-500/10 to-transparent",
+  },
+  {
+    id: "canibalismo",
+    clusterId: "cuerpo-entorno",
+    emoji: "🩸",
+    label: "Canibalismo y Antropofagia",
+    shortLabel: "Canibalismo",
+    description:
+      "Consumo de carne humana, antropofagia por supervivencia extrema o horror visceral relacionado.",
+    examples: [
+      "Antropofagia por supervivencia",
+      "Canibalismo industrial o ritual",
+      "Imaginería de mataderos",
+    ],
+    accentHex: "#b91c1c",
+    pillClasses:
+      "bg-red-700/20 text-red-200 border-red-600/45 hover:bg-red-700/30",
+    cardBorderClasses: "border-red-600/35 from-red-700/12 to-transparent",
   },
 ];
 

@@ -3,10 +3,11 @@ export type MediaType = "cine" | "serie" | "novela";
 export type Severity = "leve" | "moderado" | "intenso" | "extremo";
 
 export type EmojiClusterId =
-  | "accion"
-  | "terror-oscuridad"
   | "emocional-romance"
+  | "terror-oscuridad"
+  | "accion"
   | "sociedad-poder"
+  | "psicologia-vulnerabilidad"
   | "cuerpo-entorno";
 
 export type EmojiGroupId =
@@ -29,7 +30,17 @@ export type EmojiGroupId =
   | "medico"
   | "fobias"
   | "poder"
-  | "accidentes";
+  | "accidentes"
+  | "menores"
+  | "alimentacion"
+  | "sectas"
+  | "manipulacion"
+  | "crimen"
+  | "canibalismo"
+  | "armas"
+  | "embarazo"
+  | "agua"
+  | "apuestas";
 
 export interface EmojiCluster {
   id: EmojiClusterId;

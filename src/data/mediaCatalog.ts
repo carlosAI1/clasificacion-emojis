@@ -47,6 +47,16 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         severity: "intenso",
         summary: "Fauno, hadas y el Hombre Pálido con estética de fantasía oscura.",
       },
+      {
+        categoryId: "embarazo",
+        severity: "intenso",
+        summary: "Embarazo de alto riesgo con complicaciones médicas graves durante el parto.",
+      },
+      {
+        categoryId: "menores",
+        severity: "intenso",
+        summary: "Protagonista niña expuesta a peligro mortal constante y crueldad militar.",
+      },
     ],
   },
   {
@@ -82,6 +92,21 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "sustancias",
         severity: "leve",
         summary: "Consumo social de alcohol en varias reuniones.",
+      },
+      {
+        categoryId: "manipulacion",
+        severity: "intenso",
+        summary: "Engaño elaborado, identidades falsas y manipulación laboral.",
+      },
+      {
+        categoryId: "apuestas",
+        severity: "moderado",
+        summary: "Deudas asfixiantes, estafas y precariedad económica desesperada.",
+      },
+      {
+        categoryId: "agua",
+        severity: "moderado",
+        summary: "Inundación nocturna que anega por completo la vivienda subterránea.",
       },
     ],
   },
@@ -132,6 +157,11 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "relaciones-toxicas",
         severity: "intenso",
         summary: "Relación de pareja profundamente desgastada, negligencia emocional y codependencia.",
+      },
+      {
+        categoryId: "sectas",
+        severity: "extremo",
+        summary: "Culto pagano aislado que manipula y sacrifica visitantes.",
       },
     ],
   },
@@ -209,6 +239,16 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         severity: "intenso",
         summary: "Claustrofobia intensa al quedar sepultados dentro del avión.",
       },
+      {
+        categoryId: "canibalismo",
+        severity: "intenso",
+        summary: "Antropofagia por supervivencia extrema tratada con respeto pero emocionalmente cruda.",
+      },
+      {
+        categoryId: "alimentacion",
+        severity: "intenso",
+        summary: "Inanición prolongada y deterioro físico extremo por falta de alimento.",
+      },
     ],
   },
   {
@@ -243,6 +283,16 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "perdida",
         severity: "moderado",
         summary: "Duelo reciente por enfermedad terminal de la pareja.",
+      },
+      {
+        categoryId: "armas",
+        severity: "extremo",
+        summary: "Tiroteos coreografiados continuos con pistolas, rifles y escopetas.",
+      },
+      {
+        categoryId: "crimen",
+        severity: "extremo",
+        summary: "Mafia rusa, red internacional de asesinos a sueldo y submundo criminal.",
       },
     ],
   },
@@ -317,6 +367,16 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "accidentes",
         severity: "intenso",
         summary: "Accidente de tráfico gráfico que marca el rumbo de la película.",
+      },
+      {
+        categoryId: "sectas",
+        severity: "extremo",
+        summary: "Secta ocultista que conspira durante generaciones sobre la familia.",
+      },
+      {
+        categoryId: "menores",
+        severity: "extremo",
+        summary: "Peligro extremo y muerte trágica de una menor.",
       },
     ],
   },
@@ -400,6 +460,11 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "sensorial",
         severity: "moderado",
         summary: "Sonidos amplificados muy incómodos y montaje frenético.",
+      },
+      {
+        categoryId: "alimentacion",
+        severity: "extremo",
+        summary: "Dismorfia corporal extrema, obsesión estética y relación agresiva con la comida.",
       },
     ],
   },
@@ -593,6 +658,21 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         severity: "moderado",
         summary: "Quimioterapia, cirugías y escenas hospitalarias prolongadas.",
       },
+      {
+        categoryId: "crimen",
+        severity: "extremo",
+        summary: "Cárteles, lavado de dinero, narcotráfico y ajustes de cuentas.",
+      },
+      {
+        categoryId: "armas",
+        severity: "intenso",
+        summary: "Tiroteos, emboscadas y ejecuciones con armas de fuego.",
+      },
+      {
+        categoryId: "manipulacion",
+        severity: "extremo",
+        summary: "Gaslighting constante y manipulación emocional hacia familiares y socios.",
+      },
     ],
   },
   {
@@ -627,6 +707,11 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "sexual",
         severity: "moderado",
         summary: "Referencias sexuales frecuentes y dinámicas de abuso de poder.",
+      },
+      {
+        categoryId: "agua",
+        severity: "intenso",
+        summary: "Escenas simbólicas y literales de ahogamiento en una piscina.",
       },
     ],
   },
@@ -1098,6 +1183,16 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         severity: "extremo",
         summary: "Servidumbre forzada, confinamiento doméstico y pérdida total de libertad.",
       },
+      {
+        categoryId: "embarazo",
+        severity: "extremo",
+        summary: "Embarazo forzado, coerción reproductiva y separación de recién nacidos.",
+      },
+      {
+        categoryId: "sectas",
+        severity: "extremo",
+        summary: "Teocracia totalitaria basada en fanatismo religioso extremo.",
+      },
     ],
   },
   {
@@ -1130,6 +1225,11 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "perdida",
         severity: "intenso",
         summary: "Duelo por la muerte de un hijo y degradación humana.",
+      },
+      {
+        categoryId: "canibalismo",
+        severity: "extremo",
+        summary: "Canibalismo legalizado e industria cárnica humana descrita con detalle clínico.",
       },
     ],
   },
@@ -1569,6 +1669,16 @@ export const INITIAL_MEDIA_CATALOG: MediaItem[] = [
         categoryId: "medico",
         severity: "moderado",
         summary: "Deterioro físico extremo del médium y episodios hospitalarios.",
+      },
+      {
+        categoryId: "sectas",
+        severity: "extremo",
+        summary: "La Orden: secta elitista dedicada a rituales oscuros y sacrificios.",
+      },
+      {
+        categoryId: "menores",
+        severity: "intenso",
+        summary: "Niño perseguido por una secta y sometido a peligros sobrenaturales.",
       },
     ],
   },
