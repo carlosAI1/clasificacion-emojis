@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "SeñalEmoji — Clasificación por Emojis de Advertencias de Contenido",
   description:
     "Explora, agrupa y filtra advertencias de contenido de cine, series y novelas mediante emojis claros, niveles de intensidad y modo seguro.",
+  verification:{
+    google:"google-site-verification=liA-5B9OumeaGVNvJbRriSHdtK7H85CDQ-nEDz2Uvj0"
+  }
 };
 
 /**
