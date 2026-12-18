@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 /** Metadatos base de la aplicación (el título de pestaña también se actualiza al cambiar idioma) */
 export const metadata: Metadata = {
@@ -34,6 +35,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-100">
         {children}
+        <SpeedInsights />
       </body>
     </html>
   );
