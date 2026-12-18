@@ -23,6 +23,11 @@ interface MediaDetailModalProps {
   onDeleteCustom?: (id: string) => void;
 }
 
+/**
+ * Modal de detalle de una obra (formato bottom-sheet en móvil y centrado en escritorio).
+ * Incluye sinopsis, comparativa de cambio de tono por etapas, copia rápida del resumen
+ * en emojis y desglose de advertencias con contexto opcional protegido contra spoilers.
+ */
 export function MediaDetailModal({
   item,
   onClose,

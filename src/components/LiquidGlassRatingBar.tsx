@@ -168,6 +168,15 @@ interface LiquidGlassRatingBarProps {
   defaultSoundEnabled?: boolean;
 }
 
+/**
+ * Barra animada Liquid Glass en una sola línea.
+ * Muestra el círculo de edad neón + cristal con su sonido vinculado,
+ * despliega secuencialmente las advertencias coloreadas por intensidad,
+ * contrae sus nombres al cabo de unos segundos y ofrece:
+ *  - Modo Catálogo / Modo Personalizado (con límites por edad)
+ *  - Evolución en vivo de cambio de tono (p. ej. Young Justice)
+ *  - Simulador de pantalla en TV (La 1) y Streaming
+ */
 export function LiquidGlassRatingBar({
   item,
   catalog,
@@ -183,6 +192,8 @@ export function LiquidGlassRatingBar({
   const [showCapsule, setShowCapsule] = useState(false);
   const [visibleWarningsCount, setVisibleWarningsCount] = useState(0);
   const [collapseLabels, setCollapseLabels] = useState(false);
+  // Chip desplegado manualmente mediante toque (ideal para tablets y teléfonos)
+  const [expandedChipKey, setExpandedChipKey] = useState<string | null>(null);
   const [activePhaseIndex, setActivePhaseIndex] = useState(0);
   const [autoAdvancePhase, setAutoAdvancePhase] = useState(false);
   const [isPlayerMode, setIsPlayerMode] = useState(false);
@@ -342,6 +353,7 @@ export function LiquidGlassRatingBar({
       setShowCapsule(false);
       setVisibleWarningsCount(0);
       setCollapseLabels(false);
+      setExpandedChipKey(null);
       setIsBarExiting(false);
       setIsBarGone(false);
 
@@ -604,32 +616,36 @@ export function LiquidGlassRatingBar({
           >
             {displayChips.slice(0, visibleWarningsCount).map((chip) => {
               const chipTintClass = SEVERITY_CHIP_CLASS[chip.severity];
+              const isExpanded = !collapseLabels || expandedChipKey === chip.key;
               return (
-                <span
+                <button
                   key={chip.key}
+                  type="button"
                   title={chip.tooltip}
-                  onClick={
-                    activeMode === "custom"
-                      ? () => cycleChipSeverity(chip.key)
-                      : undefined
-                  }
-                  className={`${chipTintClass} animate-lg-warning group/chip inline-flex shrink-0 items-center rounded-full py-1.5 text-xs font-medium transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                    collapseLabels ? "px-2.5 gap-0 hover:px-3 hover:gap-1.5" : "px-3 gap-1.5"
-                  } ${activeMode === "custom" ? "cursor-pointer" : ""}`}
+                  aria-expanded={isExpanded}
+                  onClick={() => {
+                    // En táctil (tablet/móvil): primer toque despliega el significado si estaba contraído
+                    if (collapseLabels && expandedChipKey !== chip.key) {
+                      setExpandedChipKey(chip.key);
+                      return;
+                    }
+                    if (activeMode === "custom") {
+                      cycleChipSeverity(chip.key);
+                    } else if (collapseLabels) {
+                      setExpandedChipKey(null);
+                    }
+                  }}
+                  className={`${chipTintClass} animate-lg-warning inline-flex shrink-0 items-center rounded-full py-1.5 text-xs font-medium transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer ${
+                    isExpanded ? "lg-chip-expanded" : "lg-chip-collapsed"
+                  }`}
                 >
                   <span className="text-base leading-none" aria-hidden="true">
                     {chip.emoji}
                   </span>
-                  <span
-                    className={`overflow-hidden whitespace-nowrap tracking-tight transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                      collapseLabels
-                        ? "max-w-0 opacity-0 group-hover/chip:max-w-40 group-hover/chip:opacity-100"
-                        : "max-w-40 opacity-100"
-                    }`}
-                  >
+                  <span className="lg-chip-label overflow-hidden whitespace-nowrap tracking-tight transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
                     {chip.meaning}
                   </span>
-                </span>
+                </button>
               );
             })}
           </div>

@@ -17,6 +17,10 @@ interface EmojiGlossaryProps {
 
 const SEVERITY_ORDER: Severity[] = ["leve", "moderado", "intenso", "extremo"];
 
+/**
+ * Vista de glosario descentralizado en 6 bloques temáticos.
+ * Muestra la escala de intensidad por colores y las 29 categorías de emojis con conteo por formato.
+ */
 export function EmojiGlossary({
   catalog,
   onExploreCategory,

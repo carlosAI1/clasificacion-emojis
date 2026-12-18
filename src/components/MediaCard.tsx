@@ -16,6 +16,11 @@ interface MediaCardProps {
   onSelect: (item: MediaItem) => void;
 }
 
+/**
+ * Tarjeta memoizada de obra (cine, serie o novela).
+ * Muestra formato, calificación de edad (o salto de tono), resumen en la categoría activa
+ * y la fila de emojis ordenados de mayor a menor severidad.
+ */
 export const MediaCard = memo(function MediaCard({
   item,
   highlightedCategoryId,

@@ -43,11 +43,19 @@ import {
   X,
 } from "lucide-react";
 
+/** Modos de vista principales de la aplicación */
 type ViewMode = "grouped" | "catalog" | "glossary";
+/** Modo del filtro por emojis: incluir coincidencias o excluir (Modo Seguro) */
 type EmojiFilterMode = "include" | "exclude";
 
+/** Clave en localStorage donde se guardan las obras añadidas manualmente */
 const STORAGE_KEY = "senalemoji_custom_catalog_v1";
 
+/**
+ * Componente contenedor principal de SeñalEmoji.
+ * Gestiona el catálogo (inicial + obras propias), filtros, Modo Seguro,
+ * vista agrupada con desplegables cerrados por defecto y optimizaciones de rendimiento.
+ */
 export function EmojiCatalogApp() {
   const { locale, setLocale, t } = useI18n();
   const [customItems, setCustomItems] = useState<MediaItem[]>([]);
@@ -161,6 +169,7 @@ export function EmojiCatalogApp() {
   const minSeverityRank =
     minSeverity === "todas" ? 0 : SEVERITY_META[minSeverity].rank;
 
+  // Filtra el catálogo usando búsqueda diferida (useDeferredValue) para evitar bloqueos al escribir
   const filteredItems = useMemo(() => {
     const q = deferredSearchQuery.trim().toLowerCase();
 
@@ -218,6 +227,7 @@ export function EmojiCatalogApp() {
     emojiFilterMode,
   ]);
 
+  // Agrupa las obras filtradas bajo cada categoría de emoji y las ordena por severidad descendente
   const emojiGroups = useMemo(() => {
     const visibleCategories = EMOJI_CATEGORIES.filter((cat) => {
       if (selectedEmojis.length === 0) return true;

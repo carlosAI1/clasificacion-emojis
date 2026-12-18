@@ -2,8 +2,10 @@
 
 import { Severity } from "@/types/content";
 
+/** Franjas de calificación soportadas (de ERI a +21) */
 export type AgeBracket = "eri" | 0 | 7 | 12 | 16 | 18 | 21;
 
+/** Metadatos visibles del timbre sintetizado asociado a cada franja de edad */
 export interface AgeSoundMeta {
   bracket: AgeBracket;
   name: string;
@@ -72,9 +74,15 @@ export function normalizeAgeBracket(ageInput: number | string): AgeBracket {
   return 0;
 }
 
+/**
+ * Motor de síntesis de audio en tiempo real basado en Web Audio API.
+ * Genera sonidos cristalinos y musicales sincronizados con cada etapa de la barra
+ * sin necesidad de descargar archivos MP3/WAV externos.
+ */
 class LiquidGlassSoundEngine {
   private ctx: AudioContext | null = null;
 
+  /** Inicializa o reanuda el AudioContext tras la primera interacción del usuario */
   private ensureContext(): AudioContext | null {
     if (typeof window === "undefined") return null;
     if (!this.ctx) {

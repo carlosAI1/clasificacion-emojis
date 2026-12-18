@@ -26,6 +26,10 @@ interface AddMediaModalProps {
 const SEVERITIES: Severity[] = ["leve", "moderado", "intenso", "extremo"];
 const MEDIA_TYPES: MediaType[] = ["cine", "serie", "novela"];
 
+/**
+ * Modal interactivo para clasificar y añadir una nueva película, serie o novela.
+ * Permite guardar obras con o sin advertencias de contenido y las persiste en localStorage.
+ */
 export function AddMediaModal({ isOpen, onClose, onAdd }: AddMediaModalProps) {
   const { t } = useI18n();
   const [title, setTitle] = useState("");

@@ -14,14 +14,17 @@ import {
   Severity,
 } from "@/types/content";
 
+/** Idiomas soportados por la interfaz y el catálogo */
 export type Locale = "es" | "en" | "fr";
 
+/** Opciones mostradas en el selector de idioma de la cabecera */
 export const LOCALES: { id: Locale; label: string; flag: string }[] = [
   { id: "es", label: "ES", flag: "🇪🇸" },
   { id: "en", label: "EN", flag: "🇬🇧" },
   { id: "fr", label: "FR", flag: "🇫🇷" },
 ];
 
+/** Clave en localStorage para recordar el idioma elegido por el usuario */
 const STORAGE_KEY = "senalemoji_locale_v1";
 
 export interface Dictionary {
@@ -715,6 +718,10 @@ const I18nContext = createContext<I18nContextValue>({
   t: ES,
 });
 
+/**
+ * Proveedor global de internacionalización (ES / EN / FR).
+ * Recupera la preferencia desde localStorage y sincroniza <html lang> y document.title.
+ */
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("es");
 
