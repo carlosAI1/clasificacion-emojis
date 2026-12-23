@@ -83,7 +83,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Christopher Nolan",
     studio: "Warner Bros.",
     genre: "Acción / Thriller policial / Superhéroes",
-    ageGuidance: "+14",
+    ageGuidance: "+12",
     synopsis:
       "Batman, el teniente Gordon y el fiscal Harvey Dent unen fuerzas contra el crimen organizado de Gotham hasta que el Joker desata el caos moral en la ciudad.",
     accentGradient: "from-slate-950 via-zinc-900 to-indigo-950",
@@ -213,7 +213,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Joaquim Dos Santos, Kemp Powers, Justin K. Thompson",
     studio: "Sony Pictures Animation",
     genre: "Animación / Acción / Sci-Fi",
-    ageGuidance: "+10",
+    ageGuidance: "+7",
     synopsis:
       "Miles Morales atraviesa el Multiverso y se enfrenta a una sociedad de Spider-People sobre cómo proteger a las personas que ama.",
     accentGradient: "from-fuchsia-950 via-indigo-950 to-slate-900",
@@ -285,7 +285,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Alex Hirsch",
     studio: "Walt Disney",
     genre: "Animación / Misterio / Comedia sobrenatural",
-    ageGuidance: "+7 → +10",
+    ageGuidance: "+7 → +12",
     synopsis:
       "Los mellizos Dipper y Mabel pasan el verano con su tío abuelo Stan en un pueblo repleto de criaturas extrañas, diarios secretos y una conspiración dimensional.",
     accentGradient: "from-teal-950 via-amber-950/60 to-indigo-950",
@@ -341,7 +341,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
         id: "gf-t2",
         label: "Temp. 2",
         subtitle: "Secretos oscuros y Raromagedón",
-        ageGuidance: "+10",
+        ageGuidance: "+12",
         warnings: [
           {
             warningId: "terror",
@@ -370,7 +370,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Bruce Timm & Eric Radomski",
     studio: "Warner Bros.",
     genre: "Animación / Noir / Superhéroes",
-    ageGuidance: "+10",
+    ageGuidance: "+12",
     synopsis:
       "En una Gotham gótica y atemporal, Batman combate a una galería de villanos tan peligrosos como trágicos mientras protege a la ciudad desde las sombras.",
     accentGradient: "from-zinc-950 via-red-950/60 to-slate-900",
@@ -410,7 +410,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Brandon Vietti & Greg Weisman",
     studio: "Warner Bros. / DC",
     genre: "Animación / Superhéroes / Espionaje",
-    ageGuidance: "+10 → +16",
+    ageGuidance: "+7 → +16",
     synopsis:
       "Un equipo encubierto de jóvenes héroes de DC ejecuta misiones secretas mientras crece y afronta conspiraciones globales cada vez más oscuras.",
     accentGradient: "from-sky-950 via-indigo-950 to-rose-950/80",
@@ -463,7 +463,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
         id: "yj-t1-t2",
         label: "Temp. 1–2",
         subtitle: "Etapa juvenil (Cartoon Network · 2010–2013)",
-        ageGuidance: "+10",
+        ageGuidance: "+7",
         warnings: [
           {
             warningId: "violencia",
@@ -640,7 +640,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Hermanos Duffer",
     studio: "Netflix",
     genre: "Ciencia ficción / Terror ochentero",
-    ageGuidance: "+14",
+    ageGuidance: "+16",
     synopsis:
       "Tras la desaparición de un niño en Hawkins, sus amigos descubren experimentos secretos y una dimensión paralela aterradora.",
     accentGradient: "from-red-950 via-slate-900 to-indigo-950",
@@ -1077,7 +1077,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Juan Rulfo",
     studio: "Fondo de Cultura Económica",
     genre: "Realismo mágico / Novela mexicana",
-    ageGuidance: "+14",
+    ageGuidance: "+12",
     synopsis:
       "Juan Preciado viaja al pueblo fantasmal de Comala para reclamar a su padre lo que le corresponde, encontrando solo ecos y murmullos.",
     accentGradient: "from-amber-950 via-stone-900 to-zinc-900",
@@ -1117,7 +1117,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Patrick Rothfuss",
     studio: "DAW Books / Plaza & Janés",
     genre: "Fantasía épica",
-    ageGuidance: "+14",
+    ageGuidance: "+12",
     synopsis:
       "Kvothe, músico, mago y leyenda viva retirado en una posada, narra su infancia marcada por la tragedia y su paso por la Universidad.",
     accentGradient: "from-emerald-950 via-amber-950/60 to-slate-900",
@@ -1414,7 +1414,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Tatsuya Endo",
     studio: "Shueisha",
     genre: "Comedia / Espionaje",
-    ageGuidance: "+10",
+    ageGuidance: "+12",
     synopsis:
       "Un espía, una asesina y una niña telépata forman una familia falsa para cumplir una misión secreta mientras intentan llevarse bien.",
     accentGradient: "from-emerald-950 via-rose-950/50 to-amber-950/60",
@@ -1536,7 +1536,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Art Spiegelman",
     studio: "Pantheon Books",
     genre: "Novela gráfica histórica / Memoria",
-    ageGuidance: "+14",
+    ageGuidance: "+16",
     synopsis:
       "Art Spiegelman entrevista a su padre, superviviente del Holocausto, representando a los distintos grupos como animales antropomorfos.",
     accentGradient: "from-stone-900 via-neutral-800 to-zinc-950",

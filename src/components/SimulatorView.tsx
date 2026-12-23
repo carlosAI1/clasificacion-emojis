@@ -901,7 +901,7 @@ export function SimulatorView() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-7">
+              <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5">
                 {AGE_RATINGS.map((age) => {
                   const isSelected = customAge === age.id;
                   return (
@@ -927,8 +927,8 @@ export function SimulatorView() {
                       >
                         {age.label}
                       </span>
-                      <span className="text-[10px] font-semibold text-slate-300 text-center leading-tight">
-                        {age.id === "TP" ? "Todos" : age.title.replace("Mayores de ", "Desde ")}
+                      <span className="text-[11px] font-semibold text-slate-300 text-center leading-tight">
+                        {age.shortTitle}
                       </span>
                     </button>
                   );

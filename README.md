@@ -29,7 +29,7 @@ Aplicación web desarrollada en **Next.js** que clasifica advertencias de conten
   - 💀 Muerte y duelo
 
 - **✨ Simulador Liquid Glass (`/simulador`)**:
-  - **Barra Liquid Glass animada**: flotación suave, halo ambiental respiratorio, reflejos especulares y cáusticos, **círculo de color con la clasificación de edad en tipografía Quicksand** (`TP`, `+7`, `+10`, `+12`, `+14`, `+16`, `+18`) y **burbujas de advertencia coloreadas según intensidad**.
+  - **Barra Liquid Glass animada**: flotación suave, halo ambiental respiratorio, reflejos especulares y cáusticos, **círculo de color con la clasificación de edad según la normativa española vigente (ICAA / CNMC, sin ERI ni +13)** en tipografía Quicksand — **🟢 `TP` (Verde)**, **🔵 `+7` (Azul)**, **🟡 `+12` (Amarillo)**, **🟠 `+16` (Naranja)** y **🔴 `+18` (Rojo)** — junto a las **burbujas de advertencia coloreadas según intensidad**.
   - **Escenario configurable**: 4 fondos (*Cine oscuro*, *Neón*, *Bosque* y *Tono obra*), selector de tamaño (`S/M/L`), interruptor de números de nivel y copia de ficha al portapapeles.
   - **Modo Obras**: desplegable interactivo con búsqueda y filtro por formato sobre el catálogo (incluidas tus obras propias y selector de etapas para obras con cambio de tono), más botón para pasar la obra al modo Personalizado con un clic.
   - **Modo Personalizado con bloqueo por edad**: al elegir una clasificación de edad, se **bloquean automáticamente** las advertencias incompatibles y los niveles de intensidad superiores al límite permitido para esa edad, ajustando en tiempo real las advertencias activas.
@@ -38,7 +38,7 @@ Aplicación web desarrollada en **Next.js** que clasifica advertencias de conten
 - **📚 Catálogo independiente (`/catalogo`) con pop-up de filtros avanzados**: modal de filtros por **categoría/formato, estudio/editorial, autoría, género, rango de años, edad orientativa, emoji, intensidad, cambio de tono y ordenación**, chips interactivos de filtros activos, **🛡️ Modo seguro** y creador propio en `localStorage`.
 - **📖 Glosario detallado de emojis (`/glosario`)**: sección independiente dedicada a explicar cada uno de los 12 emojis con burbujas interactivas de prueba (niveles 1 a 4), ejemplos concretos por nivel, notas por formato y enlace directo al catálogo filtrado por ese emoji (`/catalogo?emoji=...`).
 - **5 formatos culturales**: 🎬 Cine, 📺 Series, 📖 Novelas, ⛩️ Manga y 💥 Cómics.
-- **Cambio de tono por etapas / temporadas**: pensado para obras cuyo tono evoluciona drásticamente (por ejemplo, *Young Justice*: **Temp. 1–2** juvenil `+10` frente a **Temp. 3–4** adulta `+16`). Incluye selector interactivo en tarjetas, simulador y comparativa lado a lado con barras animadas en el detalle.
+- **Cambio de tono por etapas / temporadas**: pensado para obras cuyo tono evoluciona drásticamente (por ejemplo, *Young Justice*: **Temp. 1–2** juvenil `+7` frente a **Temp. 3–4** adulta `+16`). Incluye selector interactivo en tarjetas, simulador y comparativa lado a lado con barras animadas en el detalle.
 
 ---
 
@@ -103,7 +103,7 @@ src/
 │   ├── WorkCard.tsx          # Tarjeta animada de obra con conmutador de etapas en vivo
 │   └── WorkDetailModal.tsx   # Vista detallada sin spoilers con barras de intensidad animadas y comparativa
 ├── data/
-│   ├── ageRules.ts           # Clasificaciones por edad (TP a +18) y matriz de bloqueo de advertencias
+│   ├── ageRules.ts           # Normativa española de edades (TP, +7, +12, +16, +18) y matriz de bloqueo de advertencias
 │   ├── catalog.ts            # Catálogo de obras (cine, series, novelas, manga y cómics)
 │   └── warnings.ts           # Formatos, 12 categorías con ejemplos, escala y regla de Modo seguro
 └── types/

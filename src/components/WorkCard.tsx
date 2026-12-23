@@ -8,6 +8,7 @@
  */
 
 import React, { useState } from "react";
+import { AGE_RATING_MAP, resolveAgeRatingId } from "@/data/ageRules";
 import { INTENSITY_MAP, MEDIA_TYPE_MAP, getMaxIntensity } from "@/data/warnings";
 import { MediaWork } from "@/types/content";
 import { EmojiBubble } from "./EmojiBubble";
@@ -30,6 +31,7 @@ export function WorkCard({ work, onSelect }: WorkCardProps) {
     ? activeSegment.warnings
     : work.warnings;
   const displayedAge = activeSegment?.ageGuidance ?? work.ageGuidance;
+  const ageConfig = AGE_RATING_MAP[resolveAgeRatingId(displayedAge)];
 
   const media = MEDIA_TYPE_MAP[work.mediaType];
   const maxIntensity = getMaxIntensity(displayedWarnings);
@@ -80,7 +82,14 @@ export function WorkCard({ work, onSelect }: WorkCardProps) {
                 Propia
               </span>
             )}
-            <span className="rounded-full border border-white/15 bg-black/35 px-2 py-0.5 text-[11px] font-semibold text-slate-200">
+            <span
+              className={[
+                "font-quicksand rounded-full border px-2.5 py-0.5 text-[11px] font-bold shadow-sm",
+                ageConfig.circleBg,
+                ageConfig.circleBorder,
+                ageConfig.textColor,
+              ].join(" ")}
+            >
               {displayedAge}
             </span>
           </div>

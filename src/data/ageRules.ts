@@ -1,14 +1,16 @@
 /**
  * @file ageRules.ts
- * @description Configuración de clasificaciones por edad (colores, etiquetas y descripciones)
- * y matriz de bloqueo de advertencias de contenido e intensidad máxima permitida por edad
- * para el Simulador Liquid Glass en modo Personalizado.
+ * @description Sistema oficial de clasificación por edades según la normativa española
+ * vigente (ICAA / CNMC, sin ERI ni +13): TP (Verde), +7 (Azul), +12 (Amarillo),
+ * +16 (Naranja) y +18 (Rojo), junto con la matriz de bloqueo de advertencias e
+ * intensidad máxima permitida por edad para el Simulador Liquid Glass.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import { IntensityLevel, WarningEntry, WarningId } from "@/types/content";
 
-export type AgeRatingId = "TP" | "+7" | "+10" | "+12" | "+14" | "+16" | "+18";
+/** Tramos oficiales vigentes en España (sin ERI ni +13). */
+export type AgeRatingId = "TP" | "+7" | "+12" | "+16" | "+18";
 
 /** 0 indica que la advertencia está completamente bloqueada para esa edad. */
 export type AllowedIntensity = 0 | IntensityLevel;
@@ -17,8 +19,9 @@ export interface AgeRatingConfig {
   id: AgeRatingId;
   label: string;
   title: string;
+  shortTitle: string;
   description: string;
-  /** Gradiente radial/lineal para el círculo de color en la barra Liquid Glass. */
+  /** Gradiente radial para la burbuja de edad según el color oficial de la normativa española. */
   circleBg: string;
   circleBorder: string;
   circleGlow: string;
@@ -33,15 +36,16 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
     id: "TP",
     label: "TP",
     title: "Todos los públicos",
+    shortTitle: "Todos",
     description:
-      "Apta para cualquier edad. Solo permite menciones emocionales o visuales muy leves (Nv. 1).",
+      "Apta para todos los públicos (Verde). Solo permite menciones emocionales o visuales muy leves (Nv. 1).",
     circleBg:
-      "bg-[radial-gradient(circle_at_30%_25%,#67e8f9_0%,#06b6d4_52%,#0e7490_100%)]",
-    circleBorder: "border-cyan-200/85",
+      "bg-[radial-gradient(circle_at_30%_25%,#86efac_0%,#22c55e_52%,#15803d_100%)]",
+    circleBorder: "border-green-200/90",
     circleGlow:
-      "shadow-[0_0_24px_rgba(6,182,212,0.55),inset_0_2px_6px_rgba(255,255,255,0.55)]",
+      "shadow-[0_0_24px_rgba(34,197,94,0.55),inset_0_2px_6px_rgba(255,255,255,0.55)]",
     textColor: "text-white",
-    accentHex: "#06b6d4",
+    accentHex: "#22c55e",
     maxByWarning: {
       violencia: 0,
       terror: 1,
@@ -60,16 +64,17 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
   {
     id: "+7",
     label: "+7",
-    title: "Mayores de 7 años",
+    title: "No recomendada para menores de 7 años",
+    shortTitle: "Desde 7 años",
     description:
-      "Aventura infantil y fantasía suave. Bloquea sexo, desnudez, lenguaje soez y sustancias.",
+      "Público infantil y juvenil inicial (Azul). Bloquea contenido sexual, desnudez, lenguaje soez y sustancias.",
     circleBg:
-      "bg-[radial-gradient(circle_at_30%_25%,#6ee7b7_0%,#10b981_52%,#047857_100%)]",
-    circleBorder: "border-emerald-200/85",
+      "bg-[radial-gradient(circle_at_30%_25%,#7dd3fc_0%,#0284c7_52%,#1d4ed8_100%)]",
+    circleBorder: "border-sky-200/90",
     circleGlow:
-      "shadow-[0_0_24px_rgba(16,185,129,0.55),inset_0_2px_6px_rgba(255,255,255,0.55)]",
+      "shadow-[0_0_24px_rgba(14,165,233,0.58),inset_0_2px_6px_rgba(255,255,255,0.55)]",
     textColor: "text-white",
-    accentHex: "#10b981",
+    accentHex: "#0ea5e9",
     maxByWarning: {
       violencia: 1,
       terror: 1,
@@ -78,56 +83,29 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
       picante: 1,
       lenguaje: 0,
       sustancias: 0,
-      salud_mental: 1,
-      abuso: 1,
-      estimulos: 2,
-      guerra: 1,
-      muerte: 2,
-    },
-  },
-  {
-    id: "+10",
-    label: "+10",
-    title: "Mayores de 10 años",
-    description:
-      "Acción juvenil y misterio moderado. Mantiene bloqueados sexo, desnudez y drogas/alcohol.",
-    circleBg:
-      "bg-[radial-gradient(circle_at_30%_25%,#bef264_0%,#84cc16_52%,#4d7c0f_100%)]",
-    circleBorder: "border-lime-200/85",
-    circleGlow:
-      "shadow-[0_0_24px_rgba(132,204,22,0.52),inset_0_2px_6px_rgba(255,255,255,0.55)]",
-    textColor: "text-slate-950",
-    accentHex: "#84cc16",
-    maxByWarning: {
-      violencia: 2,
-      terror: 2,
-      sexual: 0,
-      desnudez: 0,
-      picante: 1,
-      lenguaje: 1,
-      sustancias: 0,
       salud_mental: 2,
-      abuso: 2,
+      abuso: 1,
       estimulos: 3,
-      guerra: 2,
+      guerra: 1,
       muerte: 2,
     },
   },
   {
     id: "+12",
     label: "+12",
-    title: "Mayores de 12 años",
+    title: "No recomendada para menores de 12 años",
+    shortTitle: "Desde 12 años",
     description:
-      "Público preadolescente y juvenil. Permite tensión moderada y menciones leves a alcohol/tabaco.",
+      "Público preadolescente y juvenil (Amarillo). Permite acción y tensión moderadas, con bloqueo estricto de sexo y desnudez.",
     circleBg:
-      "bg-[radial-gradient(circle_at_30%_25%,#fde047_0%,#f59e0b_55%,#b45309_100%)]",
-    circleBorder: "border-amber-200/85",
+      "bg-[radial-gradient(circle_at_30%_25%,#fef08a_0%,#eab308_55%,#a16207_100%)]",
+    circleBorder: "border-yellow-200/90",
     circleGlow:
-      "shadow-[0_0_24px_rgba(245,158,11,0.55),inset_0_2px_6px_rgba(255,255,255,0.55)]",
+      "shadow-[0_0_24px_rgba(234,179,8,0.58),inset_0_2px_6px_rgba(255,255,255,0.55)]",
     textColor: "text-slate-950",
-    accentHex: "#f59e0b",
+    accentHex: "#eab308",
     maxByWarning: {
-      violencia: 2,
+      violencia: 3,
       terror: 2,
       sexual: 0,
       desnudez: 0,
@@ -142,46 +120,19 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
     },
   },
   {
-    id: "+14",
-    label: "+14",
-    title: "Mayores de 14 años",
-    description:
-      "Adolescentes. Desbloquea todas las categorías con tope estricto en contenido sexual y desnudez (Nv. 1).",
-    circleBg:
-      "bg-[radial-gradient(circle_at_30%_25%,#fdba74_0%,#f97316_55%,#c2410c_100%)]",
-    circleBorder: "border-orange-200/85",
-    circleGlow:
-      "shadow-[0_0_24px_rgba(249,115,22,0.58),inset_0_2px_6px_rgba(255,255,255,0.52)]",
-    textColor: "text-white",
-    accentHex: "#f97316",
-    maxByWarning: {
-      violencia: 3,
-      terror: 3,
-      sexual: 1,
-      desnudez: 1,
-      picante: 2,
-      lenguaje: 2,
-      sustancias: 2,
-      salud_mental: 3,
-      abuso: 2,
-      estimulos: 4,
-      guerra: 3,
-      muerte: 3,
-    },
-  },
-  {
     id: "+16",
     label: "+16",
-    title: "Mayores de 16 años",
+    title: "No recomendada para menores de 16 años",
+    shortTitle: "Desde 16 años",
     description:
-      "Público maduro. Permite intensidad alta en drama, acción y desnudez artística, limitando sexo explícito.",
+      "Público adolescente maduro y adulto (Naranja). Desbloquea todas las categorías limitando el contenido sexual explícito.",
     circleBg:
-      "bg-[radial-gradient(circle_at_30%_25%,#fca5a5_0%,#ef4444_55%,#b91c1c_100%)]",
-    circleBorder: "border-red-200/85",
+      "bg-[radial-gradient(circle_at_30%_25%,#fdba74_0%,#f97316_55%,#c2410c_100%)]",
+    circleBorder: "border-orange-200/90",
     circleGlow:
-      "shadow-[0_0_24px_rgba(239,68,68,0.6),inset_0_2px_6px_rgba(255,255,255,0.5)]",
+      "shadow-[0_0_24px_rgba(249,115,22,0.6),inset_0_2px_6px_rgba(255,255,255,0.52)]",
     textColor: "text-white",
-    accentHex: "#ef4444",
+    accentHex: "#f97316",
     maxByWarning: {
       violencia: 4,
       terror: 3,
@@ -200,16 +151,17 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
   {
     id: "+18",
     label: "+18",
-    title: "Solo adultos",
+    title: "No recomendada para menores de 18 años",
+    shortTitle: "Solo adultos",
     description:
-      "Sin bloqueos de contenido. Todas las advertencias disponibles hasta intensidad Extrema (Nv. 4).",
+      "Exclusivo para público adulto (Rojo). Sin bloqueos: todas las advertencias disponibles hasta intensidad Extrema (Nv. 4).",
     circleBg:
-      "bg-[radial-gradient(circle_at_30%_25%,#f9a8d4_0%,#e11d48_52%,#881337_100%)]",
-    circleBorder: "border-rose-200/90",
+      "bg-[radial-gradient(circle_at_30%_25%,#fca5a5_0%,#ef4444_52%,#b91c1c_100%)]",
+    circleBorder: "border-red-200/90",
     circleGlow:
-      "shadow-[0_0_26px_rgba(225,29,72,0.65),inset_0_2px_6px_rgba(255,255,255,0.5)]",
+      "shadow-[0_0_26px_rgba(239,68,68,0.65),inset_0_2px_6px_rgba(255,255,255,0.5)]",
     textColor: "text-white",
-    accentHex: "#e11d48",
+    accentHex: "#ef4444",
     maxByWarning: {
       violencia: 4,
       terror: 4,
@@ -237,34 +189,33 @@ export const AGE_RATING_MAP: Record<AgeRatingId, AgeRatingConfig> =
   );
 
 /**
- * Normaliza un texto de edad orientativa del catálogo (ej. "+10 → +16", "+14", "TP")
- * a un AgeRatingId válido para colorear el círculo en el simulador.
+ * Normaliza un texto de edad orientativa del catálogo (ej. "+7 → +16", "+12", "TP")
+ * a un AgeRatingId válido de la normativa española vigente (TP, +7, +12, +16, +18).
  */
 export function resolveAgeRatingId(ageGuidance: string): AgeRatingId {
   const clean = ageGuidance.trim().toUpperCase();
   if (clean === "TP") return "TP";
 
-  // Si tiene flecha de cambio de tono ("+10 → +16"), toma la edad máxima indicada
+  // Si tiene flecha de cambio de tono ("+7 → +16"), toma la edad máxima indicada
   const parts = clean.split("→").map((p) => p.trim());
   const target = parts[parts.length - 1];
 
-  const valid: AgeRatingId[] = ["TP", "+7", "+10", "+12", "+14", "+16", "+18"];
+  const valid: AgeRatingId[] = ["TP", "+7", "+12", "+16", "+18"];
   const exact = valid.find((v) => v === target);
   if (exact) return exact;
 
   const num = Number.parseInt(target.replace(/\D/g, ""), 10);
-  if (Number.isNaN(num)) return "+14";
+  if (Number.isNaN(num)) return "+12";
   if (num <= 6) return "TP";
-  if (num <= 7) return "+7";
-  if (num <= 10) return "+10";
-  if (num <= 12) return "+12";
-  if (num <= 14) return "+14";
-  if (num <= 16) return "+16";
+  if (num <= 11) return "+7";
+  if (num <= 15) return "+12";
+  if (num <= 17) return "+16";
   return "+18";
 }
 
 /**
- * Devuelve la primera edad en la que se desbloquea una advertencia concreta (o un nivel concreto).
+ * Devuelve la primera edad de la normativa española en la que se desbloquea
+ * una advertencia concreta (o un nivel concreto).
  */
 export function getMinAgeForWarning(
   warningId: WarningId,
