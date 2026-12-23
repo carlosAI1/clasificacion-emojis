@@ -23,7 +23,7 @@ const quicksand = Quicksand({
 });
 
 export const metadata: Metadata = {
-  title: "SelloEmoji · Clasificador Visual de Advertencias de Contenido",
+  title: "CareMoji · Clasificador Visual de Advertencias de Contenido",
   description:
     "Clasifica advertencias de contenido mediante emojis envueltos en burbujas de colores según su intensidad para cine, series, novelas, manga y cómics.",
   icons: {

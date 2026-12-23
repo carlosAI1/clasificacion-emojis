@@ -2,14 +2,14 @@
 
 /**
  * @file SimulatorView.tsx
- * @description Sección interactiva del Simulador (`/simulador`) con barra Liquid Glass
- * (círculo de color con edad en Quicksand + burbujas de advertencia por intensidad),
- * modo Obras (catálogo y cambio de tono por etapas) y modo Personalizado con bloqueo
+ * @description Sección interactiva del Simulador (`/simulador`) de CareMoji con barra
+ * Liquid Glass animada (círculo de color con edad en Quicksand + burbujas de advertencia
+ * por intensidad), desplegable de obras en modo Obras y modo Personalizado con bloqueo
  * automático de advertencias e intensidades según la edad seleccionada.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AGE_RATINGS,
@@ -43,6 +43,7 @@ import {
   ArrowRightLeft,
   BookOpen,
   Check,
+  ChevronDown,
   Copy,
   Film,
   Home,
@@ -56,16 +57,16 @@ import {
   Wand2,
 } from "lucide-react";
 
-const STORAGE_KEY = "selloemoji_custom_works_v1";
+const STORAGE_KEY = "caremoji_custom_works_v1";
+const LEGACY_STORAGE_KEY = "selloemoji_custom_works_v1";
 
 type SimulatorMode = "obras" | "personalizado";
 
-type BackdropId = "cinema" | "neon" | "emerald" | "work" | "crystal";
+type BackdropId = "cinema" | "neon" | "emerald" | "work";
 
 interface BackdropOption {
   id: BackdropId;
   label: string;
-  light?: boolean;
   className: string;
 }
 
@@ -92,13 +93,6 @@ const BACKDROPS: BackdropOption[] = [
     id: "work",
     label: "Tono obra",
     className: "",
-  },
-  {
-    id: "crystal",
-    label: "Cristal claro",
-    light: true,
-    className:
-      "bg-[radial-gradient(circle_at_18%_25%,rgba(129,140,248,0.45),transparent_46%),radial-gradient(circle_at_82%_75%,rgba(251,113,133,0.42),transparent_50%),radial-gradient(circle_at_52%_20%,rgba(52,211,153,0.35),transparent_45%),linear-gradient(135deg,#e2e8f0_0%,#f8fafc_55%,#dbeafe_100%)]",
   },
 ];
 
@@ -127,6 +121,8 @@ export function SimulatorView() {
     "series-young-justice"
   );
   const [segmentIndex, setSegmentIndex] = useState<number>(0);
+  const [isWorksDropdownOpen, setIsWorksDropdownOpen] = useState(false);
+  const worksDropdownRef = useRef<HTMLDivElement | null>(null);
 
   // Estado del Modo Personalizado (con bloqueo por edad)
   const [customAge, setCustomAge] = useState<AgeRatingId>(DEFAULT_CUSTOM_AGE);
@@ -137,7 +133,9 @@ export function SimulatorView() {
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw =
+        window.localStorage.getItem(STORAGE_KEY) ??
+        window.localStorage.getItem(LEGACY_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as MediaWork[];
         if (Array.isArray(parsed)) setCustomWorks(parsed);
@@ -146,6 +144,28 @@ export function SimulatorView() {
       // Ignora errores de almacenamiento local
     }
   }, []);
+
+  // Cierra el desplegable de obras al hacer clic fuera o pulsar Escape
+  useEffect(() => {
+    if (!isWorksDropdownOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        worksDropdownRef.current &&
+        !worksDropdownRef.current.contains(e.target as Node)
+      ) {
+        setIsWorksDropdownOpen(false);
+      }
+    };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsWorksDropdownOpen(false);
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    window.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [isWorksDropdownOpen]);
 
   const allWorks = useMemo(
     () => [...customWorks, ...INITIAL_CATALOG],
@@ -176,6 +196,7 @@ export function SimulatorView() {
   const handleSelectWork = (work: MediaWork) => {
     setSelectedWorkId(work.id);
     setSegmentIndex(0);
+    setIsWorksDropdownOpen(false);
   };
 
   // Datos activos de la obra (respetando el segmento si tiene cambio de tono)
@@ -336,7 +357,7 @@ export function SimulatorView() {
         ? `[${activeAgeId}] ${selectedWork.title}${
             activeSegment ? ` (${activeSegment.label})` : ""
           }`
-        : `[${activeAgeId}] Barra personalizada SelloEmoji`;
+        : `[${activeAgeId}] Barra personalizada CareMoji`;
 
     try {
       await navigator.clipboard.writeText(`${header}\n${bubblesText}`);
@@ -349,7 +370,6 @@ export function SimulatorView() {
 
   const activeBackdropObj =
     BACKDROPS.find((b) => b.id === backdrop) ?? BACKDROPS[0];
-  const isLightBackdrop = Boolean(activeBackdropObj.light);
 
   const stageBgClass =
     backdrop === "work"
@@ -374,7 +394,7 @@ export function SimulatorView() {
             />
             <div>
               <span className="block text-base font-bold tracking-tight text-white">
-                SelloEmoji · Simulador
+                CareMoji · Simulador
               </span>
               <span className="block text-[11px] text-slate-400">
                 Barra Liquid Glass con edad en Quicksand y bloqueo por edad
@@ -476,37 +496,20 @@ export function SimulatorView() {
           <div className="relative z-10 flex flex-col items-center space-y-6">
             {/* Encabezado contextual */}
             <div className="text-center space-y-1.5 max-w-2xl">
-              <span
-                className={[
-                  "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider backdrop-blur-md",
-                  isLightBackdrop
-                    ? "border-slate-900/15 bg-white/65 text-slate-700"
-                    : "border-white/20 bg-black/25 text-cyan-200",
-                ].join(" ")}
-              >
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/25 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan-200 backdrop-blur-md">
                 <Sparkles className="h-3 w-3" />
                 {mode === "obras"
                   ? "Simulador Liquid Glass · Modo Obras"
                   : "Simulador Liquid Glass · Modo Personalizado (Bloqueado por edad)"}
               </span>
 
-              <h1
-                className={[
-                  "text-2xl sm:text-3xl font-extrabold tracking-tight",
-                  isLightBackdrop ? "text-slate-900" : "text-white",
-                ].join(" ")}
-              >
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
                 {mode === "obras"
                   ? selectedWork.title
                   : `Clasificación ${activeAgeConfig.label} · ${activeAgeConfig.title}`}
               </h1>
 
-              <p
-                className={[
-                  "text-xs sm:text-sm",
-                  isLightBackdrop ? "text-slate-600" : "text-slate-300",
-                ].join(" ")}
-              >
+              <p className="text-xs sm:text-sm text-slate-300">
                 {mode === "obras" ? (
                   <>
                     {MEDIA_TYPE_MAP[selectedWork.mediaType].emoji}{" "}
@@ -568,19 +571,11 @@ export function SimulatorView() {
                 warnings={activeWarnings}
                 size={barSize}
                 showLevelBadges={showLevelBadges}
-                lightBackdrop={isLightBackdrop}
               />
             </div>
 
             {/* Controles visuales del escenario */}
-            <div
-              className={[
-                "flex w-full flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 backdrop-blur-xl",
-                isLightBackdrop
-                  ? "border-slate-900/10 bg-white/65 text-slate-700"
-                  : "border-white/15 bg-black/30 text-slate-200",
-              ].join(" ")}
-            >
+            <div className="flex w-full flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-black/30 px-4 py-3 text-slate-200 backdrop-blur-xl">
               {/* Fondo */}
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="mr-1 text-[11px] font-semibold opacity-75">
@@ -594,12 +589,8 @@ export function SimulatorView() {
                     className={[
                       "rounded-lg px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
                       backdrop === bg.id
-                        ? isLightBackdrop
-                          ? "bg-slate-900 text-white"
-                          : "bg-white/20 text-white ring-1 ring-white/35"
-                        : isLightBackdrop
-                          ? "hover:bg-slate-900/10 text-slate-700"
-                          : "hover:bg-white/10 text-slate-300",
+                        ? "bg-white/20 text-white ring-1 ring-white/35"
+                        : "hover:bg-white/10 text-slate-300",
                     ].join(" ")}
                   >
                     {bg.label}
@@ -625,9 +616,7 @@ export function SimulatorView() {
                         "rounded-md px-2 py-0.5 text-[11px] font-bold transition cursor-pointer",
                         barSize === opt.id
                           ? "bg-white/25 text-white"
-                          : isLightBackdrop
-                            ? "text-slate-700 hover:bg-white/40"
-                            : "text-slate-300 hover:text-white",
+                          : "text-slate-300 hover:text-white",
                       ].join(" ")}
                     >
                       {opt.label}
@@ -642,9 +631,7 @@ export function SimulatorView() {
                     "rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
                     showLevelBadges
                       ? "border-indigo-400/50 bg-indigo-500/25 text-white"
-                      : isLightBackdrop
-                        ? "border-slate-900/15 bg-white/50 text-slate-700"
-                        : "border-white/15 bg-white/5 text-slate-300",
+                      : "border-white/15 bg-white/5 text-slate-300",
                   ].join(" ")}
                 >
                   Niveles {showLevelBadges ? "ON" : "OFF"}
@@ -681,8 +668,8 @@ export function SimulatorView() {
                   Selecciona una obra del catálogo
                 </h2>
                 <p className="text-xs text-slate-400">
-                  Previsualiza al instante su barra Liquid Glass con su edad y
-                  burbujas de advertencia reales ({allWorks.length} obras).
+                  Abre el desplegable para elegir cualquier obra ({allWorks.length}{" "}
+                  disponibles) y previsualizar su barra Liquid Glass.
                 </p>
               </div>
 
@@ -696,123 +683,191 @@ export function SimulatorView() {
               </button>
             </div>
 
-            {/* Buscador + filtro de formato */}
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="relative flex-1 max-w-md">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="text"
-                  value={workSearch}
-                  onChange={(e) => setWorkSearch(e.target.value)}
-                  placeholder="Buscar obra, autoría, estudio o edad..."
-                  className="w-full rounded-xl border border-white/15 bg-slate-950/75 py-2.5 pl-9 pr-3 text-xs text-white placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none"
-                />
-              </div>
-
-              <div className="flex flex-wrap gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setWorkMediaFilter("all")}
-                  className={[
-                    "rounded-xl border px-3 py-1.5 text-xs font-semibold transition cursor-pointer",
-                    workMediaFilter === "all"
-                      ? "border-cyan-400/50 bg-cyan-500/20 text-white"
-                      : "border-white/10 bg-slate-950/60 text-slate-300 hover:bg-white/10",
-                  ].join(" ")}
-                >
-                  Todas
-                </button>
-                {MEDIA_TYPES.map((m) => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setWorkMediaFilter(m.id)}
+            {/* Desplegable interactivo de obras */}
+            <div ref={worksDropdownRef} className="relative">
+              <button
+                type="button"
+                aria-expanded={isWorksDropdownOpen}
+                aria-haspopup="listbox"
+                onClick={() => setIsWorksDropdownOpen((open) => !open)}
+                className={[
+                  "flex w-full items-center justify-between gap-4 rounded-2xl border p-4 text-left transition-all duration-200 cursor-pointer",
+                  isWorksDropdownOpen
+                    ? "border-cyan-400/65 bg-slate-950/90 shadow-lg shadow-cyan-500/10"
+                    : "border-white/15 bg-slate-950/70 hover:border-white/30 hover:bg-slate-950",
+                ].join(" ")}
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <span
                     className={[
-                      "rounded-xl border px-3 py-1.5 text-xs font-semibold transition cursor-pointer",
-                      workMediaFilter === m.id
-                        ? "border-cyan-400/50 bg-cyan-500/20 text-white"
-                        : "border-white/10 bg-slate-950/60 text-slate-300 hover:bg-white/10",
+                      "font-quicksand flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold shadow-md",
+                      AGE_RATING_MAP[workAgeId].circleBg,
+                      AGE_RATING_MAP[workAgeId].circleBorder,
+                      AGE_RATING_MAP[workAgeId].textColor,
                     ].join(" ")}
                   >
-                    {m.emoji} {m.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Cuadrícula de obras seleccionables */}
-            {filteredWorks.length > 0 ? (
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {filteredWorks.map((work) => {
-                  const isSelected = work.id === selectedWork.id;
-                  const media = MEDIA_TYPE_MAP[work.mediaType];
-                  const ageId = resolveAgeRatingId(work.ageGuidance);
-                  const ageCfg = AGE_RATING_MAP[ageId];
-                  const maxLvl = getMaxIntensity(work.warnings);
-
-                  return (
-                    <button
-                      key={work.id}
-                      type="button"
-                      onClick={() => handleSelectWork(work)}
-                      className={[
-                        "group flex items-center justify-between gap-3 rounded-2xl border p-3.5 text-left transition-all duration-200 cursor-pointer",
-                        isSelected
-                          ? "border-cyan-400/65 bg-cyan-500/15 shadow-lg shadow-cyan-500/10"
-                          : "border-white/10 bg-slate-950/60 hover:-translate-y-0.5 hover:border-white/25 hover:bg-slate-900",
-                      ].join(" ")}
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        {/* Mini círculo de edad en Quicksand */}
-                        <span
-                          className={[
-                            "font-quicksand flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-xs font-bold shadow-md transition-transform duration-200 group-hover:scale-105",
-                            ageCfg.circleBg,
-                            ageCfg.circleBorder,
-                            ageCfg.textColor,
-                          ].join(" ")}
-                        >
-                          {ageId}
-                        </span>
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <span className="truncate text-sm font-bold text-white">
-                              {work.title}
-                            </span>
-                            {work.segments && work.segments.length > 0 && (
-                              <ArrowRightLeft
-                                className="h-3.5 w-3.5 shrink-0 text-amber-300"
-                                aria-label="Cambio de tono"
-                              />
-                            )}
-                          </div>
-                          <span className="block truncate text-[11px] text-slate-400">
-                            {media.emoji} {media.label} · {work.year} ·{" "}
-                            {work.warnings.length} advertencias
+                    {workAgeId}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="truncate text-sm sm:text-base font-bold text-white">
+                        {selectedWork.title}
+                      </span>
+                      {selectedWork.segments &&
+                        selectedWork.segments.length > 0 && (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-200">
+                            <ArrowRightLeft className="h-3 w-3" />
+                            Cambio de tono
                           </span>
-                        </div>
-                      </div>
+                        )}
+                    </div>
+                    <span className="block truncate text-xs text-slate-400">
+                      {MEDIA_TYPE_MAP[selectedWork.mediaType].emoji}{" "}
+                      {MEDIA_TYPE_MAP[selectedWork.mediaType].label} ·{" "}
+                      {selectedWork.creator} · {selectedWork.year} ·{" "}
+                      {workWarnings.length} advertencias
+                    </span>
+                  </div>
+                </div>
 
-                      {maxLvl !== 0 && (
-                        <span
+                <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 shrink-0">
+                  <span>{isWorksDropdownOpen ? "Cerrar" : "Cambiar obra"}</span>
+                  <ChevronDown
+                    className={[
+                      "h-4 w-4 text-cyan-300 transition-transform duration-200",
+                      isWorksDropdownOpen ? "rotate-180" : "",
+                    ].join(" ")}
+                  />
+                </span>
+              </button>
+
+              {/* Panel desplegable con búsqueda, filtros de formato y lista */}
+              {isWorksDropdownOpen && (
+                <div
+                  role="listbox"
+                  aria-label="Lista de obras del catálogo"
+                  className="animate-modal-pop mt-2.5 rounded-2xl border border-white/15 bg-slate-950/95 p-4 shadow-2xl backdrop-blur-xl space-y-3.5"
+                >
+                  <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="relative flex-1">
+                      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                      <input
+                        type="text"
+                        value={workSearch}
+                        onChange={(e) => setWorkSearch(e.target.value)}
+                        placeholder="Buscar obra, autoría, estudio o edad..."
+                        className="w-full rounded-xl border border-white/15 bg-slate-900/90 py-2 pl-9 pr-3 text-xs text-white placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setWorkMediaFilter("all")}
+                        className={[
+                          "rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
+                          workMediaFilter === "all"
+                            ? "border-cyan-400/50 bg-cyan-500/20 text-white"
+                            : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10",
+                        ].join(" ")}
+                      >
+                        Todas
+                      </button>
+                      {MEDIA_TYPES.map((m) => (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => setWorkMediaFilter(m.id)}
                           className={[
-                            "shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-bold",
-                            INTENSITY_MAP[maxLvl].badgeBg,
-                            INTENSITY_MAP[maxLvl].badgeText,
+                            "rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
+                            workMediaFilter === m.id
+                              ? "border-cyan-400/50 bg-cyan-500/20 text-white"
+                              : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10",
                           ].join(" ")}
                         >
-                          Nv. {maxLvl}
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            ) : (
-              <div className="rounded-2xl border border-white/10 bg-slate-950/50 p-8 text-center text-xs text-slate-400">
-                No se encontraron obras con esa búsqueda.
-              </div>
-            )}
+                          {m.emoji} {m.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {filteredWorks.length > 0 ? (
+                    <div className="max-h-80 overflow-y-auto pr-1 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      {filteredWorks.map((work) => {
+                        const isSelected = work.id === selectedWork.id;
+                        const media = MEDIA_TYPE_MAP[work.mediaType];
+                        const ageId = resolveAgeRatingId(work.ageGuidance);
+                        const ageCfg = AGE_RATING_MAP[ageId];
+                        const maxLvl = getMaxIntensity(work.warnings);
+
+                        return (
+                          <button
+                            key={work.id}
+                            type="button"
+                            role="option"
+                            aria-selected={isSelected}
+                            onClick={() => handleSelectWork(work)}
+                            className={[
+                              "group flex items-center justify-between gap-3 rounded-xl border p-3 text-left transition-all duration-150 cursor-pointer",
+                              isSelected
+                                ? "border-cyan-400/65 bg-cyan-500/15 shadow-md shadow-cyan-500/10"
+                                : "border-white/10 bg-slate-900/65 hover:border-white/25 hover:bg-slate-900",
+                            ].join(" ")}
+                          >
+                            <div className="flex items-center gap-3 min-w-0">
+                              <span
+                                className={[
+                                  "font-quicksand flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-xs font-bold shadow-sm transition-transform duration-200 group-hover:scale-105",
+                                  ageCfg.circleBg,
+                                  ageCfg.circleBorder,
+                                  ageCfg.textColor,
+                                ].join(" ")}
+                              >
+                                {ageId}
+                              </span>
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-1.5">
+                                  <span className="truncate text-xs sm:text-sm font-bold text-white">
+                                    {work.title}
+                                  </span>
+                                  {work.segments &&
+                                    work.segments.length > 0 && (
+                                      <ArrowRightLeft
+                                        className="h-3.5 w-3.5 shrink-0 text-amber-300"
+                                        aria-label="Cambio de tono"
+                                      />
+                                    )}
+                                </div>
+                                <span className="block truncate text-[11px] text-slate-400">
+                                  {media.emoji} {media.label} · {work.year} ·{" "}
+                                  {work.warnings.length} advertencias
+                                </span>
+                              </div>
+                            </div>
+
+                            {maxLvl !== 0 && (
+                              <span
+                                className={[
+                                  "shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-bold",
+                                  INTENSITY_MAP[maxLvl].badgeBg,
+                                  INTENSITY_MAP[maxLvl].badgeText,
+                                ].join(" ")}
+                              >
+                                Nv. {maxLvl}
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="rounded-xl border border-white/10 bg-slate-900/50 p-6 text-center text-xs text-slate-400">
+                      No se encontraron obras con esa búsqueda.
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
           </section>
         )}
 
@@ -1061,7 +1116,7 @@ export function SimulatorView() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:px-6">
           <span className="inline-flex items-center gap-2">
             <BrandLogo size="sm" />
-            <strong className="text-slate-200">SelloEmoji</strong> · Simulador
+            <strong className="text-slate-200">CareMoji</strong> · Simulador
             Liquid Glass
           </span>
           <span>© 2026 carlosAI1 · Licencia MIT</span>

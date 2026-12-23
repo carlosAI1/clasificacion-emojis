@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 import { CatalogExplorer } from "@/components/CatalogExplorer";
 
 export const metadata: Metadata = {
-  title: "Catálogo · SelloEmoji",
+  title: "Catálogo · CareMoji",
   description:
     "Explora y filtra obras de cine, series, novelas, manga y cómics por emojis de advertencia, intensidad, estudio, autoría y año.",
 };

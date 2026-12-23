@@ -2,7 +2,7 @@
 
 /**
  * @file LiquidGlassBar.tsx
- * @description Representación visual animada de la barra Liquid Glass de SelloEmoji:
+ * @description Representación visual animada de la barra Liquid Glass de CareMoji:
  * flotación suave, halo respiratorio, reflejos cáusticos, círculo de color con la edad
  * en tipografía Quicksand y burbujas de advertencia coloreadas según su intensidad (1 a 4).
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
@@ -23,8 +23,6 @@ interface LiquidGlassBarProps {
   warnings: WarningEntry[];
   size?: GlassBarSize;
   showLevelBadges?: boolean;
-  /** Variante sobre fondo claro para ajustar contraste del texto auxiliar. */
-  lightBackdrop?: boolean;
 }
 
 const BAR_SIZE_STYLES: Record<
@@ -74,7 +72,6 @@ export function LiquidGlassBar({
   warnings,
   size = "md",
   showLevelBadges = true,
-  lightBackdrop = false,
 }: LiquidGlassBarProps) {
   const ageConfig = AGE_RATING_MAP[ageId];
   const dims = BAR_SIZE_STYLES[size];
@@ -157,11 +154,8 @@ export function LiquidGlassBar({
         <div
           aria-hidden="true"
           className={[
-            "relative z-10 hidden w-px shrink-0 sm:block",
+            "relative z-10 hidden w-px shrink-0 bg-linear-to-b from-transparent via-white/30 to-transparent sm:block",
             dims.divider,
-            lightBackdrop
-              ? "bg-linear-to-b from-transparent via-slate-900/25 to-transparent"
-              : "bg-linear-to-b from-transparent via-white/30 to-transparent",
           ].join(" ")}
         />
 
@@ -189,14 +183,7 @@ export function LiquidGlassBar({
               </div>
             ))
           ) : (
-            <span
-              className={[
-                "animate-fade-in inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold backdrop-blur-md",
-                lightBackdrop
-                  ? "border-slate-900/15 bg-white/55 text-slate-800"
-                  : "border-emerald-300/35 bg-emerald-500/15 text-emerald-100",
-              ].join(" ")}
-            >
+            <span className="animate-fade-in inline-flex items-center gap-2 rounded-full border border-emerald-300/35 bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-100 backdrop-blur-md">
               <span>🌿</span>
               <span>Sin advertencias destacadas</span>
             </span>

@@ -1,8 +1,8 @@
-# Política de Seguridad · SelloEmoji
+# Política de Seguridad · CareMoji
 
 ## Versiones soportadas
 
-Las siguientes versiones de **SelloEmoji** reciben actualmente actualizaciones de seguridad y correcciones de vulnerabilidades:
+Las siguientes versiones de **CareMoji** reciben actualmente actualizaciones de seguridad y correcciones de vulnerabilidades:
 
 | Versión | Soportada |
 | :---: | :---: |
@@ -33,7 +33,7 @@ Si descubres una vulnerabilidad de seguridad en este proyecto, te agradecemos qu
 
 ## Alcance y modelo de seguridad
 
-SelloEmoji es una aplicación web construida con **Next.js (App Router)**, **React** y **TypeScript** con arquitectura orientada al cliente:
+CareMoji es una aplicación web construida con **Next.js (App Router)**, **React** y **TypeScript** con arquitectura orientada al cliente:
 
 - **Sin base de datos ni autenticación de usuarios:** no se recopilan contraseñas, datos personales ni información financiera.
 - **Almacenamiento local (`localStorage`):** las obras personalizadas y la preferencia de *Modo seguro* se guardan únicamente en el navegador del usuario y nunca se envían a servidores externos.

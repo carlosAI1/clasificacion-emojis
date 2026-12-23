@@ -9,9 +9,9 @@ import type { Metadata } from "next";
 import { SimulatorView } from "@/components/SimulatorView";
 
 export const metadata: Metadata = {
-  title: "Simulador Liquid Glass · SelloEmoji",
+  title: "Simulador Liquid Glass · CareMoji",
   description:
-    "Simula la barra Liquid Glass de SelloEmoji con círculo de edad en Quicksand y burbujas de advertencia por intensidad, en modo Obras o Personalizado con bloqueo por edad.",
+    "Simula la barra Liquid Glass de CareMoji con círculo de edad en Quicksand y burbujas de advertencia por intensidad, en modo Obras o Personalizado con bloqueo por edad.",
 };
 
 export default function SimulatorPage() {

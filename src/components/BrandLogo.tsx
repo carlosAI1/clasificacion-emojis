@@ -2,7 +2,7 @@
 
 /**
  * @file BrandLogo.tsx
- * @description Logotipo oficial de SelloEmoji en formato SVG escalable.
+ * @description Logotipo oficial de CareMoji en formato SVG escalable.
  * Representa una burbuja luminosa rodeada por los 4 colores de intensidad
  * (verde, ámbar, naranja y carmesí) con un sello emoji minimalista en su interior.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
@@ -34,7 +34,7 @@ export function BrandLogo({ size = "md", className = "" }: BrandLogoProps) {
       viewBox="0 0 64 64"
       fill="none"
       role="img"
-      aria-label="Logo de SelloEmoji"
+      aria-label="Logo de CareMoji"
       className={[
         "shrink-0 drop-shadow-[0_0_12px_rgba(99,102,241,0.35)]",
         SIZE_MAP[size],

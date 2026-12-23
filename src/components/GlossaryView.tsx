@@ -89,7 +89,7 @@ export function GlossaryView() {
             />
             <div>
               <span className="block text-base font-bold tracking-tight text-white">
-                SelloEmoji · Glosario
+                CareMoji · Glosario
               </span>
               <span className="block text-[11px] text-slate-400">
                 Guía detallada de los {WARNING_CATEGORIES.length} emojis y sus
@@ -340,7 +340,7 @@ export function GlossaryView() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:px-6">
           <span className="inline-flex items-center gap-2">
             <BrandLogo size="sm" />
-            <strong className="text-slate-200">SelloEmoji</strong> · Glosario
+            <strong className="text-slate-200">CareMoji</strong> · Glosario
             de advertencias por emoji
           </span>
           <span>© 2026 carlosAI1 · Licencia MIT</span>

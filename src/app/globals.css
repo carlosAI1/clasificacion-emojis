@@ -217,7 +217,7 @@ body {
 
 .animate-intensity-bar {
   transform-origin: left center;
-  animation: intensityBarFill 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: intensityBarFill 1150ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-glass-enter {

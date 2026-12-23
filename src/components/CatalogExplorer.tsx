@@ -42,8 +42,10 @@ import {
   X,
 } from "lucide-react";
 
-const STORAGE_KEY = "selloemoji_custom_works_v1";
-const SAFE_MODE_STORAGE_KEY = "selloemoji_safe_mode_v1";
+const STORAGE_KEY = "caremoji_custom_works_v1";
+const LEGACY_STORAGE_KEY = "selloemoji_custom_works_v1";
+const SAFE_MODE_STORAGE_KEY = "caremoji_safe_mode_v1";
+const LEGACY_SAFE_MODE_STORAGE_KEY = "selloemoji_safe_mode_v1";
 
 export function CatalogExplorer() {
   const [customWorks, setCustomWorks] = useState<MediaWork[]>([]);
@@ -57,12 +59,16 @@ export function CatalogExplorer() {
   // Carga obras personalizadas, Modo seguro y parámetros URL (?formato=, ?emoji=, ?estudio=, ?autor=, ?cambioTono=)
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw =
+        window.localStorage.getItem(STORAGE_KEY) ??
+        window.localStorage.getItem(LEGACY_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as MediaWork[];
         if (Array.isArray(parsed)) setCustomWorks(parsed);
       }
-      const savedSafe = window.localStorage.getItem(SAFE_MODE_STORAGE_KEY);
+      const savedSafe =
+        window.localStorage.getItem(SAFE_MODE_STORAGE_KEY) ??
+        window.localStorage.getItem(LEGACY_SAFE_MODE_STORAGE_KEY);
       if (savedSafe === "true") setSafeMode(true);
     } catch {
       // Ignora errores de almacenamiento local
@@ -398,7 +404,7 @@ export function CatalogExplorer() {
             />
             <div>
               <span className="block text-base font-bold tracking-tight text-white">
-                SelloEmoji · Catálogo
+                CareMoji · Catálogo
               </span>
               <span className="block text-[11px] text-slate-400">
                 {allWorks.length} obras clasificadas en burbujas de colores
@@ -695,7 +701,7 @@ export function CatalogExplorer() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:px-6">
           <span className="inline-flex items-center gap-2">
             <BrandLogo size="sm" />
-            <strong className="text-slate-200">SelloEmoji</strong> · Catálogo de
+            <strong className="text-slate-200">CareMoji</strong> · Catálogo de
             advertencias de contenido
           </span>
           <div className="flex items-center gap-4">

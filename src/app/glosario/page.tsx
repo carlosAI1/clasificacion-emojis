@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 import { GlossaryView } from "@/components/GlossaryView";
 
 export const metadata: Metadata = {
-  title: "Glosario de Emojis · SelloEmoji",
+  title: "Glosario de Emojis · CareMoji",
   description:
     "Guía detallada de los 12 emojis de advertencia de contenido (separando Sexual, Desnudez y Picante) y su escala de intensidad en burbujas de colores.",
 };

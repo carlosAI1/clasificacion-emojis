@@ -372,7 +372,7 @@ export function WorkDetailModal({
                                         <span
                                           className={`animate-intensity-bar block h-full w-full rounded-full ${INTENSITY_MAP[first.intensity].barColor}`}
                                           style={{
-                                            animationDelay: `${rowIdx * 55 + (step - 1) * 65}ms`,
+                                            animationDelay: `${rowIdx * 90 + (step - 1) * 160}ms`,
                                           }}
                                         />
                                       )}
@@ -432,7 +432,7 @@ export function WorkDetailModal({
                                         <span
                                           className={`animate-intensity-bar block h-full w-full rounded-full ${INTENSITY_MAP[second.intensity].barColor}`}
                                           style={{
-                                            animationDelay: `${rowIdx * 55 + 140 + (step - 1) * 65}ms`,
+                                            animationDelay: `${rowIdx * 90 + 260 + (step - 1) * 160}ms`,
                                           }}
                                         />
                                       )}
@@ -512,7 +512,7 @@ export function WorkDetailModal({
                                   <span
                                     className={`animate-intensity-bar block h-full w-full rounded-full ${lvl.barColor}`}
                                     style={{
-                                      animationDelay: `${rowIdx * 60 + (step - 1) * 80}ms`,
+                                      animationDelay: `${rowIdx * 95 + (step - 1) * 180}ms`,
                                       boxShadow: `0 0 10px ${lvl.accentHex}88`,
                                     }}
                                   />

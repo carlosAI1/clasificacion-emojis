@@ -2,7 +2,7 @@
 
 /**
  * @file HomeHub.tsx
- * @description Portada principal de SelloEmoji (`/`). Presenta el sistema visual animado de
+ * @description Portada principal de CareMoji (`/`). Presenta el sistema visual animado de
  * burbujas de intensidad y da acceso directo a las secciones independientes de
  * Catálogo (`/catalogo`), Simulador Liquid Glass (`/simulador`) y Glosario (`/glosario`),
  * así como accesos rápidos por formato y estudio.
@@ -65,7 +65,7 @@ export function HomeHub() {
             />
             <div>
               <span className="block text-base font-bold tracking-tight text-white">
-                SelloEmoji
+                CareMoji
               </span>
               <span className="block text-[11px] text-slate-400">
                 Clasificador visual de advertencias de contenido
@@ -353,7 +353,7 @@ export function HomeHub() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:px-6">
           <span className="inline-flex items-center gap-2">
             <BrandLogo size="sm" />
-            <strong className="text-slate-200">SelloEmoji</strong> ·
+            <strong className="text-slate-200">CareMoji</strong> ·
             Clasificación visual de advertencias de contenido
           </span>
           <span>© 2026 carlosAI1 · Licencia MIT</span>

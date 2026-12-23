@@ -1,4 +1,4 @@
-# 🛡️ SelloEmoji — Clasificador Visual de Advertencias de Contenido
+# 🛡️ CareMoji — Clasificador Visual de Advertencias de Contenido
 
 Aplicación web desarrollada en **Next.js** que clasifica advertencias de contenido mediante **emojis envueltos en burbujas de colores** según su nivel de intensidad. La clasificación cubre **cine, series, novelas, manga y cómics**, e incluye **Modo seguro**, un **simulador de barra Liquid Glass (`/simulador`)**, un **glosario detallado (`/glosario`)**, **animaciones fluidas** y soporte para obras con **cambio de tono entre temporadas o arcos**.
 
@@ -30,8 +30,8 @@ Aplicación web desarrollada en **Next.js** que clasifica advertencias de conten
 
 - **✨ Simulador Liquid Glass (`/simulador`)**:
   - **Barra Liquid Glass animada**: flotación suave, halo ambiental respiratorio, reflejos especulares y cáusticos, **círculo de color con la clasificación de edad en tipografía Quicksand** (`TP`, `+7`, `+10`, `+12`, `+14`, `+16`, `+18`) y **burbujas de advertencia coloreadas según intensidad**.
-  - **Escenario configurable**: 5 fondos (*Cine oscuro*, *Neón*, *Bosque*, *Tono obra* y *Cristal claro*), selector de tamaño (`S/M/L`), interruptor de números de nivel y copia de ficha al portapapeles.
-  - **Modo Obras**: selecciona cualquier obra del catálogo (incluidas tus obras propias y selector de etapas para obras con cambio de tono) y permite pasarla al modo Personalizado con un clic.
+  - **Escenario configurable**: 4 fondos (*Cine oscuro*, *Neón*, *Bosque* y *Tono obra*), selector de tamaño (`S/M/L`), interruptor de números de nivel y copia de ficha al portapapeles.
+  - **Modo Obras**: desplegable interactivo con búsqueda y filtro por formato sobre el catálogo (incluidas tus obras propias y selector de etapas para obras con cambio de tono), más botón para pasar la obra al modo Personalizado con un clic.
   - **Modo Personalizado con bloqueo por edad**: al elegir una clasificación de edad, se **bloquean automáticamente** las advertencias incompatibles y los niveles de intensidad superiores al límite permitido para esa edad, ajustando en tiempo real las advertencias activas.
 - **🎞️ Animaciones de interfaz**: entradas escalonadas en tarjetas y vistas, modales con transición suave, **barras de intensidad animadas** en el detalle y comparativa de obras, burbujas reactivas y barra Liquid Glass animada (con soporte completo para `prefers-reduced-motion`).
 - **🛡️ Modo seguro**: interruptor en la barra superior del catálogo (persistido en `localStorage`) que oculta automáticamente las obras con intensidad **Extrema (4/4)** en cualquier categoría o con contenido **🔞 Sexual / 🫣 Desnudez / 🌶️ Picante** elevado (**≥ 3/4**), indicando cuántas obras se han filtrado.
@@ -77,7 +77,7 @@ npm run start
 ```text
 SECURITY.md                   # Política de seguridad y divulgación responsable
 public/
-└── logo.svg                  # Logotipo oficial SVG de SelloEmoji
+└── logo.svg                  # Logotipo oficial SVG de CareMoji
 src/
 ├── app/
 │   ├── catalogo/
@@ -99,7 +99,7 @@ src/
 │   ├── GlossaryView.tsx      # Vista interactiva del glosario detallado de los 12 emojis
 │   ├── HomeHub.tsx           # Portada principal con accesos rápidos a todas las secciones
 │   ├── LiquidGlassBar.tsx    # Barra Liquid Glass animada (edad en Quicksand + burbujas de intensidad)
-│   ├── SimulatorView.tsx     # Simulador interactivo (Modo Obras y Modo Personalizado con bloqueo por edad)
+│   ├── SimulatorView.tsx     # Simulador interactivo (desplegable Modo Obras y Modo Personalizado con bloqueo por edad)
 │   ├── WorkCard.tsx          # Tarjeta animada de obra con conmutador de etapas en vivo
 │   └── WorkDetailModal.tsx   # Vista detallada sin spoilers con barras de intensidad animadas y comparativa
 ├── data/

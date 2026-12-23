@@ -2,7 +2,7 @@
 
 /**
  * @file FilterModal.tsx
- * @description Pop-up modal de filtros avanzados para el catálogo de SelloEmoji.
+ * @description Pop-up modal de filtros avanzados para el catálogo de CareMoji.
  * Permite filtrar por formato/categoría, estudio/editorial, autoría, género, rango de años,
  * edad orientativa, emoji de advertencia, intensidad máxima, cambio de tono y ordenación.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
