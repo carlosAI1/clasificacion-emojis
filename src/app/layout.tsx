@@ -5,8 +5,6 @@
  */
 
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -24,8 +22,6 @@ export default function RootLayout({
     <html lang="es" className="dark">
       <body className="antialiased selection:bg-indigo-500/35 selection:text-white">
         {children}
-        <Analytics/>
-        <SpeedInsights/>
       </body>
     </html>
   );
