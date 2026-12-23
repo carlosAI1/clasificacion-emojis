@@ -151,6 +151,130 @@ export const INITIAL_CATALOG: MediaWork[] = [
 
   // ==================== SERIES ====================
   {
+    id: "series-young-justice",
+    title: "Young Justice",
+    mediaType: "series",
+    year: 2010,
+    creator: "Brandon Vietti & Greg Weisman",
+    genre: "Animación / Superhéroes / Espionaje",
+    ageGuidance: "+10 → +16",
+    synopsis:
+      "Un equipo encubierto de jóvenes héroes de DC ejecuta misiones secretas mientras crece y afronta conspiraciones globales cada vez más oscuras.",
+    accentGradient: "from-sky-950 via-indigo-950 to-rose-950/80",
+    toneShiftNote:
+      "Salto tonal muy marcado: las temporadas 1 y 2 (Cartoon Network) mantienen acción juvenil sin sangre; las temporadas 3 y 4 (Outsiders y Phantoms) pasan a violencia gráfica, tráfico de menores y salud mental adulta.",
+    warnings: [
+      {
+        warningId: "violencia",
+        intensity: 4,
+        note: "Pasa de acción juvenil sin sangre (T1–T2) a mutilaciones, quemaduras y muertes explícitas (T3–T4).",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 3,
+        note: "En T3–T4 aborda depresión clínica, duelo prolongado, trauma y terapia psicológica.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 3,
+        note: "Tráfico de menores metahumanos, experimentación y manipulación psicológica en T3–T4.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 3,
+        note: "Fallecimientos duros y pérdidas traumáticas con fuerte peso emocional.",
+      },
+      {
+        warningId: "terror",
+        intensity: 2,
+        note: "Horror corporal y secuencias inquietantes a partir de la temporada 3.",
+      },
+      {
+        warningId: "sexual",
+        intensity: 2,
+        note: "Relaciones adultas e insinuaciones más abiertas en las últimas temporadas.",
+      },
+      {
+        warningId: "lenguaje",
+        intensity: 2,
+        note: "Diálogos más maduros y tensos en T3–T4.",
+      },
+    ],
+    segments: [
+      {
+        id: "yj-t1-t2",
+        label: "Temp. 1–2",
+        subtitle: "Etapa juvenil (Cartoon Network · 2010–2013)",
+        ageGuidance: "+10",
+        warnings: [
+          {
+            warningId: "violencia",
+            intensity: 1,
+            note: "Combates de superhéroes estilizados, golpes y explosiones sin sangre explícita.",
+          },
+          {
+            warningId: "salud_mental",
+            intensity: 2,
+            note: "Presión adolescente, secretos de equipo y conflictos de identidad.",
+          },
+          {
+            warningId: "muerte",
+            intensity: 2,
+            note: "Pérdidas puntuales relevantes tratadas con contención juvenil.",
+          },
+          {
+            warningId: "abuso",
+            intensity: 1,
+            note: "Manipulación de villanos y control mental sin crudeza gráfica.",
+          },
+        ],
+      },
+      {
+        id: "yj-t3-t4",
+        label: "Temp. 3–4",
+        subtitle: "Outsiders & Phantoms (Etapa adulta · 2019–2022)",
+        ageGuidance: "+16",
+        warnings: [
+          {
+            warningId: "violencia",
+            intensity: 4,
+            note: "Sangre abundante, desmembramientos, incineraciones y muertes crudas en pantalla.",
+          },
+          {
+            warningId: "salud_mental",
+            intensity: 3,
+            note: "Depresión severa, estrés postraumático, disociación y crisis emocionales realistas.",
+          },
+          {
+            warningId: "abuso",
+            intensity: 3,
+            note: "Tráfico de jóvenes metahumanos, experimentación forzada y abusos de poder.",
+          },
+          {
+            warningId: "muerte",
+            intensity: 3,
+            note: "Muertes reiteradas, duelo profundo y consecuencias irreversibles.",
+          },
+          {
+            warningId: "terror",
+            intensity: 2,
+            note: "Imágenes perturbadoras, horror corporal y tortura psicológica.",
+          },
+          {
+            warningId: "sexual",
+            intensity: 2,
+            note: "Escenas románticas adultas e insinuaciones explícitas.",
+          },
+          {
+            warningId: "lenguaje",
+            intensity: 2,
+            note: "Tono verbal más crudo y adulto que en las primeras temporadas.",
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: "series-the-last-of-us",
     title: "The Last of Us",
     mediaType: "series",

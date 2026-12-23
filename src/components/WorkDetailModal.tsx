@@ -1,15 +1,23 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   INTENSITY_MAP,
   MEDIA_TYPE_MAP,
+  WARNING_CATEGORIES,
   WARNING_MAP,
   getMaxIntensity,
 } from "@/data/warnings";
-import { MediaWork } from "@/types/content";
+import { MediaWork, WarningEntry } from "@/types/content";
 import { EmojiBubble } from "./EmojiBubble";
-import { Check, Copy, Trash2, X } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowRightLeft,
+  Check,
+  Copy,
+  Trash2,
+  X,
+} from "lucide-react";
 
 interface WorkDetailModalProps {
   work: MediaWork | null;
@@ -23,6 +31,18 @@ export function WorkDetailModal({
   onDelete,
 }: WorkDetailModalProps) {
   const [copied, setCopied] = useState(false);
+  const [activeTab, setActiveTab] = useState<string>("compare");
+
+  useEffect(() => {
+    if (!work) return;
+    if (work.segments && work.segments.length >= 2) {
+      setActiveTab("compare");
+    } else if (work.segments && work.segments.length === 1) {
+      setActiveTab(work.segments[0].id);
+    } else {
+      setActiveTab("default");
+    }
+  }, [work]);
 
   useEffect(() => {
     if (!work) return;
@@ -33,27 +53,64 @@ export function WorkDetailModal({
     return () => window.removeEventListener("keydown", handleKey);
   }, [work, onClose]);
 
+  const comparisonRows = useMemo(() => {
+    if (!work?.segments || work.segments.length < 2) return [];
+    const first = work.segments[0];
+    const second = work.segments[1];
+
+    const firstMap = new Map(first.warnings.map((w) => [w.warningId, w]));
+    const secondMap = new Map(second.warnings.map((w) => [w.warningId, w]));
+
+    return WARNING_CATEGORIES.filter(
+      (cat) => firstMap.has(cat.id) || secondMap.has(cat.id)
+    )
+      .map((cat) => {
+        const w1 = firstMap.get(cat.id);
+        const w2 = secondMap.get(cat.id);
+        const lvl1 = w1?.intensity ?? 0;
+        const lvl2 = w2?.intensity ?? 0;
+        return {
+          category: cat,
+          first: w1,
+          second: w2,
+          delta: lvl2 - lvl1,
+          peak: Math.max(lvl1, lvl2),
+        };
+      })
+      .sort((a, b) => b.delta - a.delta || b.peak - a.peak);
+  }, [work]);
+
   if (!work) return null;
 
+  const hasSegments = Boolean(work.segments && work.segments.length >= 2);
   const media = MEDIA_TYPE_MAP[work.mediaType];
   const maxIntensity = getMaxIntensity(work.warnings);
   const maxConfig = maxIntensity ? INTENSITY_MAP[maxIntensity] : null;
-  const sortedWarnings = [...work.warnings].sort(
-    (a, b) => b.intensity - a.intensity
-  );
 
-  const handleCopySummary = async () => {
-    const emojiLine = sortedWarnings
-      .map((w) => {
-        const cat = WARNING_MAP[w.warningId];
-        const lvl = INTENSITY_MAP[w.intensity];
-        return `${cat.emoji}${lvl.dotEmoji}`;
-      })
+  const formatEmojiLine = (entries: WarningEntry[]) =>
+    [...entries]
+      .sort((a, b) => b.intensity - a.intensity)
+      .map((w) => `${WARNING_MAP[w.warningId].emoji}${INTENSITY_MAP[w.intensity].dotEmoji}`)
       .join(" ");
 
-    const text = `${media.emoji} ${work.title} (${work.year}) [${work.ageGuidance}] — ${
-      emojiLine || "🌿 Sin advertencias"
-    }`;
+  const handleCopySummary = async () => {
+    let text = "";
+    if (hasSegments && work.segments) {
+      const segSummaries = work.segments
+        .map(
+          (seg) =>
+            `${seg.label} (${seg.ageGuidance ?? work.ageGuidance}): ${
+              formatEmojiLine(seg.warnings) || "🌿"
+            }`
+        )
+        .join(" | ");
+      text = `${media.emoji} ${work.title} (${work.year}) — ${segSummaries}`;
+    } else {
+      const emojiLine = formatEmojiLine(work.warnings);
+      text = `${media.emoji} ${work.title} (${work.year}) [${work.ageGuidance}] — ${
+        emojiLine || "🌿 Sin advertencias"
+      }`;
+    }
 
     try {
       await navigator.clipboard.writeText(text);
@@ -63,6 +120,11 @@ export function WorkDetailModal({
       // Fallback ignored silently
     }
   };
+
+  const selectedSegment = work.segments?.find((s) => s.id === activeTab);
+  const listToDisplay: WarningEntry[] = selectedSegment
+    ? [...selectedSegment.warnings].sort((a, b) => b.intensity - a.intensity)
+    : [...work.warnings].sort((a, b) => b.intensity - a.intensity);
 
   return (
     <div
@@ -99,11 +161,17 @@ export function WorkDetailModal({
             <span className="rounded-full border border-white/15 bg-black/35 px-2.5 py-1 text-xs font-semibold text-slate-100">
               {work.ageGuidance}
             </span>
+            {hasSegments && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-amber-500/20 px-2.5 py-1 text-xs font-semibold text-amber-200">
+                <ArrowRightLeft className="h-3.5 w-3.5" />
+                Cambio de tono por etapas
+              </span>
+            )}
             {maxConfig && (
               <span
                 className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold ${maxConfig.badgeBg} ${maxConfig.badgeText}`}
               >
-                Intensidad máx: {maxConfig.label}
+                Pico máx: {maxConfig.label}
               </span>
             )}
           </div>
@@ -126,11 +194,26 @@ export function WorkDetailModal({
             {work.synopsis}
           </p>
 
-          {/* Bubble overview strip */}
+          {/* Tone shift callout */}
+          {work.toneShiftNote && (
+            <div className="rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-200">
+                <ArrowRightLeft className="h-4 w-4" />
+                <span>Cambio de tono detectado</span>
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-amber-100/90">
+                {work.toneShiftNote}
+              </p>
+            </div>
+          )}
+
+          {/* Header + Copy button */}
           <div>
-            <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Mapa de burbujas de advertencia
+                {hasSegments
+                  ? "Evolución de burbujas por etapa"
+                  : "Mapa de burbujas de advertencia"}
               </h3>
               <button
                 type="button"
@@ -151,13 +234,194 @@ export function WorkDetailModal({
               </button>
             </div>
 
-            {sortedWarnings.length === 0 ? (
+            {/* Stage Tabs when work has segments */}
+            {hasSegments && work.segments && (
+              <div className="mb-4 flex flex-wrap gap-2 rounded-2xl border border-white/10 bg-slate-900/70 p-1.5">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("compare")}
+                  className={[
+                    "flex-1 rounded-xl px-3 py-2 text-xs font-semibold transition cursor-pointer",
+                    activeTab === "compare"
+                      ? "bg-indigo-500 text-white shadow"
+                      : "text-slate-300 hover:bg-white/5 hover:text-white",
+                  ].join(" ")}
+                >
+                  🔀 Comparativa ({work.segments[0].label} →{" "}
+                  {work.segments[1].label})
+                </button>
+                {work.segments.map((seg) => (
+                  <button
+                    key={seg.id}
+                    type="button"
+                    onClick={() => setActiveTab(seg.id)}
+                    className={[
+                      "rounded-xl px-3 py-2 text-xs font-semibold transition cursor-pointer",
+                      activeTab === seg.id
+                        ? "bg-white/15 text-white"
+                        : "text-slate-400 hover:bg-white/5 hover:text-white",
+                    ].join(" ")}
+                  >
+                    {seg.label} {seg.ageGuidance ? `(${seg.ageGuidance})` : ""}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Comparison View */}
+            {hasSegments && activeTab === "compare" && work.segments ? (
+              <div className="space-y-3">
+                {/* Column Headers */}
+                <div className="grid grid-cols-12 items-center gap-2 rounded-xl border border-white/10 bg-slate-900/50 px-4 py-2.5 text-xs">
+                  <div className="col-span-5">
+                    <span className="font-bold text-white">
+                      {work.segments[0].label}
+                    </span>
+                    {work.segments[0].ageGuidance && (
+                      <span className="ml-1.5 rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-slate-200">
+                        {work.segments[0].ageGuidance}
+                      </span>
+                    )}
+                    {work.segments[0].subtitle && (
+                      <span className="block text-[10px] text-slate-400 mt-0.5">
+                        {work.segments[0].subtitle}
+                      </span>
+                    )}
+                  </div>
+                  <div className="col-span-2 text-center text-slate-500">→</div>
+                  <div className="col-span-5 text-right">
+                    <span className="font-bold text-white">
+                      {work.segments[1].label}
+                    </span>
+                    {work.segments[1].ageGuidance && (
+                      <span className="ml-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 px-2 py-0.5 text-[10px] text-rose-200">
+                        {work.segments[1].ageGuidance}
+                      </span>
+                    )}
+                    {work.segments[1].subtitle && (
+                      <span className="block text-[10px] text-slate-400 mt-0.5">
+                        {work.segments[1].subtitle}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Comparison rows */}
+                {comparisonRows.map(({ category, first, second, delta }) => (
+                  <div
+                    key={category.id}
+                    className="rounded-2xl border border-white/10 bg-slate-900/75 p-4"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <span className="text-sm font-semibold text-white">
+                        {category.emoji} {category.label}
+                      </span>
+                      {delta > 0 ? (
+                        <span className="inline-flex items-center rounded-full border border-rose-400/40 bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-rose-200">
+                          {first
+                            ? `↑ Sube +${delta} ${delta === 1 ? "nivel" : "niveles"}`
+                            : `✨ Aparece en ${work.segments![1].label}`}
+                        </span>
+                      ) : delta < 0 ? (
+                        <span className="inline-flex items-center rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200">
+                          ↓ Baja {Math.abs(delta)}
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
+                          = Mismo nivel
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="grid grid-cols-11 items-center gap-2">
+                      {/* Stage 1 bubble */}
+                      <div className="col-span-5 flex items-center gap-3">
+                        {first ? (
+                          <>
+                            <EmojiBubble
+                              warningId={category.id}
+                              intensity={first.intensity}
+                              size="sm"
+                              showTooltip={false}
+                            />
+                            <div className="min-w-0">
+                              <span
+                                className={`block text-xs font-bold ${INTENSITY_MAP[first.intensity].badgeText}`}
+                              >
+                                {INTENSITY_MAP[first.intensity].label} (
+                                {first.intensity}/4)
+                              </span>
+                              <p className="text-[11px] leading-snug text-slate-400">
+                                {first.note || category.description}
+                              </p>
+                            </div>
+                          </>
+                        ) : (
+                          <>
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-white/15 bg-white/5 text-base opacity-40">
+                              {category.emoji}
+                            </div>
+                            <span className="text-xs text-slate-500">
+                              Sin advertencia
+                            </span>
+                          </>
+                        )}
+                      </div>
+
+                      {/* Arrow */}
+                      <div className="col-span-1 flex justify-center text-slate-500">
+                        <ArrowRight className="h-4 w-4" />
+                      </div>
+
+                      {/* Stage 2 bubble */}
+                      <div className="col-span-5 flex items-center gap-3">
+                        {second ? (
+                          <>
+                            <EmojiBubble
+                              warningId={category.id}
+                              intensity={second.intensity}
+                              size="sm"
+                              showTooltip={false}
+                            />
+                            <div className="min-w-0">
+                              <span
+                                className={`block text-xs font-bold ${INTENSITY_MAP[second.intensity].badgeText}`}
+                              >
+                                {INTENSITY_MAP[second.intensity].label} (
+                                {second.intensity}/4)
+                              </span>
+                              <p className="text-[11px] leading-snug text-slate-300">
+                                {second.note || category.description}
+                              </p>
+                            </div>
+                          </>
+                        ) : (
+                          <>
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-white/15 bg-white/5 text-base opacity-40">
+                              {category.emoji}
+                            </div>
+                            <span className="text-xs text-slate-500">
+                              Sin advertencia
+                            </span>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : listToDisplay.length === 0 ? (
               <div className="rounded-2xl border border-emerald-400/25 bg-emerald-500/10 p-4 text-sm text-emerald-200">
                 🌿 Esta obra no registra advertencias de contenido destacables.
               </div>
             ) : (
               <div className="space-y-3">
-                {sortedWarnings.map((entry) => {
+                {selectedSegment?.subtitle && (
+                  <p className="text-xs font-medium text-indigo-200">
+                    {selectedSegment.label}: {selectedSegment.subtitle}
+                  </p>
+                )}
+                {listToDisplay.map((entry) => {
                   const cat = WARNING_MAP[entry.warningId];
                   const lvl = INTENSITY_MAP[entry.intensity];
                   return (

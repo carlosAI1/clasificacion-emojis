@@ -60,6 +60,14 @@ export interface WarningEntry {
   note?: string;
 }
 
+export interface ContentSegment {
+  id: string;
+  label: string;
+  subtitle?: string;
+  ageGuidance?: string;
+  warnings: WarningEntry[];
+}
+
 export interface MediaWork {
   id: string;
   title: string;
@@ -71,5 +79,7 @@ export interface MediaWork {
   synopsis: string;
   accentGradient: string;
   warnings: WarningEntry[];
+  toneShiftNote?: string;
+  segments?: ContentSegment[];
   isCustom?: boolean;
 }

@@ -1,10 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { INTENSITY_MAP, MEDIA_TYPE_MAP, getMaxIntensity } from "@/data/warnings";
 import { MediaWork } from "@/types/content";
 import { EmojiBubble } from "./EmojiBubble";
-import { Sparkles } from "lucide-react";
+import { ArrowRightLeft, Sparkles } from "lucide-react";
 
 interface WorkCardProps {
   work: MediaWork;
@@ -12,11 +12,23 @@ interface WorkCardProps {
 }
 
 export function WorkCard({ work, onSelect }: WorkCardProps) {
+  const hasSegments = Boolean(work.segments && work.segments.length > 0);
+  const [segmentIndex, setSegmentIndex] = useState(0);
+
+  const activeSegment = hasSegments
+    ? work.segments![segmentIndex] ?? work.segments![0]
+    : null;
+
+  const displayedWarnings = activeSegment
+    ? activeSegment.warnings
+    : work.warnings;
+  const displayedAge = activeSegment?.ageGuidance ?? work.ageGuidance;
+
   const media = MEDIA_TYPE_MAP[work.mediaType];
-  const maxIntensity = getMaxIntensity(work.warnings);
+  const maxIntensity = getMaxIntensity(displayedWarnings);
   const maxConfig = maxIntensity ? INTENSITY_MAP[maxIntensity] : null;
 
-  const sortedWarnings = [...work.warnings].sort(
+  const sortedWarnings = [...displayedWarnings].sort(
     (a, b) => b.intensity - a.intensity
   );
 
@@ -46,6 +58,15 @@ export function WorkCard({ work, onSelect }: WorkCardProps) {
           </span>
 
           <div className="flex items-center gap-1.5">
+            {hasSegments && (
+              <span
+                title="Esta obra cambia de tono entre etapas o temporadas"
+                className="inline-flex items-center gap-1 rounded-full border border-amber-400/45 bg-amber-500/20 px-2 py-0.5 text-[10px] font-semibold text-amber-200"
+              >
+                <ArrowRightLeft className="h-3 w-3" />
+                Cambio de tono
+              </span>
+            )}
             {work.isCustom && (
               <span className="inline-flex items-center gap-1 rounded-full border border-fuchsia-400/40 bg-fuchsia-500/20 px-2 py-0.5 text-[10px] font-semibold text-fuchsia-200">
                 <Sparkles className="h-3 w-3" />
@@ -53,7 +74,7 @@ export function WorkCard({ work, onSelect }: WorkCardProps) {
               </span>
             )}
             <span className="rounded-full border border-white/15 bg-black/35 px-2 py-0.5 text-[11px] font-semibold text-slate-200">
-              {work.ageGuidance}
+              {displayedAge}
             </span>
           </div>
         </div>
@@ -75,13 +96,45 @@ export function WorkCard({ work, onSelect }: WorkCardProps) {
           <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-300">
             {work.synopsis}
           </p>
+
+          {/* Interactive stage switcher for tonal-shift works */}
+          {hasSegments && work.segments && (
+            <div
+              className="mt-3 flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-slate-950/75 p-1"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {work.segments.map((seg, idx) => {
+                const segMax = getMaxIntensity(seg.warnings);
+                const segDot = segMax ? INTENSITY_MAP[segMax].barColor : "bg-emerald-400";
+                const isSelected = idx === segmentIndex;
+                return (
+                  <button
+                    key={seg.id}
+                    type="button"
+                    onClick={() => setSegmentIndex(idx)}
+                    className={[
+                      "flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition cursor-pointer",
+                      isSelected
+                        ? "bg-white/15 text-white shadow-sm"
+                        : "text-slate-400 hover:bg-white/5 hover:text-slate-200",
+                    ].join(" ")}
+                  >
+                    <span className={`h-2 w-2 rounded-full ${segDot}`} />
+                    <span>{seg.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* Colored Emoji Intensity Bubbles */}
         <div className="mt-4 pt-3.5 border-t border-white/10">
           <div className="mb-2.5 flex items-center justify-between">
             <span className="text-[11px] font-medium text-slate-400">
-              Advertencias ({work.warnings.length})
+              {activeSegment
+                ? `${activeSegment.label} · Advertencias (${displayedWarnings.length})`
+                : `Advertencias (${displayedWarnings.length})`}
             </span>
             {maxConfig ? (
               <span
@@ -100,7 +153,7 @@ export function WorkCard({ work, onSelect }: WorkCardProps) {
             {sortedWarnings.length > 0 ? (
               sortedWarnings.map((w) => (
                 <EmojiBubble
-                  key={w.warningId}
+                  key={`${activeSegment?.id ?? "base"}-${w.warningId}`}
                   warningId={w.warningId}
                   intensity={w.intensity}
                   note={w.note}
