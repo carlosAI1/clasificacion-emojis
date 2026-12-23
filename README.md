@@ -1,6 +1,6 @@
 # 🛡️ SelloEmoji — Clasificador Visual de Advertencias de Contenido
 
-Aplicación web desarrollada en **Next.js** que clasifica advertencias de contenido mediante **emojis envueltos en burbujas de colores** según su nivel de intensidad. La clasificación cubre **cine, series, novelas, manga y cómics**, e incluye soporte para obras con **cambio de tono entre temporadas o arcos**.
+Aplicación web desarrollada en **Next.js** que clasifica advertencias de contenido mediante **emojis envueltos en burbujas de colores** según su nivel de intensidad. La clasificación cubre **cine, series, novelas, manga y cómics**, e incluye **Modo seguro**, un **glosario detallado en sección aparte (`/glosario`)** y soporte para obras con **cambio de tono entre temporadas o arcos**.
 
 ---
 
@@ -14,10 +14,11 @@ Aplicación web desarrollada en **Next.js** que clasifica advertencias de conten
   | **3** | **Intensa** | 🟠 Naranja | Frecuente, cruda o de alto impacto emocional y visual. |
   | **4** | **Extrema** | 🔴 Rojo carmesí | Explícita, gráfica o sostenida; máxima precaución. |
 
-- **10 categorías de advertencias por emoji**:
+- **11 categorías de advertencias por emoji**:
   - 🩸 Violencia y sangre
   - 😱 Terror y tensión
   - 🔞 Contenido sexual
+  - 🌶️ **Picante y tensión sensual** *(tensión romántica subida de tono, sensualidad, fanservice y romance spicy)*
   - 🤬 Lenguaje explícito
   - 💊 Drogas y alcohol
   - 🧠 Salud mental y trauma
@@ -26,10 +27,11 @@ Aplicación web desarrollada en **Next.js** que clasifica advertencias de conten
   - ⚔️ Guerra y conflicto
   - 💀 Muerte y duelo
 
-- **5 formatos culturales**: 🎬 Cine, 📺 Series, 📖 Novelas, ⛩️ Manga y 💥 Cómics.
+- **🛡️ Modo seguro**: interruptor en la barra superior (persistido en `localStorage`) que oculta automáticamente las obras con intensidad **Extrema (4/4)** en cualquier categoría o con contenido **🔞 Sexual / 🌶️ Picante** elevado (**≥ 3/4**), indicando cuántas obras se han filtrado.
+- **📖 Glosario detallado de emojis (`/glosario`)**: sección independiente dedicada a explicar cada uno de los 11 emojis con burbujas interactivas de prueba (niveles 1 a 4), ejemplos concretos por nivel, notas por formato y enlace directo al catálogo filtrado por ese emoji (`/?emoji=...`).
+- **5 formatos culturales**: 🎬 Cine, 📺 Series, 📖 Novelas, ⛩️ Manga y 💥 Cómics (todos los registros actualizados con las 11 categorías).
 - **Cambio de tono por etapas / temporadas**: pensado para obras cuyo tono evoluciona drásticamente (por ejemplo, *Young Justice*: **Temp. 1–2** juvenil `+10` frente a **Temp. 3–4** adulta `+16`). Incluye selector interactivo en las tarjetas y comparativa lado a lado en el detalle.
-- **Filtros avanzados**: búsqueda por título/autoría/género, filtro por formato, filtro por emoji concreto y umbral máximo de intensidad tolerada.
-- **Clasificador propio con persistencia local**: añade tus propias obras (con o sin cambio de tono) y guárdalas automáticamente en `localStorage`, además de copiar fichas resumidas en emojis al portapapeles.
+- **Filtros avanzados y clasificador propio**: búsqueda por título/autoría/género, filtro por formato, por emoji y por intensidad máxima, más formulario para añadir tus propias obras en `localStorage` y copiar fichas en emojis.
 
 ---
 
@@ -45,7 +47,7 @@ npm install
 npm run dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
+Abre [http://localhost:3000](http://localhost:3000) para el catálogo o [http://localhost:3000/glosario](http://localhost:3000/glosario) para el glosario detallado.
 
 ### Otros comandos
 
@@ -64,18 +66,21 @@ npm run start
 ```text
 src/
 ├── app/
+│   ├── glosario/
+│   │   └── page.tsx          # Ruta independiente /glosario con el glosario detallado
 │   ├── globals.css           # Estilos globales y tema oscuro (Tailwind CSS v4)
 │   ├── layout.tsx            # Layout raíz y metadatos en español
-│   └── page.tsx              # Página principal
+│   └── page.tsx              # Página principal del catálogo
 ├── components/
 │   ├── AddWorkModal.tsx      # Modal para clasificar nuevas obras (simple o por etapas)
-│   ├── CatalogExplorer.tsx   # Explorador principal, filtros, leyenda y persistencia
+│   ├── CatalogExplorer.tsx   # Explorador principal, Modo seguro, filtros y persistencia
 │   ├── EmojiBubble.tsx       # Componente visual de burbuja coloreada sobre el emoji
+│   ├── GlossaryView.tsx      # Vista interactiva del glosario detallado de los 11 emojis
 │   ├── WorkCard.tsx          # Tarjeta de obra con conmutador de etapas en vivo
 │   └── WorkDetailModal.tsx   # Vista detallada sin spoilers y comparativa de etapas
 ├── data/
-│   ├── catalog.ts            # Catálogo inicial (cine, series, novelas, manga y cómics)
-│   └── warnings.ts           # Definición de formatos, categorías de emojis e intensidades
+│   ├── catalog.ts            # Catálogo de 21 obras (cine, series, novelas, manga y cómics)
+│   └── warnings.ts           # Formatos, 11 categorías con ejemplos, escala y regla de Modo seguro
 └── types/
     └── content.ts            # Tipos TypeScript del dominio
 ```

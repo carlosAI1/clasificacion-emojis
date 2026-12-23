@@ -524,7 +524,7 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
               )}
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {WARNING_CATEGORIES.map((cat) => {
                 const activeLevel = currentDraft.levels[cat.id];
                 return (

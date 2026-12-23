@@ -1,7 +1,7 @@
 /**
  * @file warnings.ts
- * @description Configuración de formatos, catálogo de advertencias por emoji
- * y escala visual de 4 niveles de intensidad para las burbujas de colores.
+ * @description Configuración de formatos, catálogo detallado de 11 advertencias por emoji
+ * (incluyendo 🌶️ Picante), escala visual de 4 niveles de intensidad y reglas de Modo seguro.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -10,6 +10,7 @@ import {
   IntensityLevel,
   MediaType,
   MediaTypeConfig,
+  MediaWork,
   WarningCategory,
   WarningId,
 } from "@/types/content";
@@ -66,6 +67,10 @@ export const MEDIA_TYPE_MAP: Record<MediaType, MediaTypeConfig> =
     {} as Record<MediaType, MediaTypeConfig>
   );
 
+/**
+ * Catálogo maestro de advertencias por emoji con descripciones, ejemplos por nivel
+ * y notas por formato para alimentar tanto las burbujas como el glosario detallado.
+ */
 export const WARNING_CATEGORIES: WarningCategory[] = [
   {
     id: "violencia",
@@ -73,6 +78,14 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
     label: "Violencia y sangre",
     shortLabel: "Violencia",
     description: "Combates, heridas, gore, violencia física o brutalidad.",
+    levelExamples: {
+      1: "Acción estilizada, peleas de aventura o fantasía sin sangre visible.",
+      2: "Combates con heridas moderadas, golpes contundentes o sangre puntual.",
+      3: "Escenas frecuentes de violencia cruda, armas blancas o heridas detalladas.",
+      4: "Gore explícito, mutilaciones, tortura gráfica o brutalidad sostenida.",
+    },
+    formatNotes:
+      "En cine, series, manga y cómics pesa el detalle visual; en novelas se evalúa la crudeza descriptiva.",
   },
   {
     id: "terror",
@@ -80,13 +93,45 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
     label: "Terror y tensión",
     shortLabel: "Terror",
     description: "Horror psicológico, sustos, atmósferas opresivas o monstruos.",
+    levelExamples: {
+      1: "Escenas ligeramente inquietantes, criaturas misteriosas o suspense suave.",
+      2: "Atmósfera tensa sostenida, sustos puntuales o monstruos amenazantes.",
+      3: "Horror psicológico intenso, horror corporal o claustrofobia recurrente.",
+      4: "Terror visceral extremo, pesadillas gráficas o desasosiego constante.",
+    },
+    formatNotes:
+      "En formato audiovisual influye el sonido y los sustos; en lectura, la atmósfera opresiva y el horror mental.",
   },
   {
     id: "sexual",
     emoji: "🔞",
     label: "Contenido sexual",
     shortLabel: "Sexual",
-    description: "Desnudez, escenas íntimas, erotismo o temáticas sexuales.",
+    description: "Desnudez, escenas íntimas explícitas o temáticas sexuales adultas.",
+    levelExamples: {
+      1: "Referencias breves o situaciones sugeridas fuera de plano.",
+      2: "Desnudez parcial, escenas íntimas no gráficas o conversaciones adultas.",
+      3: "Desnudez integral o escenas sexuales explícitas puntuales.",
+      4: "Contenido sexual muy explícito, frecuente o crudo en pantalla/página.",
+    },
+    formatNotes:
+      "Se distingue de 🌶️ Picante: 🔞 mide el grado de explicitud sexual o desnudez directa.",
+  },
+  {
+    id: "picante",
+    emoji: "🌶️",
+    label: "Picante y tensión sensual",
+    shortLabel: "Picante",
+    description:
+      "Tensión romántica subida de tono, sensualidad, fanservice, coqueteo intenso o romance spicy.",
+    levelExamples: {
+      1: "Coqueteo suave, tensión romántica adolescente o guiños cómicos ligeros.",
+      2: "Besos apasionados, sensualidad marcada, insinuaciones o fanservice moderado.",
+      3: "Alta carga sensual, seducción constante, humor picante o escenas spicy intensas.",
+      4: "Tono abiertamente erótico y provocador sostenido a lo largo de toda la obra.",
+    },
+    formatNotes:
+      "Muy útil en novelas románticas (nivel de 'spice'), manga/anime con fanservice, cómics y dramas adultos.",
   },
   {
     id: "lenguaje",
@@ -94,6 +139,14 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
     label: "Lenguaje explícito",
     shortLabel: "Lenguaje",
     description: "Insultos frecuentes, lenguaje malsonante o diálogos crudos.",
+    levelExamples: {
+      1: "Expresiones coloquiales o alguna palabra malsonante aislada.",
+      2: "Insultos ocasionales y discusiones subidas de tono.",
+      3: "Groserías habituales en la mayoría de escenas o capítulos.",
+      4: "Lenguaje soez, blasfemias e insultos agresivos de forma constante.",
+    },
+    formatNotes:
+      "Puede variar ligeramente según el doblaje o la traducción al español en series, manga y novelas.",
   },
   {
     id: "sustancias",
@@ -101,6 +154,14 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
     label: "Drogas y alcohol",
     shortLabel: "Sustancias",
     description: "Consumo de alcohol, tabaco, drogas o dinámicas de adicción.",
+    levelExamples: {
+      1: "Consumo social ocasional de alcohol o tabaco sin foco narrativo.",
+      2: "Embriaguez recurrente o menciones/consumo de sustancias ficticias o reales.",
+      3: "Consumo explícito de drogas duras o tramas centradas en la adicción.",
+      4: "Sobredosis gráficas, dependencia severa y deterioro continuo por consumo.",
+    },
+    formatNotes:
+      "Incluye también sustancias ficticias cuando representan claramente adicción (ej. Shimmer en Arcane).",
   },
   {
     id: "salud_mental",
@@ -108,6 +169,14 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
     label: "Salud mental y trauma",
     shortLabel: "Salud mental",
     description: "Depresión, ansiedad, trauma, disociación o crisis emocionales.",
+    levelExamples: {
+      1: "Estrés cotidiano, inseguridad adolescente o conflictos de identidad leves.",
+      2: "Ansiedad visible, bloqueo emocional o secuelas de experiencias difíciles.",
+      3: "Depresión clínica, estrés postraumático, alucinaciones o crisis de pánico.",
+      4: "Deterioro psicológico extremo, espirales autodestructivas o trauma crudo.",
+    },
+    formatNotes:
+      "Especialmente relevante en dramas psicológicos, seinen y novelas introspectivas.",
   },
   {
     id: "abuso",
@@ -115,6 +184,14 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
     label: "Abuso y acoso",
     shortLabel: "Abuso",
     description: "Maltrato emocional o físico, acoso escolar, manipulación o opresión.",
+    levelExamples: {
+      1: "Trato autoritario, burlas escolares o manipulación ligera de villanos.",
+      2: "Acoso persistente, relaciones desiguales o abuso de autoridad notable.",
+      3: "Manipulación psicológica severa, explotación, tráfico o maltrato familiar.",
+      4: "Tortura sistémica, violencia doméstica explícita o deshumanización extrema.",
+    },
+    formatNotes:
+      "Abarca tanto el acoso interpersonal como la opresión institucional o familiar.",
   },
   {
     id: "estimulos",
@@ -122,6 +199,14 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
     label: "Luces y estímulos",
     shortLabel: "Estímulos",
     description: "Destellos rápidos, secuencias estroboscópicas o saturación sensorial.",
+    levelExamples: {
+      1: "Cambios de plano rápidos o efectos luminosos breves.",
+      2: "Destellos notables en combates, poderes o secuencias de crisis.",
+      3: "Luces parpadeantes frecuentes o estilos visuales muy saturados.",
+      4: "Secuencias estroboscópicas prolongadas de alto riesgo fotosensible.",
+    },
+    formatNotes:
+      "Aplica principalmente a cine y series (especialmente animación dinámica y ciencia ficción).",
   },
   {
     id: "guerra",
@@ -129,6 +214,14 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
     label: "Guerra y conflicto",
     shortLabel: "Guerra",
     description: "Conflictos armados, genocidio, regímenes autoritarios o distopía.",
+    levelExamples: {
+      1: "Trasfondo histórico o geopolítico mencionado sin combates crudos.",
+      2: "Batallas tácticas, espionaje militar o tensiones bélicas moderadas.",
+      3: "Guerra abierta, represión autoritaria, refugiados o amenaza nuclear.",
+      4: "Genocidio, campos de concentración o crímenes de guerra explícitos.",
+    },
+    formatNotes:
+      "Común en novela histórica, distopías políticas, cómic bélico y fantasía épica.",
   },
   {
     id: "muerte",
@@ -136,6 +229,14 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
     label: "Muerte y duelo",
     shortLabel: "Duelo",
     description: "Fallecimientos relevantes, luto prolongado o pérdida traumática.",
+    levelExamples: {
+      1: "Menciones a pérdidas pasadas tratadas con suavidad.",
+      2: "Fallecimientos puntuales con impacto emocional moderado.",
+      3: "Muertes reiteradas de personajes clave y procesos de duelo profundos.",
+      4: "Pérdida masiva, duelo devastador constante o muerte omnipresente.",
+    },
+    formatNotes:
+      "Valora tanto la presencia de muertes como el peso emocional del luto en la narrativa.",
   },
 ];
 
@@ -158,7 +259,8 @@ export const INTENSITY_LEVELS: IntensityConfig[] = [
     bubbleBg:
       "bg-[radial-gradient(circle_at_30%_25%,rgba(110,231,183,0.75),rgba(16,185,129,0.42)_55%,rgba(5,150,105,0.68)_100%)]",
     bubbleBorder: "border-emerald-300/75",
-    bubbleGlow: "shadow-[0_0_16px_rgba(16,185,129,0.45),inset_0_2px_6px_rgba(255,255,255,0.45)]",
+    bubbleGlow:
+      "shadow-[0_0_16px_rgba(16,185,129,0.45),inset_0_2px_6px_rgba(255,255,255,0.45)]",
     badgeBg: "bg-emerald-500/20 border-emerald-400/50",
     badgeText: "text-emerald-200",
     ringColor: "ring-emerald-400/50",
@@ -174,7 +276,8 @@ export const INTENSITY_LEVELS: IntensityConfig[] = [
     bubbleBg:
       "bg-[radial-gradient(circle_at_30%_25%,rgba(253,224,71,0.82),rgba(245,158,11,0.48)_55%,rgba(217,119,6,0.72)_100%)]",
     bubbleBorder: "border-amber-300/80",
-    bubbleGlow: "shadow-[0_0_18px_rgba(245,158,11,0.5),inset_0_2px_6px_rgba(255,255,255,0.48)]",
+    bubbleGlow:
+      "shadow-[0_0_18px_rgba(245,158,11,0.5),inset_0_2px_6px_rgba(255,255,255,0.48)]",
     badgeBg: "bg-amber-500/20 border-amber-400/50",
     badgeText: "text-amber-200",
     ringColor: "ring-amber-400/50",
@@ -190,7 +293,8 @@ export const INTENSITY_LEVELS: IntensityConfig[] = [
     bubbleBg:
       "bg-[radial-gradient(circle_at_30%_25%,rgba(253,186,116,0.85),rgba(249,115,22,0.58)_55%,rgba(234,88,12,0.8)_100%)]",
     bubbleBorder: "border-orange-300/85",
-    bubbleGlow: "shadow-[0_0_20px_rgba(249,115,22,0.58),inset_0_2px_6px_rgba(255,255,255,0.45)]",
+    bubbleGlow:
+      "shadow-[0_0_20px_rgba(249,115,22,0.58),inset_0_2px_6px_rgba(255,255,255,0.45)]",
     badgeBg: "bg-orange-500/20 border-orange-400/55",
     badgeText: "text-orange-200",
     ringColor: "ring-orange-400/55",
@@ -206,7 +310,8 @@ export const INTENSITY_LEVELS: IntensityConfig[] = [
     bubbleBg:
       "bg-[radial-gradient(circle_at_30%_25%,rgba(253,164,175,0.88),rgba(244,63,94,0.68)_55%,rgba(190,18,60,0.88)_100%)]",
     bubbleBorder: "border-rose-300/90",
-    bubbleGlow: "shadow-[0_0_22px_rgba(244,63,94,0.68),inset_0_2px_6px_rgba(255,255,255,0.45)]",
+    bubbleGlow:
+      "shadow-[0_0_22px_rgba(244,63,94,0.68),inset_0_2px_6px_rgba(255,255,255,0.45)]",
     badgeBg: "bg-rose-500/20 border-rose-400/60",
     badgeText: "text-rose-200",
     ringColor: "ring-rose-500/60",
@@ -224,10 +329,30 @@ export const INTENSITY_MAP: Record<IntensityLevel, IntensityConfig> =
     {} as Record<IntensityLevel, IntensityConfig>
   );
 
-export function getMaxIntensity(warnings: { intensity: IntensityLevel }[]): IntensityLevel | 0 {
+/** Devuelve la intensidad máxima presente en una lista de advertencias (0 si está vacía). */
+export function getMaxIntensity(
+  warnings: { intensity: IntensityLevel }[]
+): IntensityLevel | 0 {
   if (warnings.length === 0) return 0;
   return warnings.reduce<IntensityLevel>(
     (max, item) => (item.intensity > max ? item.intensity : max),
     1
   );
+}
+
+/**
+ * Regla del Modo seguro:
+ * Oculta obras que contengan advertencias de nivel Extremo (4/4)
+ * o contenido Sexual (🔞) / Picante (🌶️) de nivel Intenso o superior (≥ 3/4).
+ */
+export function isWorkAllowedInSafeMode(work: MediaWork): boolean {
+  const maxIntensity = getMaxIntensity(work.warnings);
+  if (maxIntensity >= 4) return false;
+
+  const hasHighAdultOrSpicy = work.warnings.some(
+    (w) =>
+      (w.warningId === "sexual" || w.warningId === "picante") &&
+      w.intensity >= 3
+  );
+  return !hasHighAdultOrSpicy;
 }

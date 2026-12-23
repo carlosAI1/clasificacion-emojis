@@ -13,6 +13,7 @@ export type WarningId =
   | "violencia"
   | "terror"
   | "sexual"
+  | "picante"
   | "lenguaje"
   | "sustancias"
   | "salud_mental"
@@ -35,6 +36,10 @@ export interface WarningCategory {
   label: string;
   shortLabel: string;
   description: string;
+  /** Ejemplos concretos por nivel de intensidad (1 a 4) para el glosario detallado. */
+  levelExamples: Record<IntensityLevel, string>;
+  /** Matiz sobre cómo suele manifestarse en cine, series, novelas, manga y cómics. */
+  formatNotes: string;
 }
 
 export interface IntensityConfig {

@@ -1,7 +1,8 @@
 /**
  * @file catalog.ts
- * @description Catálogo inicial de obras clasificadas por burbujas de emojis
+ * @description Catálogo inicial de 21 obras clasificadas por burbujas de emojis
  * en cine, series (incluyendo cambios de tono como Young Justice), novelas, manga y cómics.
+ * Todos los registros están auditados con las 11 categorías, incluida 🌶️ Picante.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -76,6 +77,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         note: "Una escena íntima breve y diálogos sugerentes.",
       },
       {
+        warningId: "picante",
+        intensity: 2,
+        note: "Escena íntima cargada de tensión sensual e insinuaciones adultas.",
+      },
+      {
         warningId: "lenguaje",
         intensity: 2,
         note: "Lenguaje coloquial fuerte en discusiones familiares.",
@@ -118,6 +124,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "salud_mental",
         intensity: 1,
         note: "Presión adolescente, aislamiento y conflictos de identidad.",
+      },
+      {
+        warningId: "picante",
+        intensity: 1,
+        note: "Coqueteo y tensión romántica juvenil muy suave.",
       },
       {
         warningId: "muerte",
@@ -202,6 +213,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         note: "Relaciones adultas e insinuaciones más abiertas en las últimas temporadas.",
       },
       {
+        warningId: "picante",
+        intensity: 2,
+        note: "Evoluciona de romances juveniles (T1–T2) a besos apasionados y tensión sensual adulta (T3–T4).",
+      },
+      {
         warningId: "lenguaje",
         intensity: 2,
         note: "Diálogos más maduros y tensos en T3–T4.",
@@ -233,6 +249,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
             warningId: "abuso",
             intensity: 1,
             note: "Manipulación de villanos y control mental sin crudeza gráfica.",
+          },
+          {
+            warningId: "picante",
+            intensity: 1,
+            note: "Coqueteos y romances juveniles ligeros entre miembros del equipo.",
           },
         ],
       },
@@ -271,6 +292,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
             warningId: "sexual",
             intensity: 2,
             note: "Escenas románticas adultas e insinuaciones explícitas.",
+          },
+          {
+            warningId: "picante",
+            intensity: 2,
+            note: "Tensión romántica adulta, besos apasionados e insinuaciones subidas de tono.",
           },
           {
             warningId: "lenguaje",
@@ -318,6 +344,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         intensity: 3,
         note: "Lenguaje soez frecuente a lo largo de todos los episodios.",
       },
+      {
+        warningId: "picante",
+        intensity: 1,
+        note: "Momentos románticos adultos e intimidad emocional puntual.",
+      },
     ],
   },
   {
@@ -341,6 +372,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "violencia",
         intensity: 3,
         note: "Combates brutales, explosiones y heridas intensas.",
+      },
+      {
+        warningId: "picante",
+        intensity: 2,
+        note: "Escenas de marcada tensión romántica y sensualidad estilizada.",
       },
       {
         warningId: "sustancias",
@@ -396,6 +432,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         intensity: 2,
         note: "Expresiones fuertes propias de adolescentes en peligro.",
       },
+      {
+        warningId: "picante",
+        intensity: 1,
+        note: "Romances juveniles e insinuaciones ligeras.",
+      },
     ],
   },
   {
@@ -424,6 +465,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "sustancias",
         intensity: 3,
         note: "Consumo recurrente de cocaína, alcohol y recaídas de adicción.",
+      },
+      {
+        warningId: "picante",
+        intensity: 3,
+        note: "Diálogos provocadores, dinámicas cargadas de morbo y tensión sexual constante.",
       },
       {
         warningId: "salud_mental",
@@ -476,6 +522,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         intensity: 2,
         note: "Encuentros íntimos descritos como acto de rebelión.",
       },
+      {
+        warningId: "picante",
+        intensity: 2,
+        note: "Deseo prohibido y encuentros pasionales cargados de tensión.",
+      },
     ],
   },
   {
@@ -509,6 +560,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "sexual",
         intensity: 3,
         note: "Escenas sexuales perturbadoras atravesadas por desigualdad extrema.",
+      },
+      {
+        warningId: "picante",
+        intensity: 2,
+        note: "Tensión corporal incómoda y encuentros íntimos crudos.",
       },
       {
         warningId: "muerte",
@@ -549,6 +605,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         intensity: 2,
         note: "Venganzas, crímenes rurales y alusiones a la Revolución.",
       },
+      {
+        warningId: "picante",
+        intensity: 2,
+        note: "Pasión obsesiva, deseo reprimido y pasajes sensuales intensos.",
+      },
     ],
   },
   {
@@ -577,6 +638,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "salud_mental",
         intensity: 2,
         note: "Pobreza extrema infantil, trauma y episodios de bloqueo mental.",
+      },
+      {
+        warningId: "picante",
+        intensity: 2,
+        note: "Tensión romántica prolongada, coqueteo ingenioso y pasajes sensuales.",
       },
       {
         warningId: "sustancias",
@@ -613,6 +679,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "sexual",
         intensity: 4,
         note: "Desnudez explícita y escenas de violencia sexual muy crudas.",
+      },
+      {
+        warningId: "picante",
+        intensity: 3,
+        note: "Escenas pasionales intensas y sensualidad adulta muy marcada.",
       },
       {
         warningId: "abuso",
@@ -659,6 +730,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         note: "Manipulación afectiva y explotación laboral sobre el protagonista.",
       },
       {
+        warningId: "picante",
+        intensity: 3,
+        note: "Fuerte carga de fanservice, seducción manipuladora y humor picante constante.",
+      },
+      {
         warningId: "sexual",
         intensity: 2,
         note: "Humor sexual, insinuaciones y escenas sugerentes.",
@@ -698,6 +774,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         note: "Escenas sexuales explícitas ligadas a vacío emocional.",
       },
       {
+        warningId: "picante",
+        intensity: 3,
+        note: "Relaciones pasionales intensas y tensión erótica recurrente.",
+      },
+      {
         warningId: "muerte",
         intensity: 3,
         note: "Pérdidas devastadoras con gran peso psicológico.",
@@ -730,6 +811,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "guerra",
         intensity: 1,
         note: "Trasfondo de Guerra Fría y recuerdos breves de conflicto.",
+      },
+      {
+        warningId: "picante",
+        intensity: 1,
+        note: "Comedia romántica sutil y tensión afectiva entre los protagonistas.",
       },
       {
         warningId: "sustancias",
@@ -766,6 +852,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "sexual",
         intensity: 3,
         note: "Desnudez integral y alusión explícita a agresión sexual.",
+      },
+      {
+        warningId: "picante",
+        intensity: 3,
+        note: "Escenas íntimas apasionadas y estética sensual adulta.",
       },
       {
         warningId: "salud_mental",
@@ -846,6 +937,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         note: "Desnudez artística y temáticas adultas.",
       },
       {
+        warningId: "picante",
+        intensity: 2,
+        note: "Sensualidad mitológica, seducción y estética provocadora (ej. Deseo).",
+      },
+      {
         warningId: "muerte",
         intensity: 2,
         note: "Reflexiones constantes sobre la mortalidad y el fin.",
@@ -868,6 +964,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "sexual",
         intensity: 4,
         note: "Desnudez frecuente y escenas sexuales completamente explícitas.",
+      },
+      {
+        warningId: "picante",
+        intensity: 4,
+        note: "Altísima carga erótica, romance explícito y diálogos muy picantes en casi todos los números.",
       },
       {
         warningId: "violencia",
