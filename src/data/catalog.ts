@@ -1,6 +1,6 @@
 /**
  * @file catalog.ts
- * @description Catálogo inicial de 25 obras clasificadas por burbujas de emojis
+ * @description Catálogo inicial de 34 obras clasificadas por burbujas de emojis
  * en cine, series (incluyendo cambios de tono como Young Justice), novelas, manga y cómics.
  * Todos los registros están auditados con las 11 categorías, incluida 🌶️ Picante.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
@@ -10,6 +10,108 @@ import { MediaWork } from "@/types/content";
 
 export const INITIAL_CATALOG: MediaWork[] = [
   // ==================== CINE ====================
+  {
+    id: "cine-rey-leon",
+    title: "El Rey León",
+    mediaType: "cine",
+    year: 1994,
+    creator: "Roger Allers & Rob Minkoff (Walt Disney)",
+    genre: "Animación / Musical / Drama familiar",
+    ageGuidance: "+7",
+    synopsis:
+      "Simba, un joven cachorro de león destinado a heredar la sabana, huye tras una tragedia orquestada por su tío Scar hasta que debe afrontar su pasado.",
+    accentGradient: "from-amber-950 via-orange-950/75 to-stone-950",
+    warnings: [
+      {
+        warningId: "muerte",
+        intensity: 2,
+        note: "Fallecimiento trágico de un personaje central en pantalla y duelo infantil marcado.",
+      },
+      {
+        warningId: "terror",
+        intensity: 1,
+        note: "Estampida intensa, hienas amenazantes y escenas sombrías que pueden impresionar a los más pequeños.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 1,
+        note: "Peleas animales y enfrentamiento final sin sangre explícita.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 1,
+        note: "Sentimiento de culpa prolongado y miedo a regresar al hogar.",
+      },
+    ],
+  },
+  {
+    id: "cine-encanto",
+    title: "Encanto",
+    mediaType: "cine",
+    year: 2021,
+    creator: "Jared Bush & Byron Howard (Walt Disney)",
+    genre: "Animación / Musical / Fantasía familiar",
+    ageGuidance: "TP",
+    synopsis:
+      "Mirabel, la única integrante sin un don mágico de la extraordinaria familia Madrigal, descubre que la magia que protege su hogar corre peligro.",
+    accentGradient: "from-fuchsia-950 via-amber-950/60 to-emerald-950",
+    warnings: [
+      {
+        warningId: "salud_mental",
+        intensity: 1,
+        note: "Presión familiar, perfeccionismo y trauma generacional tratados con sensibilidad.",
+      },
+      {
+        warningId: "guerra",
+        intensity: 1,
+        note: "Recuerdo breve de desplazamiento forzado y pérdida en el pasado de la familia.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 1,
+        note: "Alusión emotiva a un sacrificio familiar pasado sin violencia gráfica.",
+      },
+    ],
+  },
+  {
+    id: "cine-caballero-oscuro",
+    title: "El Caballero Oscuro",
+    mediaType: "cine",
+    year: 2008,
+    creator: "Christopher Nolan (Warner Bros.)",
+    genre: "Acción / Thriller policial / Superhéroes",
+    ageGuidance: "+14",
+    synopsis:
+      "Batman, el teniente Gordon y el fiscal Harvey Dent unen fuerzas contra el crimen organizado de Gotham hasta que el Joker desata el caos moral en la ciudad.",
+    accentGradient: "from-slate-950 via-zinc-900 to-indigo-950",
+    warnings: [
+      {
+        warningId: "violencia",
+        intensity: 3,
+        note: "Tiroteos, explosiones, intimidación física y violencia criminal intensa con poca sangre explícita.",
+      },
+      {
+        warningId: "terror",
+        intensity: 2,
+        note: "Tensión psicológica sostenida, amenazas inquietantes y deformación facial impactante.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 3,
+        note: "Atentados y pérdida trágica de personajes importantes.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 2,
+        note: "Obsesión, caída moral por el duelo y caos psicológico.",
+      },
+      {
+        warningId: "lenguaje",
+        intensity: 1,
+        note: "Expresiones fuertes puntuales propias de un thriller policial.",
+      },
+    ],
+  },
   {
     id: "cine-laberinto-fauno",
     title: "El Laberinto del Fauno",
@@ -168,6 +270,129 @@ export const INITIAL_CATALOG: MediaWork[] = [
   },
 
   // ==================== SERIES ====================
+  {
+    id: "series-gravity-falls",
+    title: "Gravity Falls",
+    mediaType: "series",
+    year: 2012,
+    creator: "Alex Hirsch (Disney Television Animation)",
+    genre: "Animación / Misterio / Comedia sobrenatural",
+    ageGuidance: "+7 → +10",
+    synopsis:
+      "Los mellizos Dipper y Mabel pasan el verano con su tío abuelo Stan en un pueblo repleto de criaturas extrañas, diarios secretos y una conspiración dimensional.",
+    accentGradient: "from-teal-950 via-amber-950/60 to-indigo-950",
+    toneShiftNote:
+      "Evoluciona de aventuras cómicas ligeras en la temporada 1 a misterio más oscuro, horror surrealista suave y apocalipsis dimensional en la temporada 2.",
+    warnings: [
+      {
+        warningId: "terror",
+        intensity: 2,
+        note: "Criaturas inquietantes, posesiones y momentos surrealistas oscuros en la segunda temporada.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 1,
+        note: "Acción cómica y combates sobrenaturales aptos para público juvenil.",
+      },
+      {
+        warningId: "estimulos",
+        intensity: 2,
+        note: "Secuencias psicodélicas y destellos rápidos en los episodios finales.",
+      },
+      {
+        warningId: "picante",
+        intensity: 1,
+        note: "Enamoramientos adolescentes y chistes románticos inocentes.",
+      },
+    ],
+    segments: [
+      {
+        id: "gf-t1",
+        label: "Temp. 1",
+        subtitle: "Misterios veraniegos y comedia ligera",
+        ageGuidance: "+7",
+        warnings: [
+          {
+            warningId: "terror",
+            intensity: 1,
+            note: "Monstruos cómicos y sustos suaves de misterio infantil.",
+          },
+          {
+            warningId: "violencia",
+            intensity: 1,
+            note: "Peleas caricaturescas sin consecuencias gráficas.",
+          },
+          {
+            warningId: "picante",
+            intensity: 1,
+            note: "Primeros amores adolescentes tratados en clave de comedia.",
+          },
+        ],
+      },
+      {
+        id: "gf-t2",
+        label: "Temp. 2",
+        subtitle: "Secretos oscuros y Raromagedón",
+        ageGuidance: "+10",
+        warnings: [
+          {
+            warningId: "terror",
+            intensity: 2,
+            note: "Horror surrealista, figuras distorsionadas y tensión psicológica elevada para animación infantil.",
+          },
+          {
+            warningId: "estimulos",
+            intensity: 2,
+            note: "Destellos dimensionales y secuencias visuales muy rápidas en el clímax.",
+          },
+          {
+            warningId: "violencia",
+            intensity: 1,
+            note: "Enfrentamientos de mayor riesgo con monstruos y energía mágica.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "series-batman-tas",
+    title: "Batman: La Serie Animada",
+    mediaType: "series",
+    year: 1992,
+    creator: "Bruce Timm & Eric Radomski (Warner Bros. Animation)",
+    genre: "Animación / Noir / Superhéroes",
+    ageGuidance: "+10",
+    synopsis:
+      "En una Gotham gótica y atemporal, Batman combate a una galería de villanos tan peligrosos como trágicos mientras protege a la ciudad desde las sombras.",
+    accentGradient: "from-zinc-950 via-red-950/60 to-slate-900",
+    warnings: [
+      {
+        warningId: "violencia",
+        intensity: 2,
+        note: "Combates cuerpo a cuerpo, armas de fuego y tono noir más serio que la animación convencional.",
+      },
+      {
+        warningId: "terror",
+        intensity: 2,
+        note: "Estética oscura, alucinaciones del Espantapájaros y villanos perturbadores.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 2,
+        note: "Retrato trágico de la obsesión, el duelo y el trastorno psicológico en varios antagonistas.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 2,
+        note: "Relaciones tóxicas y manipulación emocional (especialmente en el arco de Harley Quinn y el Joker).",
+      },
+      {
+        warningId: "picante",
+        intensity: 1,
+        note: "Coqueteo noir elegante y tensión romántica con personajes como Catwoman.",
+      },
+    ],
+  },
   {
     id: "series-young-justice",
     title: "Young Justice",
@@ -485,6 +710,138 @@ export const INITIAL_CATALOG: MediaWork[] = [
   },
 
   // ==================== NOVELAS ====================
+  {
+    id: "novelas-principe-cautivo-1",
+    title: "El príncipe cautivo (Trilogía #1)",
+    mediaType: "novelas",
+    year: 2013,
+    creator: "C. S. Pacat",
+    genre: "Fantasía política / Romance oscuro",
+    ageGuidance: "+18",
+    synopsis:
+      "Traicionado por su propio hermano, Damen —heredero legítimo de Akielos— es despojado de su identidad y enviado como esclavo a la corte enemiga de Vere, al servicio del calculador príncipe Laurent.",
+    accentGradient: "from-amber-950 via-rose-950/80 to-slate-950",
+    warnings: [
+      {
+        warningId: "abuso",
+        intensity: 4,
+        note: "Esclavitud, humillación sistemática, castigos físicos y fuerte desequilibrio de poder.",
+      },
+      {
+        warningId: "sexual",
+        intensity: 4,
+        note: "Contenido sexual explícito y situaciones de coacción / ausencia de consentimiento en el entorno cortesano.",
+      },
+      {
+        warningId: "picante",
+        intensity: 3,
+        note: "Intensa tensión enemies-to-lovers, sensualidad cortesana y carga erótica constante.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 3,
+        note: "Azotes, combates de arena y brutalidad política.",
+      },
+      {
+        warningId: "guerra",
+        intensity: 2,
+        note: "Intrigas diplomáticas y tensiones militares entre reinos rivales.",
+      },
+    ],
+  },
+  {
+    id: "novelas-principe-cautivo-2",
+    title: "El gambito del príncipe (Trilogía #2)",
+    mediaType: "novelas",
+    year: 2015,
+    creator: "C. S. Pacat",
+    genre: "Fantasía política / Romance oscuro",
+    ageGuidance: "+18",
+    synopsis:
+      "Con ambos reinos al borde de la guerra, Damen y Laurent marchan hacia la frontera y deben formar una alianza frágil entre conspiraciones, batallas y una atracción cada vez más peligrosa.",
+    accentGradient: "from-orange-950 via-amber-950/75 to-zinc-950",
+    warnings: [
+      {
+        warningId: "picante",
+        intensity: 4,
+        note: "Tensión romántica arrolladora y escenas pasionales de alto voltaje.",
+      },
+      {
+        warningId: "sexual",
+        intensity: 3,
+        note: "Escenas sexuales explícitas y referencias a abusos pasados en la corte.",
+      },
+      {
+        warningId: "guerra",
+        intensity: 3,
+        note: "Campaña militar en la frontera, asedios, espionaje y estrategia bélica.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 3,
+        note: "Batallas con espadas, emboscadas y ejecuciones.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 3,
+        note: "Secuelas de trauma infantil, manipulación cortesana y esclavitud en el trasfondo.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 2,
+        note: "Bajas en combate y traiciones mortales.",
+      },
+    ],
+  },
+  {
+    id: "novelas-principe-cautivo-3",
+    title: "El ascenso del rey (Trilogía #3)",
+    mediaType: "novelas",
+    year: 2016,
+    creator: "C. S. Pacat",
+    genre: "Fantasía política / Romance oscuro",
+    ageGuidance: "+18",
+    synopsis:
+      "Revelada la verdadera identidad de Damen y con el conflicto abierto en ambos reinos, Damen y Laurent libran la batalla definitiva por el trono, la confianza y su futuro juntos.",
+    accentGradient: "from-red-950 via-amber-900/60 to-slate-950",
+    warnings: [
+      {
+        warningId: "picante",
+        intensity: 4,
+        note: "Alta carga pasional y romance adulto intenso a lo largo del desenlace.",
+      },
+      {
+        warningId: "sexual",
+        intensity: 4,
+        note: "Escenas íntimas explícitas descritas con detalle.",
+      },
+      {
+        warningId: "guerra",
+        intensity: 3,
+        note: "Guerra abierta por la sucesión, batallas campales y asaltos a fortalezas.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 3,
+        note: "Duelos mortales, combates sangrientos y heridas graves.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 3,
+        note: "Confrontación directa con traumas de abuso pasado y manipulación familiar.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 2,
+        note: "Cicatrices emocionales profundas, desconfianza y proceso de sanación.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 3,
+        note: "Sacrificios y fallecimientos decisivos en el cierre de la trilogía.",
+      },
+    ],
+  },
   {
     id: "novelas-pole-position",
     title: "Pole Position",
@@ -992,6 +1349,40 @@ export const INITIAL_CATALOG: MediaWork[] = [
   },
 
   // ==================== CÓMICS ====================
+  {
+    id: "comics-fence",
+    title: "Fence (Escuela de esgrima)",
+    mediaType: "comics",
+    year: 2017,
+    creator: "C. S. Pacat & Johanna the Mad",
+    genre: "Cómic deportivo / Drama juvenil",
+    ageGuidance: "+12",
+    synopsis:
+      "Nicholas Cox, hijo ilegítimo de un legendario campeón de esgrima, consigue una beca en la prestigiosa escuela Kings Row, donde se enfrenta a su prodigioso y frío rival Seiji Katayama.",
+    accentGradient: "from-sky-950 via-indigo-950 to-amber-950/70",
+    warnings: [
+      {
+        warningId: "salud_mental",
+        intensity: 1,
+        note: "Presión competitiva, síndrome del impostor y carga emocional familiar.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 1,
+        note: "Rivalidad escolar intensa, elitismo y roces de convivencia en el internado.",
+      },
+      {
+        warningId: "picante",
+        intensity: 1,
+        note: "Tensión romántica juvenil, coqueteo suave y química entre rivales.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 1,
+        note: "Duelos deportivos de esgrima reglamentada con intensidad competitiva.",
+      },
+    ],
+  },
   {
     id: "comics-watchmen",
     title: "Watchmen",
