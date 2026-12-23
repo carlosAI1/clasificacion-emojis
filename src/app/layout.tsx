@@ -1,6 +1,7 @@
 /**
  * @file layout.tsx
- * @description Layout raíz de Next.js con configuración de idioma y metadatos SEO.
+ * @description Layout raíz de Next.js con configuración de idioma, fuentes Inter y Quicksand
+ * (vía next/font/google) y metadatos SEO.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 

@@ -2,9 +2,9 @@
 
 /**
  * @file LiquidGlassBar.tsx
- * @description Representación visual de la barra Liquid Glass de SelloEmoji:
- * círculo de color con la clasificación por edad en tipografía Quicksand +
- * burbujas de advertencia de contenido coloreadas según su intensidad (1 a 4).
+ * @description Representación visual animada de la barra Liquid Glass de SelloEmoji:
+ * flotación suave, halo respiratorio, reflejos cáusticos, círculo de color con la edad
+ * en tipografía Quicksand y burbujas de advertencia coloreadas según su intensidad (1 a 4).
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -88,30 +88,36 @@ export function LiquidGlassBar({
     : ageConfig.accentHex;
 
   return (
-    <div className="relative inline-flex max-w-full items-center justify-center">
-      {/* Halo ambiental tintado por la edad y la intensidad máxima */}
+    <div className="animate-glass-enter relative inline-flex max-w-full items-center justify-center">
+      {/* Halo ambiental animado tintado por la edad y la intensidad máxima */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-3 rounded-full opacity-45 blur-2xl transition-all duration-500"
+        className="animate-glass-aura pointer-events-none absolute -inset-4 rounded-full blur-2xl transition-colors duration-500"
         style={{
-          background: `linear-gradient(90deg, ${ageConfig.accentHex}88 0%, ${auraHex}66 100%)`,
+          background: `linear-gradient(90deg, ${ageConfig.accentHex}99 0%, ${auraHex}77 100%)`,
         }}
       />
 
-      {/* Contenedor principal Liquid Glass */}
+      {/* Contenedor principal Liquid Glass con flotación suave y realce al pasar el cursor */}
       <div
         className={[
-          "liquid-glass-bar relative flex max-w-full flex-wrap items-center justify-center rounded-[2.25rem] sm:rounded-full transition-all duration-300",
+          "liquid-glass-bar animate-glass-float hover:[animation-play-state:paused] hover:scale-[1.015] relative flex max-w-full flex-wrap items-center justify-center rounded-[2.25rem] sm:rounded-full transition-all duration-300",
           dims.container,
         ].join(" ")}
       >
-        {/* Capa de reflejo especular animado (overflow-hidden aislado para no cortar tooltips) */}
+        {/* Capas de reflejo especular y cáustica animadas (overflow-hidden aislado para no cortar tooltips) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
         >
-          <div className="animate-liquid-shimmer absolute inset-y-0 w-1/3 bg-linear-to-r from-transparent via-white/22 to-transparent" />
-          <div className="absolute inset-x-4 top-0 h-px bg-linear-to-r from-transparent via-white/70 to-transparent" />
+          <div className="animate-liquid-shimmer absolute inset-y-0 w-1/3 bg-linear-to-r from-transparent via-white/25 to-transparent" />
+          <div
+            className="animate-glass-caustic absolute inset-y-0 w-1/4"
+            style={{
+              background: `linear-gradient(90deg, transparent, ${ageConfig.accentHex}44, transparent)`,
+            }}
+          />
+          <div className="absolute inset-x-4 top-0 h-px bg-linear-to-r from-transparent via-white/75 to-transparent" />
           <div className="absolute inset-x-8 bottom-0 h-px bg-linear-to-r from-transparent via-white/25 to-transparent" />
         </div>
 
@@ -121,7 +127,7 @@ export function LiquidGlassBar({
           title={`${ageConfig.label} · ${ageConfig.title}`}
           aria-label={`Clasificación por edad: ${ageConfig.label}, ${ageConfig.title}`}
           className={[
-            "animate-age-pop relative z-10 flex shrink-0 items-center justify-center rounded-full border-2 select-none transition-all duration-300",
+            "animate-age-pop relative z-10 flex shrink-0 items-center justify-center rounded-full border-2 select-none transition-all duration-300 hover:scale-105",
             dims.circle,
             ageConfig.circleBg,
             ageConfig.circleBorder,

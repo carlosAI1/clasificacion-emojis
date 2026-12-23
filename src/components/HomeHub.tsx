@@ -2,9 +2,10 @@
 
 /**
  * @file HomeHub.tsx
- * @description Portada principal de SelloEmoji (`/`). Presenta el sistema visual de
+ * @description Portada principal de SelloEmoji (`/`). Presenta el sistema visual animado de
  * burbujas de intensidad y da acceso directo a las secciones independientes de
- * Catálogo (`/catalogo`) y Glosario (`/glosario`), así como accesos rápidos por formato y estudio.
+ * Catálogo (`/catalogo`), Simulador Liquid Glass (`/simulador`) y Glosario (`/glosario`),
+ * así como accesos rápidos por formato y estudio.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 

@@ -2,7 +2,7 @@
 
 /**
  * @file WorkDetailModal.tsx
- * @description Modal de detalle sin spoilers con barras de intensidad, copia de ficha
+ * @description Modal de detalle sin spoilers con barras de intensidad animadas, copia de ficha
  * en emojis y comparativa lado a lado para obras con cambio de tono entre temporadas o arcos.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
@@ -314,10 +314,11 @@ export function WorkDetailModal({
                 </div>
 
                 {/* Comparison rows */}
-                {comparisonRows.map(({ category, first, second, delta }) => (
+                {comparisonRows.map(({ category, first, second, delta }, rowIdx) => (
                   <div
-                    key={category.id}
-                    className="rounded-2xl border border-white/10 bg-slate-900/75 p-4"
+                    key={`${activeTab}-${category.id}`}
+                    className="animate-fade-in-up rounded-2xl border border-white/10 bg-slate-900/75 p-4"
+                    style={{ animationDelay: `${Math.min(rowIdx * 45, 280)}ms` }}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <span className="text-sm font-semibold text-white">
@@ -351,14 +352,35 @@ export function WorkDetailModal({
                               size="sm"
                               showTooltip={false}
                             />
-                            <div className="min-w-0">
+                            <div className="min-w-0 flex-1">
                               <span
                                 className={`block text-xs font-bold ${INTENSITY_MAP[first.intensity].badgeText}`}
                               >
                                 {INTENSITY_MAP[first.intensity].label} (
                                 {first.intensity}/4)
                               </span>
-                              <p className="text-[11px] leading-snug text-slate-400">
+                              {/* Barra de intensidad animada etapa 1 */}
+                              <div className="mt-1 flex gap-1">
+                                {[1, 2, 3, 4].map((step) => {
+                                  const isFilled = step <= first.intensity;
+                                  return (
+                                    <span
+                                      key={step}
+                                      className="h-1 flex-1 overflow-hidden rounded-full bg-white/10"
+                                    >
+                                      {isFilled && (
+                                        <span
+                                          className={`animate-intensity-bar block h-full w-full rounded-full ${INTENSITY_MAP[first.intensity].barColor}`}
+                                          style={{
+                                            animationDelay: `${rowIdx * 55 + (step - 1) * 65}ms`,
+                                          }}
+                                        />
+                                      )}
+                                    </span>
+                                  );
+                                })}
+                              </div>
+                              <p className="mt-1 text-[11px] leading-snug text-slate-400">
                                 {first.note || category.description}
                               </p>
                             </div>
@@ -390,14 +412,35 @@ export function WorkDetailModal({
                               size="sm"
                               showTooltip={false}
                             />
-                            <div className="min-w-0">
+                            <div className="min-w-0 flex-1">
                               <span
                                 className={`block text-xs font-bold ${INTENSITY_MAP[second.intensity].badgeText}`}
                               >
                                 {INTENSITY_MAP[second.intensity].label} (
                                 {second.intensity}/4)
                               </span>
-                              <p className="text-[11px] leading-snug text-slate-300">
+                              {/* Barra de intensidad animada etapa 2 */}
+                              <div className="mt-1 flex gap-1">
+                                {[1, 2, 3, 4].map((step) => {
+                                  const isFilled = step <= second.intensity;
+                                  return (
+                                    <span
+                                      key={step}
+                                      className="h-1 flex-1 overflow-hidden rounded-full bg-white/10"
+                                    >
+                                      {isFilled && (
+                                        <span
+                                          className={`animate-intensity-bar block h-full w-full rounded-full ${INTENSITY_MAP[second.intensity].barColor}`}
+                                          style={{
+                                            animationDelay: `${rowIdx * 55 + 140 + (step - 1) * 65}ms`,
+                                          }}
+                                        />
+                                      )}
+                                    </span>
+                                  );
+                                })}
+                              </div>
+                              <p className="mt-1 text-[11px] leading-snug text-slate-300">
                                 {second.note || category.description}
                               </p>
                             </div>
@@ -428,13 +471,14 @@ export function WorkDetailModal({
                     {selectedSegment.label}: {selectedSegment.subtitle}
                   </p>
                 )}
-                {listToDisplay.map((entry) => {
+                {listToDisplay.map((entry, rowIdx) => {
                   const cat = WARNING_MAP[entry.warningId];
                   const lvl = INTENSITY_MAP[entry.intensity];
                   return (
                     <div
-                      key={entry.warningId}
-                      className="flex items-center gap-4 rounded-2xl border border-white/10 bg-slate-900/70 p-3.5"
+                      key={`${activeTab}-${entry.warningId}-${entry.intensity}`}
+                      className="animate-fade-in-up flex items-center gap-4 rounded-2xl border border-white/10 bg-slate-900/70 p-3.5"
+                      style={{ animationDelay: `${Math.min(rowIdx * 50, 300)}ms` }}
                     >
                       <EmojiBubble
                         warningId={entry.warningId}
@@ -455,19 +499,27 @@ export function WorkDetailModal({
                           </span>
                         </div>
 
-                        {/* 4-segment intensity bar */}
+                        {/* Barra de intensidad animada de 4 segmentos */}
                         <div className="mt-2 flex gap-1.5">
-                          {[1, 2, 3, 4].map((step) => (
-                            <span
-                              key={step}
-                              className={[
-                                "h-1.5 flex-1 rounded-full transition-colors",
-                                step <= entry.intensity
-                                  ? lvl.barColor
-                                  : "bg-white/10",
-                              ].join(" ")}
-                            />
-                          ))}
+                          {[1, 2, 3, 4].map((step) => {
+                            const isFilled = step <= entry.intensity;
+                            return (
+                              <span
+                                key={step}
+                                className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10"
+                              >
+                                {isFilled && (
+                                  <span
+                                    className={`animate-intensity-bar block h-full w-full rounded-full ${lvl.barColor}`}
+                                    style={{
+                                      animationDelay: `${rowIdx * 60 + (step - 1) * 80}ms`,
+                                      boxShadow: `0 0 10px ${lvl.accentHex}88`,
+                                    }}
+                                  />
+                                )}
+                              </span>
+                            );
+                          })}
                         </div>
 
                         <p className="mt-2 text-xs leading-relaxed text-slate-300">

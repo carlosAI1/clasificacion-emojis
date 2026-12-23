@@ -2,7 +2,7 @@
 
 /**
  * @file WorkCard.tsx
- * @description Tarjeta individual del catálogo. Muestra el formato, edad orientativa,
+ * @description Tarjeta individual animada del catálogo. Muestra el formato, edad orientativa,
  * burbujas de advertencia ordenadas por intensidad y selector de etapas para obras con cambio de tono.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */

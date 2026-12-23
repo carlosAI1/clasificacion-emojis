@@ -3,7 +3,8 @@
 /**
  * @file EmojiBubble.tsx
  * @description Renderiza un emoji de advertencia envuelto en una burbuja
- * coloreada con brillo especular, halo e indicador numérico según su intensidad (1 a 4).
+ * coloreada con brillo especular, halo, transiciones animadas e indicador numérico
+ * según su intensidad (1 a 4).
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 

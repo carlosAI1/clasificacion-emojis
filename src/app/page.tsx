@@ -1,7 +1,8 @@
 /**
  * @file page.tsx
  * @description Página de inicio (`/`) de SelloEmoji con acceso directo a las
- * secciones independientes de Catálogo (`/catalogo`) y Glosario (`/glosario`).
+ * secciones independientes de Catálogo (`/catalogo`), Simulador (`/simulador`)
+ * y Glosario (`/glosario`).
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 

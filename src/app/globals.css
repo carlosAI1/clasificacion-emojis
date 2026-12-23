@@ -117,6 +117,72 @@ body {
   }
 }
 
+@keyframes intensityBarFill {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.35;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes glassEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes glassFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes glassAuraBreathe {
+  0%,
+  100% {
+    opacity: 0.38;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.64;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes glassCaustic {
+  0% {
+    transform: translateX(140%) skewX(20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  55% {
+    transform: translateX(-140%) skewX(20deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(-140%) skewX(20deg);
+    opacity: 0;
+  }
+}
+
 .animate-fade-in {
   animation: fadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -149,6 +215,27 @@ body {
   animation: liquidShimmer 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+.animate-intensity-bar {
+  transform-origin: left center;
+  animation: intensityBarFill 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-glass-enter {
+  animation: glassEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-glass-float {
+  animation: glassFloat 5.5s ease-in-out infinite;
+}
+
+.animate-glass-aura {
+  animation: glassAuraBreathe 4.8s ease-in-out infinite;
+}
+
+.animate-glass-caustic {
+  animation: glassCaustic 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 /* ==================== Estilo Liquid Glass ==================== */
 
 .liquid-glass-bar {
@@ -176,7 +263,12 @@ body {
   .animate-age-pop,
   .animate-float-slow,
   .animate-ambient-drift,
-  .animate-liquid-shimmer {
+  .animate-liquid-shimmer,
+  .animate-intensity-bar,
+  .animate-glass-enter,
+  .animate-glass-float,
+  .animate-glass-aura,
+  .animate-glass-caustic {
     animation: none !important;
   }
 }
