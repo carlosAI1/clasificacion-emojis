@@ -1,6 +1,6 @@
 /**
  * @file catalog.ts
- * @description Catálogo inicial de 21 obras clasificadas por burbujas de emojis
+ * @description Catálogo inicial de 25 obras clasificadas por burbujas de emojis
  * en cine, series (incluyendo cambios de tono como Young Justice), novelas, manga y cómics.
  * Todos los registros están auditados con las 11 categorías, incluida 🌶️ Picante.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
@@ -486,6 +486,84 @@ export const INITIAL_CATALOG: MediaWork[] = [
 
   // ==================== NOVELAS ====================
   {
+    id: "novelas-pole-position",
+    title: "Pole Position",
+    mediaType: "novelas",
+    year: 2024,
+    creator: "Rebecca J. Caffery",
+    genre: "Romance deportivo / Fórmula 1",
+    ageGuidance: "+18",
+    synopsis:
+      "Kian Walker, tetracampeón de Fórmula 1 marcado por el legado de su padre, choca con su nuevo e impulsivo compañero de escudería, Harper James, en una temporada de rivalidad y química explosiva.",
+    accentGradient: "from-red-950 via-rose-950/75 to-slate-900",
+    warnings: [
+      {
+        warningId: "picante",
+        intensity: 4,
+        note: "Romance spicy muy elevado con tensión constante entre rivales y escenas pasionales intensas.",
+      },
+      {
+        warningId: "sexual",
+        intensity: 3,
+        note: "Escenas sexuales explícitas descritas en página.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 2,
+        note: "Presión competitiva extrema, carga familiar y enfermedad degenerativa de un ser querido.",
+      },
+      {
+        warningId: "lenguaje",
+        intensity: 2,
+        note: "Diálogos intensos y lenguaje coloquial fuerte en el paddock.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 1,
+        note: "Accidentes de automovilismo de alto riesgo y tensión en pista.",
+      },
+    ],
+  },
+  {
+    id: "novelas-first-to-finish",
+    title: "First to Finish",
+    mediaType: "novelas",
+    year: 2026,
+    creator: "Rebecca J. Caffery",
+    genre: "Romance deportivo / Fórmula 1",
+    ageGuidance: "+18",
+    synopsis:
+      "Tras una ruptura secreta que hunde su rendimiento en la Fórmula 1, el piloto Johannes Muller trabaja codo con codo con su ingeniero de carrera, Caleb Hughes, desatando una atracción inevitable.",
+    accentGradient: "from-orange-950 via-red-950/70 to-zinc-900",
+    warnings: [
+      {
+        warningId: "picante",
+        intensity: 4,
+        note: "Romance de alta temperatura con fuerte tensión profesional y escenas spicy frecuentes.",
+      },
+      {
+        warningId: "sexual",
+        intensity: 3,
+        note: "Escenas íntimas explícitas descritas en página.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 2,
+        note: "Ansiedad de rendimiento, bloqueo deportivo y desgaste emocional tras una relación secreta.",
+      },
+      {
+        warningId: "lenguaje",
+        intensity: 2,
+        note: "Expresiones fuertes por radio de carrera y discusiones personales.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 1,
+        note: "Secuelas emocionales de una relación anterior tóxica y poco saludable.",
+      },
+    ],
+  },
+  {
     id: "novelas-1984",
     title: "1984",
     mediaType: "novelas",
@@ -653,6 +731,94 @@ export const INITIAL_CATALOG: MediaWork[] = [
   },
 
   // ==================== MANGA ====================
+  {
+    id: "manga-bj-alex",
+    title: "BJ Alex",
+    mediaType: "manga",
+    year: 2017,
+    creator: "Mingwa",
+    genre: "Manhwa / BL / Romance adulto",
+    ageGuidance: "+18",
+    synopsis:
+      "Dong-gyun, un estudiante universitario tímido, descubre que el popular streamer adulto «BJ Alex» es en realidad Ji-won, el chico más admirado y distante de su facultad.",
+    accentGradient: "from-fuchsia-950 via-rose-950/80 to-slate-950",
+    warnings: [
+      {
+        warningId: "sexual",
+        intensity: 4,
+        note: "Contenido sexual explícito y gráfico muy frecuente a lo largo de toda la obra.",
+      },
+      {
+        warningId: "picante",
+        intensity: 4,
+        note: "Altísima carga erótica, dinámicas de seducción y tensión romántica constante.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 3,
+        note: "Desequilibrio emocional inicial, trato frío, celos intensos y manipulación afectiva.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 2,
+        note: "Inseguridad profunda, dependencia emocional y heridas personales del pasado.",
+      },
+      {
+        warningId: "sustancias",
+        intensity: 2,
+        note: "Consumo habitual de alcohol en fiestas universitarias y situaciones de vulnerabilidad.",
+      },
+      {
+        warningId: "lenguaje",
+        intensity: 2,
+        note: "Discusiones intensas y lenguaje directo adulto.",
+      },
+    ],
+  },
+  {
+    id: "manga-jinx",
+    title: "Jinx",
+    mediaType: "manga",
+    year: 2022,
+    creator: "Mingwa",
+    genre: "Manhwa / BL / Drama deportivo",
+    ageGuidance: "+18",
+    synopsis:
+      "Kim Dan, un fisioterapeuta acorralado por deudas y la enfermedad de su abuela, acepta un acuerdo secreto y exigente con Joo Jaekyung, un campeón invicto de MMA tan brillante como implacable.",
+    accentGradient: "from-rose-950 via-red-950/80 to-neutral-950",
+    warnings: [
+      {
+        warningId: "sexual",
+        intensity: 4,
+        note: "Escenas sexuales muy explícitas y gráficas de forma recurrente.",
+      },
+      {
+        warningId: "picante",
+        intensity: 4,
+        note: "Tensión erótica extrema y tono abiertamente adulto en casi todos los capítulos.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 4,
+        note: "Desequilibrio extremo de poder, coacción económica, trato abusivo y escenas con consentimiento dudoso.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 3,
+        note: "Estrés financiero severo, agotamiento emocional, baja autoestima y vulnerabilidad constante.",
+      },
+      {
+        warningId: "lenguaje",
+        intensity: 3,
+        note: "Insultos frecuentes, humillaciones verbales y trato agresivo.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 2,
+        note: "Combates intensos de MMA, lesiones deportivas y golpes en el ring.",
+      },
+    ],
+  },
   {
     id: "manga-berserk",
     title: "Berserk",

@@ -79,7 +79,7 @@ src/
 │   ├── WorkCard.tsx          # Tarjeta de obra con conmutador de etapas en vivo
 │   └── WorkDetailModal.tsx   # Vista detallada sin spoilers y comparativa de etapas
 ├── data/
-│   ├── catalog.ts            # Catálogo de 21 obras (cine, series, novelas, manga y cómics)
+│   ├── catalog.ts            # Catálogo de 25 obras (cine, series, novelas, manga y cómics)
 │   └── warnings.ts           # Formatos, 11 categorías con ejemplos, escala y regla de Modo seguro
 └── types/
     └── content.ts            # Tipos TypeScript del dominio
