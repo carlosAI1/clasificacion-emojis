@@ -8,6 +8,7 @@ import {
   WARNING_CATEGORIES,
 } from "@/data/warnings";
 import {
+  ContentSegment,
   IntensityLevel,
   MediaType,
   MediaWork,
@@ -15,7 +16,7 @@ import {
   WarningId,
 } from "@/types/content";
 import { EmojiBubble } from "./EmojiBubble";
-import { Plus, RotateCcw, X } from "lucide-react";
+import { ArrowRightLeft, Plus, RotateCcw, X } from "lucide-react";
 
 interface AddWorkModalProps {
   open: boolean;
@@ -33,18 +34,52 @@ const GRADIENT_BY_MEDIA: Record<MediaType, string> = {
 
 const AGE_OPTIONS = ["TP", "+7", "+10", "+12", "+14", "+16", "+18"];
 
+interface StageDraft {
+  label: string;
+  ageGuidance: string;
+  levels: Partial<Record<WarningId, IntensityLevel>>;
+  notes: Partial<Record<WarningId, string>>;
+}
+
+function buildWarningsFromDraft(draft: StageDraft): WarningEntry[] {
+  return WARNING_CATEGORIES.filter((cat) => draft.levels[cat.id] !== undefined)
+    .map((cat) => ({
+      warningId: cat.id,
+      intensity: draft.levels[cat.id] as IntensityLevel,
+      note: draft.notes[cat.id]?.trim() || undefined,
+    }))
+    .sort((a, b) => b.intensity - a.intensity);
+}
+
+function mergePeakWarnings(a: WarningEntry[], b: WarningEntry[]): WarningEntry[] {
+  const map = new Map<WarningId, WarningEntry>();
+  for (const item of [...a, ...b]) {
+    const existing = map.get(item.warningId);
+    if (!existing || item.intensity > existing.intensity) {
+      map.set(item.warningId, item);
+    }
+  }
+  return Array.from(map.values()).sort((x, y) => y.intensity - x.intensity);
+}
+
 export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
   const [title, setTitle] = useState("");
-  const [mediaType, setMediaType] = useState<MediaType>("cine");
+  const [mediaType, setMediaType] = useState<MediaType>("series");
   const [year, setYear] = useState(new Date().getFullYear().toString());
   const [creator, setCreator] = useState("");
   const [genre, setGenre] = useState("");
   const [ageGuidance, setAgeGuidance] = useState("+14");
   const [synopsis, setSynopsis] = useState("");
-  const [levels, setLevels] = useState<Partial<Record<WarningId, IntensityLevel>>>(
-    {}
-  );
-  const [notes, setNotes] = useState<Partial<Record<WarningId, string>>>({});
+
+  const [hasToneShift, setHasToneShift] = useState(false);
+  const [toneShiftNote, setToneShiftNote] = useState("");
+  const [editingStage, setEditingStage] = useState<0 | 1>(0);
+
+  const [stages, setStages] = useState<[StageDraft, StageDraft]>([
+    { label: "Temp. 1–2", ageGuidance: "+10", levels: {}, notes: {} },
+    { label: "Temp. 3–4", ageGuidance: "+16", levels: {}, notes: {} },
+  ]);
+
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -58,43 +93,51 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
 
   if (!open) return null;
 
-  const cycleWarning = (id: WarningId) => {
-    setLevels((prev) => {
-      const current = prev[id];
-      const next = { ...prev };
-      if (!current) next[id] = 1;
-      else if (current < 4) next[id] = (current + 1) as IntensityLevel;
-      else delete next[id];
+  const currentIdx: 0 | 1 = hasToneShift ? editingStage : 0;
+  const currentDraft = stages[currentIdx];
+
+  const updateCurrentDraft = (updater: (prev: StageDraft) => StageDraft) => {
+    setStages((prev) => {
+      const next: [StageDraft, StageDraft] = [prev[0], prev[1]];
+      next[currentIdx] = updater(prev[currentIdx]);
       return next;
+    });
+  };
+
+  const cycleWarning = (id: WarningId) => {
+    updateCurrentDraft((draft) => {
+      const current = draft.levels[id];
+      const nextLevels = { ...draft.levels };
+      if (!current) nextLevels[id] = 1;
+      else if (current < 4) nextLevels[id] = (current + 1) as IntensityLevel;
+      else delete nextLevels[id];
+      return { ...draft, levels: nextLevels };
     });
   };
 
   const setExactLevel = (id: WarningId, lvl: IntensityLevel | 0) => {
-    setLevels((prev) => {
-      const next = { ...prev };
-      if (lvl === 0) delete next[id];
-      else next[id] = lvl;
-      return next;
+    updateCurrentDraft((draft) => {
+      const nextLevels = { ...draft.levels };
+      if (lvl === 0) delete nextLevels[id];
+      else nextLevels[id] = lvl;
+      return { ...draft, levels: nextLevels };
     });
   };
 
-  const activeWarnings: WarningEntry[] = WARNING_CATEGORIES.filter(
-    (cat) => levels[cat.id] !== undefined
-  )
-    .map((cat) => ({
-      warningId: cat.id,
-      intensity: levels[cat.id] as IntensityLevel,
-      note: notes[cat.id]?.trim() || undefined,
-    }))
-    .sort((a, b) => b.intensity - a.intensity);
+  const activeWarnings = buildWarningsFromDraft(currentDraft);
 
   const resetForm = () => {
     setTitle("");
     setCreator("");
     setGenre("");
     setSynopsis("");
-    setLevels({});
-    setNotes({});
+    setHasToneShift(false);
+    setToneShiftNote("");
+    setEditingStage(0);
+    setStages([
+      { label: "Temp. 1–2", ageGuidance: "+10", levels: {}, notes: {} },
+      { label: "Temp. 3–4", ageGuidance: "+16", levels: {}, notes: {} },
+    ]);
     setError("");
   };
 
@@ -106,6 +149,35 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
     }
 
     const parsedYear = parseInt(year, 10);
+    const warningsStage1 = buildWarningsFromDraft(stages[0]);
+    const warningsStage2 = buildWarningsFromDraft(stages[1]);
+
+    let segments: ContentSegment[] | undefined;
+    let finalWarnings = warningsStage1;
+    let finalAge = ageGuidance;
+
+    if (hasToneShift) {
+      segments = [
+        {
+          id: `seg-1-${Date.now()}`,
+          label: stages[0].label.trim() || "Etapa 1",
+          ageGuidance: stages[0].ageGuidance,
+          warnings: warningsStage1,
+        },
+        {
+          id: `seg-2-${Date.now()}`,
+          label: stages[1].label.trim() || "Etapa 2",
+          ageGuidance: stages[1].ageGuidance,
+          warnings: warningsStage2,
+        },
+      ];
+      finalWarnings = mergePeakWarnings(warningsStage1, warningsStage2);
+      finalAge =
+        stages[0].ageGuidance === stages[1].ageGuidance
+          ? stages[0].ageGuidance
+          : `${stages[0].ageGuidance} → ${stages[1].ageGuidance}`;
+    }
+
     const newWork: MediaWork = {
       id: `custom-${Date.now()}`,
       title: title.trim(),
@@ -113,12 +185,17 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
       year: Number.isNaN(parsedYear) ? new Date().getFullYear() : parsedYear,
       creator: creator.trim() || "Autoría sin especificar",
       genre: genre.trim() || "General",
-      ageGuidance,
+      ageGuidance: finalAge,
       synopsis:
         synopsis.trim() ||
         "Obra clasificada manualmente mediante burbujas de advertencia.",
       accentGradient: GRADIENT_BY_MEDIA[mediaType],
-      warnings: activeWarnings,
+      warnings: finalWarnings,
+      toneShiftNote: hasToneShift
+        ? toneShiftNote.trim() ||
+          `Cambio de tono entre ${stages[0].label} y ${stages[1].label}.`
+        : undefined,
+      segments,
       isCustom: true,
     };
 
@@ -205,7 +282,7 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
                   setTitle(e.target.value);
                   setError("");
                 }}
-                placeholder="Ej. Dune, Attack on Titan, Akira..."
+                placeholder="Ej. Hora de Aventuras, Hunter × Hunter..."
                 className="w-full rounded-xl border border-white/15 bg-slate-900 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-400 focus:outline-none"
               />
             </div>
@@ -222,7 +299,7 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
                 type="text"
                 value={creator}
                 onChange={(e) => setCreator(e.target.value)}
-                placeholder="Ej. Denis Villeneuve, Katsuhiro Otomo..."
+                placeholder="Ej. Pendleton Ward, Yoshihiro Togashi..."
                 className="w-full rounded-xl border border-white/15 bg-slate-900 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-400 focus:outline-none"
               />
             </div>
@@ -239,7 +316,7 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
                 type="text"
                 value={genre}
                 onChange={(e) => setGenre(e.target.value)}
-                placeholder="Ej. Sci-Fi, Thriller, Fantasía oscura..."
+                placeholder="Ej. Animación, Aventura, Fantasía oscura..."
                 className="w-full rounded-xl border border-white/15 bg-slate-900 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-400 focus:outline-none"
               />
             </div>
@@ -263,26 +340,28 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
                 />
               </div>
 
-              <div>
-                <label
-                  htmlFor="work-age"
-                  className="block text-xs font-medium text-slate-300 mb-1"
-                >
-                  Edad orientativa
-                </label>
-                <select
-                  id="work-age"
-                  value={ageGuidance}
-                  onChange={(e) => setAgeGuidance(e.target.value)}
-                  className="w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-sm text-white focus:border-indigo-400 focus:outline-none"
-                >
-                  {AGE_OPTIONS.map((age) => (
-                    <option key={age} value={age}>
-                      {age}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              {!hasToneShift && (
+                <div>
+                  <label
+                    htmlFor="work-age"
+                    className="block text-xs font-medium text-slate-300 mb-1"
+                  >
+                    Edad orientativa
+                  </label>
+                  <select
+                    id="work-age"
+                    value={ageGuidance}
+                    onChange={(e) => setAgeGuidance(e.target.value)}
+                    className="w-full rounded-xl border border-white/15 bg-slate-900 px-3.5 py-2 text-sm text-white focus:border-indigo-400 focus:outline-none"
+                  >
+                    {AGE_OPTIONS.map((age) => (
+                      <option key={age} value={age}>
+                        {age}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
             </div>
           </div>
 
@@ -303,12 +382,117 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
             />
           </div>
 
+          {/* Tone shift toggle */}
+          <div className="rounded-2xl border border-amber-400/25 bg-amber-500/5 p-3.5">
+            <label className="flex items-center justify-between gap-3 cursor-pointer">
+              <div className="flex items-center gap-2.5">
+                <ArrowRightLeft className="h-4 w-4 text-amber-300" />
+                <div>
+                  <span className="block text-xs font-semibold text-amber-100">
+                    ¿Cambia de tono por temporadas o arcos?
+                  </span>
+                  <span className="block text-[11px] text-slate-400">
+                    Permite definir burbujas distintas para dos etapas (ej.
+                    Temp. 1–2 vs Temp. 3–4).
+                  </span>
+                </div>
+              </div>
+              <input
+                type="checkbox"
+                checked={hasToneShift}
+                onChange={(e) => setHasToneShift(e.target.checked)}
+                className="h-4 w-4 accent-amber-400 cursor-pointer"
+              />
+            </label>
+
+            {hasToneShift && (
+              <div className="mt-3 space-y-3 border-t border-white/10 pt-3">
+                <input
+                  type="text"
+                  value={toneShiftNote}
+                  onChange={(e) => setToneShiftNote(e.target.value)}
+                  placeholder="Explica brevemente el cambio de tono (ej. pasa de tono juvenil a adulto)..."
+                  className="w-full rounded-xl border border-white/15 bg-slate-950/80 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+                />
+
+                <div className="grid grid-cols-2 gap-2">
+                  {([0, 1] as const).map((idx) => (
+                    <div
+                      key={idx}
+                      onClick={() => setEditingStage(idx)}
+                      className={[
+                        "rounded-xl border p-2.5 transition cursor-pointer",
+                        editingStage === idx
+                          ? "border-amber-400/70 bg-amber-500/15"
+                          : "border-white/10 bg-slate-950/60 hover:border-white/25",
+                      ].join(" ")}
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-amber-200">
+                          Etapa {idx + 1}
+                        </span>
+                        <span className="text-[10px] text-slate-400">
+                          {Object.keys(stages[idx].levels).length} emojis
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <input
+                          type="text"
+                          value={stages[idx].label}
+                          onChange={(e) =>
+                            setStages((prev) => {
+                              const next: [StageDraft, StageDraft] = [
+                                prev[0],
+                                prev[1],
+                              ];
+                              next[idx] = {
+                                ...prev[idx],
+                                label: e.target.value,
+                              };
+                              return next;
+                            })
+                          }
+                          className="min-w-0 flex-1 rounded-lg border border-white/10 bg-slate-900 px-2 py-1 text-xs font-medium text-white focus:outline-none"
+                        />
+                        <select
+                          value={stages[idx].ageGuidance}
+                          onChange={(e) =>
+                            setStages((prev) => {
+                              const next: [StageDraft, StageDraft] = [
+                                prev[0],
+                                prev[1],
+                              ];
+                              next[idx] = {
+                                ...prev[idx],
+                                ageGuidance: e.target.value,
+                              };
+                              return next;
+                            })
+                          }
+                          className="rounded-lg border border-white/10 bg-slate-900 px-1.5 py-1 text-xs text-white focus:outline-none"
+                        >
+                          {AGE_OPTIONS.map((age) => (
+                            <option key={age} value={age}>
+                              {age}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
           {/* Interactive Emoji Bubble Selector */}
           <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
-                  Selector de burbujas de intensidad
+                  {hasToneShift
+                    ? `Burbujas de ${currentDraft.label || `Etapa ${currentIdx + 1}`}`
+                    : "Selector de burbujas de intensidad"}
                 </h3>
                 <p className="text-[11px] text-slate-400">
                   Haz clic en un emoji para subir su intensidad o elige el color
@@ -318,10 +502,13 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
               {activeWarnings.length > 0 && (
                 <button
                   type="button"
-                  onClick={() => {
-                    setLevels({});
-                    setNotes({});
-                  }}
+                  onClick={() =>
+                    updateCurrentDraft((draft) => ({
+                      ...draft,
+                      levels: {},
+                      notes: {},
+                    }))
+                  }
                   className="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-white cursor-pointer"
                 >
                   <RotateCcw className="h-3 w-3" />
@@ -332,7 +519,7 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
               {WARNING_CATEGORIES.map((cat) => {
-                const activeLevel = levels[cat.id];
+                const activeLevel = currentDraft.levels[cat.id];
                 return (
                   <div
                     key={cat.id}
@@ -424,11 +611,14 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
                         </span>
                         <input
                           type="text"
-                          value={notes[entry.warningId] ?? ""}
+                          value={currentDraft.notes[entry.warningId] ?? ""}
                           onChange={(e) =>
-                            setNotes((prev) => ({
-                              ...prev,
-                              [entry.warningId]: e.target.value,
+                            updateCurrentDraft((draft) => ({
+                              ...draft,
+                              notes: {
+                                ...draft.notes,
+                                [entry.warningId]: e.target.value,
+                              },
                             }))
                           }
                           placeholder={`Motivo de ${cat.shortLabel.toLowerCase()}...`}
