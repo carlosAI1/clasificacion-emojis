@@ -5,7 +5,21 @@
  */
 
 import type { Metadata } from "next";
+import { Inter, Quicksand } from "next/font/google";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const quicksand = Quicksand({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-quicksand",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "SelloEmoji · Clasificador Visual de Advertencias de Contenido",
@@ -24,7 +38,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="dark">
+    <html
+      lang="es"
+      className={`dark ${inter.variable} ${quicksand.variable}`}
+    >
       <body className="antialiased selection:bg-indigo-500/35 selection:text-white">
         {children}
       </body>

@@ -1,0 +1,59 @@
+# Política de Seguridad · SelloEmoji
+
+## Versiones soportadas
+
+Las siguientes versiones de **SelloEmoji** reciben actualmente actualizaciones de seguridad y correcciones de vulnerabilidades:
+
+| Versión | Soportada |
+| :---: | :---: |
+| `1.x` | ✅ Sí |
+| `< 1.0` | ❌ No |
+
+---
+
+## Cómo informar de una vulnerabilidad
+
+Si descubres una vulnerabilidad de seguridad en este proyecto, te agradecemos que la notifiques de forma responsable para poder investigarla y corregirla antes de su divulgación pública.
+
+1. **No abras un issue público** para vulnerabilidades sensibles o explotables.
+2. Utiliza preferentemente **GitHub Security Advisories** (*Security → Advisories → Report a vulnerability*) en el repositorio oficial del proyecto.
+3. Si no es posible usar Security Advisories, contacta de forma privada con el mantenedor (`carlosAI1`) indicando:
+   - Descripción clara de la vulnerabilidad y su impacto potencial.
+   - Pasos reproducibles o prueba de concepto (PoC).
+   - Versión o commit afectado y entorno (navegador, Node.js, sistema operativo).
+   - Sugerencia de mitigación, si dispones de ella.
+
+### Tiempos estimados de respuesta
+
+- **Acuse de recibo:** en un plazo máximo de **72 horas**.
+- **Evaluación inicial:** en un plazo de **7 días naturales**.
+- **Resolución y publicación del parche:** según la gravedad (crítica/alta con prioridad inmediata).
+
+---
+
+## Alcance y modelo de seguridad
+
+SelloEmoji es una aplicación web construida con **Next.js (App Router)**, **React** y **TypeScript** con arquitectura orientada al cliente:
+
+- **Sin base de datos ni autenticación de usuarios:** no se recopilan contraseñas, datos personales ni información financiera.
+- **Almacenamiento local (`localStorage`):** las obras personalizadas y la preferencia de *Modo seguro* se guardan únicamente en el navegador del usuario y nunca se envían a servidores externos.
+- **Renderizado seguro:** todo el contenido dinámico se renderiza mediante JSX de React sin uso de `dangerouslySetInnerHTML`, reduciendo el riesgo de XSS.
+- **Dependencias:** se revisan periódicamente con `npm audit` para mitigar vulnerabilidades en paquetes de terceros.
+
+### Fuera de alcance
+
+- Problemas exclusivos de navegadores obsoletos o extensiones de terceros instaladas por el usuario.
+- Manipulación local del propio `localStorage` por parte del usuario en su dispositivo (Self-XSS / edición local).
+- Informes automatizados sin prueba de impacto real.
+
+---
+
+## Buenas prácticas para colaboradores
+
+- Mantén actualizadas las dependencias (`npm audit`) antes de enviar cambios.
+- Evita introducir APIs inseguras (`eval`, `dangerouslySetInnerHTML`, ejecución dinámica de scripts).
+- Valida y sanea cualquier entrada proveniente de parámetros URL o almacenamiento local (`localStorage`) antes de procesarla.
+
+---
+
+Copyright © 2026 **carlosAI1**. Distribuido bajo licencia MIT.

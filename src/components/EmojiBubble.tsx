@@ -63,14 +63,14 @@ export function EmojiBubble({
           note ? `. ${note}` : ""
         }`}
         className={[
-          "relative flex items-center justify-center rounded-full border-2 backdrop-blur-md transition-all duration-200 select-none",
+          "relative flex items-center justify-center rounded-full border-2 backdrop-blur-md transition-all duration-300 ease-out select-none",
           dims.bubble,
           config.bubbleBg,
           config.bubbleBorder,
           config.bubbleGlow,
           onClick
-            ? "cursor-pointer hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white/60"
-            : "hover:scale-110",
+            ? "cursor-pointer hover:scale-115 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white/60"
+            : "hover:scale-115",
         ].join(" ")}
       >
         {/* Specular highlight to give a tactile colored bubble feel over the emoji */}
@@ -119,7 +119,7 @@ export function EmojiBubble({
       {showTooltip && (
         <div
           role="tooltip"
-          className="pointer-events-none invisible absolute bottom-full left-1/2 z-40 mb-2.5 w-52 -translate-x-1/2 rounded-xl border border-white/15 bg-slate-950/95 p-2.5 text-left opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-150 group-hover/bubble:visible group-hover/bubble:opacity-100"
+          className="pointer-events-none invisible absolute bottom-full left-1/2 z-40 mb-2.5 w-52 -translate-x-1/2 translate-y-1.5 rounded-xl border border-white/15 bg-slate-950/95 p-2.5 text-left opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-200 ease-out group-hover/bubble:visible group-hover/bubble:translate-y-0 group-hover/bubble:opacity-100"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-white">
