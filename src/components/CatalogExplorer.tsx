@@ -433,7 +433,7 @@ export function CatalogExplorer() {
               type="button"
               onClick={toggleSafeMode}
               aria-pressed={safeMode}
-              title="Oculta obras con intensidad Extrema (4/4) o contenido Sexual/Picante alto (≥ 3/4)"
+              title="Oculta obras con intensidad Extrema (4/4) o contenido Sexual/Desnudez/Picante alto (≥ 3/4)"
               className={[
                 "inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer",
                 safeMode
@@ -492,8 +492,8 @@ export function CatalogExplorer() {
                 <strong className="text-emerald-200">
                   {hiddenBySafeModeCount}
                 </strong>{" "}
-                obras con intensidad Extrema (4/4) o contenido 🔞 Sexual / 🌶️
-                Picante elevado (≥ 3/4).
+                obras con intensidad Extrema (4/4) o contenido 🔞 Sexual / 🫣
+                Desnudez / 🌶️ Picante elevado (≥ 3/4).
               </span>
             </div>
             <button

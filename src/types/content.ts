@@ -13,6 +13,7 @@ export type WarningId =
   | "violencia"
   | "terror"
   | "sexual"
+  | "desnudez"
   | "picante"
   | "lenguaje"
   | "sustancias"

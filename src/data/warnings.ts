@@ -1,7 +1,8 @@
 /**
  * @file warnings.ts
- * @description Configuración de formatos, catálogo detallado de 11 advertencias por emoji
- * (incluyendo 🌶️ Picante), escala visual de 4 niveles de intensidad y reglas de Modo seguro.
+ * @description Configuración de formatos, catálogo detallado de 12 advertencias por emoji
+ * (separando 🔞 Contenido sexual, 🫣 Desnudez y 🌶️ Picante), escala visual de 4 niveles
+ * de intensidad y reglas de Modo seguro.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -107,15 +108,32 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
     emoji: "🔞",
     label: "Contenido sexual",
     shortLabel: "Sexual",
-    description: "Desnudez, escenas íntimas explícitas o temáticas sexuales adultas.",
+    description:
+      "Escenas sexuales, actividad íntima explícita o temáticas sexuales adultas (separado de la desnudez).",
     levelExamples: {
-      1: "Referencias breves o situaciones sugeridas fuera de plano.",
-      2: "Desnudez parcial, escenas íntimas no gráficas o conversaciones adultas.",
-      3: "Desnudez integral o escenas sexuales explícitas puntuales.",
+      1: "Referencias breves o relaciones íntimas sugeridas fuera de plano.",
+      2: "Escenas sexuales no gráficas, conversaciones o dinámicas sexuales adultas.",
+      3: "Escenas sexuales explícitas puntuales o alusiones directas fuertes.",
       4: "Contenido sexual muy explícito, frecuente o crudo en pantalla/página.",
     },
     formatNotes:
-      "Se distingue de 🌶️ Picante: 🔞 mide el grado de explicitud sexual o desnudez directa.",
+      "Se separa de 🫣 Desnudez y 🌶️ Picante: 🔞 evalúa únicamente actos o temáticas sexuales explícitas.",
+  },
+  {
+    id: "desnudez",
+    emoji: "🫣",
+    label: "Desnudez",
+    shortLabel: "Desnudez",
+    description:
+      "Desnudez parcial o integral (artística, cotidiana, médica o íntima), independiente del acto sexual.",
+    levelExamples: {
+      1: "Desnudez parcial breve, siluetas o escenas cotidianas/médicas sin énfasis.",
+      2: "Desnudez artística, de espalda o parcial visible en varias escenas o viñetas.",
+      3: "Desnudez integral frecuente o explícita (artística, dramática o íntima).",
+      4: "Desnudez frontal constante y altamente detallada a lo largo de toda la obra.",
+    },
+    formatNotes:
+      "Permite distinguir desnudez artística, mitológica o realista (ej. Watchmen, The Sandman) del contenido sexual.",
   },
   {
     id: "picante",
@@ -343,16 +361,18 @@ export function getMaxIntensity(
 /**
  * Regla del Modo seguro:
  * Oculta obras que contengan advertencias de nivel Extremo (4/4)
- * o contenido Sexual (🔞) / Picante (🌶️) de nivel Intenso o superior (≥ 3/4).
+ * o contenido Sexual (🔞), Desnudez (🫣) o Picante (🌶️) de nivel Intenso o superior (≥ 3/4).
  */
 export function isWorkAllowedInSafeMode(work: MediaWork): boolean {
   const maxIntensity = getMaxIntensity(work.warnings);
   if (maxIntensity >= 4) return false;
 
-  const hasHighAdultOrSpicy = work.warnings.some(
+  const hasHighAdultContent = work.warnings.some(
     (w) =>
-      (w.warningId === "sexual" || w.warningId === "picante") &&
+      (w.warningId === "sexual" ||
+        w.warningId === "desnudez" ||
+        w.warningId === "picante") &&
       w.intensity >= 3
   );
-  return !hasHighAdultOrSpicy;
+  return !hasHighAdultContent;
 }

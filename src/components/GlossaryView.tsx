@@ -3,7 +3,7 @@
 /**
  * @file GlossaryView.tsx
  * @description Sección independiente de glosario detallado de emojis y burbujas de intensidad.
- * Permite probar interactivamente los 4 colores de intensidad sobre cada una de las 11 advertencias,
+ * Permite probar interactivamente los 4 colores de intensidad sobre cada una de las 12 advertencias,
  * consultar ejemplos concretos por nivel y saltar al catálogo filtrado por ese emoji.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
@@ -36,6 +36,7 @@ export function GlossaryView() {
     violencia: 3,
     terror: 2,
     sexual: 3,
+    desnudez: 2,
     picante: 2,
     lenguaje: 2,
     sustancias: 2,
@@ -191,7 +192,8 @@ export function GlossaryView() {
               las obras que alcancen intensidad{" "}
               <strong className="text-rose-200">Extrema (4/4)</strong> en
               cualquier categoría, así como las que tengan{" "}
-              <strong className="text-orange-200">🔞 Sexual</strong> o{" "}
+              <strong className="text-orange-200">🔞 Sexual</strong>,{" "}
+              <strong className="text-orange-200">🫣 Desnudez</strong> o{" "}
               <strong className="text-orange-200">🌶️ Picante</strong> en nivel{" "}
               <strong className="text-white">Intenso o superior (≥ 3/4)</strong>.
             </p>

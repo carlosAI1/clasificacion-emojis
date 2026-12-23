@@ -14,10 +14,11 @@ Aplicación web desarrollada en **Next.js** que clasifica advertencias de conten
   | **3** | **Intensa** | 🟠 Naranja | Frecuente, cruda o de alto impacto emocional y visual. |
   | **4** | **Extrema** | 🔴 Rojo carmesí | Explícita, gráfica o sostenida; máxima precaución. |
 
-- **11 categorías de advertencias por emoji**:
+- **12 categorías de advertencias por emoji**:
   - 🩸 Violencia y sangre
   - 😱 Terror y tensión
-  - 🔞 Contenido sexual
+  - 🔞 **Contenido sexual** *(escenas sexuales y actividad íntima explícita, separado de la desnudez)*
+  - 🫣 **Desnudez** *(desnudez parcial o integral — artística, cotidiana, médica o íntima)*
   - 🌶️ **Picante y tensión sensual** *(tensión romántica subida de tono, sensualidad, fanservice y romance spicy)*
   - 🤬 Lenguaje explícito
   - 💊 Drogas y alcohol
@@ -27,10 +28,10 @@ Aplicación web desarrollada en **Next.js** que clasifica advertencias de conten
   - ⚔️ Guerra y conflicto
   - 💀 Muerte y duelo
 
-- **🛡️ Modo seguro**: interruptor en la barra superior (persistido en `localStorage`) que oculta automáticamente las obras con intensidad **Extrema (4/4)** en cualquier categoría o con contenido **🔞 Sexual / 🌶️ Picante** elevado (**≥ 3/4**), indicando cuántas obras se han filtrado.
+- **🛡️ Modo seguro**: interruptor en la barra superior (persistido en `localStorage`) que oculta automáticamente las obras con intensidad **Extrema (4/4)** en cualquier categoría o con contenido **🔞 Sexual / 🫣 Desnudez / 🌶️ Picante** elevado (**≥ 3/4**), indicando cuántas obras se han filtrado.
 - **📚 Catálogo independiente (`/catalogo`) con pop-up de filtros avanzados**: sección dedicada similar al glosario con modal de filtros por **categoría/formato, estudio/editorial, autoría, género, rango de años, edad orientativa, emoji, intensidad, cambio de tono y ordenación**, chips interactivos de filtros activos, **🛡️ Modo seguro** y creador propio en `localStorage`.
-- **📖 Glosario detallado de emojis (`/glosario`)**: sección independiente dedicada a explicar cada uno de los 11 emojis con burbujas interactivas de prueba (niveles 1 a 4), ejemplos concretos por nivel, notas por formato y enlace directo al catálogo filtrado por ese emoji (`/catalogo?emoji=...`).
-- **5 formatos culturales**: 🎬 Cine, 📺 Series, 📖 Novelas, ⛩️ Manga y 💥 Cómics (todos los registros actualizados con las 11 categorías).
+- **📖 Glosario detallado de emojis (`/glosario`)**: sección independiente dedicada a explicar cada uno de los 12 emojis con burbujas interactivas de prueba (niveles 1 a 4), ejemplos concretos por nivel, notas por formato y enlace directo al catálogo filtrado por ese emoji (`/catalogo?emoji=...`).
+- **5 formatos culturales**: 🎬 Cine, 📺 Series, 📖 Novelas, ⛩️ Manga y 💥 Cómics (todos los registros actualizados con las 12 categorías).
 - **Cambio de tono por etapas / temporadas**: pensado para obras cuyo tono evoluciona drásticamente (por ejemplo, *Young Justice*: **Temp. 1–2** juvenil `+10` frente a **Temp. 3–4** adulta `+16`). Incluye selector interactivo en las tarjetas y comparativa lado a lado en el detalle.
 - **Filtros avanzados y clasificador propio**: búsqueda por título/autoría/género, filtro por formato, por emoji y por intensidad máxima, más formulario para añadir tus propias obras en `localStorage` y copiar fichas en emojis.
 
@@ -83,13 +84,13 @@ src/
 │   ├── CatalogExplorer.tsx   # Explorador del catálogo, Modo seguro y chips de filtros
 │   ├── EmojiBubble.tsx       # Componente visual de burbuja coloreada sobre el emoji
 │   ├── FilterModal.tsx       # Pop-up de filtros (año, categoría, estudio, autoría, género, edad)
-│   ├── GlossaryView.tsx      # Vista interactiva del glosario detallado de los 11 emojis
+│   ├── GlossaryView.tsx      # Vista interactiva del glosario detallado de los 12 emojis
 │   ├── HomeHub.tsx           # Portada principal con accesos rápidos por formato y estudio
 │   ├── WorkCard.tsx          # Tarjeta de obra con conmutador de etapas en vivo
 │   └── WorkDetailModal.tsx   # Vista detallada sin spoilers y comparativa de etapas
 ├── data/
 │   ├── catalog.ts            # Catálogo de 34 obras (cine, series, novelas, manga y cómics)
-│   └── warnings.ts           # Formatos, 11 categorías con ejemplos, escala y regla de Modo seguro
+│   └── warnings.ts           # Formatos, 12 categorías con ejemplos, escala y regla de Modo seguro
 └── types/
     └── content.ts            # Tipos TypeScript del dominio
 ```

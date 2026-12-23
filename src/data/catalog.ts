@@ -2,7 +2,7 @@
  * @file catalog.ts
  * @description Catálogo inicial de 34 obras clasificadas por burbujas de emojis
  * en cine, series (incluyendo cambios de tono como Young Justice), novelas, manga y cómics.
- * Todos los registros están auditados con las 11 categorías, incluida 🌶️ Picante.
+ * Todos los registros están auditados con las 12 categorías, separando 🔞 Sexual, 🫣 Desnudez y 🌶️ Picante.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -720,6 +720,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         intensity: 2,
         note: "Comentarios sexuales explícitos y dinámicas de poder.",
       },
+      {
+        warningId: "desnudez",
+        intensity: 1,
+        note: "Desnudez parcial puntual en escenas puntuales de ambiente adulto.",
+      },
     ],
   },
 
@@ -746,6 +751,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "sexual",
         intensity: 4,
         note: "Contenido sexual explícito y situaciones de coacción / ausencia de consentimiento en el entorno cortesano.",
+      },
+      {
+        warningId: "desnudez",
+        intensity: 3,
+        note: "Desnudez recurrente en baños, vestimenta cortesana y situaciones de cautiverio.",
       },
       {
         warningId: "picante",
@@ -786,6 +796,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "sexual",
         intensity: 3,
         note: "Escenas sexuales explícitas y referencias a abusos pasados en la corte.",
+      },
+      {
+        warningId: "desnudez",
+        intensity: 2,
+        note: "Desnudez descrita en escenas íntimas y de campamento militar.",
       },
       {
         warningId: "guerra",
@@ -831,6 +846,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "sexual",
         intensity: 4,
         note: "Escenas íntimas explícitas descritas con detalle.",
+      },
+      {
+        warningId: "desnudez",
+        intensity: 3,
+        note: "Desnudez descrita en escenas íntimas y de curación/descanso.",
       },
       {
         warningId: "guerra",
@@ -883,6 +903,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         note: "Escenas sexuales explícitas descritas en página.",
       },
       {
+        warningId: "desnudez",
+        intensity: 2,
+        note: "Desnudez parcial y completa descrita en escenas íntimas.",
+      },
+      {
         warningId: "salud_mental",
         intensity: 2,
         note: "Presión competitiva extrema, carga familiar y enfermedad degenerativa de un ser querido.",
@@ -921,6 +946,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "sexual",
         intensity: 3,
         note: "Escenas íntimas explícitas descritas en página.",
+      },
+      {
+        warningId: "desnudez",
+        intensity: 2,
+        note: "Desnudez descrita en momentos íntimos entre los protagonistas.",
       },
       {
         warningId: "salud_mental",
@@ -978,6 +1008,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         note: "Encuentros íntimos descritos como acto de rebelión.",
       },
       {
+        warningId: "desnudez",
+        intensity: 1,
+        note: "Desnudez breve descrita en encuentros privados.",
+      },
+      {
         warningId: "picante",
         intensity: 2,
         note: "Deseo prohibido y encuentros pasionales cargados de tensión.",
@@ -1016,6 +1051,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "sexual",
         intensity: 3,
         note: "Escenas sexuales perturbadoras atravesadas por desigualdad extrema.",
+      },
+      {
+        warningId: "desnudez",
+        intensity: 3,
+        note: "Desnudez clínica y deshumanizante en el entorno industrial.",
       },
       {
         warningId: "picante",
@@ -1130,6 +1170,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         note: "Contenido sexual explícito y gráfico muy frecuente a lo largo de toda la obra.",
       },
       {
+        warningId: "desnudez",
+        intensity: 4,
+        note: "Desnudez integral frecuente y detallada en gran parte de los capítulos.",
+      },
+      {
         warningId: "picante",
         intensity: 4,
         note: "Altísima carga erótica, dinámicas de seducción y tensión romántica constante.",
@@ -1173,6 +1218,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "sexual",
         intensity: 4,
         note: "Escenas sexuales muy explícitas y gráficas de forma recurrente.",
+      },
+      {
+        warningId: "desnudez",
+        intensity: 4,
+        note: "Desnudez integral constante en escenas íntimas y de vestuario.",
       },
       {
         warningId: "picante",
@@ -1227,7 +1277,12 @@ export const INITIAL_CATALOG: MediaWork[] = [
       {
         warningId: "sexual",
         intensity: 4,
-        note: "Desnudez explícita y escenas de violencia sexual muy crudas.",
+        note: "Escenas de violencia sexual y contenido sexual adulto extremadamente crudas.",
+      },
+      {
+        warningId: "desnudez",
+        intensity: 4,
+        note: "Desnudez integral explícita y frecuente a lo largo del manga.",
       },
       {
         warningId: "picante",
@@ -1290,6 +1345,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         note: "Humor sexual, insinuaciones y escenas sugerentes.",
       },
       {
+        warningId: "desnudez",
+        intensity: 2,
+        note: "Desnudez parcial estilizada y escenas de fanservice puntuales.",
+      },
+      {
         warningId: "lenguaje",
         intensity: 3,
         note: "Vocabulario brusco y groserías habituales.",
@@ -1323,6 +1383,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "sexual",
         intensity: 3,
         note: "Escenas sexuales explícitas ligadas a vacío emocional.",
+      },
+      {
+        warningId: "desnudez",
+        intensity: 3,
+        note: "Desnudez realista ligada tanto a escenas íntimas como cotidianas.",
       },
       {
         warningId: "picante",
@@ -1439,7 +1504,12 @@ export const INITIAL_CATALOG: MediaWork[] = [
       {
         warningId: "sexual",
         intensity: 3,
-        note: "Desnudez integral y alusión explícita a agresión sexual.",
+        note: "Escenas íntimas adultas y alusión explícita a agresión sexual.",
+      },
+      {
+        warningId: "desnudez",
+        intensity: 3,
+        note: "Desnudez integral frontal recurrente (en especial el Dr. Manhattan).",
       },
       {
         warningId: "picante",
@@ -1524,7 +1594,12 @@ export const INITIAL_CATALOG: MediaWork[] = [
       {
         warningId: "sexual",
         intensity: 2,
-        note: "Desnudez artística y temáticas adultas.",
+        note: "Temáticas adultas y encuentros íntimos puntuales.",
+      },
+      {
+        warningId: "desnudez",
+        intensity: 2,
+        note: "Desnudez artística y mitológica recurrente en varios arcos.",
       },
       {
         warningId: "picante",
@@ -1554,7 +1629,12 @@ export const INITIAL_CATALOG: MediaWork[] = [
       {
         warningId: "sexual",
         intensity: 4,
-        note: "Desnudez frecuente y escenas sexuales completamente explícitas.",
+        note: "Escenas sexuales completamente explícitas en numerosos números.",
+      },
+      {
+        warningId: "desnudez",
+        intensity: 4,
+        note: "Desnudez integral frecuente, tanto en escenas íntimas como cotidianas o médicas.",
       },
       {
         warningId: "picante",
