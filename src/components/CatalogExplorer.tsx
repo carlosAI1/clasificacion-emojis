@@ -1,5 +1,12 @@
 "use client";
 
+/**
+ * @file CatalogExplorer.tsx
+ * @description Vista principal de SelloEmoji: cabecera, leyenda interactiva de burbujas,
+ * filtros por formato/emoji/intensidad, cuadrícula de obras y persistencia local.
+ * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ */
+
 import React, { useEffect, useMemo, useState } from "react";
 import { INITIAL_CATALOG } from "@/data/catalog";
 import {
@@ -440,6 +447,17 @@ export function CatalogExplorer() {
           )}
         </section>
       </main>
+
+      {/* Pie de página con aviso de copyright */}
+      <footer className="mt-12 border-t border-white/10 bg-slate-950/60">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:px-6">
+          <span>
+            🛡️ <strong className="text-slate-200">SelloEmoji</strong> ·
+            Clasificación visual de advertencias de contenido
+          </span>
+          <span>© 2026 carlosAI1 · Licencia MIT</span>
+        </div>
+      </footer>
 
       {/* Modals */}
       <WorkDetailModal

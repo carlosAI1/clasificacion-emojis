@@ -1,5 +1,12 @@
 "use client";
 
+/**
+ * @file WorkDetailModal.tsx
+ * @description Modal de detalle sin spoilers con barras de intensidad, copia de ficha
+ * en emojis y comparativa lado a lado para obras con cambio de tono entre temporadas o arcos.
+ * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ */
+
 import React, { useEffect, useMemo, useState } from "react";
 import {
   INTENSITY_MAP,

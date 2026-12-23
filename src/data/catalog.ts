@@ -1,3 +1,10 @@
+/**
+ * @file catalog.ts
+ * @description Catálogo inicial de obras clasificadas por burbujas de emojis
+ * en cine, series (incluyendo cambios de tono como Young Justice), novelas, manga y cómics.
+ * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ */
+
 import { MediaWork } from "@/types/content";
 
 export const INITIAL_CATALOG: MediaWork[] = [

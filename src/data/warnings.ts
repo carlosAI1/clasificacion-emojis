@@ -1,3 +1,10 @@
+/**
+ * @file warnings.ts
+ * @description Configuración de formatos, catálogo de advertencias por emoji
+ * y escala visual de 4 niveles de intensidad para las burbujas de colores.
+ * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ */
+
 import {
   IntensityConfig,
   IntensityLevel,

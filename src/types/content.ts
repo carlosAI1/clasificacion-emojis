@@ -1,5 +1,14 @@
+/**
+ * @file content.ts
+ * @description Tipos de dominio para formatos culturales, advertencias por emoji,
+ * niveles de intensidad y segmentos de cambio de tono.
+ * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ */
+
+/** Formatos soportados por la plataforma de clasificación. */
 export type MediaType = "cine" | "series" | "novelas" | "manga" | "comics";
 
+/** Identificadores únicos de las categorías de advertencia por emoji. */
 export type WarningId =
   | "violencia"
   | "terror"

@@ -2,6 +2,8 @@
   "name": "clasificacion-emojis",
   "version": "0.1.0",
   "private": true,
+  "author": "carlosAI1",
+  "license": "MIT",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

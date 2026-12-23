@@ -1,5 +1,12 @@
 "use client";
 
+/**
+ * @file WorkCard.tsx
+ * @description Tarjeta individual del catálogo. Muestra el formato, edad orientativa,
+ * burbujas de advertencia ordenadas por intensidad y selector de etapas para obras con cambio de tono.
+ * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ */
+
 import React, { useState } from "react";
 import { INTENSITY_MAP, MEDIA_TYPE_MAP, getMaxIntensity } from "@/data/warnings";
 import { MediaWork } from "@/types/content";

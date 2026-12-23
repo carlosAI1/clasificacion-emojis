@@ -1,3 +1,9 @@
+/**
+ * @file layout.tsx
+ * @description Layout raíz de Next.js con configuración de idioma y metadatos SEO.
+ * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ */
+
 import type { Metadata } from "next";
 import "./globals.css";
 

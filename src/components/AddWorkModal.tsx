@@ -1,5 +1,12 @@
 "use client";
 
+/**
+ * @file AddWorkModal.tsx
+ * @description Formulario interactivo para clasificar nuevas obras (cine, series,
+ * novelas, manga o cómics), con soporte opcional para definir dos etapas de cambio de tono.
+ * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ */
+
 import React, { useEffect, useState } from "react";
 import {
   INTENSITY_LEVELS,
