@@ -1,0 +1,75 @@
+export type MediaType = "cine" | "series" | "novelas" | "manga" | "comics";
+
+export type WarningId =
+  | "violencia"
+  | "terror"
+  | "sexual"
+  | "lenguaje"
+  | "sustancias"
+  | "salud_mental"
+  | "abuso"
+  | "estimulos"
+  | "guerra"
+  | "muerte";
+
+/**
+ * 1 = Leve (Verde)
+ * 2 = Moderada (Ámbar)
+ * 3 = Intensa (Naranja)
+ * 4 = Extrema (Rojo carmesí)
+ */
+export type IntensityLevel = 1 | 2 | 3 | 4;
+
+export interface WarningCategory {
+  id: WarningId;
+  emoji: string;
+  label: string;
+  shortLabel: string;
+  description: string;
+}
+
+export interface IntensityConfig {
+  level: IntensityLevel;
+  label: string;
+  shortLabel: string;
+  description: string;
+  dotEmoji: string;
+  // Tailwind classes & visual tokens for the colored bubble
+  bubbleBg: string;
+  bubbleBorder: string;
+  bubbleGlow: string;
+  badgeBg: string;
+  badgeText: string;
+  ringColor: string;
+  barColor: string;
+  accentHex: string;
+}
+
+export interface MediaTypeConfig {
+  id: MediaType;
+  label: string;
+  singularLabel: string;
+  emoji: string;
+  creatorLabel: string;
+  accentClass: string;
+}
+
+export interface WarningEntry {
+  warningId: WarningId;
+  intensity: IntensityLevel;
+  note?: string;
+}
+
+export interface MediaWork {
+  id: string;
+  title: string;
+  mediaType: MediaType;
+  year: number;
+  creator: string;
+  genre: string;
+  ageGuidance: string;
+  synopsis: string;
+  accentGradient: string;
+  warnings: WarningEntry[];
+  isCustom?: boolean;
+}

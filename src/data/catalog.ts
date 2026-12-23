@@ -1,0 +1,768 @@
+import { MediaWork } from "@/types/content";
+
+export const INITIAL_CATALOG: MediaWork[] = [
+  // ==================== CINE ====================
+  {
+    id: "cine-laberinto-fauno",
+    title: "El Laberinto del Fauno",
+    mediaType: "cine",
+    year: 2006,
+    creator: "Guillermo del Toro",
+    genre: "Fantasía oscura / Drama",
+    ageGuidance: "+16",
+    synopsis:
+      "En la posguerra española, una niña descubre un laberinto antiguo y debe superar tres pruebas mientras convive con la brutalidad de su padrastro.",
+    accentGradient: "from-emerald-950 via-teal-900/70 to-slate-900",
+    warnings: [
+      {
+        warningId: "violencia",
+        intensity: 3,
+        note: "Escenas puntuales de violencia muy gráfica y tortura.",
+      },
+      {
+        warningId: "terror",
+        intensity: 2,
+        note: "Criaturas inquietantes y secuencias de alta tensión.",
+      },
+      {
+        warningId: "guerra",
+        intensity: 3,
+        note: "Represión militar y enfrentamientos en la posguerra.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 3,
+        note: "Autoritarismo y crueldad hacia menores y subordinados.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 3,
+        note: "Pérdidas significativas y despedidas trágicas.",
+      },
+    ],
+  },
+  {
+    id: "cine-parasitos",
+    title: "Parásitos",
+    mediaType: "cine",
+    year: 2019,
+    creator: "Bong Joon-ho",
+    genre: "Thriller / Sátira social",
+    ageGuidance: "+16",
+    synopsis:
+      "Una familia sin recursos se infiltra poco a poco en la vida cotidiana de una familia adinerada hasta que un secreto desata el caos.",
+    accentGradient: "from-slate-900 via-zinc-800 to-emerald-950",
+    warnings: [
+      {
+        warningId: "violencia",
+        intensity: 3,
+        note: "Escalado brusco de violencia con armas blancas en el tercer acto.",
+      },
+      {
+        warningId: "terror",
+        intensity: 2,
+        note: "Tensión sostenida y giros inquietantes.",
+      },
+      {
+        warningId: "sexual",
+        intensity: 2,
+        note: "Una escena íntima breve y diálogos sugerentes.",
+      },
+      {
+        warningId: "lenguaje",
+        intensity: 2,
+        note: "Lenguaje coloquial fuerte en discusiones familiares.",
+      },
+      {
+        warningId: "sustancias",
+        intensity: 1,
+        note: "Consumo habitual de alcohol en reuniones sociales.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 3,
+        note: "Muertes repentinas con fuerte impacto dramático.",
+      },
+    ],
+  },
+  {
+    id: "cine-spiderverse",
+    title: "Spider-Man: Cruzando el Multiverso",
+    mediaType: "cine",
+    year: 2023,
+    creator: "Joaquim Dos Santos, Kemp Powers, Justin K. Thompson",
+    genre: "Animación / Acción / Sci-Fi",
+    ageGuidance: "+10",
+    synopsis:
+      "Miles Morales atraviesa el Multiverso y se enfrenta a una sociedad de Spider-People sobre cómo proteger a las personas que ama.",
+    accentGradient: "from-fuchsia-950 via-indigo-950 to-slate-900",
+    warnings: [
+      {
+        warningId: "estimulos",
+        intensity: 3,
+        note: "Cambios rápidos de estilo, destellos intensos y planos muy dinámicos.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 1,
+        note: "Acción estilizada de superhéroes sin sangre explícita.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 1,
+        note: "Presión adolescente, aislamiento y conflictos de identidad.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 1,
+        note: "Referencias a pérdidas pasadas y destino trágico.",
+      },
+    ],
+  },
+  {
+    id: "cine-viaje-chihiro",
+    title: "El Viaje de Chihiro",
+    mediaType: "cine",
+    year: 2001,
+    creator: "Hayao Miyazaki",
+    genre: "Animación / Fantasía",
+    ageGuidance: "+7",
+    synopsis:
+      "Chihiro queda atrapada en un mundo de espíritus tras la transformación de sus padres y debe trabajar en una casa de baños para rescatarlos.",
+    accentGradient: "from-cyan-950 via-teal-950 to-amber-950/60",
+    warnings: [
+      {
+        warningId: "terror",
+        intensity: 1,
+        note: "Transformación de los padres y espíritus que pueden asustar a pequeños.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 1,
+        note: "Un par de persecuciones con heridas leves estilizadas.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 1,
+        note: "Trato autoritario y explotación laboral en la casa de baños.",
+      },
+    ],
+  },
+
+  // ==================== SERIES ====================
+  {
+    id: "series-the-last-of-us",
+    title: "The Last of Us",
+    mediaType: "series",
+    year: 2023,
+    creator: "Craig Mazin & Neil Druckmann",
+    genre: "Drama postapocalíptico",
+    ageGuidance: "+18",
+    synopsis:
+      "Veinte años después de una pandemia fúngica, un superviviente endurecido escolta a una adolescente a través de un país devastado.",
+    accentGradient: "from-stone-900 via-amber-950/70 to-emerald-950",
+    warnings: [
+      {
+        warningId: "violencia",
+        intensity: 4,
+        note: "Enfrentamientos crudos, infecciones grotescas y violencia muy explícita.",
+      },
+      {
+        warningId: "terror",
+        intensity: 3,
+        note: "Secuencias claustrofóbicas con criaturas infectadas.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 4,
+        note: "Duelo constante y pérdida de personajes principales y menores.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 3,
+        note: "Estrés postraumático, culpa del superviviente y crisis de pánico.",
+      },
+      {
+        warningId: "lenguaje",
+        intensity: 3,
+        note: "Lenguaje soez frecuente a lo largo de todos los episodios.",
+      },
+    ],
+  },
+  {
+    id: "series-arcane",
+    title: "Arcane",
+    mediaType: "series",
+    year: 2021,
+    creator: "Christian Linke & Alex Yee",
+    genre: "Animación / Steampunk / Drama",
+    ageGuidance: "+16",
+    synopsis:
+      "Dos hermanas luchan en bandos opuestos de una guerra entre la utópica Piltover y la oprimida ciudad subterránea de Zaun.",
+    accentGradient: "from-blue-950 via-purple-950 to-rose-950/70",
+    warnings: [
+      {
+        warningId: "salud_mental",
+        intensity: 3,
+        note: "Alucinaciones, trauma infantil severo y deterioro emocional.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 3,
+        note: "Combates brutales, explosiones y heridas intensas.",
+      },
+      {
+        warningId: "sustancias",
+        intensity: 2,
+        note: "Adicción a una droga ficticia (Shimmer) con efectos físicos.",
+      },
+      {
+        warningId: "estimulos",
+        intensity: 2,
+        note: "Destellos visuales durante crisis psicológicas y batallas.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 3,
+        note: "Fallecimientos trágicos que marcan el arco de las protagonistas.",
+      },
+    ],
+  },
+  {
+    id: "series-stranger-things",
+    title: "Stranger Things",
+    mediaType: "series",
+    year: 2016,
+    creator: "Hermanos Duffer",
+    genre: "Ciencia ficción / Terror ochentero",
+    ageGuidance: "+14",
+    synopsis:
+      "Tras la desaparición de un niño en Hawkins, sus amigos descubren experimentos secretos y una dimensión paralela aterradora.",
+    accentGradient: "from-red-950 via-slate-900 to-indigo-950",
+    warnings: [
+      {
+        warningId: "terror",
+        intensity: 3,
+        note: "Monstruos, posesiones y escenas de horror corporal en temporadas avanzadas.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 2,
+        note: "Ataques de criaturas y peleas con sangre moderada.",
+      },
+      {
+        warningId: "estimulos",
+        intensity: 3,
+        note: "Luces parpadeantes frecuentes como recurso narrativo.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 2,
+        note: "Acoso escolar y maltrato familiar en subtramas.",
+      },
+      {
+        warningId: "lenguaje",
+        intensity: 2,
+        note: "Expresiones fuertes propias de adolescentes en peligro.",
+      },
+    ],
+  },
+  {
+    id: "series-succession",
+    title: "Succession",
+    mediaType: "series",
+    year: 2018,
+    creator: "Jesse Armstrong",
+    genre: "Drama / Sátira corporativa",
+    ageGuidance: "+16",
+    synopsis:
+      "Los hijos del patriarca de un imperio mediático compiten sin piedad por controlar la empresa mientras se destruyen emocionalmente.",
+    accentGradient: "from-zinc-900 via-slate-800 to-amber-950/60",
+    warnings: [
+      {
+        warningId: "lenguaje",
+        intensity: 4,
+        note: "Insultos creativos, blasfemias y lenguaje explícito en cada escena.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 3,
+        note: "Manipulación psicológica, humillación y abuso emocional familiar.",
+      },
+      {
+        warningId: "sustancias",
+        intensity: 3,
+        note: "Consumo recurrente de cocaína, alcohol y recaídas de adicción.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 2,
+        note: "Autodestrucción, depresión encubierta y crisis de ansiedad.",
+      },
+      {
+        warningId: "sexual",
+        intensity: 2,
+        note: "Comentarios sexuales explícitos y dinámicas de poder.",
+      },
+    ],
+  },
+
+  // ==================== NOVELAS ====================
+  {
+    id: "novelas-1984",
+    title: "1984",
+    mediaType: "novelas",
+    year: 1949,
+    creator: "George Orwell",
+    genre: "Distopía política",
+    ageGuidance: "+16",
+    synopsis:
+      "Bajo la vigilancia total del Gran Hermano, Winston Smith intenta preservar su pensamiento libre y un amor prohibido en Oceanía.",
+    accentGradient: "from-red-950/90 via-zinc-900 to-stone-950",
+    warnings: [
+      {
+        warningId: "guerra",
+        intensity: 3,
+        note: "Estado totalitario, propaganda bélica permanente y vigilancia extrema.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 4,
+        note: "Tortura física y lavado de cerebro psicológico en la recta final.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 3,
+        note: "Interrogatorios brutales y descripciones de castigos corporales.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 3,
+        note: "Paranoia constante, quiebre de la identidad y desesperanza.",
+      },
+      {
+        warningId: "sexual",
+        intensity: 2,
+        note: "Encuentros íntimos descritos como acto de rebelión.",
+      },
+    ],
+  },
+  {
+    id: "novelas-cadaver-exquisito",
+    title: "Cadáver exquisito",
+    mediaType: "novelas",
+    year: 2017,
+    creator: "Agustina Bazterrica",
+    genre: "Distopía / Horror literario",
+    ageGuidance: "+18",
+    synopsis:
+      "Cuando un virus hace letal la carne animal, la sociedad legaliza la cría y consumo de seres humanos bajo un lenguaje industrial frío.",
+    accentGradient: "from-rose-950 via-neutral-900 to-red-950",
+    warnings: [
+      {
+        warningId: "violencia",
+        intensity: 4,
+        note: "Descripciones clínicas y perturbadoras de mataderos y mutilación.",
+      },
+      {
+        warningId: "terror",
+        intensity: 4,
+        note: "Horror visceral y deshumanización sistémica de alto impacto.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 4,
+        note: "Deshumanización absoluta, cautiverio y violencia sobre cuerpos.",
+      },
+      {
+        warningId: "sexual",
+        intensity: 3,
+        note: "Escenas sexuales perturbadoras atravesadas por desigualdad extrema.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 4,
+        note: "Duelo del protagonista y muerte industrializada omnipresente.",
+      },
+    ],
+  },
+  {
+    id: "novelas-pedro-paramo",
+    title: "Pedro Páramo",
+    mediaType: "novelas",
+    year: 1955,
+    creator: "Juan Rulfo",
+    genre: "Realismo mágico / Novela mexicana",
+    ageGuidance: "+14",
+    synopsis:
+      "Juan Preciado viaja al pueblo fantasmal de Comala para reclamar a su padre lo que le corresponde, encontrando solo ecos y murmullos.",
+    accentGradient: "from-amber-950 via-stone-900 to-zinc-900",
+    warnings: [
+      {
+        warningId: "muerte",
+        intensity: 3,
+        note: "El pueblo entero está habitado por ánimas, culpa y recuerdos mortuorios.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 3,
+        note: "Caciquismo, despojo de tierras y abuso hacia mujeres del pueblo.",
+      },
+      {
+        warningId: "terror",
+        intensity: 2,
+        note: "Atmósfera espectral, susurros y desorientación sobrenatural.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 2,
+        note: "Venganzas, crímenes rurales y alusiones a la Revolución.",
+      },
+    ],
+  },
+  {
+    id: "novelas-nombre-viento",
+    title: "El Nombre del Viento",
+    mediaType: "novelas",
+    year: 2007,
+    creator: "Patrick Rothfuss",
+    genre: "Fantasía épica",
+    ageGuidance: "+14",
+    synopsis:
+      "Kvothe, músico, mago y leyenda viva retirado en una posada, narra su infancia marcada por la tragedia y su paso por la Universidad.",
+    accentGradient: "from-emerald-950 via-amber-950/60 to-slate-900",
+    warnings: [
+      {
+        warningId: "muerte",
+        intensity: 2,
+        note: "Tragedia familiar temprana que impulsa toda la historia.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 2,
+        note: "Peleas callejeras, azotes disciplinarios y enfrentamientos con criaturas.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 2,
+        note: "Pobreza extrema infantil, trauma y episodios de bloqueo mental.",
+      },
+      {
+        warningId: "sustancias",
+        intensity: 1,
+        note: "Consumo de vino en tabernas y menciones a una resina adictiva.",
+      },
+    ],
+  },
+
+  // ==================== MANGA ====================
+  {
+    id: "manga-berserk",
+    title: "Berserk",
+    mediaType: "manga",
+    year: 1989,
+    creator: "Kentaro Miura",
+    genre: "Fantasía oscura / Seinen",
+    ageGuidance: "+18",
+    synopsis:
+      "Guts, el Espadachín Negro, recorre un mundo medieval asolado por demonios en busca de venganza y redención tras una traición devastadora.",
+    accentGradient: "from-rose-950 via-zinc-950 to-red-900/70",
+    warnings: [
+      {
+        warningId: "violencia",
+        intensity: 4,
+        note: "Combates extremadamente sangrientos, desmembramientos y gore detallado.",
+      },
+      {
+        warningId: "terror",
+        intensity: 4,
+        note: "Horrores demoníacos y secuencias de pesadilla explícita.",
+      },
+      {
+        warningId: "sexual",
+        intensity: 4,
+        note: "Desnudez explícita y escenas de violencia sexual muy crudas.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 4,
+        note: "Trauma severo de infancia y violencia física y psicológica.",
+      },
+      {
+        warningId: "guerra",
+        intensity: 3,
+        note: "Batallas medievales masivas y mercenarios.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 3,
+        note: "Ira incontrolable, culpa y estrés postraumático profundo.",
+      },
+    ],
+  },
+  {
+    id: "manga-chainsaw-man",
+    title: "Chainsaw Man",
+    mediaType: "manga",
+    year: 2018,
+    creator: "Tatsuki Fujimoto",
+    genre: "Acción / Comedia negra / Shonen",
+    ageGuidance: "+16",
+    synopsis:
+      "Denji, un joven endeudado que se fusiona con su demonio motosierra Pochita, trabaja como cazador de demonios buscando una vida digna.",
+    accentGradient: "from-orange-950 via-red-950 to-zinc-900",
+    warnings: [
+      {
+        warningId: "violencia",
+        intensity: 4,
+        note: "Acción frenética con litros de sangre y desmembramientos estilizados.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 3,
+        note: "Bajas frecuentes e inesperadas de personajes cercanos.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 3,
+        note: "Manipulación afectiva y explotación laboral sobre el protagonista.",
+      },
+      {
+        warningId: "sexual",
+        intensity: 2,
+        note: "Humor sexual, insinuaciones y escenas sugerentes.",
+      },
+      {
+        warningId: "lenguaje",
+        intensity: 3,
+        note: "Vocabulario brusco y groserías habituales.",
+      },
+    ],
+  },
+  {
+    id: "manga-oyasumi-punpun",
+    title: "Buenas noches, Punpun",
+    mediaType: "manga",
+    year: 2007,
+    creator: "Inio Asano",
+    genre: "Drama psicológico / Seinen",
+    ageGuidance: "+18",
+    synopsis:
+      "Sigue el crecimiento de Punpun, dibujado como un pájaro minimalista, desde la infancia hasta la adultez en un retrato crudo de la soledad.",
+    accentGradient: "from-slate-900 via-indigo-950 to-neutral-950",
+    warnings: [
+      {
+        warningId: "salud_mental",
+        intensity: 4,
+        note: "Depresión severa, ideación autodestructiva y espirales emocionales muy duras.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 4,
+        note: "Violencia doméstica, negligencia parental y relaciones tóxicas.",
+      },
+      {
+        warningId: "sexual",
+        intensity: 3,
+        note: "Escenas sexuales explícitas ligadas a vacío emocional.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 3,
+        note: "Pérdidas devastadoras con gran peso psicológico.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 2,
+        note: "Estallidos puntuales de violencia doméstica y física.",
+      },
+    ],
+  },
+  {
+    id: "manga-spy-x-family",
+    title: "Spy × Family",
+    mediaType: "manga",
+    year: 2019,
+    creator: "Tatsuya Endo",
+    genre: "Comedia / Espionaje",
+    ageGuidance: "+10",
+    synopsis:
+      "Un espía, una asesina y una niña telépata forman una familia falsa para cumplir una misión secreta mientras intentan llevarse bien.",
+    accentGradient: "from-emerald-950 via-rose-950/50 to-amber-950/60",
+    warnings: [
+      {
+        warningId: "violencia",
+        intensity: 1,
+        note: "Acción cómica y peleas de espías con sangre muy puntual.",
+      },
+      {
+        warningId: "guerra",
+        intensity: 1,
+        note: "Trasfondo de Guerra Fría y recuerdos breves de conflicto.",
+      },
+      {
+        warningId: "sustancias",
+        intensity: 1,
+        note: "Escenas cómicas ocasionales con alcohol.",
+      },
+    ],
+  },
+
+  // ==================== CÓMICS ====================
+  {
+    id: "comics-watchmen",
+    title: "Watchmen",
+    mediaType: "comics",
+    year: 1986,
+    creator: "Alan Moore & Dave Gibbons",
+    genre: "Superhéroes / Deconstrucción",
+    ageGuidance: "+18",
+    synopsis:
+      "En una Guerra Fría alternativa de 1985, el asesinato de un antiguo vigilante destapa una conspiración que cuestiona el papel de los héroes.",
+    accentGradient: "from-amber-950 via-yellow-900/40 to-zinc-950",
+    warnings: [
+      {
+        warningId: "violencia",
+        intensity: 3,
+        note: "Asesinatos explícitos, fracturas y destrucción masiva.",
+      },
+      {
+        warningId: "guerra",
+        intensity: 3,
+        note: "Amenaza nuclear constante y crímenes de guerra en Vietnam.",
+      },
+      {
+        warningId: "sexual",
+        intensity: 3,
+        note: "Desnudez integral y alusión explícita a agresión sexual.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 3,
+        note: "Nihilismo, disociación y trauma psicológico en varios vigilantes.",
+      },
+      {
+        warningId: "lenguaje",
+        intensity: 2,
+        note: "Diálogos crudos y cínicos.",
+      },
+    ],
+  },
+  {
+    id: "comics-maus",
+    title: "Maus",
+    mediaType: "comics",
+    year: 1980,
+    creator: "Art Spiegelman",
+    genre: "Novela gráfica histórica / Memoria",
+    ageGuidance: "+14",
+    synopsis:
+      "Art Spiegelman entrevista a su padre, superviviente del Holocausto, representando a los distintos grupos como animales antropomorfos.",
+    accentGradient: "from-stone-900 via-neutral-800 to-zinc-950",
+    warnings: [
+      {
+        warningId: "guerra",
+        intensity: 4,
+        note: "Persecución nazi, guetos y campos de concentración.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 4,
+        note: "Genocidio, pérdida familiar masiva y duelo intergeneracional.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 3,
+        note: "Trauma heredado, culpa del superviviente y depresión.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 3,
+        note: "Ejecuciones y brutalidad histórica en blanco y negro.",
+      },
+    ],
+  },
+  {
+    id: "comics-sandman",
+    title: "The Sandman",
+    mediaType: "comics",
+    year: 1989,
+    creator: "Neil Gaiman, Sam Kieth, Mike Dringenberg et al.",
+    genre: "Fantasía oscura / Mitología",
+    ageGuidance: "+16",
+    synopsis:
+      "Tras décadas de cautiverio, Morfeo, el Señor de los Sueños, reconstruye su reino mientras interactúa con mortales, dioses y pesadillas.",
+    accentGradient: "from-indigo-950 via-purple-950 to-slate-950",
+    warnings: [
+      {
+        warningId: "terror",
+        intensity: 3,
+        note: "Pesadillas inquietantes y arcos de horror psicológico intenso.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 3,
+        note: "Secuencias sangrientas y mutilaciones en ciertos números.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 2,
+        note: "Delirio, obsesión y pérdida del sentido de la realidad.",
+      },
+      {
+        warningId: "sexual",
+        intensity: 2,
+        note: "Desnudez artística y temáticas adultas.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 2,
+        note: "Reflexiones constantes sobre la mortalidad y el fin.",
+      },
+    ],
+  },
+  {
+    id: "comics-saga",
+    title: "Saga",
+    mediaType: "comics",
+    year: 2012,
+    creator: "Brian K. Vaughan & Fiona Staples",
+    genre: "Space opera / Fantasía",
+    ageGuidance: "+18",
+    synopsis:
+      "Alana y Marko, dos soldados de especies enemigas, huyen por la galaxia para proteger a su hija recién nacida de ambos bandos.",
+    accentGradient: "from-fuchsia-950 via-violet-950 to-sky-950",
+    warnings: [
+      {
+        warningId: "sexual",
+        intensity: 4,
+        note: "Desnudez frecuente y escenas sexuales completamente explícitas.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 3,
+        note: "Batallas espaciales sangrientas y muertes abruptas.",
+      },
+      {
+        warningId: "lenguaje",
+        intensity: 3,
+        note: "Lenguaje malsonante habitual en los diálogos.",
+      },
+      {
+        warningId: "guerra",
+        intensity: 3,
+        note: "Conflicto interplanetario, refugiados y crímenes bélicos.",
+      },
+      {
+        warningId: "sustancias",
+        intensity: 2,
+        note: "Consumo de drogas y alcohol en arcos posteriores.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 3,
+        note: "Pérdidas desgarradoras de personajes muy queridos.",
+      },
+    ],
+  },
+];
