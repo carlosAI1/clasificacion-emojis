@@ -121,7 +121,7 @@ export function GlossaryView() {
             </span>
             <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
               Glosario detallado de{" "}
-              <span className="bg-gradient-to-r from-emerald-300 via-amber-300 to-rose-400 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-emerald-300 via-amber-300 to-rose-400 bg-clip-text text-transparent">
                 emojis y burbujas
               </span>
             </h1>

@@ -147,7 +147,7 @@ export function WorkDetailModal({
       >
         {/* Header banner */}
         <div
-          className={`relative bg-gradient-to-br ${work.accentGradient} p-6 pb-5 border-b border-white/10`}
+          className={`relative bg-linear-to-br ${work.accentGradient} p-6 pb-5 border-b border-white/10`}
         >
           <button
             type="button"
