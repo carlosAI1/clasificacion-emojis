@@ -88,6 +88,8 @@ export interface MediaWork {
   mediaType: MediaType;
   year: number;
   creator: string;
+  /** Estudio, productora o editorial principal (para filtros avanzados). */
+  studio?: string;
   genre: string;
   ageGuidance: string;
   synopsis: string;

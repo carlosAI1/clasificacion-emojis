@@ -75,6 +75,7 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
   const [mediaType, setMediaType] = useState<MediaType>("series");
   const [year, setYear] = useState(new Date().getFullYear().toString());
   const [creator, setCreator] = useState("");
+  const [studio, setStudio] = useState("");
   const [genre, setGenre] = useState("");
   const [ageGuidance, setAgeGuidance] = useState("+14");
   const [synopsis, setSynopsis] = useState("");
@@ -137,6 +138,7 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
   const resetForm = () => {
     setTitle("");
     setCreator("");
+    setStudio("");
     setGenre("");
     setSynopsis("");
     setHasToneShift(false);
@@ -192,6 +194,7 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
       mediaType,
       year: Number.isNaN(parsedYear) ? new Date().getFullYear() : parsedYear,
       creator: creator.trim() || "Autoría sin especificar",
+      studio: studio.trim() || undefined,
       genre: genre.trim() || "General",
       ageGuidance: finalAge,
       synopsis:
@@ -311,6 +314,23 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
                 value={creator}
                 onChange={(e) => setCreator(e.target.value)}
                 placeholder="Ej. Pendleton Ward, Yoshihiro Togashi..."
+                className="w-full rounded-xl border border-white/15 bg-slate-900 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-400 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="work-studio"
+                className="block text-xs font-medium text-slate-300 mb-1"
+              >
+                Estudio / Editorial
+              </label>
+              <input
+                id="work-studio"
+                type="text"
+                value={studio}
+                onChange={(e) => setStudio(e.target.value)}
+                placeholder="Ej. Walt Disney, Warner Bros., HarperCollins..."
                 className="w-full rounded-xl border border-white/15 bg-slate-900 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-400 focus:outline-none"
               />
             </div>

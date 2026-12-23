@@ -28,7 +28,8 @@ Aplicación web desarrollada en **Next.js** que clasifica advertencias de conten
   - 💀 Muerte y duelo
 
 - **🛡️ Modo seguro**: interruptor en la barra superior (persistido en `localStorage`) que oculta automáticamente las obras con intensidad **Extrema (4/4)** en cualquier categoría o con contenido **🔞 Sexual / 🌶️ Picante** elevado (**≥ 3/4**), indicando cuántas obras se han filtrado.
-- **📖 Glosario detallado de emojis (`/glosario`)**: sección independiente dedicada a explicar cada uno de los 11 emojis con burbujas interactivas de prueba (niveles 1 a 4), ejemplos concretos por nivel, notas por formato y enlace directo al catálogo filtrado por ese emoji (`/?emoji=...`).
+- **📚 Catálogo independiente (`/catalogo`) con pop-up de filtros avanzados**: sección dedicada similar al glosario con modal de filtros por **categoría/formato, estudio/editorial, autoría, género, rango de años, edad orientativa, emoji, intensidad, cambio de tono y ordenación**, chips interactivos de filtros activos, **🛡️ Modo seguro** y creador propio en `localStorage`.
+- **📖 Glosario detallado de emojis (`/glosario`)**: sección independiente dedicada a explicar cada uno de los 11 emojis con burbujas interactivas de prueba (niveles 1 a 4), ejemplos concretos por nivel, notas por formato y enlace directo al catálogo filtrado por ese emoji (`/catalogo?emoji=...`).
 - **5 formatos culturales**: 🎬 Cine, 📺 Series, 📖 Novelas, ⛩️ Manga y 💥 Cómics (todos los registros actualizados con las 11 categorías).
 - **Cambio de tono por etapas / temporadas**: pensado para obras cuyo tono evoluciona drásticamente (por ejemplo, *Young Justice*: **Temp. 1–2** juvenil `+10` frente a **Temp. 3–4** adulta `+16`). Incluye selector interactivo en las tarjetas y comparativa lado a lado en el detalle.
 - **Filtros avanzados y clasificador propio**: búsqueda por título/autoría/género, filtro por formato, por emoji y por intensidad máxima, más formulario para añadir tus propias obras en `localStorage` y copiar fichas en emojis.
@@ -47,7 +48,7 @@ npm install
 npm run dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000) para el catálogo o [http://localhost:3000/glosario](http://localhost:3000/glosario) para el glosario detallado.
+Abre [http://localhost:3000](http://localhost:3000) para la portada, [http://localhost:3000/catalogo](http://localhost:3000/catalogo) para el catálogo con filtros avanzados o [http://localhost:3000/glosario](http://localhost:3000/glosario) para el glosario detallado.
 
 ### Otros comandos
 
@@ -68,18 +69,22 @@ public/
 └── logo.svg                  # Logotipo oficial SVG de SelloEmoji
 src/
 ├── app/
+│   ├── catalogo/
+│   │   └── page.tsx          # Ruta independiente /catalogo con filtros avanzados
 │   ├── glosario/
 │   │   └── page.tsx          # Ruta independiente /glosario con el glosario detallado
 │   ├── globals.css           # Estilos globales y tema oscuro (Tailwind CSS v4)
 │   ├── icon.svg              # Favicon de la pestaña del navegador (Next.js App Router)
 │   ├── layout.tsx            # Layout raíz, metadatos SEO e iconos del navegador
-│   └── page.tsx              # Página principal del catálogo
+│   └── page.tsx              # Portada de inicio (/) con acceso a Catálogo y Glosario
 ├── components/
 │   ├── AddWorkModal.tsx      # Modal para clasificar nuevas obras (simple o por etapas)
 │   ├── BrandLogo.tsx         # Componente SVG reutilizable del logotipo general
-│   ├── CatalogExplorer.tsx   # Explorador principal, Modo seguro, filtros y persistencia
+│   ├── CatalogExplorer.tsx   # Explorador del catálogo, Modo seguro y chips de filtros
 │   ├── EmojiBubble.tsx       # Componente visual de burbuja coloreada sobre el emoji
+│   ├── FilterModal.tsx       # Pop-up de filtros (año, categoría, estudio, autoría, género, edad)
 │   ├── GlossaryView.tsx      # Vista interactiva del glosario detallado de los 11 emojis
+│   ├── HomeHub.tsx           # Portada principal con accesos rápidos por formato y estudio
 │   ├── WorkCard.tsx          # Tarjeta de obra con conmutador de etapas en vivo
 │   └── WorkDetailModal.tsx   # Vista detallada sin spoilers y comparativa de etapas
 ├── data/

@@ -2,9 +2,9 @@
 
 /**
  * @file CatalogExplorer.tsx
- * @description Vista principal de SelloEmoji: cabecera con Modo seguro y enlace al glosario,
- * leyenda interactiva de burbujas, filtros por formato/emoji/intensidad, cuadrícula de obras
- * y persistencia local en localStorage.
+ * @description Sección dedicada del catálogo (`/catalogo`): cabecera con navegación unificada,
+ * Modo seguro, barra de búsqueda, pop-up de filtros avanzados (año, categoría, estudio, autoría,
+ * género, edad, emoji, intensidad, cambio de tono), chips de filtros activos y persistencia local.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -12,26 +12,27 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { INITIAL_CATALOG } from "@/data/catalog";
 import {
-  INTENSITY_LEVELS,
+  MEDIA_TYPE_MAP,
   MEDIA_TYPES,
-  WARNING_CATEGORIES,
   WARNING_MAP,
   getMaxIntensity,
   isWorkAllowedInSafeMode,
 } from "@/data/warnings";
-import {
-  IntensityLevel,
-  MediaType,
-  MediaWork,
-  WarningId,
-} from "@/types/content";
+import { MediaType, MediaWork, WarningId } from "@/types/content";
 import { AddWorkModal } from "./AddWorkModal";
 import { BrandLogo } from "./BrandLogo";
-import { EmojiBubble } from "./EmojiBubble";
+import {
+  CatalogFilters,
+  DEFAULT_FILTERS,
+  FilterModal,
+} from "./FilterModal";
 import { WorkCard } from "./WorkCard";
 import { WorkDetailModal } from "./WorkDetailModal";
 import {
+  ArrowLeft,
   BookOpen,
+  Home,
+  LayoutGrid,
   Plus,
   Search,
   ShieldCheck,
@@ -43,44 +44,48 @@ import {
 const STORAGE_KEY = "selloemoji_custom_works_v1";
 const SAFE_MODE_STORAGE_KEY = "selloemoji_safe_mode_v1";
 
-type IntensityFilterMode = "all" | "max-1" | "max-2" | "max-3" | "exact-4";
-
 export function CatalogExplorer() {
   const [customWorks, setCustomWorks] = useState<MediaWork[]>([]);
   const [safeMode, setSafeMode] = useState(false);
-  const [selectedMedia, setSelectedMedia] = useState<MediaType | "all">("all");
-  const [selectedWarning, setSelectedWarning] = useState<WarningId | "all">(
-    "all"
-  );
-  const [intensityFilter, setIntensityFilter] =
-    useState<IntensityFilterMode>("all");
+  const [filters, setFilters] = useState<CatalogFilters>(DEFAULT_FILTERS);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeWork, setActiveWork] = useState<MediaWork | null>(null);
   const [isAddOpen, setIsAddOpen] = useState(false);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
 
-  // Carga obras personalizadas, estado del Modo seguro y posible filtro ?emoji= desde el glosario
+  // Carga obras personalizadas, Modo seguro y parámetros URL (?formato=, ?emoji=, ?estudio=, ?autor=, ?cambioTono=)
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as MediaWork[];
-        if (Array.isArray(parsed)) {
-          setCustomWorks(parsed);
-        }
+        if (Array.isArray(parsed)) setCustomWorks(parsed);
       }
-
       const savedSafe = window.localStorage.getItem(SAFE_MODE_STORAGE_KEY);
-      if (savedSafe === "true") {
-        setSafeMode(true);
-      }
+      if (savedSafe === "true") setSafeMode(true);
     } catch {
       // Ignora errores de almacenamiento local
     }
 
     const params = new URLSearchParams(window.location.search);
-    const emojiParam = params.get("emoji") as WarningId | null;
-    if (emojiParam && WARNING_MAP[emojiParam]) {
-      setSelectedWarning(emojiParam);
+    const next: Partial<CatalogFilters> = {};
+
+    const formato = params.get("formato") as MediaType | null;
+    if (formato && MEDIA_TYPE_MAP[formato]) next.mediaType = formato;
+
+    const emoji = params.get("emoji") as WarningId | null;
+    if (emoji && WARNING_MAP[emoji]) next.warningId = emoji;
+
+    const estudio = params.get("estudio");
+    if (estudio) next.studio = estudio;
+
+    const autor = params.get("autor");
+    if (autor) next.creator = autor;
+
+    if (params.get("cambioTono") === "true") next.onlyToneShift = true;
+
+    if (Object.keys(next).length > 0) {
+      setFilters((prev) => ({ ...prev, ...next }));
     }
   }, []);
 
@@ -92,9 +97,8 @@ export function CatalogExplorer() {
       } catch {
         // Ignora errores de almacenamiento local
       }
-      // Si se activa Modo seguro y el filtro exigía nivel 4, restablece el filtro de intensidad
-      if (next && intensityFilter === "exact-4") {
-        setIntensityFilter("all");
+      if (next && filters.intensity === "exact-4") {
+        setFilters((f) => ({ ...f, intensity: "all" }));
       }
       return next;
     });
@@ -105,13 +109,37 @@ export function CatalogExplorer() {
     [customWorks]
   );
 
-  // Obras visibles tras aplicar la regla del Modo seguro
   const safeFilteredPool = useMemo(() => {
     if (!safeMode) return allWorks;
     return allWorks.filter(isWorkAllowedInSafeMode);
   }, [allWorks, safeMode]);
 
   const hiddenBySafeModeCount = allWorks.length - safeFilteredPool.length;
+
+  // Opciones dinámicas para el pop-up de filtros (extraídas de todas las obras)
+  const filterOptions = useMemo(() => {
+    const studioSet = new Set<string>();
+    const creatorSet = new Set<string>();
+    const genreSet = new Set<string>();
+    const ageSet = new Set<string>();
+
+    for (const w of allWorks) {
+      if (w.studio) studioSet.add(w.studio);
+      if (w.creator) creatorSet.add(w.creator);
+      if (w.ageGuidance) ageSet.add(w.ageGuidance);
+      for (const part of w.genre.split("/")) {
+        const clean = part.trim();
+        if (clean) genreSet.add(clean);
+      }
+    }
+
+    return {
+      studios: Array.from(studioSet).sort((a, b) => a.localeCompare(b, "es")),
+      creators: Array.from(creatorSet).sort((a, b) => a.localeCompare(b, "es")),
+      genres: Array.from(genreSet).sort((a, b) => a.localeCompare(b, "es")),
+      ages: Array.from(ageSet).sort((a, b) => a.localeCompare(b, "es")),
+    };
+  }, [allWorks]);
 
   const handleAddWork = (work: MediaWork) => {
     setCustomWorks((prev) => {
@@ -154,55 +182,202 @@ export function CatalogExplorer() {
 
   const filteredWorks = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
+    const yFrom = filters.yearFrom ? parseInt(filters.yearFrom, 10) : null;
+    const yTo = filters.yearTo ? parseInt(filters.yearTo, 10) : null;
 
-    return safeFilteredPool.filter((work) => {
-      if (selectedMedia !== "all" && work.mediaType !== selectedMedia) {
+    const list = safeFilteredPool.filter((work) => {
+      if (filters.mediaType !== "all" && work.mediaType !== filters.mediaType) {
         return false;
       }
 
-      if (selectedWarning !== "all") {
+      if (filters.warningId !== "all") {
         const hasWarning = work.warnings.some(
-          (w) => w.warningId === selectedWarning
+          (w) => w.warningId === filters.warningId
         );
         if (!hasWarning) return false;
       }
 
-      if (intensityFilter !== "all") {
+      if (filters.intensity !== "all") {
         const max = getMaxIntensity(work.warnings);
-        if (intensityFilter === "max-1" && max > 1) return false;
-        if (intensityFilter === "max-2" && max > 2) return false;
-        if (intensityFilter === "max-3" && max > 3) return false;
-        if (intensityFilter === "exact-4" && max < 4) return false;
+        if (filters.intensity === "max-1" && max > 1) return false;
+        if (filters.intensity === "max-2" && max > 2) return false;
+        if (filters.intensity === "max-3" && max > 3) return false;
+        if (filters.intensity === "exact-4" && max < 4) return false;
+      }
+
+      if (filters.studio !== "all" && work.studio !== filters.studio) {
+        return false;
+      }
+
+      if (filters.creator !== "all" && work.creator !== filters.creator) {
+        return false;
+      }
+
+      if (filters.genre !== "all") {
+        const genreParts = work.genre
+          .split("/")
+          .map((g) => g.trim().toLowerCase());
+        if (!genreParts.includes(filters.genre.toLowerCase())) return false;
+      }
+
+      if (
+        filters.ageGuidance !== "all" &&
+        work.ageGuidance !== filters.ageGuidance
+      ) {
+        return false;
+      }
+
+      if (yFrom !== null && !Number.isNaN(yFrom) && work.year < yFrom) {
+        return false;
+      }
+
+      if (yTo !== null && !Number.isNaN(yTo) && work.year > yTo) {
+        return false;
+      }
+
+      if (filters.onlyToneShift) {
+        if (!work.segments || work.segments.length < 2) return false;
       }
 
       if (query) {
-        const haystack =
-          `${work.title} ${work.creator} ${work.genre} ${work.synopsis}`.toLowerCase();
+        const haystack = `${work.title} ${work.creator} ${work.studio ?? ""} ${
+          work.genre
+        } ${work.synopsis} ${work.year}`.toLowerCase();
         if (!haystack.includes(query)) return false;
       }
 
       return true;
     });
-  }, [
-    safeFilteredPool,
-    selectedMedia,
-    selectedWarning,
-    intensityFilter,
-    searchQuery,
-  ]);
 
-  const hasActiveFilters =
-    selectedMedia !== "all" ||
-    selectedWarning !== "all" ||
-    intensityFilter !== "all" ||
-    searchQuery.trim().length > 0;
+    if (filters.sortBy === "year-desc") {
+      return [...list].sort((a, b) => b.year - a.year);
+    }
+    if (filters.sortBy === "year-asc") {
+      return [...list].sort((a, b) => a.year - b.year);
+    }
+    if (filters.sortBy === "title-asc") {
+      return [...list].sort((a, b) => a.title.localeCompare(b.title, "es"));
+    }
+    if (filters.sortBy === "intensity-desc") {
+      return [...list].sort(
+        (a, b) => getMaxIntensity(b.warnings) - getMaxIntensity(a.warnings)
+      );
+    }
+    if (filters.sortBy === "intensity-asc") {
+      return [...list].sort(
+        (a, b) => getMaxIntensity(a.warnings) - getMaxIntensity(b.warnings)
+      );
+    }
+
+    return list;
+  }, [safeFilteredPool, filters, searchQuery]);
+
+  // Cuenta cuántos filtros avanzados están activos para el badge del botón Pop-up
+  const activeModalFilterCount = useMemo(() => {
+    let count = 0;
+    if (filters.mediaType !== "all") count++;
+    if (filters.warningId !== "all") count++;
+    if (filters.intensity !== "all") count++;
+    if (filters.studio !== "all") count++;
+    if (filters.creator !== "all") count++;
+    if (filters.genre !== "all") count++;
+    if (filters.ageGuidance !== "all") count++;
+    if (filters.yearFrom || filters.yearTo) count++;
+    if (filters.onlyToneShift) count++;
+    if (filters.sortBy !== "default") count++;
+    return count;
+  }, [filters]);
 
   const clearAllFilters = () => {
-    setSelectedMedia("all");
-    setSelectedWarning("all");
-    setIntensityFilter("all");
+    setFilters(DEFAULT_FILTERS);
     setSearchQuery("");
   };
+
+  // Chips visibles para desactivar filtros individuales con 1 clic
+  const activeChips = useMemo(() => {
+    const chips: { key: string; label: string; onRemove: () => void }[] = [];
+
+    if (filters.studio !== "all") {
+      chips.push({
+        key: "studio",
+        label: `Estudio: ${filters.studio}`,
+        onRemove: () => setFilters((f) => ({ ...f, studio: "all" })),
+      });
+    }
+    if (filters.creator !== "all") {
+      chips.push({
+        key: "creator",
+        label: `Autoría: ${filters.creator}`,
+        onRemove: () => setFilters((f) => ({ ...f, creator: "all" })),
+      });
+    }
+    if (filters.genre !== "all") {
+      chips.push({
+        key: "genre",
+        label: `Género: ${filters.genre}`,
+        onRemove: () => setFilters((f) => ({ ...f, genre: "all" })),
+      });
+    }
+    if (filters.ageGuidance !== "all") {
+      chips.push({
+        key: "age",
+        label: `Edad: ${filters.ageGuidance}`,
+        onRemove: () => setFilters((f) => ({ ...f, ageGuidance: "all" })),
+      });
+    }
+    if (filters.yearFrom || filters.yearTo) {
+      chips.push({
+        key: "year",
+        label: `Año: ${filters.yearFrom || "…"} – ${filters.yearTo || "…"}`,
+        onRemove: () =>
+          setFilters((f) => ({ ...f, yearFrom: "", yearTo: "" })),
+      });
+    }
+    if (filters.warningId !== "all") {
+      const w = WARNING_MAP[filters.warningId];
+      chips.push({
+        key: "warning",
+        label: `${w.emoji} ${w.shortLabel}`,
+        onRemove: () => setFilters((f) => ({ ...f, warningId: "all" })),
+      });
+    }
+    if (filters.intensity !== "all") {
+      const labels: Record<string, string> = {
+        "max-1": "🟢 Máx. Leve",
+        "max-2": "🟡 Máx. Moderada",
+        "max-3": "🟠 Máx. Intensa",
+        "exact-4": "🔴 Nivel Extremo",
+      };
+      chips.push({
+        key: "intensity",
+        label: labels[filters.intensity],
+        onRemove: () => setFilters((f) => ({ ...f, intensity: "all" })),
+      });
+    }
+    if (filters.onlyToneShift) {
+      chips.push({
+        key: "toneshift",
+        label: "🔀 Solo cambio de tono",
+        onRemove: () => setFilters((f) => ({ ...f, onlyToneShift: false })),
+      });
+    }
+    if (filters.sortBy !== "default") {
+      const sortLabels: Record<string, string> = {
+        "year-desc": "Orden: Más recientes",
+        "year-asc": "Orden: Más antiguos",
+        "title-asc": "Orden: A → Z",
+        "intensity-desc": "Orden: Mayor intensidad",
+        "intensity-asc": "Orden: Menor intensidad",
+      };
+      chips.push({
+        key: "sort",
+        label: sortLabels[filters.sortBy],
+        onRemove: () => setFilters((f) => ({ ...f, sortBy: "default" })),
+      });
+    }
+
+    return chips;
+  }, [filters]);
 
   return (
     <div className="relative min-h-screen overflow-x-clip">
@@ -212,7 +387,7 @@ export function CatalogExplorer() {
         className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(79,70,229,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(244,63,94,0.12),transparent_50%)]"
       />
 
-      {/* Barra superior con navegación, Modo seguro y creador */}
+      {/* Barra superior con navegación unificada */}
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#060812]/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <Link href="/" className="flex items-center gap-3 group">
@@ -222,15 +397,37 @@ export function CatalogExplorer() {
             />
             <div>
               <span className="block text-base font-bold tracking-tight text-white">
-                SelloEmoji
+                SelloEmoji · Catálogo
               </span>
               <span className="block text-[11px] text-slate-400">
-                Advertencias en burbujas · Cine, Series, Novelas, Manga y Cómics
+                {allWorks.length} obras clasificadas en burbujas de colores
               </span>
             </div>
           </Link>
 
           <div className="flex flex-wrap items-center gap-2">
+            {/* Navegación principal */}
+            <nav className="flex items-center gap-1.5">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
+              >
+                <Home className="h-3.5 w-3.5" />
+                <span>Inicio</span>
+              </Link>
+              <span className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/50 bg-indigo-500/25 px-3 py-2 text-xs font-semibold text-white">
+                <LayoutGrid className="h-3.5 w-3.5" />
+                <span>Catálogo</span>
+              </span>
+              <Link
+                href="/glosario"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
+              >
+                <BookOpen className="h-3.5 w-3.5" />
+                <span>Glosario</span>
+              </Link>
+            </nav>
+
             {/* Botón de Modo seguro */}
             <button
               type="button"
@@ -238,7 +435,7 @@ export function CatalogExplorer() {
               aria-pressed={safeMode}
               title="Oculta obras con intensidad Extrema (4/4) o contenido Sexual/Picante alto (≥ 3/4)"
               className={[
-                "inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition cursor-pointer",
+                "inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer",
                 safeMode
                   ? "border-emerald-400/70 bg-emerald-500/20 text-emerald-200 shadow-[0_0_16px_rgba(16,185,129,0.3)]"
                   : "border-white/15 bg-white/5 text-slate-300 hover:border-white/25 hover:text-white",
@@ -249,22 +446,13 @@ export function CatalogExplorer() {
               ) : (
                 <ShieldOff className="h-4 w-4 text-slate-400" />
               )}
-              <span>Modo seguro: {safeMode ? "ON" : "OFF"}</span>
+              <span>Seguro: {safeMode ? "ON" : "OFF"}</span>
             </button>
-
-            {/* Enlace a la sección aparte de Glosario */}
-            <Link
-              href="/glosario"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-indigo-400/50 hover:bg-indigo-500/15 hover:text-white"
-            >
-              <BookOpen className="h-4 w-4 text-indigo-300" />
-              <span>Glosario</span>
-            </Link>
 
             <button
               type="button"
               onClick={() => setIsAddOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-400 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500 px-3.5 py-2 text-xs font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-400 cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>Clasificar obra</span>
@@ -273,7 +461,26 @@ export function CatalogExplorer() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-8">
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
+        {/* Cabecera de la sección con botón visible para volver a Inicio */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              Catálogo de contenido
+            </h1>
+            <p className="mt-0.5 text-xs text-slate-400">
+              Filtra por categoría, estudio, autoría, año o burbujas de emojis.
+            </p>
+          </div>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-100 transition hover:border-indigo-400/50 hover:bg-indigo-500/15 hover:text-white"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Volver a Inicio</span>
+          </Link>
+        </div>
+
         {/* Banner visible cuando el Modo seguro está activado */}
         {safeMode && (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-400/40 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-100">
@@ -299,109 +506,21 @@ export function CatalogExplorer() {
           </div>
         )}
 
-        {/* Hero + Leyenda de burbujas de intensidad */}
-        <section className="rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-8 shadow-2xl">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-6 space-y-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-indigo-200">
-                Sistema visual sin spoilers
-              </span>
-              <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                Advertencias de contenido en{" "}
-                <span className="bg-gradient-to-r from-emerald-300 via-amber-300 to-rose-400 bg-clip-text text-transparent">
-                  burbujas de color
-                </span>
-              </h1>
-              <p className="text-sm leading-relaxed text-slate-300">
-                Identifica de un vistazo la intensidad emocional y temática de{" "}
-                <strong className="text-white">
-                  cine, series, novelas, manga y cómics
-                </strong>
-                . Cada emoji representa una advertencia y el color de su burbuja
-                indica cuán intensa es dentro de la obra.{" "}
-                <Link
-                  href="/glosario"
-                  className="font-semibold text-indigo-300 underline decoration-indigo-400/50 underline-offset-4 hover:text-indigo-200"
-                >
-                  Consulta el glosario detallado →
-                </Link>
-              </p>
-            </div>
-
-            {/* Leyenda interactiva de los 4 niveles */}
-            <div className="lg:col-span-6">
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {INTENSITY_LEVELS.map((lvl, idx) => {
-                  const demoWarnings: WarningId[] = [
-                    "terror",
-                    "picante",
-                    "salud_mental",
-                    "violencia",
-                  ];
-                  const filterKey: IntensityFilterMode =
-                    lvl.level === 4
-                      ? "exact-4"
-                      : (`max-${lvl.level}` as IntensityFilterMode);
-                  const isActive = intensityFilter === filterKey;
-                  const disabledBySafeMode = safeMode && lvl.level === 4;
-
-                  return (
-                    <button
-                      key={lvl.level}
-                      type="button"
-                      disabled={disabledBySafeMode}
-                      onClick={() =>
-                        setIntensityFilter(isActive ? "all" : filterKey)
-                      }
-                      className={[
-                        "flex flex-col items-center rounded-2xl border p-3.5 text-center transition",
-                        disabledBySafeMode
-                          ? "border-white/5 bg-slate-950/30 opacity-40 cursor-not-allowed"
-                          : isActive
-                            ? "border-white/40 bg-slate-800/90 ring-2 cursor-pointer " +
-                              lvl.ringColor
-                            : "border-white/10 bg-slate-950/60 hover:border-white/25 hover:bg-slate-900/90 cursor-pointer",
-                      ].join(" ")}
-                    >
-                      <EmojiBubble
-                        warningId={demoWarnings[idx]}
-                        intensity={lvl.level as IntensityLevel}
-                        size="md"
-                        showTooltip={false}
-                      />
-                      <span
-                        className={`mt-2.5 text-xs font-bold ${lvl.badgeText}`}
-                      >
-                        {lvl.label}
-                      </span>
-                      <span className="mt-0.5 text-[10px] leading-tight text-slate-400">
-                        {disabledBySafeMode
-                          ? "Oculto (Seguro)"
-                          : lvl.level === 4
-                            ? "Solo nivel 4"
-                            : `Hasta nivel ${lvl.level}`}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Pestañas de formato + buscador y filtro de intensidad */}
-        <section className="space-y-4">
+        {/* Controles del catálogo: pestañas de formato + búsqueda + botón pop-up de filtros */}
+        <section className="space-y-4 rounded-3xl border border-white/10 bg-slate-900/55 p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            {/* 5 formatos + Todos */}
+            {/* Pestañas rápidas de los 5 formatos */}
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => setSelectedMedia("all")}
+                onClick={() =>
+                  setFilters((f) => ({ ...f, mediaType: "all" }))
+                }
                 className={[
                   "inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition cursor-pointer",
-                  selectedMedia === "all"
+                  filters.mediaType === "all"
                     ? "border-white/30 bg-white text-slate-950 shadow"
-                    : "border-white/10 bg-slate-900/70 text-slate-300 hover:border-white/25 hover:text-white",
+                    : "border-white/10 bg-slate-950/60 text-slate-300 hover:border-white/25 hover:text-white",
                 ].join(" ")}
               >
                 <span>✨ Todos</span>
@@ -411,17 +530,19 @@ export function CatalogExplorer() {
               </button>
 
               {MEDIA_TYPES.map((media) => {
-                const active = selectedMedia === media.id;
+                const active = filters.mediaType === media.id;
                 return (
                   <button
                     key={media.id}
                     type="button"
-                    onClick={() => setSelectedMedia(media.id)}
+                    onClick={() =>
+                      setFilters((f) => ({ ...f, mediaType: media.id }))
+                    }
                     className={[
                       "inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition cursor-pointer",
                       active
                         ? "border-indigo-400 bg-indigo-500/25 text-white shadow-[0_0_15px_rgba(99,102,241,0.25)]"
-                        : "border-white/10 bg-slate-900/70 text-slate-300 hover:border-white/25 hover:text-white",
+                        : "border-white/10 bg-slate-950/60 text-slate-300 hover:border-white/25 hover:text-white",
                     ].join(" ")}
                   >
                     <span>{media.emoji}</span>
@@ -434,104 +555,78 @@ export function CatalogExplorer() {
               })}
             </div>
 
-            {/* Buscador y umbral máximo */}
+            {/* Buscador + Botón que abre el Pop-up de filtros */}
             <div className="flex w-full flex-wrap items-center gap-2.5 sm:w-auto">
-              <div className="relative flex-1 sm:w-64">
+              <div className="relative flex-1 sm:w-72">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Buscar título, autor o género..."
-                  className="w-full rounded-xl border border-white/15 bg-slate-900/80 py-2 pl-9 pr-3 text-xs text-white placeholder-slate-400 focus:border-indigo-400 focus:outline-none"
+                  placeholder="Buscar título, autor, estudio o año..."
+                  className="w-full rounded-xl border border-white/15 bg-slate-950/80 py-2 pl-9 pr-3 text-xs text-white placeholder-slate-400 focus:border-indigo-400 focus:outline-none"
                 />
               </div>
 
-              <div className="relative flex items-center">
-                <SlidersHorizontal className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-slate-400" />
-                <select
-                  aria-label="Filtrar por intensidad máxima"
-                  value={intensityFilter}
-                  onChange={(e) =>
-                    setIntensityFilter(e.target.value as IntensityFilterMode)
-                  }
-                  className="rounded-xl border border-white/15 bg-slate-900/80 py-2 pl-8 pr-3 text-xs font-medium text-slate-200 focus:border-indigo-400 focus:outline-none cursor-pointer"
-                >
-                  <option value="all">Cualquier intensidad</option>
-                  <option value="max-1">🟢 Máx. Leve (1)</option>
-                  <option value="max-2">🟡 Máx. Moderada (2)</option>
-                  <option value="max-3">🟠 Máx. Intensa (3)</option>
-                  {!safeMode && (
-                    <option value="exact-4">🔴 Con nivel Extremo (4)</option>
-                  )}
-                </select>
-              </div>
+              <button
+                type="button"
+                onClick={() => setIsFilterOpen(true)}
+                className={[
+                  "inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition cursor-pointer",
+                  activeModalFilterCount > 0
+                    ? "border-indigo-400 bg-indigo-500/25 text-white shadow-[0_0_16px_rgba(99,102,241,0.3)]"
+                    : "border-white/15 bg-slate-950/80 text-slate-200 hover:border-white/30 hover:text-white",
+                ].join(" ")}
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5 text-indigo-300" />
+                <span>Filtros avanzados</span>
+                {activeModalFilterCount > 0 && (
+                  <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-indigo-400 px-1.5 text-[10px] font-bold text-slate-950">
+                    {activeModalFilterCount}
+                  </span>
+                )}
+              </button>
             </div>
           </div>
 
-          {/* Barra de filtro por emoji */}
-          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-white/10 bg-slate-900/50 p-3">
-            <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              Filtrar por emoji:
-            </span>
-            <button
-              type="button"
-              onClick={() => setSelectedWarning("all")}
-              className={[
-                "rounded-full border px-2.5 py-1 text-xs font-medium transition cursor-pointer",
-                selectedWarning === "all"
-                  ? "border-indigo-400/60 bg-indigo-500/25 text-white"
-                  : "border-white/10 bg-slate-950/60 text-slate-300 hover:border-white/25",
-              ].join(" ")}
-            >
-              Todas
-            </button>
-
-            {WARNING_CATEGORIES.map((cat) => {
-              const active = selectedWarning === cat.id;
-              return (
+          {/* Chips de filtros activos */}
+          {activeChips.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
+              <span className="text-[11px] font-medium text-slate-400">
+                Filtros activos:
+              </span>
+              {activeChips.map((chip) => (
                 <button
-                  key={cat.id}
+                  key={chip.key}
                   type="button"
-                  onClick={() =>
-                    setSelectedWarning(active ? "all" : cat.id)
-                  }
-                  className={[
-                    "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition cursor-pointer",
-                    active
-                      ? "border-indigo-400 bg-indigo-500/30 text-white"
-                      : "border-white/10 bg-slate-950/60 text-slate-300 hover:border-white/25 hover:text-white",
-                  ].join(" ")}
+                  onClick={chip.onRemove}
+                  className="inline-flex items-center gap-1 rounded-full border border-indigo-400/40 bg-indigo-500/15 px-2.5 py-1 text-[11px] font-medium text-indigo-100 transition hover:bg-indigo-500/30 cursor-pointer"
                 >
-                  <span>{cat.emoji}</span>
-                  <span>{cat.shortLabel}</span>
+                  <span>{chip.label}</span>
+                  <X className="h-3 w-3" />
                 </button>
-              );
-            })}
-
-            {hasActiveFilters && (
+              ))}
               <button
                 type="button"
                 onClick={clearAllFilters}
                 className="ml-auto inline-flex items-center gap-1 rounded-full border border-rose-400/30 bg-rose-500/15 px-2.5 py-1 text-[11px] font-semibold text-rose-200 transition hover:bg-rose-500/25 cursor-pointer"
               >
                 <X className="h-3 w-3" />
-                Limpiar filtros
+                Limpiar todo
               </button>
-            )}
-          </div>
+            </div>
+          )}
         </section>
 
         {/* Cuadrícula de resultados */}
         <section>
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs text-slate-400">
               Mostrando{" "}
               <strong className="text-white">{filteredWorks.length}</strong> de{" "}
               {safeFilteredPool.length} obras disponibles
-              {safeMode ? " (en Modo seguro)" : ""}. Pasa el cursor sobre
-              cualquier burbuja o haz clic en una tarjeta para ver detalles sin
-              spoilers.
+              {safeMode ? " (en Modo seguro)" : ""}. Haz clic en cualquier
+              tarjeta para abrir la ficha sin spoilers.
             </p>
           </div>
 
@@ -543,8 +638,8 @@ export function CatalogExplorer() {
               </h3>
               <p className="mt-1 max-w-md text-xs text-slate-400">
                 {safeMode
-                  ? "El Modo seguro está activo y puede estar ocultando resultados. Prueba limpiar los filtros o desactivar el Modo seguro."
-                  : "Prueba relajando el umbral de intensidad, cambiando de formato o clasificando tú mismo una nueva obra."}
+                  ? "El Modo seguro está activo y puede estar ocultando resultados. Prueba ajustar los filtros o desactivar el Modo seguro."
+                  : "Prueba abriendo los filtros avanzados para relajar algún criterio o clasifica tú mismo una nueva obra."}
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-2.5">
                 <button
@@ -587,27 +682,48 @@ export function CatalogExplorer() {
         </section>
       </main>
 
-      {/* Pie de página con aviso de copyright */}
+      {/* Pie de página */}
       <footer className="mt-12 border-t border-white/10 bg-slate-950/60">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:px-6">
           <span className="inline-flex items-center gap-2">
             <BrandLogo size="sm" />
-            <strong className="text-slate-200">SelloEmoji</strong> ·
-            Clasificación visual de advertencias de contenido
+            <strong className="text-slate-200">SelloEmoji</strong> · Catálogo de
+            advertencias de contenido
           </span>
           <div className="flex items-center gap-4">
+            <Link
+              href="/"
+              className="text-slate-300 underline-offset-4 hover:text-white hover:underline"
+            >
+              Inicio
+            </Link>
             <Link
               href="/glosario"
               className="text-slate-300 underline-offset-4 hover:text-white hover:underline"
             >
-              Glosario de emojis
+              Glosario
             </Link>
             <span>© 2026 carlosAI1 · Licencia MIT</span>
           </div>
         </div>
       </footer>
 
-      {/* Modales */}
+      {/* Pop-up de filtros avanzados */}
+      <FilterModal
+        open={isFilterOpen}
+        onClose={() => setIsFilterOpen(false)}
+        filters={filters}
+        onChange={setFilters}
+        onReset={clearAllFilters}
+        safeMode={safeMode}
+        resultCount={filteredWorks.length}
+        studios={filterOptions.studios}
+        creators={filterOptions.creators}
+        genres={filterOptions.genres}
+        ageOptions={filterOptions.ages}
+      />
+
+      {/* Modales de detalle y creación */}
       <WorkDetailModal
         work={activeWork}
         onClose={() => setActiveWork(null)}

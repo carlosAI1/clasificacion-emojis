@@ -15,7 +15,8 @@ export const INITIAL_CATALOG: MediaWork[] = [
     title: "El Rey León",
     mediaType: "cine",
     year: 1994,
-    creator: "Roger Allers & Rob Minkoff (Walt Disney)",
+    creator: "Roger Allers & Rob Minkoff",
+    studio: "Walt Disney",
     genre: "Animación / Musical / Drama familiar",
     ageGuidance: "+7",
     synopsis:
@@ -49,7 +50,8 @@ export const INITIAL_CATALOG: MediaWork[] = [
     title: "Encanto",
     mediaType: "cine",
     year: 2021,
-    creator: "Jared Bush & Byron Howard (Walt Disney)",
+    creator: "Jared Bush & Byron Howard",
+    studio: "Walt Disney",
     genre: "Animación / Musical / Fantasía familiar",
     ageGuidance: "TP",
     synopsis:
@@ -78,7 +80,8 @@ export const INITIAL_CATALOG: MediaWork[] = [
     title: "El Caballero Oscuro",
     mediaType: "cine",
     year: 2008,
-    creator: "Christopher Nolan (Warner Bros.)",
+    creator: "Christopher Nolan",
+    studio: "Warner Bros.",
     genre: "Acción / Thriller policial / Superhéroes",
     ageGuidance: "+14",
     synopsis:
@@ -118,6 +121,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "cine",
     year: 2006,
     creator: "Guillermo del Toro",
+    studio: "Tequila Gang / Estudios Picasso",
     genre: "Fantasía oscura / Drama",
     ageGuidance: "+16",
     synopsis:
@@ -157,6 +161,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "cine",
     year: 2019,
     creator: "Bong Joon-ho",
+    studio: "Barunson E&A / CJ Entertainment",
     genre: "Thriller / Sátira social",
     ageGuidance: "+16",
     synopsis:
@@ -206,6 +211,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "cine",
     year: 2023,
     creator: "Joaquim Dos Santos, Kemp Powers, Justin K. Thompson",
+    studio: "Sony Pictures Animation",
     genre: "Animación / Acción / Sci-Fi",
     ageGuidance: "+10",
     synopsis:
@@ -245,6 +251,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "cine",
     year: 2001,
     creator: "Hayao Miyazaki",
+    studio: "Studio Ghibli",
     genre: "Animación / Fantasía",
     ageGuidance: "+7",
     synopsis:
@@ -275,7 +282,8 @@ export const INITIAL_CATALOG: MediaWork[] = [
     title: "Gravity Falls",
     mediaType: "series",
     year: 2012,
-    creator: "Alex Hirsch (Disney Television Animation)",
+    creator: "Alex Hirsch",
+    studio: "Walt Disney",
     genre: "Animación / Misterio / Comedia sobrenatural",
     ageGuidance: "+7 → +10",
     synopsis:
@@ -359,7 +367,8 @@ export const INITIAL_CATALOG: MediaWork[] = [
     title: "Batman: La Serie Animada",
     mediaType: "series",
     year: 1992,
-    creator: "Bruce Timm & Eric Radomski (Warner Bros. Animation)",
+    creator: "Bruce Timm & Eric Radomski",
+    studio: "Warner Bros.",
     genre: "Animación / Noir / Superhéroes",
     ageGuidance: "+10",
     synopsis:
@@ -399,6 +408,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "series",
     year: 2010,
     creator: "Brandon Vietti & Greg Weisman",
+    studio: "Warner Bros. / DC",
     genre: "Animación / Superhéroes / Espionaje",
     ageGuidance: "+10 → +16",
     synopsis:
@@ -538,6 +548,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "series",
     year: 2023,
     creator: "Craig Mazin & Neil Druckmann",
+    studio: "HBO / Warner Bros.",
     genre: "Drama postapocalíptico",
     ageGuidance: "+18",
     synopsis:
@@ -582,6 +593,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "series",
     year: 2021,
     creator: "Christian Linke & Alex Yee",
+    studio: "Fortiche / Netflix",
     genre: "Animación / Steampunk / Drama",
     ageGuidance: "+16",
     synopsis:
@@ -626,6 +638,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "series",
     year: 2016,
     creator: "Hermanos Duffer",
+    studio: "Netflix",
     genre: "Ciencia ficción / Terror ochentero",
     ageGuidance: "+14",
     synopsis:
@@ -670,6 +683,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "series",
     year: 2018,
     creator: "Jesse Armstrong",
+    studio: "HBO / Warner Bros.",
     genre: "Drama / Sátira corporativa",
     ageGuidance: "+16",
     synopsis:
@@ -716,6 +730,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "novelas",
     year: 2013,
     creator: "C. S. Pacat",
+    studio: "Berkley / Penguin",
     genre: "Fantasía política / Romance oscuro",
     ageGuidance: "+18",
     synopsis:
@@ -755,6 +770,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "novelas",
     year: 2015,
     creator: "C. S. Pacat",
+    studio: "Berkley / Penguin",
     genre: "Fantasía política / Romance oscuro",
     ageGuidance: "+18",
     synopsis:
@@ -799,6 +815,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "novelas",
     year: 2016,
     creator: "C. S. Pacat",
+    studio: "Berkley / Penguin",
     genre: "Fantasía política / Romance oscuro",
     ageGuidance: "+18",
     synopsis:
@@ -848,6 +865,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "novelas",
     year: 2024,
     creator: "Rebecca J. Caffery",
+    studio: "HarperCollins",
     genre: "Romance deportivo / Fórmula 1",
     ageGuidance: "+18",
     synopsis:
@@ -887,6 +905,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "novelas",
     year: 2026,
     creator: "Rebecca J. Caffery",
+    studio: "HarperCollins",
     genre: "Romance deportivo / Fórmula 1",
     ageGuidance: "+18",
     synopsis:
@@ -926,6 +945,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "novelas",
     year: 1949,
     creator: "George Orwell",
+    studio: "Secker & Warburg",
     genre: "Distopía política",
     ageGuidance: "+16",
     synopsis:
@@ -970,6 +990,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "novelas",
     year: 2017,
     creator: "Agustina Bazterrica",
+    studio: "Alfaguara",
     genre: "Distopía / Horror literario",
     ageGuidance: "+18",
     synopsis:
@@ -1014,6 +1035,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "novelas",
     year: 1955,
     creator: "Juan Rulfo",
+    studio: "Fondo de Cultura Económica",
     genre: "Realismo mágico / Novela mexicana",
     ageGuidance: "+14",
     synopsis:
@@ -1053,6 +1075,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "novelas",
     year: 2007,
     creator: "Patrick Rothfuss",
+    studio: "DAW Books / Plaza & Janés",
     genre: "Fantasía épica",
     ageGuidance: "+14",
     synopsis:
@@ -1094,6 +1117,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "manga",
     year: 2017,
     creator: "Mingwa",
+    studio: "Lezhin Comics",
     genre: "Manhwa / BL / Romance adulto",
     ageGuidance: "+18",
     synopsis:
@@ -1138,6 +1162,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "manga",
     year: 2022,
     creator: "Mingwa",
+    studio: "Lezhin Comics",
     genre: "Manhwa / BL / Drama deportivo",
     ageGuidance: "+18",
     synopsis:
@@ -1182,6 +1207,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "manga",
     year: 1989,
     creator: "Kentaro Miura",
+    studio: "Hakusensha",
     genre: "Fantasía oscura / Seinen",
     ageGuidance: "+18",
     synopsis:
@@ -1231,6 +1257,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "manga",
     year: 2018,
     creator: "Tatsuki Fujimoto",
+    studio: "Shueisha",
     genre: "Acción / Comedia negra / Shonen",
     ageGuidance: "+16",
     synopsis:
@@ -1275,6 +1302,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "manga",
     year: 2007,
     creator: "Inio Asano",
+    studio: "Shogakukan",
     genre: "Drama psicológico / Seinen",
     ageGuidance: "+18",
     synopsis:
@@ -1319,6 +1347,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "manga",
     year: 2019,
     creator: "Tatsuya Endo",
+    studio: "Shueisha",
     genre: "Comedia / Espionaje",
     ageGuidance: "+10",
     synopsis:
@@ -1355,6 +1384,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "comics",
     year: 2017,
     creator: "C. S. Pacat & Johanna the Mad",
+    studio: "BOOM! Studios",
     genre: "Cómic deportivo / Drama juvenil",
     ageGuidance: "+12",
     synopsis:
@@ -1389,6 +1419,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "comics",
     year: 1986,
     creator: "Alan Moore & Dave Gibbons",
+    studio: "DC Comics",
     genre: "Superhéroes / Deconstrucción",
     ageGuidance: "+18",
     synopsis:
@@ -1433,6 +1464,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "comics",
     year: 1980,
     creator: "Art Spiegelman",
+    studio: "Pantheon Books",
     genre: "Novela gráfica histórica / Memoria",
     ageGuidance: "+14",
     synopsis:
@@ -1467,6 +1499,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "comics",
     year: 1989,
     creator: "Neil Gaiman, Sam Kieth, Mike Dringenberg et al.",
+    studio: "DC / Vertigo",
     genre: "Fantasía oscura / Mitología",
     ageGuidance: "+16",
     synopsis:
@@ -1511,6 +1544,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     mediaType: "comics",
     year: 2012,
     creator: "Brian K. Vaughan & Fiona Staples",
+    studio: "Image Comics",
     genre: "Space opera / Fantasía",
     ageGuidance: "+18",
     synopsis:

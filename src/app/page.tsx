@@ -1,12 +1,12 @@
 /**
  * @file page.tsx
- * @description Página de inicio de SelloEmoji.
+ * @description Página de inicio (`/`) de SelloEmoji con acceso directo a las
+ * secciones independientes de Catálogo (`/catalogo`) y Glosario (`/glosario`).
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
-import { CatalogExplorer } from "@/components/CatalogExplorer";
+import { HomeHub } from "@/components/HomeHub";
 
 export default function HomePage() {
-  return <CatalogExplorer />;
+  return <HomeHub />;
 }
-

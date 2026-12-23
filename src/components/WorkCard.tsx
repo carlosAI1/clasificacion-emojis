@@ -54,7 +54,7 @@ export function WorkCard({ work, onSelect }: WorkCardProps) {
     >
       {/* Top gradient banner */}
       <div
-        className={`relative rounded-t-2xl bg-gradient-to-br ${work.accentGradient} p-4 pb-3 border-b border-white/10`}
+        className={`relative rounded-t-2xl bg-linear-to-br ${work.accentGradient} p-4 pb-3 border-b border-white/10`}
       >
         <div className="flex items-center justify-between gap-2">
           <span
@@ -91,6 +91,7 @@ export function WorkCard({ work, onSelect }: WorkCardProps) {
         </h3>
         <p className="mt-0.5 text-xs text-slate-300/90">
           {work.creator} · {work.year}
+          {work.studio ? ` · ${work.studio}` : ""}
         </p>
       </div>
 
