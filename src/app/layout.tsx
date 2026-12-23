@@ -11,6 +11,11 @@ export const metadata: Metadata = {
   title: "SelloEmoji · Clasificador Visual de Advertencias de Contenido",
   description:
     "Clasifica advertencias de contenido mediante emojis envueltos en burbujas de colores según su intensidad para cine, series, novelas, manga y cómics.",
+  icons: {
+    icon: [{ url: "/logo.svg", type: "image/svg+xml" }],
+    shortcut: "/logo.svg",
+    apple: "/logo.svg",
+  },
 };
 
 export default function RootLayout({

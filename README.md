@@ -64,15 +64,19 @@ npm run start
 ## 🗂️ Estructura del proyecto
 
 ```text
+public/
+└── logo.svg                  # Logotipo oficial SVG de SelloEmoji
 src/
 ├── app/
 │   ├── glosario/
 │   │   └── page.tsx          # Ruta independiente /glosario con el glosario detallado
 │   ├── globals.css           # Estilos globales y tema oscuro (Tailwind CSS v4)
-│   ├── layout.tsx            # Layout raíz y metadatos en español
+│   ├── icon.svg              # Favicon de la pestaña del navegador (Next.js App Router)
+│   ├── layout.tsx            # Layout raíz, metadatos SEO e iconos del navegador
 │   └── page.tsx              # Página principal del catálogo
 ├── components/
 │   ├── AddWorkModal.tsx      # Modal para clasificar nuevas obras (simple o por etapas)
+│   ├── BrandLogo.tsx         # Componente SVG reutilizable del logotipo general
 │   ├── CatalogExplorer.tsx   # Explorador principal, Modo seguro, filtros y persistencia
 │   ├── EmojiBubble.tsx       # Componente visual de burbuja coloreada sobre el emoji
 │   ├── GlossaryView.tsx      # Vista interactiva del glosario detallado de los 11 emojis

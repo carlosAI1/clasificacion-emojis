@@ -22,6 +22,7 @@ import {
   WarningEntry,
   WarningId,
 } from "@/types/content";
+import { BrandLogo } from "./BrandLogo";
 import { EmojiBubble } from "./EmojiBubble";
 import { ArrowRightLeft, Plus, RotateCcw, X } from "lucide-react";
 
@@ -224,14 +225,17 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
-          <div>
-            <h2 id="add-work-title" className="text-xl font-bold text-white">
-              Clasificar nueva obra
-            </h2>
-            <p className="mt-1 text-xs text-slate-400">
-              Pulsa cada emoji para encender su burbuja de color y ajustar la
-              intensidad (Leve → Extrema).
-            </p>
+          <div className="flex items-center gap-3">
+            <BrandLogo size="md" />
+            <div>
+              <h2 id="add-work-title" className="text-xl font-bold text-white">
+                Clasificar nueva obra
+              </h2>
+              <p className="mt-1 text-xs text-slate-400">
+                Pulsa cada emoji para encender su burbuja de color y ajustar la
+                intensidad (Leve → Extrema).
+              </p>
+            </div>
           </div>
           <button
             type="button"

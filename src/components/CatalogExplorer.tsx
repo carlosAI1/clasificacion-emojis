@@ -26,6 +26,7 @@ import {
   WarningId,
 } from "@/types/content";
 import { AddWorkModal } from "./AddWorkModal";
+import { BrandLogo } from "./BrandLogo";
 import { EmojiBubble } from "./EmojiBubble";
 import { WorkCard } from "./WorkCard";
 import { WorkDetailModal } from "./WorkDetailModal";
@@ -33,7 +34,6 @@ import {
   BookOpen,
   Plus,
   Search,
-  ShieldAlert,
   ShieldCheck,
   ShieldOff,
   SlidersHorizontal,
@@ -215,10 +215,11 @@ export function CatalogExplorer() {
       {/* Barra superior con navegación, Modo seguro y creador */}
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#060812]/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-indigo-400/40 bg-indigo-500/20 shadow-[0_0_20px_rgba(99,102,241,0.35)]">
-              <ShieldAlert className="h-5 w-5 text-indigo-300" />
-            </div>
+          <Link href="/" className="flex items-center gap-3 group">
+            <BrandLogo
+              size="md"
+              className="transition-transform duration-200 group-hover:scale-105"
+            />
             <div>
               <span className="block text-base font-bold tracking-tight text-white">
                 SelloEmoji
@@ -227,7 +228,7 @@ export function CatalogExplorer() {
                 Advertencias en burbujas · Cine, Series, Novelas, Manga y Cómics
               </span>
             </div>
-          </div>
+          </Link>
 
           <div className="flex flex-wrap items-center gap-2">
             {/* Botón de Modo seguro */}
@@ -589,8 +590,9 @@ export function CatalogExplorer() {
       {/* Pie de página con aviso de copyright */}
       <footer className="mt-12 border-t border-white/10 bg-slate-950/60">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:px-6">
-          <span>
-            🛡️ <strong className="text-slate-200">SelloEmoji</strong> ·
+          <span className="inline-flex items-center gap-2">
+            <BrandLogo size="sm" />
+            <strong className="text-slate-200">SelloEmoji</strong> ·
             Clasificación visual de advertencias de contenido
           </span>
           <div className="flex items-center gap-4">

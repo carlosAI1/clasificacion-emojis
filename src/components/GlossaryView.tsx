@@ -16,13 +16,13 @@ import {
   WARNING_CATEGORIES,
 } from "@/data/warnings";
 import { IntensityLevel, WarningId } from "@/types/content";
+import { BrandLogo } from "./BrandLogo";
 import { EmojiBubble } from "./EmojiBubble";
 import {
   ArrowLeft,
   ArrowUpRight,
   BookOpen,
   Search,
-  ShieldAlert,
   ShieldCheck,
 } from "lucide-react";
 
@@ -78,13 +78,11 @@ export function GlossaryView() {
       {/* Barra de navegación */}
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#060812]/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-3">
-            <Link
-              href="/"
-              className="flex h-10 w-10 items-center justify-center rounded-2xl border border-indigo-400/40 bg-indigo-500/20 shadow-[0_0_20px_rgba(99,102,241,0.35)] transition hover:bg-indigo-500/30"
-            >
-              <ShieldAlert className="h-5 w-5 text-indigo-300" />
-            </Link>
+          <Link href="/" className="flex items-center gap-3 group">
+            <BrandLogo
+              size="md"
+              className="transition-transform duration-200 group-hover:scale-105"
+            />
             <div>
               <span className="block text-base font-bold tracking-tight text-white">
                 SelloEmoji · Glosario
@@ -94,7 +92,7 @@ export function GlossaryView() {
                 burbujas de intensidad
               </span>
             </div>
-          </div>
+          </Link>
 
           <nav className="flex items-center gap-2">
             <Link
@@ -303,8 +301,9 @@ export function GlossaryView() {
       {/* Pie de página con copyright */}
       <footer className="mt-12 border-t border-white/10 bg-slate-950/60">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:px-6">
-          <span>
-            🛡️ <strong className="text-slate-200">SelloEmoji</strong> · Glosario
+          <span className="inline-flex items-center gap-2">
+            <BrandLogo size="sm" />
+            <strong className="text-slate-200">SelloEmoji</strong> · Glosario
             de advertencias por emoji
           </span>
           <span>© 2026 carlosAI1 · Licencia MIT</span>
