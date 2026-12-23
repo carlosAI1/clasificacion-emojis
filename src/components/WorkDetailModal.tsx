@@ -371,26 +371,14 @@ export function WorkDetailModal({
                                 {INTENSITY_MAP[first.intensity].label} (
                                 {first.intensity}/4)
                               </span>
-                              {/* Barra de intensidad animada etapa 1 */}
-                              <div className="mt-1 flex gap-1">
-                                {[1, 2, 3, 4].map((step) => {
-                                  const isFilled = step <= first.intensity;
-                                  return (
-                                    <span
-                                      key={step}
-                                      className="h-1 flex-1 overflow-hidden rounded-full bg-white/10"
-                                    >
-                                      {isFilled && (
-                                        <span
-                                          className={`animate-intensity-bar block h-full w-full rounded-full ${INTENSITY_MAP[first.intensity].barColor}`}
-                                          style={{
-                                            animationDelay: `${rowIdx * 90 + (step - 1) * 160}ms`,
-                                          }}
-                                        />
-                                      )}
-                                    </span>
-                                  );
-                                })}
+                              {/* Barra continua de intensidad etapa 1 */}
+                              <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                                <span
+                                  className={`animate-intensity-rise-${first.intensity} block h-full rounded-full`}
+                                  style={{
+                                    animationDelay: `${rowIdx * 90}ms`,
+                                  }}
+                                />
                               </div>
                               <p className="mt-1 text-[11px] leading-snug text-slate-400">
                                 {first.note || category.description}
@@ -431,26 +419,14 @@ export function WorkDetailModal({
                                 {INTENSITY_MAP[second.intensity].label} (
                                 {second.intensity}/4)
                               </span>
-                              {/* Barra de intensidad animada etapa 2 */}
-                              <div className="mt-1 flex gap-1">
-                                {[1, 2, 3, 4].map((step) => {
-                                  const isFilled = step <= second.intensity;
-                                  return (
-                                    <span
-                                      key={step}
-                                      className="h-1 flex-1 overflow-hidden rounded-full bg-white/10"
-                                    >
-                                      {isFilled && (
-                                        <span
-                                          className={`animate-intensity-bar block h-full w-full rounded-full ${INTENSITY_MAP[second.intensity].barColor}`}
-                                          style={{
-                                            animationDelay: `${rowIdx * 90 + 260 + (step - 1) * 160}ms`,
-                                          }}
-                                        />
-                                      )}
-                                    </span>
-                                  );
-                                })}
+                              {/* Barra continua de intensidad etapa 2 */}
+                              <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                                <span
+                                  className={`animate-intensity-rise-${second.intensity} block h-full rounded-full`}
+                                  style={{
+                                    animationDelay: `${rowIdx * 90 + 220}ms`,
+                                  }}
+                                />
                               </div>
                               <p className="mt-1 text-[11px] leading-snug text-slate-300">
                                 {second.note || category.description}
@@ -511,27 +487,14 @@ export function WorkDetailModal({
                           </span>
                         </div>
 
-                        {/* Barra de intensidad animada de 4 segmentos */}
-                        <div className="mt-2 flex gap-1.5">
-                          {[1, 2, 3, 4].map((step) => {
-                            const isFilled = step <= entry.intensity;
-                            return (
-                              <span
-                                key={step}
-                                className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10"
-                              >
-                                {isFilled && (
-                                  <span
-                                    className={`animate-intensity-bar block h-full w-full rounded-full ${lvl.barColor}`}
-                                    style={{
-                                      animationDelay: `${rowIdx * 95 + (step - 1) * 180}ms`,
-                                      boxShadow: `0 0 10px ${lvl.accentHex}88`,
-                                    }}
-                                  />
-                                )}
-                              </span>
-                            );
-                          })}
+                        {/* Barra continua de intensidad que sube desde Leve hasta su nivel cambiando de color gradualmente */}
+                        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10">
+                          <span
+                            className={`animate-intensity-rise-${entry.intensity} block h-full rounded-full`}
+                            style={{
+                              animationDelay: `${rowIdx * 100}ms`,
+                            }}
+                          />
                         </div>
 
                         <p className="mt-2 text-xs leading-relaxed text-slate-300">

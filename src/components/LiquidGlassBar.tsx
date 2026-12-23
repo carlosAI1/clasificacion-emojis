@@ -3,21 +3,18 @@
 /**
  * @file LiquidGlassBar.tsx
  * @description Representación visual animada de la barra Liquid Glass de CareMoji:
- * aparición secuencial (primero el círculo de edad en Quicksand con color oficial español,
- * después las burbujas de advertencia con su nombre visible y, tras unos segundos, los nombres
- * se repliegan suavemente dejando la barra compacta).
+ * círculo de color con la edad en Quicksand según la normativa española y burbujas
+ * de advertencia coloreadas según su intensidad (1 a 4).
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import React, { useEffect, useMemo, useState } from "react";
 import { AGE_RATING_MAP, AgeRatingId } from "@/data/ageRules";
-import { INTENSITY_MAP, WARNING_MAP, getMaxIntensity } from "@/data/warnings";
+import { INTENSITY_MAP, getMaxIntensity } from "@/data/warnings";
 import { WarningEntry } from "@/types/content";
 import { EmojiBubble } from "./EmojiBubble";
 
 export type GlassBarSize = "sm" | "md" | "lg";
-
-type RevealPhase = "age" | "warnings-labeled" | "compact";
 
 interface LiquidGlassBarProps {
   ageId: AgeRatingId;
@@ -40,7 +37,6 @@ const BAR_SIZE_STYLES: Record<
     divider: string;
     bubbleSize: "sm" | "md" | "lg";
     gap: string;
-    labelText: string;
   }
 > = {
   sm: {
@@ -51,7 +47,6 @@ const BAR_SIZE_STYLES: Record<
     divider: "h-7 sm:h-8",
     bubbleSize: "sm",
     gap: "gap-1.5 sm:gap-2",
-    labelText: "text-[11px]",
   },
   md: {
     container: "px-3.5 py-2.5 gap-3 sm:px-6 sm:py-4 sm:gap-5",
@@ -61,7 +56,6 @@ const BAR_SIZE_STYLES: Record<
     divider: "h-9 sm:h-12",
     bubbleSize: "md",
     gap: "gap-2 sm:gap-3",
-    labelText: "text-xs sm:text-[13px]",
   },
   lg: {
     container: "px-4 py-3 gap-3.5 sm:px-8 sm:py-5 sm:gap-6",
@@ -71,7 +65,6 @@ const BAR_SIZE_STYLES: Record<
     divider: "h-10 sm:h-14",
     bubbleSize: "lg",
     gap: "gap-2.5 sm:gap-4",
-    labelText: "text-xs sm:text-sm",
   },
 };
 
@@ -79,7 +72,7 @@ export function LiquidGlassBar({
   ageId,
   ageLabel,
   warnings,
-  size = "md",
+  size = "sm",
   showLevelBadges = true,
   replayToken = 0,
 }: LiquidGlassBarProps) {
@@ -99,28 +92,19 @@ export function LiquidGlassBar({
     [ageId, sortedWarnings, replayToken]
   );
 
-  const [phase, setPhase] = useState<RevealPhase>("age");
+  const [showWarnings, setShowWarnings] = useState(false);
 
-  // Secuencia: 1) solo edad -> 2) advertencias con nombre -> 3) nombres desaparecen suavemente
+  // Secuencia limpia: primero aparece la edad y después las burbujas de advertencia
   useEffect(() => {
-    setPhase("age");
-
-    const showWarningsTimer = window.setTimeout(() => {
-      setPhase("warnings-labeled");
-    }, 520);
-
-    const hideLabelsTimer = window.setTimeout(() => {
-      setPhase("compact");
-    }, 3700);
+    setShowWarnings(false);
+    const timer = window.setTimeout(() => {
+      setShowWarnings(true);
+    }, 420);
 
     return () => {
-      window.clearTimeout(showWarningsTimer);
-      window.clearTimeout(hideLabelsTimer);
+      window.clearTimeout(timer);
     };
   }, [signature]);
-
-  const showWarnings = phase !== "age";
-  const showLabels = phase === "warnings-labeled";
 
   const maxIntensity = getMaxIntensity(sortedWarnings);
   const auraHex = maxIntensity
@@ -128,7 +112,7 @@ export function LiquidGlassBar({
     : ageConfig.accentHex;
 
   return (
-    <div className="animate-glass-enter relative inline-flex max-w-full items-center justify-center">
+    <div className="relative inline-flex max-w-full items-center justify-center">
       {/* Halo ambiental animado tintado por la edad y la intensidad máxima */}
       <div
         aria-hidden="true"
@@ -141,7 +125,7 @@ export function LiquidGlassBar({
       {/* Contenedor principal Liquid Glass con flotación suave y realce al pasar el cursor */}
       <div
         className={[
-          "liquid-glass-bar animate-glass-float hover:[animation-play-state:paused] hover:scale-[1.015] relative flex max-w-full flex-wrap items-center justify-center rounded-[2rem] sm:rounded-full transition-all duration-500",
+          "liquid-glass-bar animate-glass-float hover:[animation-play-state:paused] hover:scale-[1.015] relative flex max-w-full flex-wrap items-center justify-center rounded-4xl sm:rounded-full transition-all duration-500",
           dims.container,
         ].join(" ")}
       >
@@ -193,7 +177,7 @@ export function LiquidGlassBar({
           </span>
         </div>
 
-        {/* Paso 2 y 3: Separador + Burbujas de advertencia con nombre temporal */}
+        {/* Paso 2: Separador + Burbujas de advertencia */}
         {showWarnings && (
           <>
             <div
@@ -206,47 +190,28 @@ export function LiquidGlassBar({
 
             <div
               className={[
-                "relative z-10 flex flex-wrap items-center justify-center transition-all duration-500",
+                "relative z-10 flex flex-wrap items-center justify-center",
                 dims.gap,
               ].join(" ")}
             >
               {sortedWarnings.length > 0 ? (
-                sortedWarnings.map((entry, idx) => {
-                  const cat = WARNING_MAP[entry.warningId];
-                  return (
-                    <div
-                      key={`${signature}-${entry.warningId}`}
-                      className={[
-                        "animate-bubble-pop inline-flex items-center rounded-full transition-all duration-700 ease-in-out",
-                        showLabels
-                          ? "border border-white/15 bg-white/10 py-0.5 pl-0.5 pr-3 backdrop-blur-md"
-                          : "border border-transparent bg-transparent p-0",
-                      ].join(" ")}
-                      style={{
-                        animationDelay: `${Math.min(idx * 85, 420)}ms`,
-                      }}
-                    >
-                      <EmojiBubble
-                        warningId={entry.warningId}
-                        intensity={entry.intensity}
-                        note={entry.note}
-                        size={dims.bubbleSize}
-                        showLevelBadge={showLevelBadges}
-                      />
-                      <span
-                        className={[
-                          "overflow-hidden whitespace-nowrap font-semibold text-white/95 transition-all duration-700 ease-in-out",
-                          dims.labelText,
-                          showLabels
-                            ? "ml-2 max-w-36 opacity-100"
-                            : "ml-0 max-w-0 opacity-0",
-                        ].join(" ")}
-                      >
-                        {cat.shortLabel}
-                      </span>
-                    </div>
-                  );
-                })
+                sortedWarnings.map((entry, idx) => (
+                  <div
+                    key={`${signature}-${entry.warningId}`}
+                    className="animate-bubble-pop"
+                    style={{
+                      animationDelay: `${Math.min(idx * 75, 360)}ms`,
+                    }}
+                  >
+                    <EmojiBubble
+                      warningId={entry.warningId}
+                      intensity={entry.intensity}
+                      note={entry.note}
+                      size={dims.bubbleSize}
+                      showLevelBadge={showLevelBadges}
+                    />
+                  </div>
+                ))
               ) : (
                 <span className="animate-fade-in inline-flex items-center gap-2 rounded-full border border-emerald-300/35 bg-emerald-500/15 px-3.5 py-1.5 text-xs font-semibold text-emerald-100 backdrop-blur-md">
                   <span>🌿</span>

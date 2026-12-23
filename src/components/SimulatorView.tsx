@@ -3,9 +3,9 @@
 /**
  * @file SimulatorView.tsx
  * @description Sección interactiva y responsive del Simulador (`/simulador`) de CareMoji con barra
- * Liquid Glass animada (aparición secuencial: edad en Quicksand -> advertencias con nombre ->
- * repliegue automático de nombres), desplegable de obras integrado en la barra de fondo en modo Obras
- * y modo Personalizado con bloqueo automático de advertencias e intensidades según la normativa española.
+ * Liquid Glass en tamaño compacto (aparición secuencial: edad en Quicksand -> advertencias con nombre ->
+ * repliegue automático de nombres), desplegable simplificado de obras junto a Modo Obras y modo
+ * Personalizado con bloqueo automático de advertencias e intensidades según la normativa española.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -23,21 +23,18 @@ import { INITIAL_CATALOG } from "@/data/catalog";
 import {
   INTENSITY_LEVELS,
   INTENSITY_MAP,
-  MEDIA_TYPES,
   MEDIA_TYPE_MAP,
   WARNING_CATEGORIES,
   WARNING_MAP,
-  getMaxIntensity,
 } from "@/data/warnings";
 import {
   IntensityLevel,
-  MediaType,
   MediaWork,
   WarningEntry,
   WarningId,
 } from "@/types/content";
 import { BrandLogo } from "./BrandLogo";
-import { GlassBarSize, LiquidGlassBar } from "./LiquidGlassBar";
+import { LiquidGlassBar } from "./LiquidGlassBar";
 import {
   ArrowLeft,
   ArrowRightLeft,
@@ -108,7 +105,6 @@ const DEFAULT_CUSTOM_WARNINGS: WarningEntry[] = [
 export function SimulatorView() {
   const [mode, setMode] = useState<SimulatorMode>("obras");
   const [backdrop, setBackdrop] = useState<BackdropId>("cinema");
-  const [barSize, setBarSize] = useState<GlassBarSize>("md");
   const [showLevelBadges, setShowLevelBadges] = useState(true);
   const [replayToken, setReplayToken] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -116,9 +112,6 @@ export function SimulatorView() {
   // Catálogo (incluye obras propias guardadas en localStorage)
   const [customWorks, setCustomWorks] = useState<MediaWork[]>([]);
   const [workSearch, setWorkSearch] = useState("");
-  const [workMediaFilter, setWorkMediaFilter] = useState<MediaType | "all">(
-    "all"
-  );
   const [selectedWorkId, setSelectedWorkId] = useState<string>(
     "series-young-justice"
   );
@@ -184,16 +177,13 @@ export function SimulatorView() {
 
   const filteredWorks = useMemo(() => {
     const q = workSearch.trim().toLowerCase();
+    if (!q) return allWorks;
     return allWorks.filter((w) => {
-      if (workMediaFilter !== "all" && w.mediaType !== workMediaFilter) {
-        return false;
-      }
-      if (!q) return true;
       const haystack =
         `${w.title} ${w.creator} ${w.studio ?? ""} ${w.genre} ${w.ageGuidance} ${w.year}`.toLowerCase();
       return haystack.includes(q);
     });
-  }, [allWorks, workSearch, workMediaFilter]);
+  }, [allWorks, workSearch]);
 
   const handleSelectWork = (work: MediaWork) => {
     setSelectedWorkId(work.id);
@@ -436,8 +426,8 @@ export function SimulatorView() {
       </header>
 
       <main className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8 space-y-6 sm:space-y-8">
-        {/* Barra superior de acciones y selector de modo */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between animate-fade-in">
+        {/* Barra superior de acciones, selector de modo y desplegable de obras */}
+        <div className="relative z-40 flex flex-col gap-3 md:flex-row md:items-center md:justify-between animate-fade-in">
           <Link
             href="/"
             className="inline-flex w-fit items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-100 transition hover:border-cyan-400/50 hover:bg-cyan-500/15 hover:text-white"
@@ -446,37 +436,159 @@ export function SimulatorView() {
             <span>Volver a Inicio</span>
           </Link>
 
-          {/* Selector de modo: Obras vs Personalizado */}
-          <div className="grid grid-cols-2 sm:inline-flex items-center rounded-2xl border border-white/15 bg-slate-900/90 p-1 shadow-lg">
-            <button
-              type="button"
-              onClick={() => setMode("obras")}
-              className={[
-                "inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all duration-200 cursor-pointer",
-                mode === "obras"
-                  ? "bg-linear-to-r from-indigo-500 to-cyan-500 text-white shadow-md shadow-indigo-500/30"
-                  : "text-slate-300 hover:bg-white/5 hover:text-white",
-              ].join(" ")}
-            >
-              <Film className="h-3.5 w-3.5" />
-              <span>Modo Obras</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setIsWorksDropdownOpen(false);
-                setMode("personalizado");
-              }}
-              className={[
-                "inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all duration-200 cursor-pointer",
-                mode === "personalizado"
-                  ? "bg-linear-to-r from-fuchsia-500 to-indigo-500 text-white shadow-md shadow-fuchsia-500/30"
-                  : "text-slate-300 hover:bg-white/5 hover:text-white",
-              ].join(" ")}
-            >
-              <Sliders className="h-3.5 w-3.5" />
-              <span>Modo Personalizado</span>
-            </button>
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+            {/* Desplegable simplificado de obras al lado de Modo Obras */}
+            {mode === "obras" && (
+              <div ref={worksDropdownRef} className="relative w-full sm:w-auto">
+                <button
+                  type="button"
+                  aria-expanded={isWorksDropdownOpen}
+                  aria-haspopup="listbox"
+                  onClick={() => setIsWorksDropdownOpen((open) => !open)}
+                  className={[
+                    "flex w-full sm:w-64 items-center justify-between gap-2 rounded-2xl border px-3 py-2 text-left transition cursor-pointer shadow-lg",
+                    isWorksDropdownOpen
+                      ? "border-cyan-400/65 bg-slate-900 text-white"
+                      : "border-white/15 bg-slate-900/90 text-slate-100 hover:border-cyan-400/45 hover:bg-slate-900",
+                  ].join(" ")}
+                >
+                  <span className="flex items-center gap-2 min-w-0">
+                    <span
+                      className={[
+                        "font-quicksand flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold shadow-sm",
+                        AGE_RATING_MAP[workAgeId].circleBg,
+                        AGE_RATING_MAP[workAgeId].circleBorder,
+                        AGE_RATING_MAP[workAgeId].textColor,
+                      ].join(" ")}
+                    >
+                      {workAgeId}
+                    </span>
+                    <span className="truncate text-xs font-semibold">
+                      {selectedWork.title}
+                    </span>
+                  </span>
+                  <ChevronDown
+                    className={[
+                      "h-4 w-4 shrink-0 text-cyan-300 transition-transform duration-200",
+                      isWorksDropdownOpen ? "rotate-180" : "",
+                    ].join(" ")}
+                  />
+                </button>
+
+                {isWorksDropdownOpen && (
+                  <div
+                    role="listbox"
+                    aria-label="Selector de obras"
+                    className="animate-modal-pop absolute left-0 sm:right-0 sm:left-auto top-full z-50 mt-2 w-full sm:w-80 rounded-2xl border border-white/15 bg-slate-950/95 p-2.5 shadow-2xl backdrop-blur-xl space-y-2"
+                  >
+                    <div className="relative">
+                      <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                      <input
+                        type="text"
+                        value={workSearch}
+                        onChange={(e) => setWorkSearch(e.target.value)}
+                        placeholder="Buscar obra..."
+                        className="w-full rounded-xl border border-white/10 bg-slate-900 py-1.5 pl-8 pr-2.5 text-xs text-white placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="max-h-64 overflow-y-auto pr-0.5 space-y-1">
+                      {filteredWorks.length > 0 ? (
+                        filteredWorks.map((work) => {
+                          const isSelected = work.id === selectedWork.id;
+                          const media = MEDIA_TYPE_MAP[work.mediaType];
+                          const ageId = resolveAgeRatingId(work.ageGuidance);
+                          const ageCfg = AGE_RATING_MAP[ageId];
+
+                          return (
+                            <button
+                              key={work.id}
+                              type="button"
+                              role="option"
+                              aria-selected={isSelected}
+                              onClick={() => handleSelectWork(work)}
+                              className={[
+                                "flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left transition cursor-pointer",
+                                isSelected
+                                  ? "bg-cyan-500/20 text-white"
+                                  : "text-slate-200 hover:bg-white/10 hover:text-white",
+                              ].join(" ")}
+                            >
+                              <span className="flex items-center gap-2 min-w-0">
+                                <span
+                                  className={[
+                                    "font-quicksand flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold",
+                                    ageCfg.circleBg,
+                                    ageCfg.circleBorder,
+                                    ageCfg.textColor,
+                                  ].join(" ")}
+                                >
+                                  {ageId}
+                                </span>
+                                <span className="truncate text-xs font-medium">
+                                  {work.title}
+                                </span>
+                              </span>
+                              <span className="shrink-0 text-xs opacity-75">
+                                {media.emoji}
+                              </span>
+                            </button>
+                          );
+                        })
+                      ) : (
+                        <p className="py-4 text-center text-xs text-slate-400">
+                          Sin resultados
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="border-t border-white/10 pt-2">
+                      <button
+                        type="button"
+                        onClick={handleForkWorkToCustom}
+                        className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-fuchsia-400/35 bg-fuchsia-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-fuchsia-200 transition hover:bg-fuchsia-500/25 hover:text-white cursor-pointer"
+                      >
+                        <Wand2 className="h-3 w-3" />
+                        <span>Editar en Personalizado</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Selector de modo: Obras vs Personalizado */}
+            <div className="grid grid-cols-2 sm:inline-flex items-center rounded-2xl border border-white/15 bg-slate-900/90 p-1 shadow-lg">
+              <button
+                type="button"
+                onClick={() => setMode("obras")}
+                className={[
+                  "inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all duration-200 cursor-pointer",
+                  mode === "obras"
+                    ? "bg-linear-to-r from-indigo-500 to-cyan-500 text-white shadow-md shadow-indigo-500/30"
+                    : "text-slate-300 hover:bg-white/5 hover:text-white",
+                ].join(" ")}
+              >
+                <Film className="h-3.5 w-3.5" />
+                <span>Modo Obras</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsWorksDropdownOpen(false);
+                  setMode("personalizado");
+                }}
+                className={[
+                  "inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all duration-200 cursor-pointer",
+                  mode === "personalizado"
+                    ? "bg-linear-to-r from-fuchsia-500 to-indigo-500 text-white shadow-md shadow-fuchsia-500/30"
+                    : "text-slate-300 hover:bg-white/5 hover:text-white",
+                ].join(" ")}
+              >
+                <Sliders className="h-3.5 w-3.5" />
+                <span>Modo Personalizado</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -570,249 +682,43 @@ export function SimulatorView() {
                 </div>
               )}
 
-            {/* BARRA LIQUID GLASS */}
-            <div className="py-4 sm:py-7 flex min-h-28 sm:min-h-36 w-full items-center justify-center">
+            {/* BARRA LIQUID GLASS (tamaño S fijo) */}
+            <div className="py-4 sm:py-6 flex min-h-24 sm:min-h-28 w-full items-center justify-center">
               <LiquidGlassBar
                 ageId={activeAgeId}
                 warnings={activeWarnings}
-                size={barSize}
+                size="sm"
                 showLevelBadges={showLevelBadges}
                 replayToken={replayToken}
               />
             </div>
 
-            {/* Barra de fondo + desplegable de obras integrado (en Modo Obras) + controles */}
-            <div className="flex w-full flex-col gap-3 rounded-2xl border border-white/15 bg-black/35 px-3.5 py-3 text-slate-200 backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between">
-              {/* Bloque izquierdo: Desplegable de obras (en Modo Obras) + selector de fondo */}
-              <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
-                {mode === "obras" && (
-                  <div ref={worksDropdownRef} className="relative w-full sm:w-auto">
-                    <button
-                      type="button"
-                      aria-expanded={isWorksDropdownOpen}
-                      aria-haspopup="listbox"
-                      onClick={() => setIsWorksDropdownOpen((open) => !open)}
-                      className={[
-                        "flex w-full sm:w-auto sm:max-w-xs items-center justify-between gap-2.5 rounded-xl border px-3 py-1.5 text-left transition cursor-pointer",
-                        isWorksDropdownOpen
-                          ? "border-cyan-400/65 bg-cyan-500/20 text-white shadow-md shadow-cyan-500/15"
-                          : "border-white/20 bg-white/10 text-white hover:border-cyan-400/45 hover:bg-white/15",
-                      ].join(" ")}
-                    >
-                      <span className="flex items-center gap-2 min-w-0">
-                        <span
-                          className={[
-                            "font-quicksand flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold shadow-sm",
-                            AGE_RATING_MAP[workAgeId].circleBg,
-                            AGE_RATING_MAP[workAgeId].circleBorder,
-                            AGE_RATING_MAP[workAgeId].textColor,
-                          ].join(" ")}
-                        >
-                          {workAgeId}
-                        </span>
-                        <span className="truncate text-xs font-bold">
-                          {selectedWork.title}
-                        </span>
-                      </span>
-                      <ChevronDown
-                        className={[
-                          "h-4 w-4 shrink-0 text-cyan-300 transition-transform duration-200",
-                          isWorksDropdownOpen ? "rotate-180" : "",
-                        ].join(" ")}
-                      />
-                    </button>
-
-                    {/* Popover desplegable de obras */}
-                    {isWorksDropdownOpen && (
-                      <div
-                        role="listbox"
-                        aria-label="Selector desplegable de obras"
-                        className="animate-modal-pop absolute left-0 top-full z-50 mt-2.5 w-[min(calc(100vw-2.5rem),32rem)] rounded-2xl border border-white/15 bg-slate-950/95 p-3.5 shadow-2xl backdrop-blur-xl space-y-3"
-                      >
-                        {/* Buscador */}
-                        <div className="relative">
-                          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-                          <input
-                            type="text"
-                            value={workSearch}
-                            onChange={(e) => setWorkSearch(e.target.value)}
-                            placeholder="Buscar obra, autoría, estudio o edad..."
-                            className="w-full rounded-xl border border-white/15 bg-slate-900/90 py-2 pl-8 pr-3 text-xs text-white placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none"
-                          />
-                        </div>
-
-                        {/* Filtros por formato */}
-                        <div className="flex flex-wrap gap-1">
-                          <button
-                            type="button"
-                            onClick={() => setWorkMediaFilter("all")}
-                            className={[
-                              "rounded-lg border px-2 py-1 text-[11px] font-semibold transition cursor-pointer",
-                              workMediaFilter === "all"
-                                ? "border-cyan-400/50 bg-cyan-500/20 text-white"
-                                : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10",
-                            ].join(" ")}
-                          >
-                            Todas ({allWorks.length})
-                          </button>
-                          {MEDIA_TYPES.map((m) => (
-                            <button
-                              key={m.id}
-                              type="button"
-                              onClick={() => setWorkMediaFilter(m.id)}
-                              className={[
-                                "rounded-lg border px-2 py-1 text-[11px] font-semibold transition cursor-pointer",
-                                workMediaFilter === m.id
-                                  ? "border-cyan-400/50 bg-cyan-500/20 text-white"
-                                  : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10",
-                              ].join(" ")}
-                            >
-                              {m.emoji} {m.label}
-                            </button>
-                          ))}
-                        </div>
-
-                        {/* Lista desplazable de obras */}
-                        {filteredWorks.length > 0 ? (
-                          <div className="max-h-72 overflow-y-auto pr-1 space-y-1.5">
-                            {filteredWorks.map((work) => {
-                              const isSelected = work.id === selectedWork.id;
-                              const media = MEDIA_TYPE_MAP[work.mediaType];
-                              const ageId = resolveAgeRatingId(work.ageGuidance);
-                              const ageCfg = AGE_RATING_MAP[ageId];
-                              const maxLvl = getMaxIntensity(work.warnings);
-
-                              return (
-                                <button
-                                  key={work.id}
-                                  type="button"
-                                  role="option"
-                                  aria-selected={isSelected}
-                                  onClick={() => handleSelectWork(work)}
-                                  className={[
-                                    "group flex w-full items-center justify-between gap-2.5 rounded-xl border p-2.5 text-left transition cursor-pointer",
-                                    isSelected
-                                      ? "border-cyan-400/65 bg-cyan-500/15"
-                                      : "border-white/10 bg-slate-900/70 hover:border-white/25 hover:bg-slate-900",
-                                  ].join(" ")}
-                                >
-                                  <div className="flex items-center gap-2.5 min-w-0">
-                                    <span
-                                      className={[
-                                        "font-quicksand flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-xs font-bold shadow-sm",
-                                        ageCfg.circleBg,
-                                        ageCfg.circleBorder,
-                                        ageCfg.textColor,
-                                      ].join(" ")}
-                                    >
-                                      {ageId}
-                                    </span>
-                                    <div className="min-w-0">
-                                      <div className="flex items-center gap-1.5">
-                                        <span className="truncate text-xs font-bold text-white">
-                                          {work.title}
-                                        </span>
-                                        {work.segments &&
-                                          work.segments.length > 0 && (
-                                            <ArrowRightLeft
-                                              className="h-3 w-3 shrink-0 text-amber-300"
-                                              aria-label="Cambio de tono"
-                                            />
-                                          )}
-                                      </div>
-                                      <span className="block truncate text-[11px] text-slate-400">
-                                        {media.emoji} {media.label} · {work.year}{" "}
-                                        · {work.warnings.length} advertencias
-                                      </span>
-                                    </div>
-                                  </div>
-
-                                  {maxLvl !== 0 && (
-                                    <span
-                                      className={[
-                                        "shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-bold",
-                                        INTENSITY_MAP[maxLvl].badgeBg,
-                                        INTENSITY_MAP[maxLvl].badgeText,
-                                      ].join(" ")}
-                                    >
-                                      Nv. {maxLvl}
-                                    </span>
-                                  )}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        ) : (
-                          <div className="rounded-xl border border-white/10 bg-slate-900/50 p-4 text-center text-xs text-slate-400">
-                            No se encontraron obras con esa búsqueda.
-                          </div>
-                        )}
-
-                        {/* Acceso directo para llevar la obra al modo Personalizado */}
-                        <div className="border-t border-white/10 pt-2.5">
-                          <button
-                            type="button"
-                            onClick={handleForkWorkToCustom}
-                            className="flex w-full items-center justify-center gap-2 rounded-xl border border-fuchsia-400/40 bg-fuchsia-500/15 px-3 py-2 text-xs font-semibold text-fuchsia-200 transition hover:bg-fuchsia-500/25 hover:text-white cursor-pointer"
-                          >
-                            <Wand2 className="h-3.5 w-3.5" />
-                            <span>Editar esta obra en modo Personalizado</span>
-                          </button>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Selector de fondo */}
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="mr-0.5 text-[11px] font-semibold opacity-75">
-                    Fondo:
-                  </span>
-                  {BACKDROPS.map((bg) => (
-                    <button
-                      key={bg.id}
-                      type="button"
-                      onClick={() => setBackdrop(bg.id)}
-                      className={[
-                        "rounded-lg px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
-                        backdrop === bg.id
-                          ? "bg-white/20 text-white ring-1 ring-white/35"
-                          : "hover:bg-white/10 text-slate-300",
-                      ].join(" ")}
-                    >
-                      {bg.label}
-                    </button>
-                  ))}
-                </div>
+            {/* Barra de fondo y controles */}
+            <div className="flex w-full flex-col gap-3 rounded-2xl border border-white/15 bg-black/35 px-3.5 py-3 text-slate-200 backdrop-blur-xl sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+              {/* Selector de fondo */}
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="mr-0.5 text-[11px] font-semibold opacity-75">
+                  Fondo:
+                </span>
+                {BACKDROPS.map((bg) => (
+                  <button
+                    key={bg.id}
+                    type="button"
+                    onClick={() => setBackdrop(bg.id)}
+                    className={[
+                      "rounded-lg px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
+                      backdrop === bg.id
+                        ? "bg-white/20 text-white ring-1 ring-white/35"
+                        : "hover:bg-white/10 text-slate-300",
+                    ].join(" ")}
+                  >
+                    {bg.label}
+                  </button>
+                ))}
               </div>
 
-              {/* Bloque derecho: Tamaño, niveles, repetir animación y copiar */}
+              {/* Niveles, repetir animación y copiar */}
               <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex items-center rounded-lg border border-white/15 bg-black/20 p-0.5">
-                  {(
-                    [
-                      { id: "sm", label: "S" },
-                      { id: "md", label: "M" },
-                      { id: "lg", label: "L" },
-                    ] as const
-                  ).map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => setBarSize(opt.id)}
-                      className={[
-                        "rounded-md px-2 py-0.5 text-[11px] font-bold transition cursor-pointer",
-                        barSize === opt.id
-                          ? "bg-white/25 text-white"
-                          : "text-slate-300 hover:text-white",
-                      ].join(" ")}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-
                 <button
                   type="button"
                   onClick={() => setShowLevelBadges((v) => !v)}
@@ -1071,7 +977,7 @@ export function SimulatorView() {
                               className={[
                                 "flex items-center justify-center gap-1 rounded-xl border py-1.5 text-[11px] font-bold transition-all duration-150",
                                 isLevelLocked
-                                  ? "cursor-not-allowed border-white/5 bg-white/[0.02] text-slate-600"
+                                  ? "cursor-not-allowed border-white/5 bg-white/2 text-slate-600"
                                   : isCurrent
                                     ? `${lvl.badgeBg} ${lvl.badgeText} scale-[1.03] shadow-sm cursor-pointer`
                                     : "border-white/10 bg-white/5 text-slate-300 hover:border-white/25 hover:text-white cursor-pointer",
