@@ -56,7 +56,7 @@ export function EmojiBubble({
   const Tag = onClick ? "button" : "div";
 
   return (
-    <div className="group/bubble relative inline-flex flex-col items-center">
+    <div className="group/bubble relative hover:z-30 focus-within:z-30 inline-flex flex-col items-center">
       <Tag
         type={onClick ? "button" : undefined}
         onClick={onClick}

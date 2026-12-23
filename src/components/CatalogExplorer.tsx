@@ -395,7 +395,7 @@ export function CatalogExplorer() {
       />
 
       {/* Barra superior con navegación unificada */}
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#060812]/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#060812]/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <Link href="/" className="flex items-center gap-3 group">
             <BrandLogo

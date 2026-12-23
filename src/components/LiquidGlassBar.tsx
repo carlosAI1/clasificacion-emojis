@@ -2,16 +2,18 @@
 
 /**
  * @file LiquidGlassBar.tsx
- * @description Representación visual animada de la barra Liquid Glass de CareMoji:
- * círculo de color con la edad en Quicksand según la normativa española y burbujas
- * de advertencia coloreadas según su intensidad (1 a 4).
+ * @description Representación visual de la barra Liquid Glass de CareMoji con
+ * sistema hover interactivo: círculo de color con la edad en Quicksand según la
+ * normativa española y burbujas de advertencia coloreadas según su intensidad (1 a 4).
+ * Al pasar el cursor sobre la barra, la edad o cada advertencia, responde con realce,
+ * foco selectivo, cambio dinámico de halo y tooltips informativos.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { AGE_RATING_MAP, AgeRatingId } from "@/data/ageRules";
-import { INTENSITY_MAP, getMaxIntensity } from "@/data/warnings";
-import { WarningEntry } from "@/types/content";
+import { INTENSITY_MAP, WARNING_MAP, getMaxIntensity } from "@/data/warnings";
+import { WarningEntry, WarningId } from "@/types/content";
 import { EmojiBubble } from "./EmojiBubble";
 
 export type GlassBarSize = "sm" | "md" | "lg";
@@ -23,8 +25,6 @@ interface LiquidGlassBarProps {
   warnings: WarningEntry[];
   size?: GlassBarSize;
   showLevelBadges?: boolean;
-  /** Incrementar para volver a reproducir manualmente la secuencia de aparición. */
-  replayToken?: number;
 }
 
 const BAR_SIZE_STYLES: Record<
@@ -74,134 +74,204 @@ export function LiquidGlassBar({
   warnings,
   size = "sm",
   showLevelBadges = true,
-  replayToken = 0,
 }: LiquidGlassBarProps) {
   const ageConfig = AGE_RATING_MAP[ageId];
   const dims = BAR_SIZE_STYLES[size];
+
+  const [isBarHovered, setIsBarHovered] = useState(false);
+  const [isAgeHovered, setIsAgeHovered] = useState(false);
+  const [hoveredWarningId, setHoveredWarningId] = useState<WarningId | null>(
+    null
+  );
 
   const sortedWarnings = useMemo(
     () => [...warnings].sort((a, b) => b.intensity - a.intensity),
     [warnings]
   );
 
-  const signature = useMemo(
+  const hoveredEntry = useMemo(
     () =>
-      `${ageId}|${sortedWarnings
-        .map((w) => `${w.warningId}:${w.intensity}`)
-        .join(",")}|${replayToken}`,
-    [ageId, sortedWarnings, replayToken]
+      hoveredWarningId
+        ? sortedWarnings.find((w) => w.warningId === hoveredWarningId) ?? null
+        : null,
+    [hoveredWarningId, sortedWarnings]
   );
 
-  const [showWarnings, setShowWarnings] = useState(false);
-
-  // Secuencia limpia: primero aparece la edad y después las burbujas de advertencia
-  useEffect(() => {
-    setShowWarnings(false);
-    const timer = window.setTimeout(() => {
-      setShowWarnings(true);
-    }, 420);
-
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, [signature]);
-
   const maxIntensity = getMaxIntensity(sortedWarnings);
-  const auraHex = maxIntensity
+  const defaultAuraHex = maxIntensity
     ? INTENSITY_MAP[maxIntensity].accentHex
     : ageConfig.accentHex;
 
+  // El halo responde en directo al elemento sobre el que está el cursor
+  const activeAuraLeft = hoveredEntry
+    ? INTENSITY_MAP[hoveredEntry.intensity].accentHex
+    : ageConfig.accentHex;
+  const activeAuraRight = isAgeHovered
+    ? ageConfig.accentHex
+    : hoveredEntry
+      ? INTENSITY_MAP[hoveredEntry.intensity].accentHex
+      : defaultAuraHex;
+
+  const hasFocusTarget = isAgeHovered || hoveredWarningId !== null;
+
   return (
-    <div className="relative inline-flex max-w-full items-center justify-center">
-      {/* Halo ambiental animado tintado por la edad y la intensidad máxima */}
+    <div
+      className="group/glass relative inline-flex max-w-full items-center justify-center"
+      onMouseEnter={() => setIsBarHovered(true)}
+      onMouseLeave={() => {
+        setIsBarHovered(false);
+        setIsAgeHovered(false);
+        setHoveredWarningId(null);
+      }}
+    >
+      {/* Halo ambiental reactivo al hover */}
       <div
         aria-hidden="true"
-        className="animate-glass-aura pointer-events-none absolute -inset-4 rounded-full blur-2xl transition-colors duration-500"
+        className={[
+          "pointer-events-none absolute -inset-4 rounded-full blur-2xl transition-all duration-300 ease-out",
+          isBarHovered ? "opacity-75 scale-105" : "opacity-40 scale-100",
+        ].join(" ")}
         style={{
-          background: `linear-gradient(90deg, ${ageConfig.accentHex}99 0%, ${auraHex}77 100%)`,
+          background: `linear-gradient(90deg, ${activeAuraLeft}aa 0%, ${activeAuraRight}88 100%)`,
         }}
       />
 
-      {/* Contenedor principal Liquid Glass con flotación suave y realce al pasar el cursor */}
+      {/* Contenedor principal Liquid Glass con respuesta táctil al hover */}
       <div
         className={[
-          "liquid-glass-bar animate-glass-float hover:[animation-play-state:paused] hover:scale-[1.015] relative flex max-w-full flex-wrap items-center justify-center rounded-4xl sm:rounded-full transition-all duration-500",
+          "liquid-glass-bar relative flex max-w-full flex-wrap items-center justify-center rounded-4xl sm:rounded-full transition-all duration-300 ease-out",
+          isBarHovered
+            ? "-translate-y-1 scale-[1.02] ring-1 ring-white/35"
+            : "translate-y-0 scale-100",
           dims.container,
         ].join(" ")}
       >
-        {/* Capas de reflejo especular y cáustica animadas (overflow-hidden aislado para no cortar tooltips) */}
+        {/* Capas de reflejo especular que se activan suavemente al hacer hover */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
         >
-          <div className="animate-liquid-shimmer absolute inset-y-0 w-1/3 bg-linear-to-r from-transparent via-white/25 to-transparent" />
           <div
-            className="animate-glass-caustic absolute inset-y-0 w-1/4"
-            style={{
-              background: `linear-gradient(90deg, transparent, ${ageConfig.accentHex}44, transparent)`,
-            }}
+            className={[
+              "absolute inset-y-0 w-1/2 -skew-x-20 bg-linear-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out",
+              isBarHovered ? "translate-x-[220%]" : "translate-x-[-140%]",
+            ].join(" ")}
           />
-          <div className="absolute inset-x-4 top-0 h-px bg-linear-to-r from-transparent via-white/75 to-transparent" />
+          <div
+            className={[
+              "absolute inset-x-4 top-0 h-px bg-linear-to-r from-transparent via-white to-transparent transition-opacity duration-300",
+              isBarHovered ? "opacity-90" : "opacity-55",
+            ].join(" ")}
+          />
           <div className="absolute inset-x-8 bottom-0 h-px bg-linear-to-r from-transparent via-white/25 to-transparent" />
         </div>
 
-        {/* Paso 1: Círculo de color con la edad en tipografía Quicksand */}
+        {/* Círculo de color con la edad en tipografía Quicksand + tooltip en hover */}
         <div
-          key={`${ageId}-${replayToken}`}
-          title={`${ageConfig.label} · ${ageConfig.title}`}
-          aria-label={`Clasificación por edad: ${ageConfig.label}, ${ageConfig.title}`}
           className={[
-            "animate-age-pop relative z-10 flex shrink-0 items-center justify-center rounded-full border-2 select-none transition-all duration-300 hover:scale-105",
-            dims.circle,
-            ageConfig.circleBg,
-            ageConfig.circleBorder,
-            ageConfig.circleGlow,
+            "group/age relative flex shrink-0 items-center justify-center",
+            isAgeHovered ? "z-30" : "z-10",
           ].join(" ")}
+          onMouseEnter={() => setIsAgeHovered(true)}
+          onMouseLeave={() => setIsAgeHovered(false)}
         >
-          {/* Brillo especular superior del círculo de edad */}
-          <span
-            aria-hidden="true"
+          <div
+            aria-label={`Clasificación por edad: ${ageConfig.label}, ${ageConfig.title}`}
             className={[
-              "pointer-events-none absolute rounded-full bg-white/50 blur-[2px] -rotate-20",
-              dims.circleGloss,
-            ].join(" ")}
-          />
-          <span
-            className={[
-              "font-quicksand relative z-10 font-bold leading-none tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]",
-              dims.ageText,
-              ageConfig.textColor,
+              "relative flex shrink-0 items-center justify-center rounded-full border-2 select-none transition-all duration-250 ease-out cursor-pointer",
+              dims.circle,
+              ageConfig.circleBg,
+              ageConfig.circleBorder,
+              ageConfig.circleGlow,
+              isAgeHovered
+                ? "scale-112 ring-2 ring-white/50"
+                : hasFocusTarget
+                  ? "opacity-75 scale-95"
+                  : "hover:scale-110",
             ].join(" ")}
           >
-            {ageLabel ?? ageConfig.label}
-          </span>
+            {/* Brillo especular superior del círculo de edad */}
+            <span
+              aria-hidden="true"
+              className={[
+                "pointer-events-none absolute rounded-full bg-white/50 blur-[2px] -rotate-20",
+                dims.circleGloss,
+              ].join(" ")}
+            />
+            <span
+              className={[
+                "font-quicksand relative z-10 font-bold leading-none tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]",
+                dims.ageText,
+                ageConfig.textColor,
+              ].join(" ")}
+            >
+              {ageLabel ?? ageConfig.label}
+            </span>
+          </div>
+
+          {/* Tooltip flotante al hacer hover sobre la edad */}
+          <div
+            role="tooltip"
+            className="pointer-events-none invisible absolute bottom-full left-1/2 z-50 mb-3 w-56 -translate-x-1/2 translate-y-1.5 rounded-xl border border-white/15 bg-slate-950/95 p-2.5 text-left opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-200 ease-out group-hover/age:visible group-hover/age:translate-y-0 group-hover/age:opacity-100"
+          >
+            <div className="flex items-center gap-2">
+              <span
+                className={[
+                  "font-quicksand inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold",
+                  ageConfig.circleBg,
+                  ageConfig.circleBorder,
+                  ageConfig.textColor,
+                ].join(" ")}
+              >
+                {ageConfig.label}
+              </span>
+              <span className="text-xs font-bold text-white leading-tight">
+                {ageConfig.title}
+              </span>
+            </div>
+            <p className="mt-1.5 text-[11px] leading-snug text-slate-300">
+              {ageConfig.description}
+            </p>
+          </div>
         </div>
 
-        {/* Paso 2: Separador + Burbujas de advertencia */}
-        {showWarnings && (
+        {/* Separador y burbujas de advertencia (solo visibles si hay advertencias) */}
+        {sortedWarnings.length > 0 && (
           <>
             <div
               aria-hidden="true"
               className={[
-                "animate-fade-in relative z-10 hidden w-px shrink-0 bg-linear-to-b from-transparent via-white/30 to-transparent sm:block",
+                "relative z-10 hidden w-px shrink-0 bg-linear-to-b from-transparent via-white/30 to-transparent transition-opacity duration-200 sm:block",
+                isBarHovered ? "opacity-100" : "opacity-70",
                 dims.divider,
               ].join(" ")}
             />
 
             <div
               className={[
-                "relative z-10 flex flex-wrap items-center justify-center",
+                "relative flex flex-wrap items-center justify-center",
+                hoveredWarningId ? "z-30" : "z-10",
                 dims.gap,
               ].join(" ")}
             >
-              {sortedWarnings.length > 0 ? (
-                sortedWarnings.map((entry, idx) => (
+              {sortedWarnings.map((entry) => {
+                const isThisHovered = hoveredWarningId === entry.warningId;
+                const isDimmed = hasFocusTarget && !isThisHovered;
+                const cat = WARNING_MAP[entry.warningId];
+
+                return (
                   <div
-                    key={`${signature}-${entry.warningId}`}
-                    className="animate-bubble-pop"
-                    style={{
-                      animationDelay: `${Math.min(idx * 75, 360)}ms`,
-                    }}
+                    key={entry.warningId}
+                    onMouseEnter={() => setHoveredWarningId(entry.warningId)}
+                    onMouseLeave={() => setHoveredWarningId(null)}
+                    className={[
+                      "relative inline-flex items-center rounded-full transition-all duration-250 ease-out",
+                      isThisHovered
+                        ? "z-30 border border-white/25 bg-white/12 py-0.5 pl-0.5 pr-2.5 shadow-lg backdrop-blur-md"
+                        : isDimmed
+                          ? "z-10 border border-transparent opacity-55 scale-95"
+                          : "z-10 border border-transparent",
+                    ].join(" ")}
                   >
                     <EmojiBubble
                       warningId={entry.warningId}
@@ -210,14 +280,19 @@ export function LiquidGlassBar({
                       size={dims.bubbleSize}
                       showLevelBadge={showLevelBadges}
                     />
+                    <span
+                      className={[
+                        "overflow-hidden whitespace-nowrap text-[11px] font-semibold text-white transition-all duration-250 ease-out",
+                        isThisHovered
+                          ? "ml-1.5 max-w-28 opacity-100"
+                          : "ml-0 max-w-0 opacity-0",
+                      ].join(" ")}
+                    >
+                      {cat.shortLabel}
+                    </span>
                   </div>
-                ))
-              ) : (
-                <span className="animate-fade-in inline-flex items-center gap-2 rounded-full border border-emerald-300/35 bg-emerald-500/15 px-3.5 py-1.5 text-xs font-semibold text-emerald-100 backdrop-blur-md">
-                  <span>🌿</span>
-                  <span>Sin advertencias destacadas</span>
-                </span>
-              )}
+                );
+              })}
             </div>
           </>
         )}

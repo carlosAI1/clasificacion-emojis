@@ -20,6 +20,7 @@ import {
   resolveAgeRatingId,
 } from "@/data/ageRules";
 import { INITIAL_CATALOG } from "@/data/catalog";
+import { RTVE_CHANNELS, RtveChannelId } from "@/data/rtveChannels";
 import {
   INTENSITY_LEVELS,
   INTENSITY_MAP,
@@ -35,6 +36,7 @@ import {
 } from "@/types/content";
 import { BrandLogo } from "./BrandLogo";
 import { LiquidGlassBar } from "./LiquidGlassBar";
+import { RtveGraphicBar } from "./RtveGraphicBar";
 import {
   ArrowLeft,
   ArrowRightLeft,
@@ -46,11 +48,11 @@ import {
   Home,
   LayoutGrid,
   Lock,
-  Play,
   RotateCcw,
   Search,
   Sliders,
   Sparkles,
+  Tv,
   Unlock,
   Wand2,
 } from "lucide-react";
@@ -59,6 +61,8 @@ const STORAGE_KEY = "caremoji_custom_works_v1";
 const LEGACY_STORAGE_KEY = "selloemoji_custom_works_v1";
 
 type SimulatorMode = "obras" | "personalizado";
+
+type GraphicLine = "liquid-glass" | "rtve";
 
 type BackdropId = "cinema" | "neon" | "emerald" | "work";
 
@@ -104,9 +108,10 @@ const DEFAULT_CUSTOM_WARNINGS: WarningEntry[] = [
 
 export function SimulatorView() {
   const [mode, setMode] = useState<SimulatorMode>("obras");
+  const [graphicLine, setGraphicLine] = useState<GraphicLine>("liquid-glass");
+  const [rtveChannel, setRtveChannel] = useState<RtveChannelId>("la1");
   const [backdrop, setBackdrop] = useState<BackdropId>("cinema");
   const [showLevelBadges, setShowLevelBadges] = useState(true);
-  const [replayToken, setReplayToken] = useState(0);
   const [copied, setCopied] = useState(false);
 
   // Catálogo (incluye obras propias guardadas en localStorage)
@@ -378,7 +383,7 @@ export function SimulatorView() {
       />
 
       {/* Barra de navegación unificada y adaptable */}
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#060812]/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#060812]/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-3 py-3 sm:px-6 sm:py-3.5">
           <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
             <BrandLogo
@@ -427,7 +432,7 @@ export function SimulatorView() {
 
       <main className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8 space-y-6 sm:space-y-8">
         {/* Barra superior de acciones, selector de modo y desplegable de obras */}
-        <div className="relative z-40 flex flex-col gap-3 md:flex-row md:items-center md:justify-between animate-fade-in">
+        <div className="relative z-30 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <Link
             href="/"
             className="inline-flex w-fit items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-100 transition hover:border-cyan-400/50 hover:bg-cyan-500/15 hover:text-white"
@@ -595,7 +600,7 @@ export function SimulatorView() {
         {/* Escenario interactivo de la Barra Liquid Glass */}
         <section
           className={[
-            "animate-fade-in-up relative overflow-visible rounded-3xl border border-white/15 p-4 sm:p-8 lg:p-10 shadow-2xl transition-all duration-500",
+            "animate-fade-in-up relative z-10 overflow-visible rounded-3xl border border-white/15 p-4 sm:p-8 lg:p-10 shadow-2xl transition-all duration-500",
             stageBgClass,
           ].join(" ")}
         >
@@ -682,83 +687,146 @@ export function SimulatorView() {
                 </div>
               )}
 
-            {/* BARRA LIQUID GLASS (tamaño S fijo) */}
-            <div className="py-4 sm:py-6 flex min-h-24 sm:min-h-28 w-full items-center justify-center">
-              <LiquidGlassBar
-                ageId={activeAgeId}
-                warnings={activeWarnings}
-                size="sm"
-                showLevelBadges={showLevelBadges}
-                replayToken={replayToken}
-              />
+            {/* BARRA ACTIVA (Liquid Glass o Línea Gráfica RTVE) */}
+            <div className="relative z-20 py-4 sm:py-6 flex min-h-24 sm:min-h-28 w-full items-center justify-center">
+              {graphicLine === "liquid-glass" ? (
+                <LiquidGlassBar
+                  ageId={activeAgeId}
+                  warnings={activeWarnings}
+                  size="sm"
+                  showLevelBadges={showLevelBadges}
+                />
+              ) : (
+                <RtveGraphicBar
+                  ageId={activeAgeId}
+                  warnings={activeWarnings}
+                  channelId={rtveChannel}
+                  showLevelBadges={showLevelBadges}
+                />
+              )}
             </div>
 
-            {/* Barra de fondo y controles */}
-            <div className="flex w-full flex-col gap-3 rounded-2xl border border-white/15 bg-black/35 px-3.5 py-3 text-slate-200 backdrop-blur-xl sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-              {/* Selector de fondo */}
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="mr-0.5 text-[11px] font-semibold opacity-75">
-                  Fondo:
-                </span>
-                {BACKDROPS.map((bg) => (
+            {/* Selector de línea gráfica y canales RTVE */}
+            <div className="flex w-full flex-col gap-2.5 rounded-2xl border border-white/15 bg-black/35 px-3.5 py-3 text-slate-200 backdrop-blur-xl">
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                {/* Línea gráfica: Liquid Glass vs RTVE */}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="mr-0.5 text-[11px] font-semibold opacity-75">
+                    Estilo:
+                  </span>
                   <button
-                    key={bg.id}
                     type="button"
-                    onClick={() => setBackdrop(bg.id)}
+                    onClick={() => setGraphicLine("liquid-glass")}
                     className={[
-                      "rounded-lg px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
-                      backdrop === bg.id
-                        ? "bg-white/20 text-white ring-1 ring-white/35"
-                        : "hover:bg-white/10 text-slate-300",
+                      "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
+                      graphicLine === "liquid-glass"
+                        ? "border-cyan-400/60 bg-cyan-500/20 text-white"
+                        : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white",
                     ].join(" ")}
                   >
-                    {bg.label}
+                    <Sparkles className="h-3 w-3 text-cyan-300" />
+                    <span>Liquid Glass</span>
                   </button>
-                ))}
+                  <button
+                    type="button"
+                    onClick={() => setGraphicLine("rtve")}
+                    className={[
+                      "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
+                      graphicLine === "rtve"
+                        ? "border-sky-400/60 bg-sky-500/20 text-white"
+                        : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white",
+                    ].join(" ")}
+                  >
+                    <Tv className="h-3 w-3 text-sky-300" />
+                    <span>Línea RTVE</span>
+                  </button>
+                </div>
+
+                {/* Canales RTVE (solo visibles en estilo Línea RTVE) */}
+                {graphicLine === "rtve" && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="mr-0.5 text-[11px] font-semibold opacity-75">
+                      Canal:
+                    </span>
+                    {RTVE_CHANNELS.map((ch) => (
+                      <button
+                        key={ch.id}
+                        type="button"
+                        onClick={() => setRtveChannel(ch.id)}
+                        className={[
+                          "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
+                          rtveChannel === ch.id
+                            ? ch.activeButtonClass
+                            : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white",
+                        ].join(" ")}
+                      >
+                        <span
+                          className={`h-2 w-2 rounded-full ${ch.dotClass}`}
+                        />
+                        <span>{ch.name}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
-              {/* Niveles, repetir animación y copiar */}
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowLevelBadges((v) => !v)}
-                  className={[
-                    "rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
-                    showLevelBadges
-                      ? "border-indigo-400/50 bg-indigo-500/25 text-white"
-                      : "border-white/15 bg-white/5 text-slate-300",
-                  ].join(" ")}
-                >
-                  Niveles {showLevelBadges ? "ON" : "OFF"}
-                </button>
+              {/* Segunda fila: Fondo + Niveles + Copiar */}
+              <div className="flex flex-col gap-2.5 border-t border-white/10 pt-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                {/* Selector de fondo */}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="mr-0.5 text-[11px] font-semibold opacity-75">
+                    Fondo:
+                  </span>
+                  {BACKDROPS.map((bg) => (
+                    <button
+                      key={bg.id}
+                      type="button"
+                      onClick={() => setBackdrop(bg.id)}
+                      className={[
+                        "rounded-lg px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
+                        backdrop === bg.id
+                          ? "bg-white/20 text-white ring-1 ring-white/35"
+                          : "hover:bg-white/10 text-slate-300",
+                      ].join(" ")}
+                    >
+                      {bg.label}
+                    </button>
+                  ))}
+                </div>
 
-                <button
-                  type="button"
-                  onClick={() => setReplayToken((n) => n + 1)}
-                  title="Volver a reproducir la animación de aparición"
-                  className="inline-flex items-center gap-1 rounded-lg border border-cyan-400/35 bg-cyan-500/15 px-2.5 py-1 text-[11px] font-semibold text-cyan-100 transition hover:bg-cyan-500/25 cursor-pointer"
-                >
-                  <Play className="h-3 w-3" />
-                  <span>Animar</span>
-                </button>
+                {/* Niveles y copiar */}
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowLevelBadges((v) => !v)}
+                    className={[
+                      "rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
+                      showLevelBadges
+                        ? "border-indigo-400/50 bg-indigo-500/25 text-white"
+                        : "border-white/15 bg-white/5 text-slate-300",
+                    ].join(" ")}
+                  >
+                    Niveles {showLevelBadges ? "ON" : "OFF"}
+                  </button>
 
-                <button
-                  type="button"
-                  onClick={handleCopySummary}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-white/20 cursor-pointer"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-emerald-300" />
-                      <span>Copiado</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>Copiar</span>
-                    </>
-                  )}
-                </button>
+                  <button
+                    type="button"
+                    onClick={handleCopySummary}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-white/20 cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-300" />
+                        <span>Copiado</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Copiar</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -766,7 +834,7 @@ export function SimulatorView() {
 
         {/* ==================== PANEL MODO PERSONALIZADO ==================== */}
         {mode === "personalizado" && (
-          <section className="animate-fade-in-up space-y-5 sm:space-y-6">
+          <section className="animate-fade-in-up relative z-0 space-y-5 sm:space-y-6">
             {/* Paso 1: Selector de edad con círculos en Quicksand */}
             <div className="rounded-3xl border border-white/10 bg-slate-900/65 p-4 sm:p-6 shadow-xl space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">

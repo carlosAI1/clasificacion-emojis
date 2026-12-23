@@ -28,9 +28,10 @@ Aplicación web desarrollada en **Next.js** que clasifica advertencias de conten
   - ⚔️ Guerra y conflicto
   - 💀 Muerte y duelo
 
-- **✨ Simulador Liquid Glass (`/simulador`)**:
-  - **Barra Liquid Glass animada con aparición secuencial**: primero aparece el **círculo de color con la clasificación de edad según la normativa española vigente (ICAA / CNMC, sin `ERI`, sin `13` y sin signo `+`)** en tipografía Quicksand — **🟢 `TP` (Verde)**, **🔵 `7` (Azul)**, **🟡 `12` (Amarillo, texto blanco)**, **🟠 `16` (Naranja)** y **🔴 `18` (Rojo)** —, después se despliegan las **burbujas de advertencia junto a su nombre** y, tras unos segundos, los nombres desaparecen suavemente dejando la barra compacta.
-  - **Barra de escenario adaptable**: 4 fondos (*Cine oscuro*, *Neón*, *Bosque* y *Tono obra*), barra Liquid Glass en tamaño compacto (`S`), interruptor de números de nivel, botón para repetir la animación y copia de ficha al portapapeles.
+- **✨ Simulador (`/simulador`) con dos líneas gráficas**:
+  - **Liquid Glass**: barra de cristal translúcido en tamaño compacto (`S`) con sistema hover interactivo (foco selectivo, cambio dinámico de halo y tooltips), **círculo de color con la clasificación de edad según la normativa española vigente (ICAA / CNMC, sin `ERI`, sin `13` y sin signo `+`)** en tipografía Quicksand — **🟢 `TP` (Verde)**, **🔵 `7` (Azul)**, **🟡 `12` (Amarillo, texto blanco)**, **🟠 `16` (Naranja)** y **🔴 `18` (Rojo)** — junto a las **burbujas de advertencia coloreadas según intensidad**.
+  - **Línea Gráfica RTVE**: estilo broadcast basado en la última identidad visual de RTVE con mosca limpia en blanco, haz luminoso y colores oficiales de sus canales (**La 1** azul, **La 2** verde, **24h** rojo, **Teledeporte** naranja, **Clan** rosa y **RTVE Play** naranja/oscuro).
+  - **Barra de escenario adaptable**: selector de estilo (*Liquid Glass* / *Línea RTVE*), selector de canales RTVE, 4 fondos (*Cine oscuro*, *Neón*, *Bosque* y *Tono obra*), interruptor de números de nivel y copia de ficha al portapapeles.
   - **Modo Obras**: desplegable simplificado de obras situado junto al selector de modo (con buscador, lista compacta, obras propias y selector de etapas para obras con cambio de tono), más botón para pasar la obra al modo Personalizado con un clic.
   - **Modo Personalizado con bloqueo por edad**: al elegir una clasificación de edad, se **bloquean automáticamente** las advertencias incompatibles y los niveles de intensidad superiores al límite permitido para esa edad, ajustando en tiempo real las advertencias activas.
 - **🎞️ Animaciones de interfaz**: entradas escalonadas en tarjetas y vistas, modales con transición suave, **barras de intensidad animadas** en el detalle y comparativa de obras, burbujas reactivas y barra Liquid Glass animada (con soporte completo para `prefers-reduced-motion`).
@@ -98,13 +99,15 @@ src/
 │   ├── FilterModal.tsx       # Pop-up animado de filtros (año, formato, estudio, autoría, género, edad)
 │   ├── GlossaryView.tsx      # Vista interactiva del glosario detallado de los 12 emojis
 │   ├── HomeHub.tsx           # Portada principal con accesos rápidos a todas las secciones
-│   ├── LiquidGlassBar.tsx    # Barra Liquid Glass animada (edad en Quicksand + burbujas de intensidad)
+│   ├── LiquidGlassBar.tsx    # Barra Liquid Glass con sistema hover (edad en Quicksand + burbujas de intensidad)
+│   ├── RtveGraphicBar.tsx    # Barra basada en la última línea gráfica de RTVE con colores por canal
 │   ├── SimulatorView.tsx     # Simulador interactivo (desplegable Modo Obras y Modo Personalizado con bloqueo por edad)
 │   ├── WorkCard.tsx          # Tarjeta animada de obra con conmutador de etapas en vivo
 │   └── WorkDetailModal.tsx   # Vista detallada sin spoilers con barras de intensidad animadas y comparativa
 ├── data/
 │   ├── ageRules.ts           # Normativa española de edades (TP, 7, 12, 16, 18) y matriz de bloqueo de advertencias
 │   ├── catalog.ts            # Catálogo de obras (cine, series, novelas, manga y cómics)
+│   ├── rtveChannels.ts       # Paleta oficial de canales de RTVE (La 1, La 2, 24h, tdp, Clan, RTVE Play)
 │   └── warnings.ts           # Formatos, 12 categorías con ejemplos, escala y regla de Modo seguro
 └── types/
     └── content.ts            # Tipos TypeScript del dominio
