@@ -40,7 +40,7 @@ const GRADIENT_BY_MEDIA: Record<MediaType, string> = {
   comics: "from-violet-950 via-slate-900 to-purple-950",
 };
 
-const AGE_OPTIONS = ["TP", "+7", "+12", "+16", "+18"];
+const AGE_OPTIONS = ["TP", "7", "12", "16", "18"];
 
 interface StageDraft {
   label: string;
@@ -77,7 +77,7 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
   const [creator, setCreator] = useState("");
   const [studio, setStudio] = useState("");
   const [genre, setGenre] = useState("");
-  const [ageGuidance, setAgeGuidance] = useState("+12");
+  const [ageGuidance, setAgeGuidance] = useState("12");
   const [synopsis, setSynopsis] = useState("");
 
   const [hasToneShift, setHasToneShift] = useState(false);
@@ -85,8 +85,8 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
   const [editingStage, setEditingStage] = useState<0 | 1>(0);
 
   const [stages, setStages] = useState<[StageDraft, StageDraft]>([
-    { label: "Temp. 1–2", ageGuidance: "+7", levels: {}, notes: {} },
-    { label: "Temp. 3–4", ageGuidance: "+16", levels: {}, notes: {} },
+    { label: "Temp. 1–2", ageGuidance: "7", levels: {}, notes: {} },
+    { label: "Temp. 3–4", ageGuidance: "16", levels: {}, notes: {} },
   ]);
 
   const [error, setError] = useState("");
@@ -145,8 +145,8 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
     setToneShiftNote("");
     setEditingStage(0);
     setStages([
-      { label: "Temp. 1–2", ageGuidance: "+7", levels: {}, notes: {} },
-      { label: "Temp. 3–4", ageGuidance: "+16", levels: {}, notes: {} },
+      { label: "Temp. 1–2", ageGuidance: "7", levels: {}, notes: {} },
+      { label: "Temp. 3–4", ageGuidance: "16", levels: {}, notes: {} },
     ]);
     setError("");
   };

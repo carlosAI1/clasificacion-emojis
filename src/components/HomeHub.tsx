@@ -260,7 +260,7 @@ export function HomeHub() {
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-2 text-[11px] text-slate-300">
               <span className="font-quicksand inline-flex h-7 w-7 items-center justify-center rounded-full border border-orange-200/90 bg-orange-500 text-xs font-bold text-white shadow">
-                +16
+                16
               </span>
               <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-slate-950/60 px-2.5 py-1">
                 <Lock className="h-3 w-3 text-cyan-300" /> Bloqueo por edad

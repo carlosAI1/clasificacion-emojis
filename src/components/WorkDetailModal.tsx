@@ -8,7 +8,11 @@
  */
 
 import React, { useEffect, useMemo, useState } from "react";
-import { AGE_RATING_MAP, resolveAgeRatingId } from "@/data/ageRules";
+import {
+  AGE_RATING_MAP,
+  formatAgeLabel,
+  resolveAgeRatingId,
+} from "@/data/ageRules";
 import {
   INTENSITY_MAP,
   MEDIA_TYPE_MAP,
@@ -174,7 +178,7 @@ export function WorkDetailModal({
                 AGE_RATING_MAP[resolveAgeRatingId(work.ageGuidance)].textColor,
               ].join(" ")}
             >
-              {work.ageGuidance}
+              {formatAgeLabel(work.ageGuidance)}
             </span>
             {hasSegments && (
               <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-amber-500/20 px-2.5 py-1 text-xs font-semibold text-amber-200">

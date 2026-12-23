@@ -8,7 +8,11 @@
  */
 
 import React, { useState } from "react";
-import { AGE_RATING_MAP, resolveAgeRatingId } from "@/data/ageRules";
+import {
+  AGE_RATING_MAP,
+  formatAgeLabel,
+  resolveAgeRatingId,
+} from "@/data/ageRules";
 import { INTENSITY_MAP, MEDIA_TYPE_MAP, getMaxIntensity } from "@/data/warnings";
 import { MediaWork } from "@/types/content";
 import { EmojiBubble } from "./EmojiBubble";
@@ -30,7 +34,9 @@ export function WorkCard({ work, onSelect }: WorkCardProps) {
   const displayedWarnings = activeSegment
     ? activeSegment.warnings
     : work.warnings;
-  const displayedAge = activeSegment?.ageGuidance ?? work.ageGuidance;
+  const displayedAge = formatAgeLabel(
+    activeSegment?.ageGuidance ?? work.ageGuidance
+  );
   const ageConfig = AGE_RATING_MAP[resolveAgeRatingId(displayedAge)];
 
   const media = MEDIA_TYPE_MAP[work.mediaType];

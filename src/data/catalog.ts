@@ -18,7 +18,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Roger Allers & Rob Minkoff",
     studio: "Walt Disney",
     genre: "Animación / Musical / Drama familiar",
-    ageGuidance: "+7",
+    ageGuidance: "7",
     synopsis:
       "Simba, un joven cachorro de león destinado a heredar la sabana, huye tras una tragedia orquestada por su tío Scar hasta que debe afrontar su pasado.",
     accentGradient: "from-amber-950 via-orange-950/75 to-stone-950",
@@ -83,7 +83,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Christopher Nolan",
     studio: "Warner Bros.",
     genre: "Acción / Thriller policial / Superhéroes",
-    ageGuidance: "+12",
+    ageGuidance: "12",
     synopsis:
       "Batman, el teniente Gordon y el fiscal Harvey Dent unen fuerzas contra el crimen organizado de Gotham hasta que el Joker desata el caos moral en la ciudad.",
     accentGradient: "from-slate-950 via-zinc-900 to-indigo-950",
@@ -123,7 +123,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Guillermo del Toro",
     studio: "Tequila Gang / Estudios Picasso",
     genre: "Fantasía oscura / Drama",
-    ageGuidance: "+16",
+    ageGuidance: "16",
     synopsis:
       "En la posguerra española, una niña descubre un laberinto antiguo y debe superar tres pruebas mientras convive con la brutalidad de su padrastro.",
     accentGradient: "from-emerald-950 via-teal-900/70 to-slate-900",
@@ -163,7 +163,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Bong Joon-ho",
     studio: "Barunson E&A / CJ Entertainment",
     genre: "Thriller / Sátira social",
-    ageGuidance: "+16",
+    ageGuidance: "16",
     synopsis:
       "Una familia sin recursos se infiltra poco a poco en la vida cotidiana de una familia adinerada hasta que un secreto desata el caos.",
     accentGradient: "from-slate-900 via-zinc-800 to-emerald-950",
@@ -213,7 +213,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Joaquim Dos Santos, Kemp Powers, Justin K. Thompson",
     studio: "Sony Pictures Animation",
     genre: "Animación / Acción / Sci-Fi",
-    ageGuidance: "+7",
+    ageGuidance: "7",
     synopsis:
       "Miles Morales atraviesa el Multiverso y se enfrenta a una sociedad de Spider-People sobre cómo proteger a las personas que ama.",
     accentGradient: "from-fuchsia-950 via-indigo-950 to-slate-900",
@@ -253,7 +253,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Hayao Miyazaki",
     studio: "Studio Ghibli",
     genre: "Animación / Fantasía",
-    ageGuidance: "+7",
+    ageGuidance: "7",
     synopsis:
       "Chihiro queda atrapada en un mundo de espíritus tras la transformación de sus padres y debe trabajar en una casa de baños para rescatarlos.",
     accentGradient: "from-cyan-950 via-teal-950 to-amber-950/60",
@@ -285,7 +285,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Alex Hirsch",
     studio: "Walt Disney",
     genre: "Animación / Misterio / Comedia sobrenatural",
-    ageGuidance: "+7 → +12",
+    ageGuidance: "7 → 12",
     synopsis:
       "Los mellizos Dipper y Mabel pasan el verano con su tío abuelo Stan en un pueblo repleto de criaturas extrañas, diarios secretos y una conspiración dimensional.",
     accentGradient: "from-teal-950 via-amber-950/60 to-indigo-950",
@@ -318,7 +318,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
         id: "gf-t1",
         label: "Temp. 1",
         subtitle: "Misterios veraniegos y comedia ligera",
-        ageGuidance: "+7",
+        ageGuidance: "7",
         warnings: [
           {
             warningId: "terror",
@@ -341,7 +341,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
         id: "gf-t2",
         label: "Temp. 2",
         subtitle: "Secretos oscuros y Raromagedón",
-        ageGuidance: "+12",
+        ageGuidance: "12",
         warnings: [
           {
             warningId: "terror",
@@ -370,7 +370,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Bruce Timm & Eric Radomski",
     studio: "Warner Bros.",
     genre: "Animación / Noir / Superhéroes",
-    ageGuidance: "+12",
+    ageGuidance: "12",
     synopsis:
       "En una Gotham gótica y atemporal, Batman combate a una galería de villanos tan peligrosos como trágicos mientras protege a la ciudad desde las sombras.",
     accentGradient: "from-zinc-950 via-red-950/60 to-slate-900",
@@ -410,7 +410,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Brandon Vietti & Greg Weisman",
     studio: "Warner Bros. / DC",
     genre: "Animación / Superhéroes / Espionaje",
-    ageGuidance: "+7 → +16",
+    ageGuidance: "7 → 16",
     synopsis:
       "Un equipo encubierto de jóvenes héroes de DC ejecuta misiones secretas mientras crece y afronta conspiraciones globales cada vez más oscuras.",
     accentGradient: "from-sky-950 via-indigo-950 to-rose-950/80",
@@ -463,7 +463,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
         id: "yj-t1-t2",
         label: "Temp. 1–2",
         subtitle: "Etapa juvenil (Cartoon Network · 2010–2013)",
-        ageGuidance: "+7",
+        ageGuidance: "7",
         warnings: [
           {
             warningId: "violencia",
@@ -496,7 +496,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
         id: "yj-t3-t4",
         label: "Temp. 3–4",
         subtitle: "Outsiders & Phantoms (Etapa adulta · 2019–2022)",
-        ageGuidance: "+16",
+        ageGuidance: "16",
         warnings: [
           {
             warningId: "violencia",
@@ -550,7 +550,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Craig Mazin & Neil Druckmann",
     studio: "HBO / Warner Bros.",
     genre: "Drama postapocalíptico",
-    ageGuidance: "+18",
+    ageGuidance: "18",
     synopsis:
       "Veinte años después de una pandemia fúngica, un superviviente endurecido escolta a una adolescente a través de un país devastado.",
     accentGradient: "from-stone-900 via-amber-950/70 to-emerald-950",
@@ -595,7 +595,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Christian Linke & Alex Yee",
     studio: "Fortiche / Netflix",
     genre: "Animación / Steampunk / Drama",
-    ageGuidance: "+16",
+    ageGuidance: "16",
     synopsis:
       "Dos hermanas luchan en bandos opuestos de una guerra entre la utópica Piltover y la oprimida ciudad subterránea de Zaun.",
     accentGradient: "from-blue-950 via-purple-950 to-rose-950/70",
@@ -640,7 +640,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Hermanos Duffer",
     studio: "Netflix",
     genre: "Ciencia ficción / Terror ochentero",
-    ageGuidance: "+16",
+    ageGuidance: "16",
     synopsis:
       "Tras la desaparición de un niño en Hawkins, sus amigos descubren experimentos secretos y una dimensión paralela aterradora.",
     accentGradient: "from-red-950 via-slate-900 to-indigo-950",
@@ -685,7 +685,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Jesse Armstrong",
     studio: "HBO / Warner Bros.",
     genre: "Drama / Sátira corporativa",
-    ageGuidance: "+16",
+    ageGuidance: "16",
     synopsis:
       "Los hijos del patriarca de un imperio mediático compiten sin piedad por controlar la empresa mientras se destruyen emocionalmente.",
     accentGradient: "from-zinc-900 via-slate-800 to-amber-950/60",
@@ -737,7 +737,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "C. S. Pacat",
     studio: "Berkley / Penguin",
     genre: "Fantasía política / Romance oscuro",
-    ageGuidance: "+18",
+    ageGuidance: "18",
     synopsis:
       "Traicionado por su propio hermano, Damen —heredero legítimo de Akielos— es despojado de su identidad y enviado como esclavo a la corte enemiga de Vere, al servicio del calculador príncipe Laurent.",
     accentGradient: "from-amber-950 via-rose-950/80 to-slate-950",
@@ -782,7 +782,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "C. S. Pacat",
     studio: "Berkley / Penguin",
     genre: "Fantasía política / Romance oscuro",
-    ageGuidance: "+18",
+    ageGuidance: "18",
     synopsis:
       "Con ambos reinos al borde de la guerra, Damen y Laurent marchan hacia la frontera y deben formar una alianza frágil entre conspiraciones, batallas y una atracción cada vez más peligrosa.",
     accentGradient: "from-orange-950 via-amber-950/75 to-zinc-950",
@@ -832,7 +832,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "C. S. Pacat",
     studio: "Berkley / Penguin",
     genre: "Fantasía política / Romance oscuro",
-    ageGuidance: "+18",
+    ageGuidance: "18",
     synopsis:
       "Revelada la verdadera identidad de Damen y con el conflicto abierto en ambos reinos, Damen y Laurent libran la batalla definitiva por el trono, la confianza y su futuro juntos.",
     accentGradient: "from-red-950 via-amber-900/60 to-slate-950",
@@ -887,7 +887,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Rebecca J. Caffery",
     studio: "HarperCollins",
     genre: "Romance deportivo / Fórmula 1",
-    ageGuidance: "+18",
+    ageGuidance: "18",
     synopsis:
       "Kian Walker, tetracampeón de Fórmula 1 marcado por el legado de su padre, choca con su nuevo e impulsivo compañero de escudería, Harper James, en una temporada de rivalidad y química explosiva.",
     accentGradient: "from-red-950 via-rose-950/75 to-slate-900",
@@ -932,7 +932,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Rebecca J. Caffery",
     studio: "HarperCollins",
     genre: "Romance deportivo / Fórmula 1",
-    ageGuidance: "+18",
+    ageGuidance: "18",
     synopsis:
       "Tras una ruptura secreta que hunde su rendimiento en la Fórmula 1, el piloto Johannes Muller trabaja codo con codo con su ingeniero de carrera, Caleb Hughes, desatando una atracción inevitable.",
     accentGradient: "from-orange-950 via-red-950/70 to-zinc-900",
@@ -977,7 +977,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "George Orwell",
     studio: "Secker & Warburg",
     genre: "Distopía política",
-    ageGuidance: "+16",
+    ageGuidance: "16",
     synopsis:
       "Bajo la vigilancia total del Gran Hermano, Winston Smith intenta preservar su pensamiento libre y un amor prohibido en Oceanía.",
     accentGradient: "from-red-950/90 via-zinc-900 to-stone-950",
@@ -1027,7 +1027,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Agustina Bazterrica",
     studio: "Alfaguara",
     genre: "Distopía / Horror literario",
-    ageGuidance: "+18",
+    ageGuidance: "18",
     synopsis:
       "Cuando un virus hace letal la carne animal, la sociedad legaliza la cría y consumo de seres humanos bajo un lenguaje industrial frío.",
     accentGradient: "from-rose-950 via-neutral-900 to-red-950",
@@ -1077,7 +1077,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Juan Rulfo",
     studio: "Fondo de Cultura Económica",
     genre: "Realismo mágico / Novela mexicana",
-    ageGuidance: "+12",
+    ageGuidance: "12",
     synopsis:
       "Juan Preciado viaja al pueblo fantasmal de Comala para reclamar a su padre lo que le corresponde, encontrando solo ecos y murmullos.",
     accentGradient: "from-amber-950 via-stone-900 to-zinc-900",
@@ -1117,7 +1117,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Patrick Rothfuss",
     studio: "DAW Books / Plaza & Janés",
     genre: "Fantasía épica",
-    ageGuidance: "+12",
+    ageGuidance: "12",
     synopsis:
       "Kvothe, músico, mago y leyenda viva retirado en una posada, narra su infancia marcada por la tragedia y su paso por la Universidad.",
     accentGradient: "from-emerald-950 via-amber-950/60 to-slate-900",
@@ -1159,7 +1159,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Mingwa",
     studio: "Lezhin Comics",
     genre: "Manhwa / BL / Romance adulto",
-    ageGuidance: "+18",
+    ageGuidance: "18",
     synopsis:
       "Dong-gyun, un estudiante universitario tímido, descubre que el popular streamer adulto «BJ Alex» es en realidad Ji-won, el chico más admirado y distante de su facultad.",
     accentGradient: "from-fuchsia-950 via-rose-950/80 to-slate-950",
@@ -1209,7 +1209,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Mingwa",
     studio: "Lezhin Comics",
     genre: "Manhwa / BL / Drama deportivo",
-    ageGuidance: "+18",
+    ageGuidance: "18",
     synopsis:
       "Kim Dan, un fisioterapeuta acorralado por deudas y la enfermedad de su abuela, acepta un acuerdo secreto y exigente con Joo Jaekyung, un campeón invicto de MMA tan brillante como implacable.",
     accentGradient: "from-rose-950 via-red-950/80 to-neutral-950",
@@ -1259,7 +1259,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Kentaro Miura",
     studio: "Hakusensha",
     genre: "Fantasía oscura / Seinen",
-    ageGuidance: "+18",
+    ageGuidance: "18",
     synopsis:
       "Guts, el Espadachín Negro, recorre un mundo medieval asolado por demonios en busca de venganza y redención tras una traición devastadora.",
     accentGradient: "from-rose-950 via-zinc-950 to-red-900/70",
@@ -1314,7 +1314,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Tatsuki Fujimoto",
     studio: "Shueisha",
     genre: "Acción / Comedia negra / Shonen",
-    ageGuidance: "+16",
+    ageGuidance: "16",
     synopsis:
       "Denji, un joven endeudado que se fusiona con su demonio motosierra Pochita, trabaja como cazador de demonios buscando una vida digna.",
     accentGradient: "from-orange-950 via-red-950 to-zinc-900",
@@ -1364,7 +1364,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Inio Asano",
     studio: "Shogakukan",
     genre: "Drama psicológico / Seinen",
-    ageGuidance: "+18",
+    ageGuidance: "18",
     synopsis:
       "Sigue el crecimiento de Punpun, dibujado como un pájaro minimalista, desde la infancia hasta la adultez en un retrato crudo de la soledad.",
     accentGradient: "from-slate-900 via-indigo-950 to-neutral-950",
@@ -1414,7 +1414,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Tatsuya Endo",
     studio: "Shueisha",
     genre: "Comedia / Espionaje",
-    ageGuidance: "+12",
+    ageGuidance: "12",
     synopsis:
       "Un espía, una asesina y una niña telépata forman una familia falsa para cumplir una misión secreta mientras intentan llevarse bien.",
     accentGradient: "from-emerald-950 via-rose-950/50 to-amber-950/60",
@@ -1451,7 +1451,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "C. S. Pacat & Johanna the Mad",
     studio: "BOOM! Studios",
     genre: "Cómic deportivo / Drama juvenil",
-    ageGuidance: "+12",
+    ageGuidance: "12",
     synopsis:
       "Nicholas Cox, hijo ilegítimo de un legendario campeón de esgrima, consigue una beca en la prestigiosa escuela Kings Row, donde se enfrenta a su prodigioso y frío rival Seiji Katayama.",
     accentGradient: "from-sky-950 via-indigo-950 to-amber-950/70",
@@ -1486,7 +1486,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Alan Moore & Dave Gibbons",
     studio: "DC Comics",
     genre: "Superhéroes / Deconstrucción",
-    ageGuidance: "+18",
+    ageGuidance: "18",
     synopsis:
       "En una Guerra Fría alternativa de 1985, el asesinato de un antiguo vigilante destapa una conspiración que cuestiona el papel de los héroes.",
     accentGradient: "from-amber-950 via-yellow-900/40 to-zinc-950",
@@ -1536,7 +1536,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Art Spiegelman",
     studio: "Pantheon Books",
     genre: "Novela gráfica histórica / Memoria",
-    ageGuidance: "+16",
+    ageGuidance: "16",
     synopsis:
       "Art Spiegelman entrevista a su padre, superviviente del Holocausto, representando a los distintos grupos como animales antropomorfos.",
     accentGradient: "from-stone-900 via-neutral-800 to-zinc-950",
@@ -1571,7 +1571,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Neil Gaiman, Sam Kieth, Mike Dringenberg et al.",
     studio: "DC / Vertigo",
     genre: "Fantasía oscura / Mitología",
-    ageGuidance: "+16",
+    ageGuidance: "16",
     synopsis:
       "Tras décadas de cautiverio, Morfeo, el Señor de los Sueños, reconstruye su reino mientras interactúa con mortales, dioses y pesadillas.",
     accentGradient: "from-indigo-950 via-purple-950 to-slate-950",
@@ -1621,7 +1621,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     creator: "Brian K. Vaughan & Fiona Staples",
     studio: "Image Comics",
     genre: "Space opera / Fantasía",
-    ageGuidance: "+18",
+    ageGuidance: "18",
     synopsis:
       "Alana y Marko, dos soldados de especies enemigas, huyen por la galaxia para proteger a su hija recién nacida de ambos bandos.",
     accentGradient: "from-fuchsia-950 via-violet-950 to-sky-950",

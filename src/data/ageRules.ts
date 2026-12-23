@@ -1,16 +1,16 @@
 /**
  * @file ageRules.ts
  * @description Sistema oficial de clasificación por edades según la normativa española
- * vigente (ICAA / CNMC, sin ERI ni +13): TP (Verde), +7 (Azul), +12 (Amarillo),
- * +16 (Naranja) y +18 (Rojo), junto con la matriz de bloqueo de advertencias e
+ * vigente (ICAA / CNMC, sin ERI ni 13 y sin signo +): TP (Verde), 7 (Azul), 12 (Amarillo),
+ * 16 (Naranja) y 18 (Rojo), junto con la matriz de bloqueo de advertencias e
  * intensidad máxima permitida por edad para el Simulador Liquid Glass.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import { IntensityLevel, WarningEntry, WarningId } from "@/types/content";
 
-/** Tramos oficiales vigentes en España (sin ERI ni +13). */
-export type AgeRatingId = "TP" | "+7" | "+12" | "+16" | "+18";
+/** Tramos oficiales vigentes en España sin signo + (sin ERI ni 13). */
+export type AgeRatingId = "TP" | "7" | "12" | "16" | "18";
 
 /** 0 indica que la advertencia está completamente bloqueada para esa edad. */
 export type AllowedIntensity = 0 | IntensityLevel;
@@ -62,10 +62,10 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
     },
   },
   {
-    id: "+7",
-    label: "+7",
+    id: "7",
+    label: "7",
     title: "No recomendada para menores de 7 años",
-    shortTitle: "Desde 7 años",
+    shortTitle: "Desde 7",
     description:
       "Público infantil y juvenil inicial (Azul). Bloquea contenido sexual, desnudez, lenguaje soez y sustancias.",
     circleBg:
@@ -91,18 +91,18 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
     },
   },
   {
-    id: "+12",
-    label: "+12",
+    id: "12",
+    label: "12",
     title: "No recomendada para menores de 12 años",
-    shortTitle: "Desde 12 años",
+    shortTitle: "Desde 12",
     description:
       "Público preadolescente y juvenil (Amarillo). Permite acción y tensión moderadas, con bloqueo estricto de sexo y desnudez.",
     circleBg:
-      "bg-[radial-gradient(circle_at_30%_25%,#fef08a_0%,#eab308_55%,#a16207_100%)]",
+      "bg-[radial-gradient(circle_at_30%_25%,#fde047_0%,#eab308_52%,#b45309_100%)]",
     circleBorder: "border-yellow-200/90",
     circleGlow:
       "shadow-[0_0_24px_rgba(234,179,8,0.58),inset_0_2px_6px_rgba(255,255,255,0.55)]",
-    textColor: "text-slate-950",
+    textColor: "text-white",
     accentHex: "#eab308",
     maxByWarning: {
       violencia: 3,
@@ -120,10 +120,10 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
     },
   },
   {
-    id: "+16",
-    label: "+16",
+    id: "16",
+    label: "16",
     title: "No recomendada para menores de 16 años",
-    shortTitle: "Desde 16 años",
+    shortTitle: "Desde 16",
     description:
       "Público adolescente maduro y adulto (Naranja). Desbloquea todas las categorías limitando el contenido sexual explícito.",
     circleBg:
@@ -149,8 +149,8 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
     },
   },
   {
-    id: "+18",
-    label: "+18",
+    id: "18",
+    label: "18",
     title: "No recomendada para menores de 18 años",
     shortTitle: "Solo adultos",
     description:
@@ -189,28 +189,35 @@ export const AGE_RATING_MAP: Record<AgeRatingId, AgeRatingConfig> =
   );
 
 /**
- * Normaliza un texto de edad orientativa del catálogo (ej. "+7 → +16", "+12", "TP")
- * a un AgeRatingId válido de la normativa española vigente (TP, +7, +12, +16, +18).
+ * Normaliza un texto de edad orientativa del catálogo (ej. "7 → 16", "+12", "12", "TP")
+ * a un AgeRatingId válido de la normativa española vigente sin signo + (TP, 7, 12, 16, 18).
  */
 export function resolveAgeRatingId(ageGuidance: string): AgeRatingId {
-  const clean = ageGuidance.trim().toUpperCase();
+  const clean = ageGuidance.trim().toUpperCase().replace(/\+/g, "");
   if (clean === "TP") return "TP";
 
-  // Si tiene flecha de cambio de tono ("+7 → +16"), toma la edad máxima indicada
+  // Si tiene flecha de cambio de tono ("7 → 16"), toma la edad máxima indicada
   const parts = clean.split("→").map((p) => p.trim());
   const target = parts[parts.length - 1];
 
-  const valid: AgeRatingId[] = ["TP", "+7", "+12", "+16", "+18"];
+  const valid: AgeRatingId[] = ["TP", "7", "12", "16", "18"];
   const exact = valid.find((v) => v === target);
   if (exact) return exact;
 
   const num = Number.parseInt(target.replace(/\D/g, ""), 10);
-  if (Number.isNaN(num)) return "+12";
+  if (Number.isNaN(num)) return "12";
   if (num <= 6) return "TP";
-  if (num <= 11) return "+7";
-  if (num <= 15) return "+12";
-  if (num <= 17) return "+16";
-  return "+18";
+  if (num <= 11) return "7";
+  if (num <= 15) return "12";
+  if (num <= 17) return "16";
+  return "18";
+}
+
+/**
+ * Elimina signos `+` heredados de clasificaciones antiguas (ej. "+7 → +16" -> "7 → 16").
+ */
+export function formatAgeLabel(ageGuidance: string): string {
+  return ageGuidance.replace(/\+/g, "").trim();
 }
 
 /**
@@ -226,7 +233,7 @@ export function getMinAgeForWarning(
       return age.id;
     }
   }
-  return "+18";
+  return "18";
 }
 
 /**

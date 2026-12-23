@@ -29,16 +29,16 @@ Aplicación web desarrollada en **Next.js** que clasifica advertencias de conten
   - 💀 Muerte y duelo
 
 - **✨ Simulador Liquid Glass (`/simulador`)**:
-  - **Barra Liquid Glass animada**: flotación suave, halo ambiental respiratorio, reflejos especulares y cáusticos, **círculo de color con la clasificación de edad según la normativa española vigente (ICAA / CNMC, sin ERI ni +13)** en tipografía Quicksand — **🟢 `TP` (Verde)**, **🔵 `+7` (Azul)**, **🟡 `+12` (Amarillo)**, **🟠 `+16` (Naranja)** y **🔴 `+18` (Rojo)** — junto a las **burbujas de advertencia coloreadas según intensidad**.
-  - **Escenario configurable**: 4 fondos (*Cine oscuro*, *Neón*, *Bosque* y *Tono obra*), selector de tamaño (`S/M/L`), interruptor de números de nivel y copia de ficha al portapapeles.
-  - **Modo Obras**: desplegable interactivo con búsqueda y filtro por formato sobre el catálogo (incluidas tus obras propias y selector de etapas para obras con cambio de tono), más botón para pasar la obra al modo Personalizado con un clic.
+  - **Barra Liquid Glass animada con aparición secuencial**: primero aparece el **círculo de color con la clasificación de edad según la normativa española vigente (ICAA / CNMC, sin `ERI`, sin `13` y sin signo `+`)** en tipografía Quicksand — **🟢 `TP` (Verde)**, **🔵 `7` (Azul)**, **🟡 `12` (Amarillo, texto blanco)**, **🟠 `16` (Naranja)** y **🔴 `18` (Rojo)** —, después se despliegan las **burbujas de advertencia junto a su nombre** y, tras unos segundos, los nombres desaparecen suavemente dejando la barra compacta.
+  - **Barra de escenario adaptable**: 4 fondos (*Cine oscuro*, *Neón*, *Bosque* y *Tono obra*), **desplegable de obras integrado directamente en la barra de fondo en Modo Obras**, selector de tamaño (`S/M/L`), interruptor de números de nivel, botón para repetir la animación y copia de ficha al portapapeles.
+  - **Modo Obras**: selecciona cualquier obra del catálogo desde el desplegable integrado (con buscador, filtro por formato, obras propias y selector de etapas para obras con cambio de tono), más botón para pasar la obra al modo Personalizado con un clic.
   - **Modo Personalizado con bloqueo por edad**: al elegir una clasificación de edad, se **bloquean automáticamente** las advertencias incompatibles y los niveles de intensidad superiores al límite permitido para esa edad, ajustando en tiempo real las advertencias activas.
 - **🎞️ Animaciones de interfaz**: entradas escalonadas en tarjetas y vistas, modales con transición suave, **barras de intensidad animadas** en el detalle y comparativa de obras, burbujas reactivas y barra Liquid Glass animada (con soporte completo para `prefers-reduced-motion`).
 - **🛡️ Modo seguro**: interruptor en la barra superior del catálogo (persistido en `localStorage`) que oculta automáticamente las obras con intensidad **Extrema (4/4)** en cualquier categoría o con contenido **🔞 Sexual / 🫣 Desnudez / 🌶️ Picante** elevado (**≥ 3/4**), indicando cuántas obras se han filtrado.
 - **📚 Catálogo independiente (`/catalogo`) con pop-up de filtros avanzados**: modal de filtros por **categoría/formato, estudio/editorial, autoría, género, rango de años, edad orientativa, emoji, intensidad, cambio de tono y ordenación**, chips interactivos de filtros activos, **🛡️ Modo seguro** y creador propio en `localStorage`.
 - **📖 Glosario detallado de emojis (`/glosario`)**: sección independiente dedicada a explicar cada uno de los 12 emojis con burbujas interactivas de prueba (niveles 1 a 4), ejemplos concretos por nivel, notas por formato y enlace directo al catálogo filtrado por ese emoji (`/catalogo?emoji=...`).
 - **5 formatos culturales**: 🎬 Cine, 📺 Series, 📖 Novelas, ⛩️ Manga y 💥 Cómics.
-- **Cambio de tono por etapas / temporadas**: pensado para obras cuyo tono evoluciona drásticamente (por ejemplo, *Young Justice*: **Temp. 1–2** juvenil `+7` frente a **Temp. 3–4** adulta `+16`). Incluye selector interactivo en tarjetas, simulador y comparativa lado a lado con barras animadas en el detalle.
+- **Cambio de tono por etapas / temporadas**: pensado para obras cuyo tono evoluciona drásticamente (por ejemplo, *Young Justice*: **Temp. 1–2** juvenil `7` frente a **Temp. 3–4** adulta `16`). Incluye selector interactivo en tarjetas, simulador y comparativa lado a lado con barras animadas en el detalle.
 
 ---
 
@@ -103,7 +103,7 @@ src/
 │   ├── WorkCard.tsx          # Tarjeta animada de obra con conmutador de etapas en vivo
 │   └── WorkDetailModal.tsx   # Vista detallada sin spoilers con barras de intensidad animadas y comparativa
 ├── data/
-│   ├── ageRules.ts           # Normativa española de edades (TP, +7, +12, +16, +18) y matriz de bloqueo de advertencias
+│   ├── ageRules.ts           # Normativa española de edades (TP, 7, 12, 16, 18) y matriz de bloqueo de advertencias
 │   ├── catalog.ts            # Catálogo de obras (cine, series, novelas, manga y cómics)
 │   └── warnings.ts           # Formatos, 12 categorías con ejemplos, escala y regla de Modo seguro
 └── types/
