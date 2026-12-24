@@ -40,7 +40,7 @@ const BAR_SIZE_STYLES: Record<
   sm: {
     container: "px-3 py-2 gap-2.5 sm:px-3.5 sm:py-2.5 sm:gap-3",
     circle: "h-10 w-10 sm:h-11 sm:w-11",
-    ageText: "text-base",
+    ageText: "text-xl",
     circleGloss: "h-3 w-4 top-1 left-1.5",
     divider: "h-7 sm:h-8",
     bubbleSize: "sm",
@@ -49,7 +49,7 @@ const BAR_SIZE_STYLES: Record<
   md: {
     container: "px-3.5 py-2.5 gap-3 sm:px-6 sm:py-4 sm:gap-5",
     circle: "h-12 w-12 sm:h-16 sm:w-16",
-    ageText: "text-xl sm:text-2xl",
+    ageText: "text-3xl sm:text-4xl",
     circleGloss: "h-3.5 w-6 top-1.5 left-2 sm:h-4 sm:w-7",
     divider: "h-9 sm:h-12",
     bubbleSize: "md",
@@ -58,7 +58,7 @@ const BAR_SIZE_STYLES: Record<
   lg: {
     container: "px-4 py-3 gap-3.5 sm:px-8 sm:py-5 sm:gap-6",
     circle: "h-14 w-14 sm:h-20 sm:w-20",
-    ageText: "text-2xl sm:text-3xl",
+    ageText: "text-4xl sm:text-5xl",
     circleGloss: "h-4 w-7 top-1.5 left-2 sm:h-5 sm:w-8 sm:top-2 sm:left-2.5",
     divider: "h-10 sm:h-14",
     bubbleSize: "lg",

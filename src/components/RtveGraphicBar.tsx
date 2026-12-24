@@ -128,7 +128,7 @@ export const RtveGraphicBar = memo(function RtveGraphicBar({
             />
             <span
               className={[
-                "font-quicksand relative z-10 text-base font-bold leading-none tracking-tight antialiased [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]",
+                "font-quicksand relative z-10 text-xl font-bold leading-none tracking-tight antialiased [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]",
                 ageConfig.textColor,
               ].join(" ")}
             >
