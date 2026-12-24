@@ -27,7 +27,7 @@ export interface AgeRatingConfig {
   circleGlow: string;
   textColor: string;
   accentHex: string;
-  /** Nivel máximo permitido (0 = bloqueado) para cada una de las 12 advertencias. */
+  /** Nivel máximo permitido (0 = bloqueado) para cada una de las 15 advertencias. */
   maxByWarning: Record<WarningId, AllowedIntensity>;
 }
 

@@ -1,6 +1,6 @@
-# 🛡️ CareMoji — Clasificador Visual de Advertencias de Contenido
+# 🛡️ CareMoji v1.5 — Clasificador Visual de Advertencias de Contenido
 
-Aplicación web desarrollada en **Next.js** que clasifica advertencias de contenido mediante **emojis envueltos en burbujas de colores** según su nivel de intensidad. La clasificación cubre **cine, series, novelas, manga y cómics**, e incluye **Modo seguro**, un **simulador de barra Liquid Glass (`/simulador`)**, un **glosario detallado (`/glosario`)**, **animaciones fluidas** y soporte para obras con **cambio de tono entre temporadas o arcos**.
+Aplicación web desarrollada en **Next.js** que clasifica advertencias de contenido mediante **emojis envueltos en burbujas de colores** según su nivel de intensidad. La clasificación cubre **cine, series, novelas, manga y cómics**, e incluye **tema Claro y Oscuro**, **Modo seguro**, un **simulador de barra Liquid Glass y Línea Gráfica RTVE (`/simulador`)**, un **glosario desplegable con pop-up de obras filtradas (`/glosario`)**, **animaciones fluidas** y soporte para obras con **cambio de tono entre temporadas o arcos**.
 
 ---
 
@@ -38,9 +38,10 @@ Aplicación web desarrollada en **Next.js** que clasifica advertencias de conten
   - **Modo Obras**: desplegable simplificado de obras situado junto al selector de modo (con buscador, lista compacta, obras propias y selector de etapas para obras con cambio de tono), más botón para pasar la obra al modo Personalizado con un clic.
   - **Modo Personalizado con bloqueo por edad**: al elegir una clasificación de edad, se **bloquean automáticamente** las advertencias incompatibles y los niveles de intensidad superiores al límite permitido para esa edad, ajustando en tiempo real las advertencias activas.
 - **🎞️ Animaciones de interfaz**: entradas escalonadas en tarjetas y vistas, modales con transición suave, **barras de intensidad animadas** en el detalle y comparativa de obras, burbujas reactivas y barra Liquid Glass animada (con soporte completo para `prefers-reduced-motion`).
+- **🌓 Modo claro y modo oscuro**: selector de tema integrado en la cabecera global con persistencia en `localStorage` y carga inicial sin parpadeos, preservando el contraste en cabeceras degradadas, burbujas de edad y el escenario del simulador.
 - **🛡️ Modo seguro**: interruptor en la barra superior del catálogo (persistido en `localStorage`) que oculta automáticamente las obras con intensidad **Extrema (4/4)** en cualquier categoría, contenido **🔞 Sexual / 🫣 Desnudez / 🌶️ Picante / 🪢 BDSM / ⛓️ Secuestro y esclavitud** elevado (**≥ 3/4**), o **🔪 Tortura** (**≥ 2/4**), indicando cuántas obras se han filtrado.
-- **📚 Catálogo independiente (`/catalogo`) con pop-up de filtros avanzados**: modal de filtros por **categoría/formato, estudio/editorial, autoría, género, rango de años, edad orientativa, emoji, intensidad, cambio de tono y ordenación**, chips interactivos de filtros activos, **🛡️ Modo seguro**, paginación incremental y creador propio en `localStorage`.
-- **📖 Glosario detallado de emojis (`/glosario`)**: sección independiente dedicada a explicar cada uno de los 15 emojis con burbujas interactivas de prueba (niveles 1 a 4), ejemplos concretos por nivel, notas por formato y enlace directo al catálogo filtrado por ese emoji (`/catalogo?emoji=...`).
+- **📚 Catálogo independiente (`/catalogo`) con desplegable de filtros avanzados**: panel desplegable integrado para filtrar por **categoría/formato, estudio/editorial, autoría, género, rango de años, edad orientativa, emoji, intensidad, cambio de tono y ordenación**, chips interactivos de filtros activos, **🛡️ Modo seguro**, paginación incremental y creador propio en `localStorage` (incluye obras como *Galactik Football*, *Red One*, *Solo en casa* y *Solo en casa 2*, entre muchas otras).
+- **📖 Glosario detallado de emojis (`/glosario`)**: sección independiente con **categorías generales en modo desplegable (acordeón)** (con vista previa de emojis y botón global para desplegar/contraer todas), burbujas interactivas de prueba (niveles 1 a 4), ejemplos concretos por nivel, notas por formato y **pop-up de obras filtradas dentro del propio glosario** (con filtros por intensidad, formato, búsqueda rápida y ficha sin spoilers sin necesidad de volver al catálogo).
 - **5 formatos culturales**: 🎬 Cine, 📺 Series, 📖 Novelas, ⛩️ Manga y 💥 Cómics.
 - **Cambio de tono por etapas / temporadas**: pensado para obras cuyo tono evoluciona drásticamente (por ejemplo, *Young Justice*: **Temp. 1–2** juvenil `7` frente a **Temp. 3–4** adulta `16`). Incluye selector interactivo en tarjetas, simulador y comparativa lado a lado con barras animadas en el detalle.
 
@@ -90,22 +91,26 @@ src/
 │   │   └── page.tsx          # Ruta independiente /glosario con el glosario detallado
 │   ├── simulador/
 │   │   └── page.tsx          # Ruta independiente /simulador con barra Liquid Glass
-│   ├── globals.css           # Estilos globales, animaciones CSS y utilidades Liquid Glass
+│   ├── globals.css           # Estilos globales, modo claro/oscuro, animaciones CSS y utilidades Liquid Glass
 │   ├── icon.svg              # Favicon de la pestaña del navegador (Next.js App Router)
-│   ├── layout.tsx            # Layout raíz, fuentes Inter/Quicksand (next/font) y metadatos SEO
+│   ├── layout.tsx            # Layout raíz, fuentes Inter/Quicksand (next/font), tema inicial y metadatos SEO
 │   └── page.tsx              # Portada de inicio (/) con acceso a Catálogo, Simulador y Glosario
 ├── components/
 │   ├── AddWorkModal.tsx      # Modal animado para clasificar nuevas obras (simple o por etapas)
+│   ├── AgeBadge.tsx          # Pastilla oficial de edad (normativa española en Quicksand y rangos con gradiente)
 │   ├── BrandLogo.tsx         # Componente SVG reutilizable del logotipo general
-│   ├── CatalogExplorer.tsx   # Explorador del catálogo, Modo seguro y chips de filtros
+│   ├── CatalogExplorer.tsx   # Explorador del catálogo, Modo seguro, desplegable y chips de filtros
 │   ├── EmojiBubble.tsx       # Componente visual de burbuja coloreada y animada sobre el emoji
-│   ├── FilterModal.tsx       # Pop-up animado de filtros (año, formato, estudio, autoría, género, edad)
-│   ├── GlossaryView.tsx      # Vista interactiva del glosario detallado de los 15 emojis
+│   ├── FilterModal.tsx       # Panel desplegable de filtros avanzados (año, estudio, autoría, género, edad, emoji)
+│   ├── GlossaryView.tsx      # Vista interactiva del glosario con categorías generales desplegables
+│   ├── GlossaryWorksModal.tsx # Pop-up de obras filtradas por emoji dentro del propio glosario
 │   ├── HomeHub.tsx           # Portada principal (Server Component) con accesos rápidos a todas las secciones
 │   ├── LiquidGlassBar.tsx    # Barra Liquid Glass (edad en Quicksand + burbujas de intensidad)
 │   ├── RtveGraphicBar.tsx    # Barra basada en la última línea gráfica de rtve con colores por canal
 │   ├── SimulatorView.tsx     # Simulador interactivo (desplegable Modo Obras y Modo Personalizado con bloqueo por edad)
 │   ├── SiteFooter.tsx        # Pie de página unificado y responsive para todas las secciones
+│   ├── SiteHeader.tsx        # Cabecera unificada con navegación principal y selector de tema
+│   ├── ThemeToggle.tsx       # Selector de tema Claro / Oscuro persistido en localStorage
 │   ├── WorkCard.tsx          # Tarjeta animada de obra con conmutador de etapas en vivo
 │   └── WorkDetailModal.tsx   # Vista detallada sin spoilers con barras de intensidad animadas y comparativa
 ├── data/

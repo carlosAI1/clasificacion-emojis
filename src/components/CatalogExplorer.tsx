@@ -169,7 +169,7 @@ export function CatalogExplorer() {
 
   const hiddenBySafeModeCount = indexedWorks.length - safeFilteredPool.length;
 
-  // Opciones dinámicas para el pop-up de filtros (extraídas de todas las obras)
+  // Opciones dinámicas para el desplegable de filtros (extraídas de todas las obras)
   const filterOptions = useMemo(() => {
     const studioSet = new Set<string>();
     const creatorSet = new Set<string>();
@@ -327,7 +327,7 @@ export function CatalogExplorer() {
   );
   const remainingCount = Math.max(0, filteredWorks.length - visibleWorks.length);
 
-  // Cuenta cuántos filtros avanzados están activos para el badge del botón Pop-up
+  // Cuenta cuántos filtros avanzados están activos para el badge del botón desplegable
   const activeModalFilterCount = useMemo(() => {
     let count = 0;
     if (filters.mediaType !== "all") count++;
@@ -510,7 +510,7 @@ export function CatalogExplorer() {
           </div>
         )}
 
-        {/* Controles del catálogo: pestañas de formato + búsqueda + botón pop-up de filtros */}
+        {/* Controles del catálogo: pestañas de formato + búsqueda + desplegable de filtros */}
         <section className="space-y-4 rounded-3xl border border-white/10 bg-slate-900/55 p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Pestañas rápidas de los 5 formatos */}
@@ -559,7 +559,7 @@ export function CatalogExplorer() {
               })}
             </div>
 
-            {/* Buscador + Botón que abre el Pop-up de filtros */}
+            {/* Buscador + Botón que despliega los filtros avanzados */}
             <div className="flex w-full flex-wrap items-center gap-2.5 sm:w-auto">
               <div className="relative flex-1 sm:w-72">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />

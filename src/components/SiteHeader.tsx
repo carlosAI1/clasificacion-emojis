@@ -1,7 +1,7 @@
 /**
  * @file SiteHeader.tsx
  * @description Cabecera unificada y responsive de CareMoji compartida entre Inicio,
- * Catálogo, Simulador y Glosario para mantener una única línea gráfica coherente.
+ * Catálogo, Simulador y Glosario, incluyendo selector de tema Claro / Oscuro.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 

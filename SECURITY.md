@@ -36,7 +36,7 @@ Si descubres una vulnerabilidad de seguridad en este proyecto, te agradecemos qu
 CareMoji es una aplicación web construida con **Next.js (App Router)**, **React** y **TypeScript** con arquitectura orientada al cliente:
 
 - **Sin base de datos ni autenticación de usuarios:** no se recopilan contraseñas, datos personales ni información financiera.
-- **Almacenamiento local (`localStorage`):** las obras personalizadas y la preferencia de *Modo seguro* se guardan únicamente en el navegador del usuario y nunca se envían a servidores externos.
+- **Almacenamiento local (`localStorage`):** las obras personalizadas, la preferencia de *Modo seguro* y la selección de tema (*Claro / Oscuro*) se guardan únicamente en el navegador del usuario y nunca se envían a servidores externos.
 - **Renderizado seguro:** todo el contenido dinámico se renderiza mediante JSX de React sin uso de `dangerouslySetInnerHTML`, reduciendo el riesgo de XSS.
 - **Dependencias:** se revisan periódicamente con `npm audit` para mitigar vulnerabilidades en paquetes de terceros.
 
