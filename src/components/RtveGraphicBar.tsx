@@ -3,17 +3,16 @@
 /**
  * @file RtveGraphicBar.tsx
  * @description Línea gráfica alternativa basada en la última identidad visual de RTVE:
- * mosca minimalista blanca con sombra sutil, haz luminoso y degradado en el color oficial
- * de cada canal (La 1, La 2, 24h, Teledeporte, Clan y RTVE Play), círculo de edad español
- * en Quicksand y burbujas de advertencia con sistema hover interactivo.
+ * cápsula broadcast uniforme de bordes redondeados sin rupturas, degradado en el color
+ * oficial de cada canal (La 1, La 2, 24h, Teledeporte, Clan y RTVE Play), mosca limpia
+ * en blanco (`rtve` + canal en Quicksand), círculo de edad español y burbujas de advertencia.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
-import React, { useMemo, useState } from "react";
+import React, { memo, useMemo } from "react";
 import { AGE_RATING_MAP, AgeRatingId } from "@/data/ageRules";
 import { RTVE_CHANNEL_MAP, RtveChannelId } from "@/data/rtveChannels";
-import { INTENSITY_MAP, WARNING_MAP } from "@/data/warnings";
-import { WarningEntry, WarningId } from "@/types/content";
+import { WarningEntry } from "@/types/content";
 import { EmojiBubble } from "./EmojiBubble";
 
 interface RtveGraphicBarProps {
@@ -24,13 +23,7 @@ interface RtveGraphicBarProps {
   showLevelBadges?: boolean;
 }
 
-type HoverTarget =
-  | null
-  | { type: "bar" }
-  | { type: "age" }
-  | { type: "warning"; id: WarningId };
-
-export function RtveGraphicBar({
+export const RtveGraphicBar = memo(function RtveGraphicBar({
   ageId,
   ageLabel,
   warnings,
@@ -40,128 +33,93 @@ export function RtveGraphicBar({
   const ageConfig = AGE_RATING_MAP[ageId];
   const channel = RTVE_CHANNEL_MAP[channelId];
 
-  const [hoverTarget, setHoverTarget] = useState<HoverTarget>(null);
-  const isBarHovered = hoverTarget !== null;
-  const isAgeHovered = hoverTarget?.type === "age";
-  const hoveredWarningId =
-    hoverTarget?.type === "warning" ? hoverTarget.id : null;
-
   const sortedWarnings = useMemo(
     () => [...warnings].sort((a, b) => b.intensity - a.intensity),
     [warnings]
   );
 
-  const hoveredEntry = useMemo(
-    () =>
-      hoveredWarningId
-        ? sortedWarnings.find((w) => w.warningId === hoveredWarningId) ?? null
-        : null,
-    [hoveredWarningId, sortedWarnings]
-  );
-
-  const auraHex = hoveredEntry
-    ? INTENSITY_MAP[hoveredEntry.intensity].accentHex
-    : channel.primaryHex;
-
-  const hasFocusTarget = isAgeHovered || hoveredWarningId !== null;
-
   return (
-    <div
-      className="group/rtve relative inline-flex max-w-full items-center justify-center"
-      onMouseEnter={() => setHoverTarget((prev) => prev ?? { type: "bar" })}
-      onMouseLeave={() => setHoverTarget(null)}
-    >
-      {/* Haz de luz exterior en el color del canal RTVE */}
+    <div className="relative inline-flex max-w-full items-center justify-center">
+      {/* Halo exterior uniforme en el color del canal */}
       <div
         aria-hidden="true"
-        className={[
-          "pointer-events-none absolute -inset-3 rounded-2xl blur-2xl transition-all duration-300 ease-out",
-          isBarHovered ? "opacity-75 scale-105" : "opacity-45 scale-100",
-        ].join(" ")}
+        className="pointer-events-none absolute -inset-3 rounded-3xl opacity-45 blur-2xl"
         style={{
-          background: `linear-gradient(90deg, ${channel.primaryHex}cc 0%, ${auraHex}77 100%)`,
+          background: `radial-gradient(ellipse at 30% 50%, ${channel.primaryHex}cc 0%, ${channel.secondaryHex}55 60%, transparent 100%)`,
         }}
       />
 
-      {/* Contenedor principal estilo broadcast RTVE */}
+      {/* Cápsula principal estilo broadcast RTVE con contorno continuo y limpio */}
       <div
-        style={{ background: channel.barGradient }}
+        style={{
+          background: channel.barGradient,
+          boxShadow:
+            "0 20px 44px -14px rgba(0,0,0,0.82), inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.45)",
+        }}
         className={[
-          "relative flex max-w-full flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 rounded-2xl border px-3 py-2 sm:px-4 sm:py-2.5 shadow-[0_18px_45px_-14px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-all duration-300 ease-out",
+          "relative flex max-w-full flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 rounded-2xl border px-4 py-2 sm:px-5 sm:py-2.5 backdrop-blur-xl ring-1 ring-inset ring-white/10",
           channel.borderClass,
-          isBarHovered
-            ? "-translate-y-1 scale-[1.02] ring-1 ring-white/30"
-            : "translate-y-0 scale-100",
         ].join(" ")}
       >
-        {/* Haz luminoso superior + barrido de luz en hover */}
+        {/* Capas ópticas internas continuas (sin franja lateral rígida que rompa el borde) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
         >
-          {/* Franja luminosa izquierda estilo continuidad RTVE */}
+          {/* Difusión luminosa suave integrada en el degradado del canal */}
           <div
-            className="absolute inset-y-0 left-0 w-1.5"
+            className="absolute inset-0 opacity-60"
             style={{
-              background: `linear-gradient(180deg, ${channel.secondaryHex} 0%, ${channel.primaryHex} 100%)`,
+              background: `radial-gradient(ellipse 55% 130% at 8% 50%, ${channel.secondaryHex}50 0%, ${channel.primaryHex}22 48%, transparent 100%)`,
             }}
           />
-          {/* Línea de luz superior */}
+
+          {/* Brillo cristalino sutil en la mitad superior */}
           <div
-            className="absolute inset-x-0 top-0 h-0.5 opacity-85"
+            className="absolute inset-x-0 top-0 h-1/2"
             style={{
-              background: `linear-gradient(90deg, ${channel.secondaryHex} 0%, ${channel.primaryHex} 45%, transparent 100%)`,
+              background:
+                "linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%)",
             }}
           />
-          {/* Barrido de luz en hover */}
+
+          {/* Filete de luz superior continuo dentro del radio */}
           <div
-            className={[
-              "absolute inset-y-0 w-1/2 -skew-x-20 bg-linear-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 ease-out",
-              isBarHovered ? "translate-x-[220%]" : "translate-x-[-140%]",
-            ].join(" ")}
+            className="absolute inset-x-3 top-0 h-px opacity-85"
+            style={{
+              background: `linear-gradient(90deg, transparent 0%, ${channel.secondaryHex} 22%, ${channel.primaryHex} 55%, rgba(255,255,255,0.2) 85%, transparent 100%)`,
+            }}
           />
         </div>
 
-        {/* Mosca limpia blanca minimalista de la nueva línea gráfica de RTVE */}
+        {/* Mosca limpia blanca minimalista de la nueva línea gráfica de rtve */}
         <div
-          className="relative z-10 flex items-center gap-1.5 pl-1.5 pr-1 select-none"
-          title={`Línea gráfica RTVE · ${channel.name}`}
+          className="relative z-10 flex items-baseline gap-1.5 pr-1 select-none antialiased"
+          title={`Línea gráfica rtve · ${channel.name}`}
         >
-          <span className="text-[10px] font-bold uppercase tracking-widest text-white/80 drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
+          <span className="font-quicksand text-lg sm:text-xl font-extrabold lowercase leading-none tracking-tight text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.55),0_2px_8px_rgba(0,0,0,0.45)]">
             rtve
           </span>
-          <span className="font-quicksand text-lg sm:text-xl font-extrabold leading-none tracking-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]">
+          <span className="font-quicksand text-lg sm:text-xl font-extrabold leading-none tracking-tight text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.55),0_2px_8px_rgba(0,0,0,0.45)]">
             {channel.mosca}
           </span>
         </div>
 
-        {/* Separador vertical luminoso */}
+        {/* Separador vertical luminoso con desvanecido suave */}
         <div
           aria-hidden="true"
-          className="relative z-10 h-7 w-px shrink-0 bg-white/25"
+          className="relative z-10 h-7 w-px shrink-0 bg-linear-to-b from-transparent via-white/35 to-transparent"
         />
 
-        {/* Círculo de edad normativa española en Quicksand + tooltip hover */}
-        <div
-          className={[
-            "group/age relative flex shrink-0 items-center justify-center",
-            isAgeHovered ? "z-30" : "z-10",
-          ].join(" ")}
-          onMouseEnter={() => setHoverTarget({ type: "age" })}
-          onMouseLeave={() => setHoverTarget({ type: "bar" })}
-        >
+        {/* Círculo de edad normativa española en Quicksand */}
+        <div className="group/age relative z-10 hover:z-30 flex shrink-0 items-center justify-center">
           <div
             aria-label={`Clasificación por edad: ${ageConfig.label}, ${ageConfig.title}`}
             className={[
-              "relative flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border-2 select-none transition-all duration-250 ease-out cursor-pointer",
+              "relative flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border-2 select-none",
               ageConfig.circleBg,
               ageConfig.circleBorder,
               ageConfig.circleGlow,
-              isAgeHovered
-                ? "scale-112 ring-2 ring-white/50"
-                : hasFocusTarget
-                  ? "opacity-75 scale-95"
-                  : "hover:scale-110",
             ].join(" ")}
           >
             <span
@@ -170,7 +128,7 @@ export function RtveGraphicBar({
             />
             <span
               className={[
-                "font-quicksand relative z-10 text-base font-bold leading-none tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]",
+                "font-quicksand relative z-10 text-base font-bold leading-none tracking-tight antialiased [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]",
                 ageConfig.textColor,
               ].join(" ")}
             >
@@ -208,60 +166,24 @@ export function RtveGraphicBar({
           <>
             <div
               aria-hidden="true"
-              className="relative z-10 hidden h-7 w-px shrink-0 bg-white/20 sm:block"
+              className="relative z-10 hidden h-7 w-px shrink-0 bg-linear-to-b from-transparent via-white/25 to-transparent sm:block"
             />
 
-            <div
-              className={[
-                "relative flex flex-wrap items-center justify-center gap-1.5 sm:gap-2",
-                hoveredWarningId ? "z-30" : "z-10",
-              ].join(" ")}
-            >
-              {sortedWarnings.map((entry) => {
-                const isThisHovered = hoveredWarningId === entry.warningId;
-                const isDimmed = hasFocusTarget && !isThisHovered;
-                const cat = WARNING_MAP[entry.warningId];
-
-                return (
-                  <div
-                    key={entry.warningId}
-                    onMouseEnter={() =>
-                      setHoverTarget({ type: "warning", id: entry.warningId })
-                    }
-                    onMouseLeave={() => setHoverTarget({ type: "bar" })}
-                    className={[
-                      "relative inline-flex items-center rounded-full transition-all duration-250 ease-out",
-                      isThisHovered
-                        ? "z-30 border border-white/25 bg-white/15 py-0.5 pl-0.5 pr-2.5 shadow-lg backdrop-blur-md"
-                        : isDimmed
-                          ? "z-10 border border-transparent opacity-55 scale-95"
-                          : "z-10 border border-transparent",
-                    ].join(" ")}
-                  >
-                    <EmojiBubble
-                      warningId={entry.warningId}
-                      intensity={entry.intensity}
-                      note={entry.note}
-                      size="sm"
-                      showLevelBadge={showLevelBadges}
-                    />
-                    <span
-                      className={[
-                        "overflow-hidden whitespace-nowrap text-[11px] font-semibold text-white transition-all duration-250 ease-out",
-                        isThisHovered
-                          ? "ml-1.5 max-w-28 opacity-100"
-                          : "ml-0 max-w-0 opacity-0",
-                      ].join(" ")}
-                    >
-                      {cat.shortLabel}
-                    </span>
-                  </div>
-                );
-              })}
+            <div className="relative z-10 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+              {sortedWarnings.map((entry) => (
+                <EmojiBubble
+                  key={entry.warningId}
+                  warningId={entry.warningId}
+                  intensity={entry.intensity}
+                  note={entry.note}
+                  size="sm"
+                  showLevelBadge={showLevelBadges}
+                />
+              ))}
             </div>
           </>
         )}
       </div>
     </div>
   );
-}
+});
