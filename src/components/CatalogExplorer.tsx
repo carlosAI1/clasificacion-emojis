@@ -3,7 +3,7 @@
 /**
  * @file CatalogExplorer.tsx
  * @description Sección dedicada del catálogo (`/catalogo`): cabecera con navegación unificada,
- * Modo seguro, barra de búsqueda, pop-up de filtros avanzados (año, categoría, estudio, autoría,
+ * Modo seguro, barra de búsqueda, desplegable de filtros avanzados (año, categoría, estudio, autoría,
  * género, edad, emoji, intensidad, cambio de tono), chips de filtros activos y persistencia local.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
@@ -16,7 +16,6 @@ import React, {
   useState,
 } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { INITIAL_CATALOG } from "@/data/catalog";
 import {
   MEDIA_TYPE_MAP,
@@ -26,9 +25,9 @@ import {
   isWorkAllowedInSafeMode,
 } from "@/data/warnings";
 import { MediaType, MediaWork, WarningId } from "@/types/content";
-import { BrandLogo } from "./BrandLogo";
 import type { CatalogFilters } from "./FilterModal";
 import { SiteFooter } from "./SiteFooter";
+import { SiteHeader } from "./SiteHeader";
 import { WorkCard } from "./WorkCard";
 
 const AddWorkModal = dynamic(
@@ -60,16 +59,12 @@ const INITIAL_FILTERS: CatalogFilters = {
 
 const PAGE_SIZE = 12;
 import {
-  ArrowLeft,
-  BookOpen,
-  Home,
-  LayoutGrid,
+  ChevronDown,
   Plus,
   Search,
   ShieldCheck,
   ShieldOff,
   SlidersHorizontal,
-  Sparkles,
   X,
 } from "lucide-react";
 
@@ -440,153 +435,58 @@ export function CatalogExplorer() {
   }, [filters]);
 
   return (
-    <div className="relative min-h-screen overflow-x-clip">
-      {/* Fondo ambiental */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(79,70,229,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(244,63,94,0.12),transparent_50%)]"
+    <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
+      <SiteHeader
+        active="catalogo"
+        subtitle={`${allWorks.length} obras clasificadas`}
+        actions={
+          <>
+            <button
+              type="button"
+              onClick={toggleSafeMode}
+              aria-pressed={safeMode}
+              title="Oculta obras con intensidad Extrema (4/4), Sexual/Desnudez/Picante/BDSM/Cautiverio (≥ 3/4) o Tortura (≥ 2/4)"
+              className={[
+                "inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer",
+                safeMode
+                  ? "border-emerald-400/60 bg-emerald-500/20 text-emerald-200"
+                  : "border-white/15 bg-white/[0.04] text-slate-300 hover:border-white/30 hover:text-white",
+              ].join(" ")}
+            >
+              {safeMode ? (
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-300" />
+              ) : (
+                <ShieldOff className="h-3.5 w-3.5 text-slate-400" />
+              )}
+              <span>Seguro: {safeMode ? "ON" : "OFF"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsAddOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-slate-200 cursor-pointer"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Clasificar</span>
+            </button>
+          </>
+        }
       />
 
-      {/* Barra superior con navegación unificada y adaptable en móviles */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#060812]/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-3 py-3 lg:flex-row lg:items-center lg:justify-between sm:px-6 sm:py-3.5">
-          <div className="flex items-center justify-between gap-2">
-            <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
-              <BrandLogo
-                size="md"
-                className="shrink-0 transition-transform duration-200 group-hover:scale-105"
-              />
-              <div className="min-w-0">
-                <span className="block truncate text-sm sm:text-base font-bold tracking-tight text-white">
-                  CareMoji · Catálogo
-                </span>
-                <span className="hidden sm:block text-[11px] text-slate-400">
-                  {allWorks.length} obras clasificadas en burbujas de colores
-                </span>
-              </div>
-            </Link>
-
-            {/* Botones de acción visibles en la primera fila en móvil/tablet */}
-            <div className="flex items-center gap-1.5 lg:hidden">
-              <button
-                type="button"
-                onClick={toggleSafeMode}
-                aria-pressed={safeMode}
-                title="Oculta obras con intensidad Extrema (4/4), Sexual/Desnudez/Picante/BDSM/Cautiverio (≥ 3/4) o Tortura (≥ 2/4)"
-                className={[
-                  "inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold transition cursor-pointer",
-                  safeMode
-                    ? "border-emerald-400/70 bg-emerald-500/20 text-emerald-200 shadow-[0_0_14px_rgba(16,185,129,0.28)]"
-                    : "border-white/15 bg-white/5 text-slate-300 hover:border-white/25 hover:text-white",
-                ].join(" ")}
-              >
-                {safeMode ? (
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-300" />
-                ) : (
-                  <ShieldOff className="h-3.5 w-3.5 text-slate-400" />
-                )}
-                <span>{safeMode ? "ON" : "OFF"}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setIsAddOpen(true)}
-                className="inline-flex items-center gap-1 rounded-xl bg-indigo-500 px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-400 cursor-pointer"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                <span className="hidden xs:inline sm:inline">Clasificar</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Navegación principal */}
-            <nav className="grid grid-cols-4 gap-1 sm:flex sm:flex-wrap sm:items-center sm:gap-1.5 w-full lg:w-auto">
-              <Link
-                href="/"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2 py-1.5 sm:px-3 sm:py-2 text-[11px] sm:text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
-              >
-                <Home className="h-3.5 w-3.5 shrink-0" />
-                <span className="truncate">Inicio</span>
-              </Link>
-              <span className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-indigo-400/50 bg-indigo-500/25 px-2 py-1.5 sm:px-3 sm:py-2 text-[11px] sm:text-xs font-semibold text-white">
-                <LayoutGrid className="h-3.5 w-3.5 shrink-0" />
-                <span className="truncate">Catálogo</span>
-              </span>
-              <Link
-                href="/simulador"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2 py-1.5 sm:px-3 sm:py-2 text-[11px] sm:text-xs font-semibold text-slate-300 transition hover:border-cyan-400/40 hover:bg-cyan-500/15 hover:text-white"
-              >
-                <Sparkles className="h-3.5 w-3.5 shrink-0 text-cyan-300" />
-                <span className="truncate">Simulador</span>
-              </Link>
-              <Link
-                href="/glosario"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2 py-1.5 sm:px-3 sm:py-2 text-[11px] sm:text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
-              >
-                <BookOpen className="h-3.5 w-3.5 shrink-0" />
-                <span className="truncate">Glosario</span>
-              </Link>
-            </nav>
-
-            {/* Botones de acción en escritorio */}
-            <div className="hidden lg:flex items-center gap-2">
-              <button
-                type="button"
-                onClick={toggleSafeMode}
-                aria-pressed={safeMode}
-                title="Oculta obras con intensidad Extrema (4/4), Sexual/Desnudez/Picante/BDSM/Cautiverio (≥ 3/4) o Tortura (≥ 2/4)"
-                className={[
-                  "inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer",
-                  safeMode
-                    ? "border-emerald-400/70 bg-emerald-500/20 text-emerald-200 shadow-[0_0_16px_rgba(16,185,129,0.3)]"
-                    : "border-white/15 bg-white/5 text-slate-300 hover:border-white/25 hover:text-white",
-                ].join(" ")}
-              >
-                {safeMode ? (
-                  <ShieldCheck className="h-4 w-4 text-emerald-300" />
-                ) : (
-                  <ShieldOff className="h-4 w-4 text-slate-400" />
-                )}
-                <span>Seguro: {safeMode ? "ON" : "OFF"}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setIsAddOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500 px-3.5 py-2 text-xs font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-400 cursor-pointer"
-              >
-                <Plus className="h-4 w-4" />
-                <span>Clasificar obra</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
-
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
-        {/* Cabecera de la sección con botón visible para volver a Inicio */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-              Catálogo de contenido
-            </h1>
-            <p className="mt-0.5 text-xs text-slate-400">
-              Filtra por categoría, estudio, autoría, año o burbujas de emojis.
-            </p>
-          </div>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-100 transition hover:border-indigo-400/50 hover:bg-indigo-500/15 hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Volver a Inicio</span>
-          </Link>
+        {/* Cabecera de la sección */}
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Catálogo de contenido
+          </h1>
+          <p className="mt-0.5 text-xs text-slate-400">
+            Filtra por formato, estudio, autoría, año, edad o burbujas de emojis.
+          </p>
         </div>
 
         {/* Banner visible cuando el Modo seguro está activado */}
         {safeMode && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-400/40 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-100">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-400/35 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-100">
             <div className="flex items-center gap-2.5">
               <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-300" />
               <span>
@@ -595,8 +495,9 @@ export function CatalogExplorer() {
                 <strong className="text-emerald-200">
                   {hiddenBySafeModeCount}
                 </strong>{" "}
-                obras con intensidad Extrema (4/4) o contenido 🔞 Sexual / 🫣
-                Desnudez / 🌶️ Picante elevado (≥ 3/4).
+                obras con intensidad Extrema (4/4), contenido 🔞 Sexual / 🫣
+                Desnudez / 🌶️ Picante / 🪢 BDSM / ⛓️ Cautiverio (≥ 3/4) o 🔪
+                Tortura (≥ 2/4).
               </span>
             </div>
             <button
@@ -673,10 +574,12 @@ export function CatalogExplorer() {
 
               <button
                 type="button"
-                onClick={() => setIsFilterOpen(true)}
+                aria-expanded={isFilterOpen}
+                aria-controls="catalog-advanced-filters"
+                onClick={() => setIsFilterOpen((prev) => !prev)}
                 className={[
                   "inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition cursor-pointer",
-                  activeModalFilterCount > 0
+                  activeModalFilterCount > 0 || isFilterOpen
                     ? "border-indigo-400 bg-indigo-500/25 text-white shadow-[0_0_16px_rgba(99,102,241,0.3)]"
                     : "border-white/15 bg-slate-950/80 text-slate-200 hover:border-white/30 hover:text-white",
                 ].join(" ")}
@@ -688,9 +591,32 @@ export function CatalogExplorer() {
                     {activeModalFilterCount}
                   </span>
                 )}
+                <ChevronDown
+                  className={[
+                    "h-3.5 w-3.5 text-slate-300 transition-transform duration-200",
+                    isFilterOpen ? "rotate-180" : "rotate-0",
+                  ].join(" ")}
+                />
               </button>
             </div>
           </div>
+
+          {/* Desplegable de filtros avanzados */}
+          {isFilterOpen && (
+            <FilterModal
+              open={isFilterOpen}
+              onClose={() => setIsFilterOpen(false)}
+              filters={filters}
+              onChange={setFilters}
+              onReset={clearAllFilters}
+              safeMode={safeMode}
+              resultCount={filteredWorks.length}
+              studios={filterOptions.studios}
+              creators={filterOptions.creators}
+              genres={filterOptions.genres}
+              ageOptions={filterOptions.ages}
+            />
+          )}
 
           {/* Chips de filtros activos */}
           {activeChips.length > 0 && (
@@ -802,23 +728,6 @@ export function CatalogExplorer() {
       </main>
 
       <SiteFooter sectionLabel="Catálogo de advertencias de contenido" />
-
-      {/* Pop-up de filtros avanzados (carga diferida y montaje condicional) */}
-      {isFilterOpen && (
-        <FilterModal
-          open={isFilterOpen}
-          onClose={() => setIsFilterOpen(false)}
-          filters={filters}
-          onChange={setFilters}
-          onReset={clearAllFilters}
-          safeMode={safeMode}
-          resultCount={filteredWorks.length}
-          studios={filterOptions.studios}
-          creators={filterOptions.creators}
-          genres={filterOptions.genres}
-          ageOptions={filterOptions.ages}
-        />
-      )}
 
       {/* Modales de detalle y creación (carga diferida y montaje condicional) */}
       {activeWork && (

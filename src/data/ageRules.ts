@@ -236,6 +236,42 @@ export function formatAgeLabel(ageGuidance: string): string {
 }
 
 /**
+ * Analiza una clasificación de edad (simple como "12" o con cambio de tono como "7 → 16")
+ * y devuelve la edad inicial, la final y si existe cambio de tono.
+ */
+export function parseAgeRange(ageGuidance: string): {
+  start: AgeRatingConfig;
+  end: AgeRatingConfig;
+  isRange: boolean;
+  label: string;
+} {
+  const label = formatAgeLabel(ageGuidance);
+  const parts = label
+    .split("→")
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  if (parts.length >= 2) {
+    const start = AGE_RATING_MAP[resolveAgeRatingId(parts[0])];
+    const end = AGE_RATING_MAP[resolveAgeRatingId(parts[parts.length - 1])];
+    return {
+      start,
+      end,
+      isRange: start.id !== end.id,
+      label: `${start.label} → ${end.label}`,
+    };
+  }
+
+  const single = AGE_RATING_MAP[resolveAgeRatingId(label)];
+  return {
+    start: single,
+    end: single,
+    isRange: false,
+    label: single.label,
+  };
+}
+
+/**
  * Devuelve la primera edad de la normativa española en la que se desbloquea
  * una advertencia concreta (o un nivel concreto).
  */

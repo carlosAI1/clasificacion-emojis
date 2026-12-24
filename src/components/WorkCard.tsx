@@ -8,13 +8,9 @@
  */
 
 import React, { memo, useMemo, useState } from "react";
-import {
-  AGE_RATING_MAP,
-  formatAgeLabel,
-  resolveAgeRatingId,
-} from "@/data/ageRules";
 import { INTENSITY_MAP, MEDIA_TYPE_MAP, getMaxIntensity } from "@/data/warnings";
 import { MediaWork } from "@/types/content";
+import { AgeBadge } from "./AgeBadge";
 import { EmojiBubble } from "./EmojiBubble";
 import { ArrowRightLeft, Sparkles } from "lucide-react";
 
@@ -37,10 +33,6 @@ export const WorkCard = memo(function WorkCard({
   const displayedWarnings = activeSegment
     ? activeSegment.warnings
     : work.warnings;
-  const displayedAge = formatAgeLabel(
-    activeSegment?.ageGuidance ?? work.ageGuidance
-  );
-  const ageConfig = AGE_RATING_MAP[resolveAgeRatingId(displayedAge)];
 
   const media = MEDIA_TYPE_MAP[work.mediaType];
   const maxIntensity = getMaxIntensity(displayedWarnings);
@@ -92,16 +84,7 @@ export const WorkCard = memo(function WorkCard({
                 Propia
               </span>
             )}
-            <span
-              className={[
-                "font-quicksand rounded-full border px-2.5 py-0.5 text-[11px] font-bold shadow-sm",
-                ageConfig.circleBg,
-                ageConfig.circleBorder,
-                ageConfig.textColor,
-              ].join(" ")}
-            >
-              {displayedAge}
-            </span>
+            <AgeBadge ageGuidance={work.ageGuidance} size="sm" />
           </div>
         </div>
 

@@ -13,6 +13,7 @@ import {
   INTENSITY_MAP,
   MEDIA_TYPES,
   WARNING_CATEGORIES,
+  WARNING_GROUPS,
 } from "@/data/warnings";
 import {
   ContentSegment,
@@ -548,65 +549,79 @@ export function AddWorkModal({ open, onClose, onAdd }: AddWorkModalProps) {
               )}
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {WARNING_CATEGORIES.map((cat) => {
-                const activeLevel = currentDraft.levels[cat.id];
+            <div className="space-y-4">
+              {WARNING_GROUPS.map((group) => {
+                const groupCats = WARNING_CATEGORIES.filter(
+                  (c) => c.group === group.id
+                );
                 return (
-                  <div
-                    key={cat.id}
-                    className={[
-                      "flex flex-col items-center rounded-2xl border p-3 transition",
-                      activeLevel
-                        ? "border-white/20 bg-slate-950/90"
-                        : "border-white/5 bg-slate-950/40 hover:border-white/15",
-                    ].join(" ")}
-                  >
-                    {activeLevel ? (
-                      <EmojiBubble
-                        warningId={cat.id}
-                        intensity={activeLevel}
-                        size="md"
-                        showTooltip={false}
-                        onClick={() => cycleWarning(cat.id)}
-                      />
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => cycleWarning(cat.id)}
-                        aria-label={`Activar advertencia ${cat.label}`}
-                        className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-dashed border-white/20 bg-white/5 text-2xl opacity-55 transition hover:opacity-100 hover:scale-105 cursor-pointer"
-                      >
-                        {cat.emoji}
-                      </button>
-                    )}
-
-                    <span className="mt-2 text-center text-[11px] font-medium text-slate-200">
-                      {cat.shortLabel}
+                  <div key={group.id} className="space-y-2">
+                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      {group.label}
                     </span>
-
-                    {/* Quick color intensity dots */}
-                    <div className="mt-2 flex items-center gap-1.5">
-                      {INTENSITY_LEVELS.map((lvl) => {
-                        const isSelected = activeLevel === lvl.level;
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                      {groupCats.map((cat) => {
+                        const activeLevel = currentDraft.levels[cat.id];
                         return (
-                          <button
-                            key={lvl.level}
-                            type="button"
-                            title={`${lvl.label} (${lvl.level}/4)`}
-                            onClick={() =>
-                              setExactLevel(
-                                cat.id,
-                                isSelected ? 0 : lvl.level
-                              )
-                            }
+                          <div
+                            key={cat.id}
                             className={[
-                              "h-3.5 w-3.5 rounded-full transition cursor-pointer",
-                              lvl.barColor,
-                              isSelected
-                                ? "scale-125 ring-2 ring-white"
-                                : "opacity-35 hover:opacity-90",
+                              "flex flex-col items-center rounded-2xl border p-3 transition",
+                              activeLevel
+                                ? "border-white/20 bg-slate-950/90"
+                                : "border-white/5 bg-slate-950/40 hover:border-white/15",
                             ].join(" ")}
-                          />
+                          >
+                            {activeLevel ? (
+                              <EmojiBubble
+                                warningId={cat.id}
+                                intensity={activeLevel}
+                                size="md"
+                                showTooltip={false}
+                                onClick={() => cycleWarning(cat.id)}
+                              />
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => cycleWarning(cat.id)}
+                                aria-label={`Activar advertencia ${cat.label}`}
+                                className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-dashed border-white/20 bg-white/5 text-2xl opacity-55 transition hover:opacity-100 hover:scale-105 cursor-pointer"
+                              >
+                                {cat.emoji}
+                              </button>
+                            )}
+
+                            <span className="mt-2 text-center text-[11px] font-medium text-slate-200">
+                              {cat.shortLabel}
+                            </span>
+
+                            {/* Quick color intensity dots */}
+                            <div className="mt-2 flex items-center gap-1.5">
+                              {INTENSITY_LEVELS.map((lvl) => {
+                                const isSelected = activeLevel === lvl.level;
+                                return (
+                                  <button
+                                    key={lvl.level}
+                                    type="button"
+                                    title={`${lvl.label} (${lvl.level}/4)`}
+                                    onClick={() =>
+                                      setExactLevel(
+                                        cat.id,
+                                        isSelected ? 0 : lvl.level
+                                      )
+                                    }
+                                    className={[
+                                      "h-3.5 w-3.5 rounded-full transition cursor-pointer",
+                                      lvl.barColor,
+                                      isSelected
+                                        ? "scale-125 ring-2 ring-white"
+                                        : "opacity-35 hover:opacity-90",
+                                    ].join(" ")}
+                                  />
+                                );
+                              })}
+                            </div>
+                          </div>
                         );
                       })}
                     </div>

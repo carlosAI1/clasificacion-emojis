@@ -9,11 +9,6 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import {
-  AGE_RATING_MAP,
-  formatAgeLabel,
-  resolveAgeRatingId,
-} from "@/data/ageRules";
-import {
   INTENSITY_MAP,
   MEDIA_TYPE_MAP,
   WARNING_CATEGORIES,
@@ -21,6 +16,7 @@ import {
   getMaxIntensity,
 } from "@/data/warnings";
 import { MediaWork, WarningEntry } from "@/types/content";
+import { AgeBadge } from "./AgeBadge";
 import { EmojiBubble } from "./EmojiBubble";
 import {
   ArrowRight,
@@ -170,16 +166,7 @@ export function WorkDetailModal({
               <span>{media.emoji}</span>
               <span>{media.singularLabel}</span>
             </span>
-            <span
-              className={[
-                "font-quicksand rounded-full border px-2.5 py-1 text-xs font-bold shadow-sm",
-                AGE_RATING_MAP[resolveAgeRatingId(work.ageGuidance)].circleBg,
-                AGE_RATING_MAP[resolveAgeRatingId(work.ageGuidance)].circleBorder,
-                AGE_RATING_MAP[resolveAgeRatingId(work.ageGuidance)].textColor,
-              ].join(" ")}
-            >
-              {formatAgeLabel(work.ageGuidance)}
-            </span>
+            <AgeBadge ageGuidance={work.ageGuidance} size="md" />
             {hasSegments && (
               <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-amber-500/20 px-2.5 py-1 text-xs font-semibold text-amber-200">
                 <ArrowRightLeft className="h-3.5 w-3.5" />
@@ -297,9 +284,11 @@ export function WorkDetailModal({
                       {work.segments[0].label}
                     </span>
                     {work.segments[0].ageGuidance && (
-                      <span className="ml-1.5 rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-slate-200">
-                        {work.segments[0].ageGuidance}
-                      </span>
+                      <AgeBadge
+                        ageGuidance={work.segments[0].ageGuidance}
+                        size="xs"
+                        className="ml-1.5"
+                      />
                     )}
                     {work.segments[0].subtitle && (
                       <span className="block text-[10px] text-slate-400 mt-0.5">
@@ -313,9 +302,11 @@ export function WorkDetailModal({
                       {work.segments[1].label}
                     </span>
                     {work.segments[1].ageGuidance && (
-                      <span className="ml-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 px-2 py-0.5 text-[10px] text-rose-200">
-                        {work.segments[1].ageGuidance}
-                      </span>
+                      <AgeBadge
+                        ageGuidance={work.segments[1].ageGuidance}
+                        size="xs"
+                        className="ml-1.5"
+                      />
                     )}
                     {work.segments[1].subtitle && (
                       <span className="block text-[10px] text-slate-400 mt-0.5">

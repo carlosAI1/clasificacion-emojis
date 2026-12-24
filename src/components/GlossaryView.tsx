@@ -3,35 +3,107 @@
 /**
  * @file GlossaryView.tsx
  * @description Sección independiente de glosario detallado de emojis y burbujas de intensidad.
- * Permite probar interactivamente los 4 colores de intensidad sobre cada una de las 12 advertencias,
- * consultar ejemplos concretos por nivel y saltar al catálogo filtrado por ese emoji.
+ * Organiza las advertencias por categorías generales en modo desplegable (acordeón), permite probar
+ * interactivamente los 4 colores de intensidad sobre cada advertencia, consultar ejemplos concretos
+ * por nivel y saltar al catálogo filtrado por ese emoji.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
-import React, { useMemo, useState } from "react";
-import Link from "next/link";
+import React, { useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
+import { INITIAL_CATALOG } from "@/data/catalog";
 import {
   INTENSITY_LEVELS,
   MEDIA_TYPES,
   WARNING_CATEGORIES,
+  WARNING_GROUPS,
 } from "@/data/warnings";
-import { IntensityLevel, WarningId } from "@/types/content";
-import { BrandLogo } from "./BrandLogo";
+import {
+  IntensityLevel,
+  MediaWork,
+  WarningGroupId,
+  WarningId,
+} from "@/types/content";
 import { EmojiBubble } from "./EmojiBubble";
 import { SiteFooter } from "./SiteFooter";
+import { SiteHeader } from "./SiteHeader";
 import {
-  ArrowLeft,
-  ArrowUpRight,
-  BookOpen,
-  Home,
-  LayoutGrid,
+  ChevronDown,
+  ChevronsDownUp,
+  ChevronsUpDown,
+  Film,
   Search,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
+
+const GlossaryWorksModal = dynamic(
+  () => import("./GlossaryWorksModal").then((m) => m.GlossaryWorksModal),
+  { ssr: false }
+);
+const WorkDetailModal = dynamic(
+  () => import("./WorkDetailModal").then((m) => m.WorkDetailModal),
+  { ssr: false }
+);
+
+const STORAGE_KEY = "caremoji_custom_works_v1";
+const LEGACY_STORAGE_KEY = "selloemoji_custom_works_v1";
+
+const INITIAL_OPEN_GROUPS: Record<WarningGroupId, boolean> =
+  WARNING_GROUPS.reduce(
+    (acc, group) => {
+      acc[group.id] = false;
+      return acc;
+    },
+    {} as Record<WarningGroupId, boolean>
+  );
 
 export function GlossaryView() {
   const [query, setQuery] = useState("");
+  const [selectedGroup, setSelectedGroup] = useState<WarningGroupId | "all">(
+    "all"
+  );
+  const [openGroups, setOpenGroups] =
+    useState<Record<WarningGroupId, boolean>>(INITIAL_OPEN_GROUPS);
+  const [customWorks, setCustomWorks] = useState<MediaWork[]>([]);
+  const [worksModalWarningId, setWorksModalWarningId] =
+    useState<WarningId | null>(null);
+  const [selectedWork, setSelectedWork] = useState<MediaWork | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw =
+        window.localStorage.getItem(STORAGE_KEY) ??
+        window.localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as MediaWork[];
+        if (Array.isArray(parsed)) setCustomWorks(parsed);
+      }
+    } catch {
+      // Ignora errores de almacenamiento local
+    }
+  }, []);
+
+  const allWorks = useMemo(
+    () => [...customWorks, ...INITIAL_CATALOG],
+    [customWorks]
+  );
+
+  const workCountsByWarning = useMemo(() => {
+    const counts: Partial<Record<WarningId, number>> = {};
+    for (const work of allWorks) {
+      const seen = new Set<WarningId>();
+      for (const w of work.warnings) seen.add(w.warningId);
+      if (work.segments) {
+        for (const seg of work.segments) {
+          for (const w of seg.warnings) seen.add(w.warningId);
+        }
+      }
+      for (const id of seen) {
+        counts[id] = (counts[id] ?? 0) + 1;
+      }
+    }
+    return counts;
+  }, [allWorks]);
   const [previewLevels, setPreviewLevels] = useState<
     Partial<Record<WarningId, IntensityLevel>>
   >({
@@ -54,14 +126,52 @@ export function GlossaryView() {
 
   const filteredCategories = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return WARNING_CATEGORIES;
     return WARNING_CATEGORIES.filter((cat) => {
+      if (selectedGroup !== "all" && cat.group !== selectedGroup) return false;
+      if (!q) return true;
       const examplesText = Object.values(cat.levelExamples).join(" ");
       const haystack =
         `${cat.emoji} ${cat.label} ${cat.shortLabel} ${cat.description} ${cat.formatNotes} ${examplesText}`.toLowerCase();
       return haystack.includes(q);
     });
-  }, [query]);
+  }, [query, selectedGroup]);
+
+  const groupedCategories = useMemo(
+    () =>
+      WARNING_GROUPS.map((group) => ({
+        group,
+        items: filteredCategories.filter((cat) => cat.group === group.id),
+      })).filter((entry) => entry.items.length > 0),
+    [filteredCategories]
+  );
+
+  const isSearching = query.trim().length > 0;
+
+  const allVisibleExpanded =
+    groupedCategories.length > 0 &&
+    groupedCategories.every(({ group }) => isSearching || openGroups[group.id]);
+
+  const toggleGroup = (id: WarningGroupId) => {
+    setOpenGroups((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const handleToggleAllGroups = () => {
+    const nextState = !allVisibleExpanded;
+    setOpenGroups((prev) => {
+      const updated = { ...prev };
+      for (const { group } of groupedCategories) {
+        updated[group.id] = nextState;
+      }
+      return updated;
+    });
+  };
+
+  const handleSelectGroup = (groupId: WarningGroupId | "all") => {
+    setSelectedGroup(groupId);
+    if (groupId !== "all") {
+      setOpenGroups((prev) => ({ ...prev, [groupId]: true }));
+    }
+  };
 
   const setLevel = (id: WarningId, level: IntensityLevel) => {
     setPreviewLevels((prev) => ({ ...prev, [id]: level }));
@@ -76,97 +186,23 @@ export function GlossaryView() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-clip">
-      {/* Fondo ambiental */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(99,102,241,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(16,185,129,0.12),transparent_50%)]"
+    <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
+      <SiteHeader
+        active="glosario"
+        subtitle={`Guía detallada de los ${WARNING_CATEGORIES.length} emojis de advertencia`}
       />
 
-      {/* Barra de navegación responsive */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#060812]/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-3 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3.5">
-          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
-            <BrandLogo
-              size="md"
-              className="shrink-0 transition-transform duration-200 group-hover:scale-105"
-            />
-            <div className="min-w-0">
-              <span className="block truncate text-sm sm:text-base font-bold tracking-tight text-white">
-                CareMoji · Glosario
-              </span>
-              <span className="hidden sm:block text-[11px] text-slate-400">
-                Guía detallada de los {WARNING_CATEGORIES.length} emojis y sus
-                burbujas de intensidad
-              </span>
-            </div>
-          </Link>
-
-          <nav className="grid grid-cols-4 gap-1 sm:flex sm:flex-wrap sm:items-center sm:gap-1.5 w-full sm:w-auto">
-            <Link
-              href="/"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2 py-1.5 sm:px-3 sm:py-2 text-[11px] sm:text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
-            >
-              <Home className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate">Inicio</span>
-            </Link>
-            <Link
-              href="/catalogo"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2 py-1.5 sm:px-3 sm:py-2 text-[11px] sm:text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
-            >
-              <LayoutGrid className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate">Catálogo</span>
-            </Link>
-            <Link
-              href="/simulador"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2 py-1.5 sm:px-3 sm:py-2 text-[11px] sm:text-xs font-semibold text-slate-300 transition hover:border-cyan-400/40 hover:bg-cyan-500/15 hover:text-white"
-            >
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-cyan-300" />
-              <span className="truncate">Simulador</span>
-            </Link>
-            <span className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-indigo-400/50 bg-indigo-500/25 px-2 py-1.5 sm:px-3 sm:py-2 text-[11px] sm:text-xs font-semibold text-white">
-              <BookOpen className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate">Glosario</span>
-            </span>
-          </nav>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-8">
-        {/* Botón visible para volver a Inicio */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-100 transition hover:border-indigo-400/50 hover:bg-indigo-500/15 hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Volver a Inicio</span>
-          </Link>
-          <Link
-            href="/catalogo"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/35 bg-indigo-500/15 px-3.5 py-2 text-xs font-semibold text-indigo-200 transition hover:bg-indigo-500/25 hover:text-white"
-          >
-            <LayoutGrid className="h-3.5 w-3.5" />
-            <span>Ir al Catálogo</span>
-          </Link>
-        </div>
-
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
         {/* Cabecera explicativa */}
-        <section className="animate-fade-in-up rounded-3xl border border-white/10 bg-slate-900/65 p-6 sm:p-8 shadow-2xl space-y-6">
-          <div className="max-w-3xl space-y-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-indigo-200">
-              Guía de referencia visual
-            </span>
-            <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Glosario detallado de{" "}
-              <span className="bg-linear-to-r from-emerald-300 via-amber-300 to-rose-400 bg-clip-text text-transparent">
-                emojis y burbujas
-              </span>
+        <section className="rounded-2xl border border-white/10 bg-[#0f131d] p-6 sm:p-8 space-y-6">
+          <div className="max-w-3xl space-y-2">
+            <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Glosario de emojis y niveles de intensidad
             </h1>
-            <p className="text-sm leading-relaxed text-slate-300">
-              Cada advertencia se compone de un <strong className="text-white">emoji</strong>{" "}
-              (el tema) y una <strong className="text-white">burbuja de color</strong>{" "}
-              (la intensidad de 1 a 4). Este sistema unificado se aplica por igual a{" "}
+            <p className="text-sm leading-relaxed text-slate-400">
+              Cada advertencia se compone de un <strong className="text-slate-200">emoji</strong>{" "}
+              (el tema) y una <strong className="text-slate-200">burbuja de color</strong>{" "}
+              (la intensidad de 1 a 4), aplicada de forma homogénea a{" "}
               {MEDIA_TYPES.map((m) => `${m.emoji} ${m.label}`).join(", ")}.
             </p>
           </div>
@@ -216,134 +252,299 @@ export function GlossaryView() {
           </div>
         </section>
 
-        {/* Buscador del glosario */}
-        <section className="flex flex-wrap items-center justify-between gap-3">
-          <div className="relative w-full sm:w-80">
+        {/* Buscador y filtro por categoría general */}
+        <section className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="relative w-full sm:w-72">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar emoji, tema o ejemplo..."
-              className="w-full rounded-xl border border-white/15 bg-slate-900/80 py-2.5 pl-9 pr-3 text-xs text-white placeholder-slate-400 focus:border-indigo-400 focus:outline-none"
+              className="w-full rounded-xl border border-white/15 bg-[#0f131d] py-2 pl-9 pr-3 text-xs text-white placeholder-slate-400 focus:border-white/35 focus:outline-none"
             />
           </div>
-          <p className="text-xs text-slate-400">
-            Pulsa sobre cualquier burbuja para previsualizar cómo cambia su color
-            entre los 4 niveles.
-          </p>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => handleSelectGroup("all")}
+              className={[
+                "rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer",
+                selectedGroup === "all"
+                  ? "border-white bg-white text-slate-950 font-semibold"
+                  : "border-white/10 bg-[#0f131d] text-slate-300 hover:border-white/25 hover:text-white",
+              ].join(" ")}
+            >
+              Todas ({WARNING_CATEGORIES.length})
+            </button>
+            {WARNING_GROUPS.map((group) => (
+              <button
+                key={group.id}
+                type="button"
+                onClick={() => handleSelectGroup(group.id)}
+                className={[
+                  "rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer",
+                  selectedGroup === group.id
+                    ? "border-white bg-white text-slate-950 font-semibold"
+                    : "border-white/10 bg-[#0f131d] text-slate-300 hover:border-white/25 hover:text-white",
+                ].join(" ")}
+              >
+                {group.label}
+              </button>
+            ))}
+
+            {!isSearching && groupedCategories.length > 0 && (
+              <button
+                type="button"
+                onClick={handleToggleAllGroups}
+                className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/4 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-white/30 hover:bg-white/8 hover:text-white cursor-pointer"
+              >
+                {allVisibleExpanded ? (
+                  <>
+                    <ChevronsDownUp className="h-3.5 w-3.5" />
+                    <span>Contraer todas</span>
+                  </>
+                ) : (
+                  <>
+                    <ChevronsUpDown className="h-3.5 w-3.5" />
+                    <span>Desplegar todas</span>
+                  </>
+                )}
+              </button>
+            )}
+          </div>
         </section>
 
-        {/* Tarjetas detalladas de cada emoji */}
-        <section className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          {filteredCategories.map((cat) => {
-            const currentLevel = previewLevels[cat.id] ?? 2;
-            return (
-              <article
-                key={cat.id}
-                className="flex flex-col justify-between rounded-3xl border border-white/10 bg-slate-900/75 p-5 sm:p-6 shadow-xl"
-              >
-                <div>
-                  {/* Cabecera de la categoría con burbuja interactiva */}
-                  <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div className="flex items-center gap-4">
-                      <EmojiBubble
-                        warningId={cat.id}
-                        intensity={currentLevel}
-                        size="lg"
-                        showTooltip={false}
-                        onClick={() => cycleLevel(cat.id)}
-                      />
-                      <div>
-                        <h2 className="text-lg font-bold text-white">
-                          {cat.label}
-                        </h2>
-                        <p className="mt-0.5 text-xs leading-relaxed text-slate-300">
-                          {cat.description}
-                        </p>
+        {/* Tarjetas agrupadas por categoría general en modo desplegable */}
+        {groupedCategories.length === 0 ? (
+          <div className="rounded-2xl border border-white/10 bg-[#0f131d] p-8 text-center space-y-3">
+            <p className="text-sm font-medium text-slate-300">
+              No se encontraron advertencias para &ldquo;{query}&rdquo;.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setSelectedGroup("all");
+              }}
+              className="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/10 cursor-pointer"
+            >
+              Limpiar búsqueda
+            </button>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {groupedCategories.map(({ group, items }) => {
+              const isExpanded = isSearching || Boolean(openGroups[group.id]);
+              return (
+                <section
+                  key={group.id}
+                  className="overflow-hidden rounded-2xl border border-white/10 bg-[#0f131d]/60 transition-colors"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    aria-controls={`glossary-group-${group.id}`}
+                    onClick={() => toggleGroup(group.id)}
+                    disabled={isSearching}
+                    className={[
+                      "flex w-full flex-wrap items-center justify-between gap-3 px-5 py-4 text-left transition",
+                      isSearching
+                        ? "cursor-default"
+                        : "cursor-pointer hover:bg-white/3",
+                    ].join(" ")}
+                  >
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <h2 className="text-base sm:text-lg font-semibold text-white">
+                        {group.label}
+                      </h2>
+                      <p className="text-xs text-slate-400">
+                        {group.description}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <div
+                        className="flex items-center gap-1 rounded-xl border border-white/10 bg-black/30 px-2 py-1"
+                        aria-hidden="true"
+                      >
+                        {items.map((cat) => (
+                          <span
+                            key={cat.id}
+                            title={cat.label}
+                            className="text-sm leading-none"
+                          >
+                            {cat.emoji}
+                          </span>
+                        ))}
+                      </div>
+
+                      <span className="rounded-lg border border-white/10 bg-white/4 px-2.5 py-1 text-[11px] font-medium text-slate-300">
+                        {items.length}{" "}
+                        {items.length === 1 ? "advertencia" : "advertencias"}
+                      </span>
+
+                      <span
+                        className={[
+                          "flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/4 text-slate-300 transition-transform duration-200",
+                          isExpanded ? "rotate-180" : "rotate-0",
+                        ].join(" ")}
+                      >
+                        <ChevronDown className="h-4 w-4" />
+                      </span>
+                    </div>
+                  </button>
+
+                  {isExpanded && (
+                    <div
+                      id={`glossary-group-${group.id}`}
+                      className="border-t border-white/10 p-4 sm:p-5"
+                    >
+                      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+                        {items.map((cat) => {
+                          const currentLevel = previewLevels[cat.id] ?? 2;
+                          return (
+                            <article
+                              key={cat.id}
+                              className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0f131d] p-5 sm:p-6"
+                            >
+                              <div>
+                                {/* Cabecera de la categoría con burbuja interactiva */}
+                                <div className="flex flex-wrap items-start justify-between gap-4">
+                                  <div className="flex items-center gap-4">
+                                    <EmojiBubble
+                                      warningId={cat.id}
+                                      intensity={currentLevel}
+                                      size="lg"
+                                      showTooltip={false}
+                                      onClick={() => cycleLevel(cat.id)}
+                                    />
+                                    <div>
+                                      <h3 className="text-base font-bold text-white">
+                                        {cat.label}
+                                      </h3>
+                                      <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
+                                        {cat.description}
+                                      </p>
+                                    </div>
+                                  </div>
+
+                                  {/* Selector de nivel de prueba */}
+                                  <div className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-black/30 p-1">
+                                    {INTENSITY_LEVELS.map((lvl) => {
+                                      const active = currentLevel === lvl.level;
+                                      return (
+                                        <button
+                                          key={lvl.level}
+                                          type="button"
+                                          onClick={() =>
+                                            setLevel(cat.id, lvl.level)
+                                          }
+                                          title={`Probar nivel ${lvl.label}`}
+                                          className={[
+                                            "flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold transition cursor-pointer",
+                                            active
+                                              ? "bg-white/15 text-white"
+                                              : "text-slate-400 hover:bg-white/5 hover:text-slate-200",
+                                          ].join(" ")}
+                                        >
+                                          <span
+                                            className={`h-2 w-2 rounded-full ${lvl.barColor}`}
+                                          />
+                                          <span>{lvl.level}</span>
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+
+                                {/* Desglose detallado de los 4 niveles */}
+                                <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                                  {INTENSITY_LEVELS.map((lvl) => {
+                                    const highlighted =
+                                      currentLevel === lvl.level;
+                                    return (
+                                      <button
+                                        key={lvl.level}
+                                        type="button"
+                                        onClick={() =>
+                                          setLevel(cat.id, lvl.level)
+                                        }
+                                        className={[
+                                          "rounded-xl border p-3 text-left transition cursor-pointer",
+                                          highlighted
+                                            ? `${lvl.badgeBg} ring-1 ${lvl.ringColor}`
+                                            : "border-white/5 bg-black/25 hover:border-white/15",
+                                        ].join(" ")}
+                                      >
+                                        <div className="flex items-center justify-between gap-2">
+                                          <span
+                                            className={`text-[11px] font-bold ${lvl.badgeText}`}
+                                          >
+                                            {lvl.dotEmoji} {lvl.label} (
+                                            {lvl.level}/4)
+                                          </span>
+                                        </div>
+                                        <p className="mt-1 text-[11px] leading-relaxed text-slate-300">
+                                          {cat.levelExamples[lvl.level]}
+                                        </p>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+
+                              {/* Nota por formatos y enlace directo al catálogo */}
+                              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3.5">
+                                <p className="flex-1 text-[11px] leading-snug text-slate-400">
+                                  <strong className="text-slate-300">
+                                    En formatos:
+                                  </strong>{" "}
+                                  {cat.formatNotes}
+                                </p>
+                                <button
+                                  type="button"
+                                  onClick={() => setWorksModalWarningId(cat.id)}
+                                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-white/4 px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-white/30 hover:bg-white/8 hover:text-white cursor-pointer"
+                                >
+                                  <Film className="h-3.5 w-3.5 text-indigo-300" />
+                                  <span>
+                                    Ver obras ({workCountsByWarning[cat.id] ?? 0})
+                                  </span>
+                                </button>
+                              </div>
+                            </article>
+                          );
+                        })}
                       </div>
                     </div>
-
-                    {/* Selector de nivel de prueba */}
-                    <div className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-slate-950/75 p-1">
-                      {INTENSITY_LEVELS.map((lvl) => {
-                        const active = currentLevel === lvl.level;
-                        return (
-                          <button
-                            key={lvl.level}
-                            type="button"
-                            onClick={() => setLevel(cat.id, lvl.level)}
-                            title={`Probar nivel ${lvl.label}`}
-                            className={[
-                              "flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold transition cursor-pointer",
-                              active
-                                ? "bg-white/15 text-white"
-                                : "text-slate-400 hover:bg-white/5 hover:text-slate-200",
-                            ].join(" ")}
-                          >
-                            <span
-                              className={`h-2 w-2 rounded-full ${lvl.barColor}`}
-                            />
-                            <span>{lvl.level}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Desglose detallado de los 4 niveles */}
-                  <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {INTENSITY_LEVELS.map((lvl) => {
-                      const highlighted = currentLevel === lvl.level;
-                      return (
-                        <button
-                          key={lvl.level}
-                          type="button"
-                          onClick={() => setLevel(cat.id, lvl.level)}
-                          className={[
-                            "rounded-2xl border p-3 text-left transition cursor-pointer",
-                            highlighted
-                              ? `${lvl.badgeBg} ring-1 ${lvl.ringColor}`
-                              : "border-white/5 bg-slate-950/60 hover:border-white/15",
-                          ].join(" ")}
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span
-                              className={`text-[11px] font-bold ${lvl.badgeText}`}
-                            >
-                              {lvl.dotEmoji} {lvl.label} ({lvl.level}/4)
-                            </span>
-                          </div>
-                          <p className="mt-1 text-[11px] leading-relaxed text-slate-300">
-                            {cat.levelExamples[lvl.level]}
-                          </p>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Nota por formatos y enlace directo al catálogo */}
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3.5">
-                  <p className="flex-1 text-[11px] leading-snug text-slate-400">
-                    <strong className="text-slate-300">En formatos:</strong>{" "}
-                    {cat.formatNotes}
-                  </p>
-                  <Link
-                    href={`/catalogo?emoji=${cat.id}`}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-indigo-400/35 bg-indigo-500/15 px-3 py-1.5 text-[11px] font-semibold text-indigo-200 transition hover:bg-indigo-500/25 hover:text-white"
-                  >
-                    <span>Ver obras</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
-        </section>
+                  )}
+                </section>
+              );
+            })}
+          </div>
+        )}
       </main>
 
       <SiteFooter sectionLabel="Glosario de advertencias por emoji" />
+
+      {worksModalWarningId && (
+        <GlossaryWorksModal
+          warningId={worksModalWarningId}
+          works={allWorks}
+          disableEscape={Boolean(selectedWork)}
+          onClose={() => setWorksModalWarningId(null)}
+          onSelectWork={setSelectedWork}
+        />
+      )}
+
+      {selectedWork && (
+        <WorkDetailModal
+          work={selectedWork}
+          onClose={() => setSelectedWork(null)}
+        />
+      )}
     </div>
   );
 }

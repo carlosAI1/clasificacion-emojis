@@ -2,21 +2,20 @@
 
 /**
  * @file FilterModal.tsx
- * @description Pop-up modal de filtros avanzados para el catálogo de CareMoji.
- * Permite filtrar por formato/categoría, estudio/editorial, autoría, género, rango de años,
- * edad orientativa, emoji de advertencia, intensidad máxima, cambio de tono y ordenación.
+ * @description Panel desplegable de filtros avanzados para el catálogo de CareMoji.
+ * Permite filtrar por estudio/editorial, autoría, género, rango de años, edad orientativa,
+ * emoji de advertencia, intensidad máxima, cambio de tono y ordenación.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
-import React, { useEffect } from "react";
-import { MEDIA_TYPES, WARNING_CATEGORIES } from "@/data/warnings";
+import React from "react";
+import { WARNING_CATEGORIES, WARNING_GROUPS } from "@/data/warnings";
 import { MediaType, WarningId } from "@/types/content";
 import {
   ArrowRightLeft,
   Calendar,
+  ChevronUp,
   RotateCcw,
-  SlidersHorizontal,
-  X,
 } from "lucide-react";
 
 export type IntensityFilterMode =
@@ -97,15 +96,6 @@ export function FilterModal({
   genres,
   ageOptions,
 }: FilterModalProps) {
-  useEffect(() => {
-    if (!open) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [open, onClose]);
-
   if (!open) return null;
 
   const setField = <K extends keyof CatalogFilters>(
@@ -117,258 +107,183 @@ export function FilterModal({
 
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="filter-modal-title"
+      id="catalog-advanced-filters"
+      className="animate-fade-in border-t border-white/10 pt-5 space-y-5"
     >
-      <div
-        className="animate-modal-pop relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-slate-950 shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Cabecera */}
-        <div className="flex items-center justify-between gap-4 border-b border-white/10 px-6 py-4">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-indigo-400/40 bg-indigo-500/20">
-              <SlidersHorizontal className="h-4 w-4 text-indigo-300" />
-            </div>
-            <div>
-              <h2
-                id="filter-modal-title"
-                className="text-lg font-bold text-white"
-              >
-                Filtros avanzados del catálogo
-              </h2>
-              <p className="text-xs text-slate-400">
-                Combina categoría, estudio, autoría, género, año, edad y
-                advertencias por emoji.
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Cerrar filtros"
-            className="rounded-full border border-white/15 bg-white/5 p-2 text-slate-300 transition hover:bg-white/15 hover:text-white cursor-pointer"
+      {/* 1. Estudio, Autoría, Género y Edad */}
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <label
+            htmlFor="filter-studio"
+            className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-400"
           >
-            <X className="h-4 w-4" />
-          </button>
+            Estudio / Editorial
+          </label>
+          <select
+            id="filter-studio"
+            value={filters.studio}
+            onChange={(e) => setField("studio", e.target.value)}
+            className="w-full rounded-xl border border-white/15 bg-slate-950/90 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none cursor-pointer"
+          >
+            <option value="all">Todos los estudios</option>
+            {studios.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
         </div>
 
-        {/* Cuerpo desplazable */}
-        <div className="overflow-y-auto p-6 space-y-6">
-          {/* 1. Categoría / Formato */}
-          <div>
-            <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Categoría / Formato
-            </label>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => setField("mediaType", "all")}
-                className={[
-                  "rounded-xl border px-3 py-1.5 text-xs font-semibold transition cursor-pointer",
-                  filters.mediaType === "all"
-                    ? "border-white/30 bg-white text-slate-950"
-                    : "border-white/10 bg-slate-900/70 text-slate-300 hover:border-white/25",
-                ].join(" ")}
-              >
-                ✨ Todos
-              </button>
-              {MEDIA_TYPES.map((m) => (
+        <div>
+          <label
+            htmlFor="filter-creator"
+            className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-400"
+          >
+            Autoría / Dirección
+          </label>
+          <select
+            id="filter-creator"
+            value={filters.creator}
+            onChange={(e) => setField("creator", e.target.value)}
+            className="w-full rounded-xl border border-white/15 bg-slate-950/90 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none cursor-pointer"
+          >
+            <option value="all">Todos los autores</option>
+            {creators.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label
+            htmlFor="filter-genre"
+            className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-400"
+          >
+            Género / Temática
+          </label>
+          <select
+            id="filter-genre"
+            value={filters.genre}
+            onChange={(e) => setField("genre", e.target.value)}
+            className="w-full rounded-xl border border-white/15 bg-slate-950/90 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none cursor-pointer"
+          >
+            <option value="all">Todos los géneros</option>
+            {genres.map((g) => (
+              <option key={g} value={g}>
+                {g}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label
+            htmlFor="filter-age"
+            className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-400"
+          >
+            Edad orientativa
+          </label>
+          <select
+            id="filter-age"
+            value={filters.ageGuidance}
+            onChange={(e) => setField("ageGuidance", e.target.value)}
+            className="w-full rounded-xl border border-white/15 bg-slate-950/90 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none cursor-pointer"
+          >
+            <option value="all">Todas las edades</option>
+            {ageOptions.map((age) => (
+              <option key={age} value={age}>
+                {age}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {/* 2. Rango de años + Intensidad, Orden y Cambio de tono */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="rounded-2xl border border-white/10 bg-slate-950/55 p-4 space-y-3">
+          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+            <Calendar className="h-3.5 w-3.5 text-indigo-300" />
+            <span>Año de estreno o publicación</span>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {YEAR_PRESETS.map((preset) => {
+              const active =
+                filters.yearFrom === preset.from &&
+                filters.yearTo === preset.to;
+              return (
                 <button
-                  key={m.id}
+                  key={preset.label}
                   type="button"
-                  onClick={() => setField("mediaType", m.id)}
+                  onClick={() =>
+                    onChange({
+                      ...filters,
+                      yearFrom: preset.from,
+                      yearTo: preset.to,
+                    })
+                  }
                   className={[
-                    "inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition cursor-pointer",
-                    filters.mediaType === m.id
+                    "rounded-full border px-2.5 py-1 text-[11px] font-medium transition cursor-pointer",
+                    active
                       ? "border-indigo-400 bg-indigo-500/25 text-white"
                       : "border-white/10 bg-slate-900/70 text-slate-300 hover:border-white/25",
                   ].join(" ")}
                 >
-                  <span>{m.emoji}</span>
-                  <span>{m.label}</span>
+                  {preset.label}
                 </button>
-              ))}
-            </div>
+              );
+            })}
           </div>
 
-          {/* 2. Estudio, Autoría, Género y Edad */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-3">
             <div>
               <label
-                htmlFor="filter-studio"
-                className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400"
+                htmlFor="filter-year-from"
+                className="mb-1 block text-[11px] text-slate-400"
               >
-                Estudio / Editorial
+                Desde el año
               </label>
-              <select
-                id="filter-studio"
-                value={filters.studio}
-                onChange={(e) => setField("studio", e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none cursor-pointer"
-              >
-                <option value="all">Todos los estudios y editoriales</option>
-                {studios.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
+              <input
+                id="filter-year-from"
+                type="number"
+                min={1900}
+                max={2100}
+                placeholder="Ej. 1990"
+                value={filters.yearFrom}
+                onChange={(e) => setField("yearFrom", e.target.value)}
+                className="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-indigo-400 focus:outline-none"
+              />
             </div>
-
             <div>
               <label
-                htmlFor="filter-creator"
-                className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400"
+                htmlFor="filter-year-to"
+                className="mb-1 block text-[11px] text-slate-400"
               >
-                Autoría / Dirección / Mangaka
+                Hasta el año
               </label>
-              <select
-                id="filter-creator"
-                value={filters.creator}
-                onChange={(e) => setField("creator", e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none cursor-pointer"
-              >
-                <option value="all">Todos los autores y creadores</option>
-                {creators.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label
-                htmlFor="filter-genre"
-                className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400"
-              >
-                Género / Temática
-              </label>
-              <select
-                id="filter-genre"
-                value={filters.genre}
-                onChange={(e) => setField("genre", e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none cursor-pointer"
-              >
-                <option value="all">Todos los géneros</option>
-                {genres.map((g) => (
-                  <option key={g} value={g}>
-                    {g}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label
-                htmlFor="filter-age"
-                className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400"
-              >
-                Edad orientativa
-              </label>
-              <select
-                id="filter-age"
-                value={filters.ageGuidance}
-                onChange={(e) => setField("ageGuidance", e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none cursor-pointer"
-              >
-                <option value="all">Todas las edades</option>
-                {ageOptions.map((age) => (
-                  <option key={age} value={age}>
-                    {age}
-                  </option>
-                ))}
-              </select>
+              <input
+                id="filter-year-to"
+                type="number"
+                min={1900}
+                max={2100}
+                placeholder="Ej. 2026"
+                value={filters.yearTo}
+                onChange={(e) => setField("yearTo", e.target.value)}
+                className="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-indigo-400 focus:outline-none"
+              />
             </div>
           </div>
+        </div>
 
-          {/* 3. Año / Rango de publicación */}
-          <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-4 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-300">
-              <Calendar className="h-3.5 w-3.5 text-indigo-300" />
-              <span>Año de estreno o publicación</span>
-            </div>
-
-            <div className="flex flex-wrap gap-1.5">
-              {YEAR_PRESETS.map((preset) => {
-                const active =
-                  filters.yearFrom === preset.from &&
-                  filters.yearTo === preset.to;
-                return (
-                  <button
-                    key={preset.label}
-                    type="button"
-                    onClick={() =>
-                      onChange({
-                        ...filters,
-                        yearFrom: preset.from,
-                        yearTo: preset.to,
-                      })
-                    }
-                    className={[
-                      "rounded-full border px-2.5 py-1 text-[11px] font-medium transition cursor-pointer",
-                      active
-                        ? "border-indigo-400 bg-indigo-500/25 text-white"
-                        : "border-white/10 bg-slate-950/60 text-slate-300 hover:border-white/25",
-                    ].join(" ")}
-                  >
-                    {preset.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label
-                  htmlFor="filter-year-from"
-                  className="mb-1 block text-[11px] text-slate-400"
-                >
-                  Desde el año
-                </label>
-                <input
-                  id="filter-year-from"
-                  type="number"
-                  min={1900}
-                  max={2100}
-                  placeholder="Ej. 1990"
-                  value={filters.yearFrom}
-                  onChange={(e) => setField("yearFrom", e.target.value)}
-                  className="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-indigo-400 focus:outline-none"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="filter-year-to"
-                  className="mb-1 block text-[11px] text-slate-400"
-                >
-                  Hasta el año
-                </label>
-                <input
-                  id="filter-year-to"
-                  type="number"
-                  min={1900}
-                  max={2100}
-                  placeholder="Ej. 2026"
-                  value={filters.yearTo}
-                  onChange={(e) => setField("yearTo", e.target.value)}
-                  className="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-indigo-400 focus:outline-none"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* 4. Intensidad, Orden y Cambio de tono */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="flex flex-col justify-between gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <label
                 htmlFor="filter-intensity"
-                className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400"
+                className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-400"
               >
                 Intensidad máxima
               </label>
@@ -378,7 +293,7 @@ export function FilterModal({
                 onChange={(e) =>
                   setField("intensity", e.target.value as IntensityFilterMode)
                 }
-                className="w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none cursor-pointer"
+                className="w-full rounded-xl border border-white/15 bg-slate-950/90 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none cursor-pointer"
               >
                 <option value="all">Cualquier intensidad</option>
                 <option value="max-1">🟢 Máx. Leve (1)</option>
@@ -393,7 +308,7 @@ export function FilterModal({
             <div>
               <label
                 htmlFor="filter-sort"
-                className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400"
+                className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-400"
               >
                 Ordenar resultados
               </label>
@@ -401,7 +316,7 @@ export function FilterModal({
                 id="filter-sort"
                 value={filters.sortBy}
                 onChange={(e) => setField("sortBy", e.target.value as SortMode)}
-                className="w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none cursor-pointer"
+                className="w-full rounded-xl border border-white/15 bg-slate-950/90 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none cursor-pointer"
               >
                 <option value="default">Orden del catálogo</option>
                 <option value="year-desc">Año (más recientes primero)</option>
@@ -413,59 +328,15 @@ export function FilterModal({
             </div>
           </div>
 
-          {/* 5. Emoji de advertencia */}
-          <div>
-            <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Advertencia por emoji
-            </label>
-            <div className="flex flex-wrap gap-1.5">
-              <button
-                type="button"
-                onClick={() => setField("warningId", "all")}
-                className={[
-                  "rounded-full border px-2.5 py-1 text-xs font-medium transition cursor-pointer",
-                  filters.warningId === "all"
-                    ? "border-indigo-400 bg-indigo-500/25 text-white"
-                    : "border-white/10 bg-slate-900/70 text-slate-300 hover:border-white/25",
-                ].join(" ")}
-              >
-                Todas
-              </button>
-              {WARNING_CATEGORIES.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() =>
-                    setField(
-                      "warningId",
-                      filters.warningId === cat.id ? "all" : cat.id
-                    )
-                  }
-                  className={[
-                    "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition cursor-pointer",
-                    filters.warningId === cat.id
-                      ? "border-indigo-400 bg-indigo-500/30 text-white"
-                      : "border-white/10 bg-slate-900/70 text-slate-300 hover:border-white/25",
-                  ].join(" ")}
-                >
-                  <span>{cat.emoji}</span>
-                  <span>{cat.shortLabel}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* 6. Solo obras con cambio de tono */}
           <label className="flex items-center justify-between gap-3 rounded-2xl border border-amber-400/25 bg-amber-500/5 p-3.5 cursor-pointer">
             <div className="flex items-center gap-2.5">
-              <ArrowRightLeft className="h-4 w-4 text-amber-300" />
+              <ArrowRightLeft className="h-4 w-4 shrink-0 text-amber-300" />
               <div>
                 <span className="block text-xs font-semibold text-amber-100">
                   Solo obras con cambio de tono por etapas
                 </span>
                 <span className="block text-[11px] text-slate-400">
-                  Muestra obras como Young Justice o Gravity Falls con evolución
-                  entre temporadas.
+                  Obras con evolución entre temporadas o arcos.
                 </span>
               </div>
             </div>
@@ -477,26 +348,89 @@ export function FilterModal({
             />
           </label>
         </div>
+      </div>
 
-        {/* Pie fijo del pop-up */}
-        <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-slate-950 px-6 py-4">
+      {/* 3. Emoji de advertencia agrupado por categoría general */}
+      <div className="rounded-2xl border border-white/10 bg-slate-950/55 p-4 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            Advertencia por emoji
+          </label>
           <button
             type="button"
-            onClick={onReset}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/5 hover:text-white cursor-pointer"
+            onClick={() => setField("warningId", "all")}
+            className={[
+              "rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition cursor-pointer",
+              filters.warningId === "all"
+                ? "border-white bg-white text-slate-950 font-semibold"
+                : "border-white/10 bg-slate-900/70 text-slate-300 hover:border-white/25",
+            ].join(" ")}
           >
-            <RotateCcw className="h-3.5 w-3.5" />
-            <span>Restablecer todo</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-xl bg-indigo-500 px-5 py-2 text-xs font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-400 cursor-pointer"
-          >
-            Ver {resultCount} {resultCount === 1 ? "obra" : "obras"}
+            Todas
           </button>
         </div>
+
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          {WARNING_GROUPS.map((group) => {
+            const items = WARNING_CATEGORIES.filter(
+              (c) => c.group === group.id
+            );
+            return (
+              <div key={group.id} className="space-y-1.5">
+                <span className="block text-[11px] font-medium text-slate-400">
+                  {group.label}
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {items.map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() =>
+                        setField(
+                          "warningId",
+                          filters.warningId === cat.id ? "all" : cat.id
+                        )
+                      }
+                      className={[
+                        "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition cursor-pointer",
+                        filters.warningId === cat.id
+                          ? "border-white bg-white text-slate-950 font-semibold"
+                          : "border-white/10 bg-slate-900/70 text-slate-300 hover:border-white/25",
+                      ].join(" ")}
+                    >
+                      <span>{cat.emoji}</span>
+                      <span>{cat.shortLabel}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Pie del desplegable */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <button
+          type="button"
+          onClick={onReset}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/5 hover:text-white cursor-pointer"
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+          <span>Restablecer todo</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onClose}
+          className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-400 cursor-pointer"
+        >
+          <span>
+            Ocultar filtros ({resultCount}{" "}
+            {resultCount === 1 ? "obra" : "obras"})
+          </span>
+          <ChevronUp className="h-3.5 w-3.5" />
+        </button>
       </div>
     </div>
   );

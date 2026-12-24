@@ -10,7 +10,6 @@
  */
 
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import {
   AGE_RATINGS,
   AGE_RATING_MAP,
@@ -26,6 +25,7 @@ import {
   INTENSITY_MAP,
   MEDIA_TYPE_MAP,
   WARNING_CATEGORIES,
+  WARNING_GROUPS,
   WARNING_MAP,
 } from "@/data/warnings";
 import {
@@ -34,20 +34,17 @@ import {
   WarningEntry,
   WarningId,
 } from "@/types/content";
-import { BrandLogo } from "./BrandLogo";
+import { AgeBadge } from "./AgeBadge";
 import { LiquidGlassBar } from "./LiquidGlassBar";
 import { RtveGraphicBar } from "./RtveGraphicBar";
 import { SiteFooter } from "./SiteFooter";
+import { SiteHeader } from "./SiteHeader";
 import {
-  ArrowLeft,
   ArrowRightLeft,
-  BookOpen,
   Check,
   ChevronDown,
   Copy,
   Film,
-  Home,
-  LayoutGrid,
   Lock,
   RotateCcw,
   Search,
@@ -386,71 +383,25 @@ export function SimulatorView() {
       : activeBackdropObj.className;
 
   return (
-    <div className="relative min-h-screen overflow-x-clip">
-      {/* Fondo ambiental */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.16),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(168,85,247,0.14),transparent_50%)]"
+    <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
+      <SiteHeader
+        active="simulador"
+        subtitle="Simulador visual · Liquid Glass y Línea rtve"
       />
 
-      {/* Barra de navegación unificada y adaptable */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#060812]/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-3 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3.5">
-          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
-            <BrandLogo
-              size="md"
-              className="shrink-0 transition-transform duration-200 group-hover:scale-105"
-            />
-            <div className="min-w-0">
-              <span className="block truncate text-sm sm:text-base font-bold tracking-tight text-white">
-                CareMoji · Simulador
-              </span>
-              <span className="hidden sm:block text-[11px] text-slate-400">
-                Barra Liquid Glass y Línea rtve con edad en Quicksand
-              </span>
-            </div>
-          </Link>
-
-          <nav className="grid grid-cols-4 gap-1 sm:flex sm:flex-wrap sm:items-center sm:gap-1.5 w-full sm:w-auto">
-            <Link
-              href="/"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2 py-1.5 sm:px-3 sm:py-2 text-[11px] sm:text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
-            >
-              <Home className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate">Inicio</span>
-            </Link>
-            <Link
-              href="/catalogo"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2 py-1.5 sm:px-3 sm:py-2 text-[11px] sm:text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
-            >
-              <LayoutGrid className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate">Catálogo</span>
-            </Link>
-            <span className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-2 py-1.5 sm:px-3 sm:py-2 text-[11px] sm:text-xs font-semibold text-white">
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-cyan-300" />
-              <span className="truncate">Simulador</span>
-            </span>
-            <Link
-              href="/glosario"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2 py-1.5 sm:px-3 sm:py-2 text-[11px] sm:text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
-            >
-              <BookOpen className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate">Glosario</span>
-            </Link>
-          </nav>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8 space-y-6 sm:space-y-8">
-        {/* Barra superior de acciones, selector de modo y desplegable de obras */}
-        <div className="relative z-30 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <Link
-            href="/"
-            className="inline-flex w-fit items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-100 transition hover:border-cyan-400/50 hover:bg-cyan-500/15 hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Volver a Inicio</span>
-          </Link>
+      <main className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8 space-y-6">
+        {/* Barra superior de modo y desplegable de obras */}
+        <div className="relative z-30 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+              Simulador de barras
+            </h1>
+            <p className="text-xs text-slate-400">
+              {mode === "obras"
+                ? "Previsualiza obras del catálogo en Liquid Glass o Línea rtve."
+                : "Personaliza advertencias con bloqueo automático según la edad española."}
+            </p>
+          </div>
 
           <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
             {/* Desplegable simplificado de obras al lado de Modo Obras */}
@@ -462,30 +413,21 @@ export function SimulatorView() {
                   aria-haspopup="listbox"
                   onClick={() => setIsWorksDropdownOpen((open) => !open)}
                   className={[
-                    "flex w-full sm:w-64 items-center justify-between gap-2 rounded-2xl border px-3 py-2 text-left transition cursor-pointer shadow-lg",
+                    "flex w-full sm:w-64 items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition cursor-pointer",
                     isWorksDropdownOpen
-                      ? "border-cyan-400/65 bg-slate-900 text-white"
-                      : "border-white/15 bg-slate-900/90 text-slate-100 hover:border-cyan-400/45 hover:bg-slate-900",
+                      ? "border-white/35 bg-[#151a27] text-white"
+                      : "border-white/15 bg-[#0f131d] text-slate-100 hover:border-white/30",
                   ].join(" ")}
                 >
                   <span className="flex items-center gap-2 min-w-0">
-                    <span
-                      className={[
-                        "font-quicksand flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold shadow-sm",
-                        AGE_RATING_MAP[workAgeId].circleBg,
-                        AGE_RATING_MAP[workAgeId].circleBorder,
-                        AGE_RATING_MAP[workAgeId].textColor,
-                      ].join(" ")}
-                    >
-                      {workAgeId}
-                    </span>
+                    <AgeBadge ageGuidance={selectedWork.ageGuidance} size="xs" />
                     <span className="truncate text-xs font-semibold">
                       {selectedWork.title}
                     </span>
                   </span>
                   <ChevronDown
                     className={[
-                      "h-4 w-4 shrink-0 text-cyan-300 transition-transform duration-200",
+                      "h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200",
                       isWorksDropdownOpen ? "rotate-180" : "",
                     ].join(" ")}
                   />
@@ -495,7 +437,7 @@ export function SimulatorView() {
                   <div
                     role="listbox"
                     aria-label="Selector de obras"
-                    className="animate-modal-pop absolute left-0 sm:right-0 sm:left-auto top-full z-50 mt-2 w-full sm:w-80 rounded-2xl border border-white/15 bg-slate-950/95 p-2.5 shadow-2xl backdrop-blur-xl space-y-2"
+                    className="animate-modal-pop absolute left-0 sm:right-0 sm:left-auto top-full z-50 mt-2 w-full sm:w-80 rounded-2xl border border-white/15 bg-[#0d1018]/98 p-2.5 shadow-2xl backdrop-blur-xl space-y-2"
                   >
                     <div className="relative">
                       <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
@@ -504,16 +446,15 @@ export function SimulatorView() {
                         value={workSearch}
                         onChange={(e) => setWorkSearch(e.target.value)}
                         placeholder="Buscar obra..."
-                        className="w-full rounded-xl border border-white/10 bg-slate-900 py-1.5 pl-8 pr-2.5 text-xs text-white placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none"
+                        className="w-full rounded-xl border border-white/10 bg-black/40 py-1.5 pl-8 pr-2.5 text-xs text-white placeholder:text-slate-500 focus:border-white/35 focus:outline-none"
                       />
                     </div>
 
                     <div className="max-h-64 overflow-y-auto pr-0.5 space-y-1">
                       {filteredWorks.length > 0 ? (
-                        filteredWorks.map(({ work, resolvedAgeId }) => {
+                        filteredWorks.map(({ work }) => {
                           const isSelected = work.id === selectedWork.id;
                           const media = MEDIA_TYPE_MAP[work.mediaType];
-                          const ageCfg = AGE_RATING_MAP[resolvedAgeId];
 
                           return (
                             <button
@@ -525,21 +466,16 @@ export function SimulatorView() {
                               className={[
                                 "flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left transition cursor-pointer",
                                 isSelected
-                                  ? "bg-cyan-500/20 text-white"
-                                  : "text-slate-200 hover:bg-white/10 hover:text-white",
+                                  ? "bg-white/12 text-white"
+                                  : "text-slate-300 hover:bg-white/6 hover:text-white",
                               ].join(" ")}
                             >
                               <span className="flex items-center gap-2 min-w-0">
-                                <span
-                                  className={[
-                                    "font-quicksand flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold",
-                                    ageCfg.circleBg,
-                                    ageCfg.circleBorder,
-                                    ageCfg.textColor,
-                                  ].join(" ")}
-                                >
-                                  {resolvedAgeId}
-                                </span>
+                                <AgeBadge
+                                  ageGuidance={work.ageGuidance}
+                                  size="xs"
+                                  className="shrink-0"
+                                />
                                 <span className="truncate text-xs font-medium">
                                   {work.title}
                                 </span>
@@ -561,7 +497,7 @@ export function SimulatorView() {
                       <button
                         type="button"
                         onClick={handleForkWorkToCustom}
-                        className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-fuchsia-400/35 bg-fuchsia-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-fuchsia-200 transition hover:bg-fuchsia-500/25 hover:text-white cursor-pointer"
+                        className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white cursor-pointer"
                       >
                         <Wand2 className="h-3 w-3" />
                         <span>Editar en Personalizado</span>
@@ -573,19 +509,19 @@ export function SimulatorView() {
             )}
 
             {/* Selector de modo: Obras vs Personalizado */}
-            <div className="grid grid-cols-2 sm:inline-flex items-center rounded-2xl border border-white/15 bg-slate-900/90 p-1 shadow-lg">
+            <div className="grid grid-cols-2 sm:inline-flex items-center rounded-xl border border-white/15 bg-[#0f131d] p-1">
               <button
                 type="button"
                 onClick={() => setMode("obras")}
                 className={[
-                  "inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all duration-200 cursor-pointer",
+                  "inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer",
                   mode === "obras"
-                    ? "bg-linear-to-r from-indigo-500 to-cyan-500 text-white shadow-md shadow-indigo-500/30"
+                    ? "bg-white text-slate-950"
                     : "text-slate-300 hover:bg-white/5 hover:text-white",
                 ].join(" ")}
               >
                 <Film className="h-3.5 w-3.5" />
-                <span>Modo Obras</span>
+                <span>Obras</span>
               </button>
               <button
                 type="button"
@@ -594,53 +530,34 @@ export function SimulatorView() {
                   setMode("personalizado");
                 }}
                 className={[
-                  "inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all duration-200 cursor-pointer",
+                  "inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer",
                   mode === "personalizado"
-                    ? "bg-linear-to-r from-fuchsia-500 to-indigo-500 text-white shadow-md shadow-fuchsia-500/30"
+                    ? "bg-white text-slate-950"
                     : "text-slate-300 hover:bg-white/5 hover:text-white",
                 ].join(" ")}
               >
                 <Sliders className="h-3.5 w-3.5" />
-                <span>Modo Personalizado</span>
+                <span>Personalizado</span>
               </button>
             </div>
           </div>
         </div>
 
-        {/* Escenario interactivo de la Barra Liquid Glass */}
+        {/* Escenario interactivo */}
         <section
           className={[
-            "animate-fade-in-up relative z-10 overflow-visible rounded-3xl border border-white/15 p-4 sm:p-8 lg:p-10 shadow-2xl transition-all duration-500",
+            "relative z-10 overflow-visible rounded-2xl border border-white/15 p-4 sm:p-8 lg:p-10 shadow-xl transition-all duration-500",
             stageBgClass,
           ].join(" ")}
         >
-          {/* Orbes flotantes para resaltar la refracción del Liquid Glass */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
-          >
-            <div
-              className="animate-ambient-drift absolute -top-12 left-1/4 h-44 w-44 rounded-full opacity-35 blur-3xl"
-              style={{ backgroundColor: activeAgeConfig.accentHex }}
-            />
-            <div className="animate-float-slow absolute -bottom-14 right-1/4 h-52 w-52 rounded-full bg-indigo-500/30 blur-3xl" />
-          </div>
-
           <div className="relative z-10 flex flex-col items-center space-y-5 sm:space-y-6">
             {/* Encabezado contextual */}
-            <div className="text-center space-y-1.5 max-w-2xl px-1">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/25 px-3 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-cyan-200 backdrop-blur-md">
-                <Sparkles className="h-3 w-3 shrink-0" />
-                {mode === "obras"
-                  ? "Simulador Liquid Glass · Modo Obras"
-                  : "Simulador Liquid Glass · Modo Personalizado"}
-              </span>
-
-              <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight text-white">
+            <div className="text-center space-y-1 max-w-2xl px-1">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
                 {mode === "obras"
                   ? selectedWork.title
                   : `Clasificación ${activeAgeConfig.label} · ${activeAgeConfig.title}`}
-              </h1>
+              </h2>
 
               <p className="text-xs sm:text-sm text-slate-300">
                 {mode === "obras" ? (
@@ -953,126 +870,156 @@ export function SimulatorView() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {WARNING_CATEGORIES.map((cat) => {
-                  const maxAllowed =
-                    AGE_RATING_MAP[customAge].maxByWarning[cat.id];
-                  const isCategoryLocked = maxAllowed === 0;
-                  const activeEntry = customWarnings.find(
-                    (w) => w.warningId === cat.id
+              <div className="space-y-6">
+                {WARNING_GROUPS.map((group) => {
+                  const groupItems = WARNING_CATEGORIES.filter(
+                    (c) => c.group === group.id
                   );
-                  const isActive = Boolean(activeEntry);
-                  const unlockAge = getMinAgeForWarning(cat.id, 1);
-
                   return (
-                    <div
-                      key={cat.id}
-                      className={[
-                        "flex flex-col justify-between rounded-2xl border p-3.5 sm:p-4 transition-all duration-200",
-                        isCategoryLocked
-                          ? "border-white/5 bg-slate-950/35 opacity-60"
-                          : isActive
-                            ? "border-cyan-400/50 bg-slate-950/85 shadow-md shadow-cyan-500/10"
-                            : "border-white/10 bg-slate-950/60 hover:border-white/20",
-                      ].join(" ")}
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <button
-                          type="button"
-                          disabled={isCategoryLocked}
-                          onClick={() => handleToggleCustomWarning(cat.id)}
-                          className={[
-                            "flex items-center gap-2.5 text-left min-w-0",
-                            isCategoryLocked
-                              ? "cursor-not-allowed"
-                              : "cursor-pointer",
-                          ].join(" ")}
-                        >
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-lg">
-                            {cat.emoji}
-                          </span>
-                          <div className="min-w-0">
-                            <span className="block truncate text-sm font-bold text-white">
-                              {cat.label}
-                            </span>
-                            {isCategoryLocked ? (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-300">
-                                <Lock className="h-3 w-3 shrink-0" />
-                                Bloqueado en {customAge} (desde {unlockAge})
-                              </span>
-                            ) : (
-                              <span className="text-[11px] text-slate-400">
-                                Máx. permitido: Nv. {maxAllowed} (
-                                {
-                                  INTENSITY_MAP[maxAllowed as IntensityLevel]
-                                    .label
-                                }
-                                )
-                              </span>
-                            )}
-                          </div>
-                        </button>
-
-                        {!isCategoryLocked && (
-                          <button
-                            type="button"
-                            onClick={() => handleToggleCustomWarning(cat.id)}
-                            className={[
-                              "shrink-0 rounded-lg border px-2 py-1 text-[10px] font-bold uppercase tracking-wide transition cursor-pointer",
-                              isActive
-                                ? "border-cyan-400/50 bg-cyan-500/20 text-cyan-100"
-                                : "border-white/15 bg-white/5 text-slate-400 hover:text-white",
-                            ].join(" ")}
-                          >
-                            {isActive ? "Activa" : "Añadir"}
-                          </button>
-                        )}
+                    <div key={group.id} className="space-y-2.5">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/10 pb-1.5">
+                        <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                          {group.label}
+                        </h3>
+                        <span className="text-[11px] text-slate-500">
+                          {group.description}
+                        </span>
                       </div>
 
-                      {/* Selector de intensidad 1–4 con candado en niveles superiores al límite */}
-                      <div className="mt-3.5 grid grid-cols-4 gap-1.5">
-                        {INTENSITY_LEVELS.map((lvl) => {
-                          const isLevelLocked = lvl.level > maxAllowed;
-                          const isCurrent = activeEntry?.intensity === lvl.level;
-                          const minAgeForLvl = getMinAgeForWarning(
-                            cat.id,
-                            lvl.level
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                        {groupItems.map((cat) => {
+                          const maxAllowed =
+                            AGE_RATING_MAP[customAge].maxByWarning[cat.id];
+                          const isCategoryLocked = maxAllowed === 0;
+                          const activeEntry = customWarnings.find(
+                            (w) => w.warningId === cat.id
                           );
+                          const isActive = Boolean(activeEntry);
+                          const unlockAge = getMinAgeForWarning(cat.id, 1);
 
                           return (
-                            <button
-                              key={lvl.level}
-                              type="button"
-                              disabled={isLevelLocked}
-                              title={
-                                isLevelLocked
-                                  ? `Bloqueado en ${customAge} · Disponible desde ${minAgeForLvl}`
-                                  : `Nivel ${lvl.level}: ${lvl.label}`
-                              }
-                              onClick={() =>
-                                handleSetCustomIntensity(cat.id, lvl.level)
-                              }
+                            <div
+                              key={cat.id}
                               className={[
-                                "flex items-center justify-center gap-1 rounded-xl border py-1.5 text-[11px] font-bold transition-all duration-150",
-                                isLevelLocked
-                                  ? "cursor-not-allowed border-white/5 bg-white/2 text-slate-600"
-                                  : isCurrent
-                                    ? `${lvl.badgeBg} ${lvl.badgeText} scale-[1.03] shadow-sm cursor-pointer`
-                                    : "border-white/10 bg-white/5 text-slate-300 hover:border-white/25 hover:text-white cursor-pointer",
+                                "flex flex-col justify-between rounded-2xl border p-3.5 sm:p-4 transition-all duration-200",
+                                isCategoryLocked
+                                  ? "border-white/5 bg-slate-950/35 opacity-60"
+                                  : isActive
+                                    ? "border-white/35 bg-black/50"
+                                    : "border-white/10 bg-black/30 hover:border-white/20",
                               ].join(" ")}
                             >
-                              {isLevelLocked ? (
-                                <>
-                                  <Lock className="h-3 w-3 opacity-70" />
-                                  <span>{lvl.level}</span>
-                                </>
-                              ) : (
-                                <>
-                                  <span>{lvl.dotEmoji}</span>
-                                  <span>{lvl.level}</span>
-                                </>
-                              )}
-                            </button>
+                              <div className="flex items-start justify-between gap-2">
+                                <button
+                                  type="button"
+                                  disabled={isCategoryLocked}
+                                  onClick={() =>
+                                    handleToggleCustomWarning(cat.id)
+                                  }
+                                  className={[
+                                    "flex items-center gap-2.5 text-left min-w-0",
+                                    isCategoryLocked
+                                      ? "cursor-not-allowed"
+                                      : "cursor-pointer",
+                                  ].join(" ")}
+                                >
+                                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-lg">
+                                    {cat.emoji}
+                                  </span>
+                                  <div className="min-w-0">
+                                    <span className="block truncate text-sm font-bold text-white">
+                                      {cat.label}
+                                    </span>
+                                    {isCategoryLocked ? (
+                                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-300">
+                                        <Lock className="h-3 w-3 shrink-0" />
+                                        Bloqueado en {customAge} (desde{" "}
+                                        {unlockAge})
+                                      </span>
+                                    ) : (
+                                      <span className="text-[11px] text-slate-400">
+                                        Máx. permitido: Nv. {maxAllowed} (
+                                        {
+                                          INTENSITY_MAP[
+                                            maxAllowed as IntensityLevel
+                                          ].label
+                                        }
+                                        )
+                                      </span>
+                                    )}
+                                  </div>
+                                </button>
+
+                                {!isCategoryLocked && (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      handleToggleCustomWarning(cat.id)
+                                    }
+                                    className={[
+                                      "shrink-0 rounded-lg border px-2 py-1 text-[10px] font-bold uppercase tracking-wide transition cursor-pointer",
+                                      isActive
+                                        ? "border-white/40 bg-white text-slate-950"
+                                        : "border-white/15 bg-white/5 text-slate-400 hover:text-white",
+                                    ].join(" ")}
+                                  >
+                                    {isActive ? "Activa" : "Añadir"}
+                                  </button>
+                                )}
+                              </div>
+
+                              {/* Selector de intensidad 1–4 con candado en niveles superiores al límite */}
+                              <div className="mt-3.5 grid grid-cols-4 gap-1.5">
+                                {INTENSITY_LEVELS.map((lvl) => {
+                                  const isLevelLocked = lvl.level > maxAllowed;
+                                  const isCurrent =
+                                    activeEntry?.intensity === lvl.level;
+                                  const minAgeForLvl = getMinAgeForWarning(
+                                    cat.id,
+                                    lvl.level
+                                  );
+
+                                  return (
+                                    <button
+                                      key={lvl.level}
+                                      type="button"
+                                      disabled={isLevelLocked}
+                                      title={
+                                        isLevelLocked
+                                          ? `Bloqueado en ${customAge} · Disponible desde ${minAgeForLvl}`
+                                          : `Nivel ${lvl.level}: ${lvl.label}`
+                                      }
+                                      onClick={() =>
+                                        handleSetCustomIntensity(
+                                          cat.id,
+                                          lvl.level
+                                        )
+                                      }
+                                      className={[
+                                        "flex items-center justify-center gap-1 rounded-xl border py-1.5 text-[11px] font-bold transition-all duration-150",
+                                        isLevelLocked
+                                          ? "cursor-not-allowed border-white/5 bg-white/2 text-slate-600"
+                                          : isCurrent
+                                            ? `${lvl.badgeBg} ${lvl.badgeText} scale-[1.03] shadow-sm cursor-pointer`
+                                            : "border-white/10 bg-white/5 text-slate-300 hover:border-white/25 hover:text-white cursor-pointer",
+                                      ].join(" ")}
+                                    >
+                                      {isLevelLocked ? (
+                                        <>
+                                          <Lock className="h-3 w-3 opacity-70" />
+                                          <span>{lvl.level}</span>
+                                        </>
+                                      ) : (
+                                        <>
+                                          <span>{lvl.dotEmoji}</span>
+                                          <span>{lvl.level}</span>
+                                        </>
+                                      )}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
                           );
                         })}
                       </div>

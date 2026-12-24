@@ -13,6 +13,7 @@ import {
   MediaTypeConfig,
   MediaWork,
   WarningCategory,
+  WarningGroup,
   WarningId,
 } from "@/types/content";
 
@@ -68,6 +69,30 @@ export const MEDIA_TYPE_MAP: Record<MediaType, MediaTypeConfig> =
     {} as Record<MediaType, MediaTypeConfig>
   );
 
+/** Grupos generales para organizar las 15 advertencias en glosario, filtros y simulador. */
+export const WARNING_GROUPS: WarningGroup[] = [
+  {
+    id: "violencia_conflicto",
+    label: "Violencia y conflicto",
+    description: "Combates, guerra, tortura y privación de libertad.",
+  },
+  {
+    id: "sexualidad_erotismo",
+    label: "Sexualidad y erotismo",
+    description: "Contenido sexual, desnudez, sensualidad y dinámicas BDSM.",
+  },
+  {
+    id: "psicologico_social",
+    label: "Impacto emocional y social",
+    description: "Terror, salud mental, abuso, acoso y duelo.",
+  },
+  {
+    id: "lenguaje_sustancias_estimulos",
+    label: "Lenguaje, sustancias y estímulos",
+    description: "Lenguaje malsonante, drogas, alcohol y estímulos visuales.",
+  },
+];
+
 /**
  * Catálogo maestro de advertencias por emoji con descripciones, ejemplos por nivel
  * y notas por formato para alimentar tanto las burbujas como el glosario detallado.
@@ -75,6 +100,7 @@ export const MEDIA_TYPE_MAP: Record<MediaType, MediaTypeConfig> =
 export const WARNING_CATEGORIES: WarningCategory[] = [
   {
     id: "violencia",
+    group: "violencia_conflicto",
     emoji: "🩸",
     label: "Violencia y sangre",
     shortLabel: "Violencia",
@@ -90,6 +116,7 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
   },
   {
     id: "terror",
+    group: "psicologico_social",
     emoji: "😱",
     label: "Terror y tensión",
     shortLabel: "Terror",
@@ -105,6 +132,7 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
   },
   {
     id: "sexual",
+    group: "sexualidad_erotismo",
     emoji: "🔞",
     label: "Contenido sexual",
     shortLabel: "Sexual",
@@ -121,6 +149,7 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
   },
   {
     id: "desnudez",
+    group: "sexualidad_erotismo",
     emoji: "🫣",
     label: "Desnudez",
     shortLabel: "Desnudez",
@@ -137,6 +166,7 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
   },
   {
     id: "picante",
+    group: "sexualidad_erotismo",
     emoji: "🌶️",
     label: "Picante y tensión sensual",
     shortLabel: "Picante",
@@ -153,6 +183,7 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
   },
   {
     id: "lenguaje",
+    group: "lenguaje_sustancias_estimulos",
     emoji: "🤬",
     label: "Lenguaje explícito",
     shortLabel: "Lenguaje",
@@ -168,6 +199,7 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
   },
   {
     id: "sustancias",
+    group: "lenguaje_sustancias_estimulos",
     emoji: "💊",
     label: "Drogas y alcohol",
     shortLabel: "Sustancias",
@@ -183,6 +215,7 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
   },
   {
     id: "salud_mental",
+    group: "psicologico_social",
     emoji: "🧠",
     label: "Salud mental y trauma",
     shortLabel: "Salud mental",
@@ -198,6 +231,7 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
   },
   {
     id: "abuso",
+    group: "psicologico_social",
     emoji: "💔",
     label: "Abuso y acoso",
     shortLabel: "Abuso",
@@ -213,6 +247,7 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
   },
   {
     id: "estimulos",
+    group: "lenguaje_sustancias_estimulos",
     emoji: "⚡",
     label: "Luces y estímulos",
     shortLabel: "Estímulos",
@@ -228,6 +263,7 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
   },
   {
     id: "guerra",
+    group: "violencia_conflicto",
     emoji: "⚔️",
     label: "Guerra y conflicto",
     shortLabel: "Guerra",
@@ -243,6 +279,7 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
   },
   {
     id: "muerte",
+    group: "psicologico_social",
     emoji: "💀",
     label: "Muerte y duelo",
     shortLabel: "Duelo",
@@ -258,6 +295,7 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
   },
   {
     id: "secuestro_esclavitud",
+    group: "violencia_conflicto",
     emoji: "⛓️",
     label: "Secuestro y esclavitud",
     shortLabel: "Cautiverio",
@@ -274,6 +312,7 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
   },
   {
     id: "tortura",
+    group: "violencia_conflicto",
     emoji: "🔪",
     label: "Tortura",
     shortLabel: "Tortura",
@@ -290,6 +329,7 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
   },
   {
     id: "bdsm",
+    group: "sexualidad_erotismo",
     emoji: "🪢",
     label: "BDSM",
     shortLabel: "BDSM",

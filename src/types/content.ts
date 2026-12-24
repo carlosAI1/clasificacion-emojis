@@ -26,6 +26,19 @@ export type WarningId =
   | "tortura"
   | "bdsm";
 
+/** Grupos generales para organizar las categorías de advertencia. */
+export type WarningGroupId =
+  | "violencia_conflicto"
+  | "sexualidad_erotismo"
+  | "psicologico_social"
+  | "lenguaje_sustancias_estimulos";
+
+export interface WarningGroup {
+  id: WarningGroupId;
+  label: string;
+  description: string;
+}
+
 /**
  * 1 = Leve (Verde)
  * 2 = Moderada (Ámbar)
@@ -36,6 +49,7 @@ export type IntensityLevel = 1 | 2 | 3 | 4;
 
 export interface WarningCategory {
   id: WarningId;
+  group: WarningGroupId;
   emoji: string;
   label: string;
   shortLabel: string;
