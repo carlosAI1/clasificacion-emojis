@@ -1,10 +1,9 @@
-"use client";
-
 /**
  * @file HomeHub.tsx
- * @description Portada principal de CareMoji (`/`). Presenta el sistema visual animado de
+ * @description Portada principal de CareMoji (`/`) renderizada como Server Component
+ * (sin enviar `catalog.ts` al bundle del cliente). Presenta el sistema visual animado de
  * burbujas de intensidad y da acceso directo a las secciones independientes de
- * Catálogo (`/catalogo`), Simulador Liquid Glass (`/simulador`) y Glosario (`/glosario`),
+ * Catálogo (`/catalogo`), Simulador (`/simulador`) y Glosario (`/glosario`),
  * así como accesos rápidos por formato y estudio.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
@@ -42,9 +41,14 @@ const FEATURED_SHORTCUTS = [
 ];
 
 export function HomeHub() {
+  const countMap: Record<string, number> = {};
+  for (const w of INITIAL_CATALOG) {
+    countMap[w.mediaType] = (countMap[w.mediaType] ?? 0) + 1;
+  }
+
   const countsByMedia = MEDIA_TYPES.map((m) => ({
     ...m,
-    count: INITIAL_CATALOG.filter((w) => w.mediaType === m.id).length,
+    count: countMap[m.id] ?? 0,
   }));
 
   return (

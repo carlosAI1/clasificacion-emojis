@@ -7,7 +7,7 @@
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
-import React, { useState } from "react";
+import React, { memo, useMemo, useState } from "react";
 import {
   AGE_RATING_MAP,
   formatAgeLabel,
@@ -23,7 +23,10 @@ interface WorkCardProps {
   onSelect: (work: MediaWork) => void;
 }
 
-export function WorkCard({ work, onSelect }: WorkCardProps) {
+export const WorkCard = memo(function WorkCard({
+  work,
+  onSelect,
+}: WorkCardProps) {
   const hasSegments = Boolean(work.segments && work.segments.length > 0);
   const [segmentIndex, setSegmentIndex] = useState(0);
 
@@ -43,8 +46,9 @@ export function WorkCard({ work, onSelect }: WorkCardProps) {
   const maxIntensity = getMaxIntensity(displayedWarnings);
   const maxConfig = maxIntensity ? INTENSITY_MAP[maxIntensity] : null;
 
-  const sortedWarnings = [...displayedWarnings].sort(
-    (a, b) => b.intensity - a.intensity
+  const sortedWarnings = useMemo(
+    () => [...displayedWarnings].sort((a, b) => b.intensity - a.intensity),
+    [displayedWarnings]
   );
 
   return (
@@ -58,7 +62,7 @@ export function WorkCard({ work, onSelect }: WorkCardProps) {
       }}
       role="button"
       tabIndex={0}
-      className="animate-fade-in-up group relative z-0 hover:z-20 focus-within:z-20 flex flex-col justify-between overflow-visible rounded-2xl border border-white/10 bg-slate-900/75 transition-all duration-300 hover:-translate-y-1.5 hover:border-white/25 hover:bg-slate-900/95 hover:shadow-[0_18px_40px_-15px_rgba(0,0,0,0.7)] focus:outline-none focus:ring-2 focus:ring-indigo-400/60 cursor-pointer"
+      className="animate-fade-in-up group relative z-0 hover:z-20 focus-within:z-20 flex flex-col justify-between overflow-visible rounded-2xl border border-white/10 bg-slate-900/75 transition-all duration-300 hover:-translate-y-1.5 hover:border-white/25 hover:bg-slate-900/95 hover:shadow-[0_18px_40px_-15px_rgba(0,0,0,0.7)] focus:outline-none focus:ring-2 focus:ring-indigo-400/60 cursor-pointer [content-visibility:auto] [contain-intrinsic-size:auto_360px]"
     >
       {/* Top gradient banner */}
       <div
@@ -193,4 +197,4 @@ export function WorkCard({ work, onSelect }: WorkCardProps) {
       </div>
     </article>
   );
-}
+});

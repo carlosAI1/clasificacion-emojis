@@ -8,7 +8,14 @@
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, {
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { INITIAL_CATALOG } from "@/data/catalog";
 import {
@@ -19,15 +26,38 @@ import {
   isWorkAllowedInSafeMode,
 } from "@/data/warnings";
 import { MediaType, MediaWork, WarningId } from "@/types/content";
-import { AddWorkModal } from "./AddWorkModal";
 import { BrandLogo } from "./BrandLogo";
-import {
-  CatalogFilters,
-  DEFAULT_FILTERS,
-  FilterModal,
-} from "./FilterModal";
+import type { CatalogFilters } from "./FilterModal";
 import { WorkCard } from "./WorkCard";
-import { WorkDetailModal } from "./WorkDetailModal";
+
+const AddWorkModal = dynamic(
+  () => import("./AddWorkModal").then((m) => m.AddWorkModal),
+  { ssr: false }
+);
+const FilterModal = dynamic(
+  () => import("./FilterModal").then((m) => m.FilterModal),
+  { ssr: false }
+);
+const WorkDetailModal = dynamic(
+  () => import("./WorkDetailModal").then((m) => m.WorkDetailModal),
+  { ssr: false }
+);
+
+const INITIAL_FILTERS: CatalogFilters = {
+  mediaType: "all",
+  warningId: "all",
+  intensity: "all",
+  studio: "all",
+  creator: "all",
+  genre: "all",
+  ageGuidance: "all",
+  yearFrom: "",
+  yearTo: "",
+  onlyToneShift: false,
+  sortBy: "default",
+};
+
+const PAGE_SIZE = 12;
 import {
   ArrowLeft,
   BookOpen,
@@ -50,8 +80,10 @@ const LEGACY_SAFE_MODE_STORAGE_KEY = "selloemoji_safe_mode_v1";
 export function CatalogExplorer() {
   const [customWorks, setCustomWorks] = useState<MediaWork[]>([]);
   const [safeMode, setSafeMode] = useState(false);
-  const [filters, setFilters] = useState<CatalogFilters>(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState<CatalogFilters>(INITIAL_FILTERS);
   const [searchQuery, setSearchQuery] = useState("");
+  const deferredSearchQuery = useDeferredValue(searchQuery);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [activeWork, setActiveWork] = useState<MediaWork | null>(null);
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
@@ -116,12 +148,30 @@ export function CatalogExplorer() {
     [customWorks]
   );
 
-  const safeFilteredPool = useMemo(() => {
-    if (!safeMode) return allWorks;
-    return allWorks.filter(isWorkAllowedInSafeMode);
-  }, [allWorks, safeMode]);
+  // Índice ligero precalculado una sola vez por obra para filtrado y ordenación O(1)
+  const indexedWorks = useMemo(
+    () =>
+      allWorks.map((work) => ({
+        work,
+        searchText: `${work.title} ${work.creator} ${work.studio ?? ""} ${
+          work.genre
+        } ${work.synopsis} ${work.year}`.toLowerCase(),
+        normalizedGenres: new Set(
+          work.genre.split("/").map((g) => g.trim().toLowerCase())
+        ),
+        maxIntensity: getMaxIntensity(work.warnings),
+        warningIds: new Set(work.warnings.map((w) => w.warningId)),
+        allowedInSafeMode: isWorkAllowedInSafeMode(work),
+      })),
+    [allWorks]
+  );
 
-  const hiddenBySafeModeCount = allWorks.length - safeFilteredPool.length;
+  const safeFilteredPool = useMemo(() => {
+    if (!safeMode) return indexedWorks;
+    return indexedWorks.filter((item) => item.allowedInSafeMode);
+  }, [indexedWorks, safeMode]);
+
+  const hiddenBySafeModeCount = indexedWorks.length - safeFilteredPool.length;
 
   // Opciones dinámicas para el pop-up de filtros (extraídas de todas las obras)
   const filterOptions = useMemo(() => {
@@ -181,31 +231,35 @@ export function CatalogExplorer() {
       manga: 0,
       comics: 0,
     };
-    for (const w of safeFilteredPool) {
-      counts[w.mediaType] += 1;
+    for (const item of safeFilteredPool) {
+      counts[item.work.mediaType] += 1;
     }
     return counts;
   }, [safeFilteredPool]);
 
   const filteredWorks = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
+    const query = deferredSearchQuery.trim().toLowerCase();
     const yFrom = filters.yearFrom ? parseInt(filters.yearFrom, 10) : null;
     const yTo = filters.yearTo ? parseInt(filters.yearTo, 10) : null;
+    const genreFilterLower =
+      filters.genre !== "all" ? filters.genre.toLowerCase() : null;
 
-    const list = safeFilteredPool.filter((work) => {
+    const list = safeFilteredPool.filter((item) => {
+      const { work } = item;
+
       if (filters.mediaType !== "all" && work.mediaType !== filters.mediaType) {
         return false;
       }
 
-      if (filters.warningId !== "all") {
-        const hasWarning = work.warnings.some(
-          (w) => w.warningId === filters.warningId
-        );
-        if (!hasWarning) return false;
+      if (
+        filters.warningId !== "all" &&
+        !item.warningIds.has(filters.warningId)
+      ) {
+        return false;
       }
 
       if (filters.intensity !== "all") {
-        const max = getMaxIntensity(work.warnings);
+        const max = item.maxIntensity;
         if (filters.intensity === "max-1" && max > 1) return false;
         if (filters.intensity === "max-2" && max > 2) return false;
         if (filters.intensity === "max-3" && max > 3) return false;
@@ -220,11 +274,8 @@ export function CatalogExplorer() {
         return false;
       }
 
-      if (filters.genre !== "all") {
-        const genreParts = work.genre
-          .split("/")
-          .map((g) => g.trim().toLowerCase());
-        if (!genreParts.includes(filters.genre.toLowerCase())) return false;
+      if (genreFilterLower && !item.normalizedGenres.has(genreFilterLower)) {
+        return false;
       }
 
       if (
@@ -246,38 +297,39 @@ export function CatalogExplorer() {
         if (!work.segments || work.segments.length < 2) return false;
       }
 
-      if (query) {
-        const haystack = `${work.title} ${work.creator} ${work.studio ?? ""} ${
-          work.genre
-        } ${work.synopsis} ${work.year}`.toLowerCase();
-        if (!haystack.includes(query)) return false;
+      if (query && !item.searchText.includes(query)) {
+        return false;
       }
 
       return true;
     });
 
+    const sorted = [...list];
     if (filters.sortBy === "year-desc") {
-      return [...list].sort((a, b) => b.year - a.year);
-    }
-    if (filters.sortBy === "year-asc") {
-      return [...list].sort((a, b) => a.year - b.year);
-    }
-    if (filters.sortBy === "title-asc") {
-      return [...list].sort((a, b) => a.title.localeCompare(b.title, "es"));
-    }
-    if (filters.sortBy === "intensity-desc") {
-      return [...list].sort(
-        (a, b) => getMaxIntensity(b.warnings) - getMaxIntensity(a.warnings)
-      );
-    }
-    if (filters.sortBy === "intensity-asc") {
-      return [...list].sort(
-        (a, b) => getMaxIntensity(a.warnings) - getMaxIntensity(b.warnings)
-      );
+      sorted.sort((a, b) => b.work.year - a.work.year);
+    } else if (filters.sortBy === "year-asc") {
+      sorted.sort((a, b) => a.work.year - b.work.year);
+    } else if (filters.sortBy === "title-asc") {
+      sorted.sort((a, b) => a.work.title.localeCompare(b.work.title, "es"));
+    } else if (filters.sortBy === "intensity-desc") {
+      sorted.sort((a, b) => b.maxIntensity - a.maxIntensity);
+    } else if (filters.sortBy === "intensity-asc") {
+      sorted.sort((a, b) => a.maxIntensity - b.maxIntensity);
     }
 
-    return list;
-  }, [safeFilteredPool, filters, searchQuery]);
+    return sorted.map((item) => item.work);
+  }, [safeFilteredPool, filters, deferredSearchQuery]);
+
+  // Reinicia la paginación cuando cambian filtros, búsqueda o Modo seguro
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [filters, deferredSearchQuery, safeMode]);
+
+  const visibleWorks = useMemo(
+    () => filteredWorks.slice(0, visibleCount),
+    [filteredWorks, visibleCount]
+  );
+  const remainingCount = Math.max(0, filteredWorks.length - visibleWorks.length);
 
   // Cuenta cuántos filtros avanzados están activos para el badge del botón Pop-up
   const activeModalFilterCount = useMemo(() => {
@@ -295,10 +347,10 @@ export function CatalogExplorer() {
     return count;
   }, [filters]);
 
-  const clearAllFilters = () => {
-    setFilters(DEFAULT_FILTERS);
+  const clearAllFilters = useCallback(() => {
+    setFilters(INITIAL_FILTERS);
     setSearchQuery("");
-  };
+  }, []);
 
   // Chips visibles para desactivar filtros individuales con 1 clic
   const activeChips = useMemo(() => {
@@ -683,15 +735,31 @@ export function CatalogExplorer() {
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredWorks.map((work) => (
-                <WorkCard
-                  key={work.id}
-                  work={work}
-                  onSelect={(item) => setActiveWork(item)}
-                />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {visibleWorks.map((work) => (
+                  <WorkCard
+                    key={work.id}
+                    work={work}
+                    onSelect={setActiveWork}
+                  />
+                ))}
+              </div>
+
+              {remainingCount > 0 && (
+                <div className="mt-8 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                    className="inline-flex items-center gap-2 rounded-2xl border border-indigo-400/40 bg-indigo-500/15 px-6 py-2.5 text-xs font-semibold text-indigo-100 shadow-lg transition hover:border-indigo-400/70 hover:bg-indigo-500/25 hover:text-white cursor-pointer"
+                  >
+                    <span>
+                      Mostrar más obras (quedan {remainingCount})
+                    </span>
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </section>
       </main>
@@ -722,33 +790,39 @@ export function CatalogExplorer() {
         </div>
       </footer>
 
-      {/* Pop-up de filtros avanzados */}
-      <FilterModal
-        open={isFilterOpen}
-        onClose={() => setIsFilterOpen(false)}
-        filters={filters}
-        onChange={setFilters}
-        onReset={clearAllFilters}
-        safeMode={safeMode}
-        resultCount={filteredWorks.length}
-        studios={filterOptions.studios}
-        creators={filterOptions.creators}
-        genres={filterOptions.genres}
-        ageOptions={filterOptions.ages}
-      />
+      {/* Pop-up de filtros avanzados (carga diferida y montaje condicional) */}
+      {isFilterOpen && (
+        <FilterModal
+          open={isFilterOpen}
+          onClose={() => setIsFilterOpen(false)}
+          filters={filters}
+          onChange={setFilters}
+          onReset={clearAllFilters}
+          safeMode={safeMode}
+          resultCount={filteredWorks.length}
+          studios={filterOptions.studios}
+          creators={filterOptions.creators}
+          genres={filterOptions.genres}
+          ageOptions={filterOptions.ages}
+        />
+      )}
 
-      {/* Modales de detalle y creación */}
-      <WorkDetailModal
-        work={activeWork}
-        onClose={() => setActiveWork(null)}
-        onDelete={handleDeleteWork}
-      />
+      {/* Modales de detalle y creación (carga diferida y montaje condicional) */}
+      {activeWork && (
+        <WorkDetailModal
+          work={activeWork}
+          onClose={() => setActiveWork(null)}
+          onDelete={handleDeleteWork}
+        />
+      )}
 
-      <AddWorkModal
-        open={isAddOpen}
-        onClose={() => setIsAddOpen(false)}
-        onAdd={handleAddWork}
-      />
+      {isAddOpen && (
+        <AddWorkModal
+          open={isAddOpen}
+          onClose={() => setIsAddOpen(false)}
+          onAdd={handleAddWork}
+        />
+      )}
     </div>
   );
 }

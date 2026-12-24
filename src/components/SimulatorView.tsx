@@ -9,7 +9,7 @@
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AGE_RATINGS,
@@ -117,6 +117,7 @@ export function SimulatorView() {
   // Catálogo (incluye obras propias guardadas en localStorage)
   const [customWorks, setCustomWorks] = useState<MediaWork[]>([]);
   const [workSearch, setWorkSearch] = useState("");
+  const deferredWorkSearch = useDeferredValue(workSearch);
   const [selectedWorkId, setSelectedWorkId] = useState<string>(
     "series-young-justice"
   );
@@ -172,6 +173,19 @@ export function SimulatorView() {
     [customWorks]
   );
 
+  // Precalcula texto de búsqueda y edad resuelta una sola vez por obra
+  const indexedWorks = useMemo(
+    () =>
+      allWorks.map((work) => ({
+        work,
+        searchText: `${work.title} ${work.creator} ${work.studio ?? ""} ${
+          work.genre
+        } ${work.ageGuidance} ${work.year}`.toLowerCase(),
+        resolvedAgeId: resolveAgeRatingId(work.ageGuidance),
+      })),
+    [allWorks]
+  );
+
   const selectedWork = useMemo(
     () =>
       allWorks.find((w) => w.id === selectedWorkId) ??
@@ -181,14 +195,10 @@ export function SimulatorView() {
   );
 
   const filteredWorks = useMemo(() => {
-    const q = workSearch.trim().toLowerCase();
-    if (!q) return allWorks;
-    return allWorks.filter((w) => {
-      const haystack =
-        `${w.title} ${w.creator} ${w.studio ?? ""} ${w.genre} ${w.ageGuidance} ${w.year}`.toLowerCase();
-      return haystack.includes(q);
-    });
-  }, [allWorks, workSearch]);
+    const q = deferredWorkSearch.trim().toLowerCase();
+    if (!q) return indexedWorks;
+    return indexedWorks.filter((item) => item.searchText.includes(q));
+  }, [indexedWorks, deferredWorkSearch]);
 
   const handleSelectWork = (work: MediaWork) => {
     setSelectedWorkId(work.id);
@@ -499,11 +509,10 @@ export function SimulatorView() {
 
                     <div className="max-h-64 overflow-y-auto pr-0.5 space-y-1">
                       {filteredWorks.length > 0 ? (
-                        filteredWorks.map((work) => {
+                        filteredWorks.map(({ work, resolvedAgeId }) => {
                           const isSelected = work.id === selectedWork.id;
                           const media = MEDIA_TYPE_MAP[work.mediaType];
-                          const ageId = resolveAgeRatingId(work.ageGuidance);
-                          const ageCfg = AGE_RATING_MAP[ageId];
+                          const ageCfg = AGE_RATING_MAP[resolvedAgeId];
 
                           return (
                             <button
@@ -528,7 +537,7 @@ export function SimulatorView() {
                                     ageCfg.textColor,
                                   ].join(" ")}
                                 >
-                                  {ageId}
+                                  {resolvedAgeId}
                                 </span>
                                 <span className="truncate text-xs font-medium">
                                   {work.title}

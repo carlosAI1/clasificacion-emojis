@@ -8,7 +8,7 @@
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
-import React from "react";
+import React, { memo } from "react";
 import { INTENSITY_MAP, WARNING_MAP } from "@/data/warnings";
 import { IntensityLevel, WarningId } from "@/types/content";
 
@@ -40,7 +40,7 @@ const SIZE_CLASSES = {
   },
 };
 
-export function EmojiBubble({
+export const EmojiBubble = memo(function EmojiBubble({
   warningId,
   intensity,
   note,
@@ -147,4 +147,4 @@ export function EmojiBubble({
       )}
     </div>
   );
-}
+});

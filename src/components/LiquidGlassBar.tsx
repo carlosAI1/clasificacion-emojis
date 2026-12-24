@@ -68,6 +68,12 @@ const BAR_SIZE_STYLES: Record<
   },
 };
 
+type HoverTarget =
+  | null
+  | { type: "bar" }
+  | { type: "age" }
+  | { type: "warning"; id: WarningId };
+
 export function LiquidGlassBar({
   ageId,
   ageLabel,
@@ -78,11 +84,11 @@ export function LiquidGlassBar({
   const ageConfig = AGE_RATING_MAP[ageId];
   const dims = BAR_SIZE_STYLES[size];
 
-  const [isBarHovered, setIsBarHovered] = useState(false);
-  const [isAgeHovered, setIsAgeHovered] = useState(false);
-  const [hoveredWarningId, setHoveredWarningId] = useState<WarningId | null>(
-    null
-  );
+  const [hoverTarget, setHoverTarget] = useState<HoverTarget>(null);
+  const isBarHovered = hoverTarget !== null;
+  const isAgeHovered = hoverTarget?.type === "age";
+  const hoveredWarningId =
+    hoverTarget?.type === "warning" ? hoverTarget.id : null;
 
   const sortedWarnings = useMemo(
     () => [...warnings].sort((a, b) => b.intensity - a.intensity),
@@ -117,12 +123,8 @@ export function LiquidGlassBar({
   return (
     <div
       className="group/glass relative inline-flex max-w-full items-center justify-center"
-      onMouseEnter={() => setIsBarHovered(true)}
-      onMouseLeave={() => {
-        setIsBarHovered(false);
-        setIsAgeHovered(false);
-        setHoveredWarningId(null);
-      }}
+      onMouseEnter={() => setHoverTarget((prev) => prev ?? { type: "bar" })}
+      onMouseLeave={() => setHoverTarget(null)}
     >
       {/* Halo ambiental reactivo al hover */}
       <div
@@ -172,8 +174,8 @@ export function LiquidGlassBar({
             "group/age relative flex shrink-0 items-center justify-center",
             isAgeHovered ? "z-30" : "z-10",
           ].join(" ")}
-          onMouseEnter={() => setIsAgeHovered(true)}
-          onMouseLeave={() => setIsAgeHovered(false)}
+          onMouseEnter={() => setHoverTarget({ type: "age" })}
+          onMouseLeave={() => setHoverTarget({ type: "bar" })}
         >
           <div
             aria-label={`Clasificación por edad: ${ageConfig.label}, ${ageConfig.title}`}
@@ -262,8 +264,10 @@ export function LiquidGlassBar({
                 return (
                   <div
                     key={entry.warningId}
-                    onMouseEnter={() => setHoveredWarningId(entry.warningId)}
-                    onMouseLeave={() => setHoveredWarningId(null)}
+                    onMouseEnter={() =>
+                      setHoverTarget({ type: "warning", id: entry.warningId })
+                    }
+                    onMouseLeave={() => setHoverTarget({ type: "bar" })}
                     className={[
                       "relative inline-flex items-center rounded-full transition-all duration-250 ease-out",
                       isThisHovered
