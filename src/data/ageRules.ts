@@ -59,6 +59,9 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
       estimulos: 1,
       guerra: 1,
       muerte: 1,
+      secuestro_esclavitud: 0,
+      tortura: 0,
+      bdsm: 0,
     },
   },
   {
@@ -88,6 +91,9 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
       estimulos: 3,
       guerra: 1,
       muerte: 2,
+      secuestro_esclavitud: 1,
+      tortura: 0,
+      bdsm: 0,
     },
   },
   {
@@ -117,6 +123,9 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
       estimulos: 3,
       guerra: 2,
       muerte: 3,
+      secuestro_esclavitud: 2,
+      tortura: 0,
+      bdsm: 0,
     },
   },
   {
@@ -146,6 +155,9 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
       estimulos: 4,
       guerra: 4,
       muerte: 4,
+      secuestro_esclavitud: 3,
+      tortura: 2,
+      bdsm: 1,
     },
   },
   {
@@ -175,6 +187,9 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
       estimulos: 4,
       guerra: 4,
       muerte: 4,
+      secuestro_esclavitud: 4,
+      tortura: 4,
+      bdsm: 4,
     },
   },
 ];

@@ -1,8 +1,8 @@
 /**
  * @file warnings.ts
- * @description Configuración de formatos, catálogo detallado de 12 advertencias por emoji
- * (separando 🔞 Contenido sexual, 🫣 Desnudez y 🌶️ Picante), escala visual de 4 niveles
- * de intensidad y reglas de Modo seguro.
+ * @description Configuración de formatos, catálogo detallado de 15 advertencias por emoji
+ * (separando 🔞 Contenido sexual, 🫣 Desnudez, 🌶️ Picante y 🪢 BDSM, e incluyendo ⛓️ Secuestro y
+ * esclavitud y 🔪 Tortura), escala visual de 4 niveles de intensidad y reglas de Modo seguro.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -256,6 +256,54 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
     formatNotes:
       "Valora tanto la presencia de muertes como el peso emocional del luto en la narrativa.",
   },
+  {
+    id: "secuestro_esclavitud",
+    emoji: "⛓️",
+    label: "Secuestro y esclavitud",
+    shortLabel: "Cautiverio",
+    description:
+      "Rapto, cautiverio prolongado, privación de libertad, servidumbre forzada o esclavitud.",
+    levelExamples: {
+      1: "Retención breve de aventura o mención histórica a la esclavitud sin crudeza.",
+      2: "Secuestro relevante en la trama o privación de libertad sin detalles gráficos.",
+      3: "Cautiverio prolongado, trata de personas o servidumbre forzada con fuerte carga dramática.",
+      4: "Esclavitud sistemática explícita, deshumanización extrema o cautiverio brutal.",
+    },
+    formatNotes:
+      "Frecuente en fantasía política, thriller, novela histórica y drama oscuro; se centra en la privación de libertad.",
+  },
+  {
+    id: "tortura",
+    emoji: "🔪",
+    label: "Tortura",
+    shortLabel: "Tortura",
+    description:
+      "Sufrimiento físico o psicológico deliberado, interrogatorios brutales o castigos crueles.",
+    levelExamples: {
+      1: "Amenazas de interrogatorio duro o referencias breves fuera de plano.",
+      2: "Tortura psicológica moderada o castigos físicos breves y contenidos.",
+      3: "Escenas directas de tortura física o mental con alto impacto emocional.",
+      4: "Tortura explícita, prolongada y gráfica en pantalla o página.",
+    },
+    formatNotes:
+      "Se diferencia de 🩸 Violencia porque implica sufrimiento infligido de forma deliberada a alguien indefenso.",
+  },
+  {
+    id: "bdsm",
+    emoji: "🪢",
+    label: "BDSM",
+    shortLabel: "BDSM",
+    description:
+      "Dinámicas de dominación y sumisión, bondage, juegos de poder eróticos o prácticas fetichistas.",
+    levelExamples: {
+      1: "Guiños estéticos, humor adulto ligero o referencias breves sin práctica explícita.",
+      2: "Dinámicas de dominación/sumisión suaves o estética bondage en tono sensual.",
+      3: "Prácticas BDSM explícitas frecuentes, ataduras o juegos de poder intensos.",
+      4: "Contenido BDSM muy gráfico, extremo o eje central constante de la obra.",
+    },
+    formatNotes:
+      "Complementa a 🔞 Sexual y 🌶️ Picante para señalar específicamente dinámicas de poder, bondage o fetichismo.",
+  },
 ];
 
 export const WARNING_MAP: Record<WarningId, WarningCategory> =
@@ -360,19 +408,27 @@ export function getMaxIntensity(
 
 /**
  * Regla del Modo seguro:
- * Oculta obras que contengan advertencias de nivel Extremo (4/4)
- * o contenido Sexual (🔞), Desnudez (🫣) o Picante (🌶️) de nivel Intenso o superior (≥ 3/4).
+ * Oculta obras que contengan advertencias de nivel Extremo (4/4),
+ * contenido Sexual (🔞), Desnudez (🫣), Picante (🌶️), BDSM (🪢) o Secuestro/Esclavitud (⛓️)
+ * de nivel Intenso o superior (≥ 3/4), o Tortura (🔪) de nivel Moderado o superior (≥ 2/4).
  */
 export function isWorkAllowedInSafeMode(work: MediaWork): boolean {
   const maxIntensity = getMaxIntensity(work.warnings);
   if (maxIntensity >= 4) return false;
 
-  const hasHighAdultContent = work.warnings.some(
-    (w) =>
+  const hasRestrictedContent = work.warnings.some((w) => {
+    if (w.warningId === "tortura" && w.intensity >= 2) return true;
+    if (
       (w.warningId === "sexual" ||
         w.warningId === "desnudez" ||
-        w.warningId === "picante") &&
+        w.warningId === "picante" ||
+        w.warningId === "bdsm" ||
+        w.warningId === "secuestro_esclavitud") &&
       w.intensity >= 3
-  );
-  return !hasHighAdultContent;
+    ) {
+      return true;
+    }
+    return false;
+  });
+  return !hasRestrictedContent;
 }

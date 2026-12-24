@@ -1,8 +1,9 @@
 /**
  * @file catalog.ts
- * @description Catálogo inicial de 34 obras clasificadas por burbujas de emojis
+ * @description Catálogo inicial de obras clasificadas por burbujas de emojis
  * en cine, series (incluyendo cambios de tono como Young Justice), novelas, manga y cómics.
- * Todos los registros están auditados con las 12 categorías, separando 🔞 Sexual, 🫣 Desnudez y 🌶️ Picante.
+ * Todos los registros están auditados con las 15 categorías (incluyendo ⛓️ Secuestro y esclavitud,
+ * 🔪 Tortura y 🪢 BDSM).
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -131,7 +132,12 @@ export const INITIAL_CATALOG: MediaWork[] = [
       {
         warningId: "violencia",
         intensity: 3,
-        note: "Escenas puntuales de violencia muy gráfica y tortura.",
+        note: "Escenas puntuales de violencia muy gráfica y brutalidad militar.",
+      },
+      {
+        warningId: "tortura",
+        intensity: 3,
+        note: "Interrogatorio con tortura física explícita en la posguerra.",
       },
       {
         warningId: "terror",
@@ -272,6 +278,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "abuso",
         intensity: 1,
         note: "Trato autoritario y explotación laboral en la casa de baños.",
+      },
+      {
+        warningId: "secuestro_esclavitud",
+        intensity: 1,
+        note: "Retención de la protagonista y servidumbre mágica para liberar a sus padres.",
       },
     ],
   },
@@ -433,6 +444,16 @@ export const INITIAL_CATALOG: MediaWork[] = [
         note: "Tráfico de menores metahumanos, experimentación y manipulación psicológica en T3–T4.",
       },
       {
+        warningId: "secuestro_esclavitud",
+        intensity: 3,
+        note: "Secuestro, trata de jóvenes metahumanos y control forzado en T3–T4.",
+      },
+      {
+        warningId: "tortura",
+        intensity: 2,
+        note: "Experimentación dolorosa y tortura psicológica en T3–T4.",
+      },
+      {
         warningId: "muerte",
         intensity: 3,
         note: "Fallecimientos duros y pérdidas traumáticas con fuerte peso emocional.",
@@ -512,6 +533,16 @@ export const INITIAL_CATALOG: MediaWork[] = [
             warningId: "abuso",
             intensity: 3,
             note: "Tráfico de jóvenes metahumanos, experimentación forzada y abusos de poder.",
+          },
+          {
+            warningId: "secuestro_esclavitud",
+            intensity: 3,
+            note: "Secuestro y trata organizada de jóvenes metahumanos.",
+          },
+          {
+            warningId: "tortura",
+            intensity: 2,
+            note: "Tortura física y psicológica durante interrogatorios y experimentos.",
           },
           {
             warningId: "muerte",
@@ -745,7 +776,22 @@ export const INITIAL_CATALOG: MediaWork[] = [
       {
         warningId: "abuso",
         intensity: 4,
-        note: "Esclavitud, humillación sistemática, castigos físicos y fuerte desequilibrio de poder.",
+        note: "Humillación sistemática, castigos físicos y fuerte desequilibrio de poder.",
+      },
+      {
+        warningId: "secuestro_esclavitud",
+        intensity: 4,
+        note: "Protagonista reducido a la esclavitud cortesana y privación total de libertad.",
+      },
+      {
+        warningId: "tortura",
+        intensity: 3,
+        note: "Azotes públicos, castigos corporales y crueldad física deliberada.",
+      },
+      {
+        warningId: "bdsm",
+        intensity: 2,
+        note: "Dinámicas de amo y esclavo, collares y juegos de poder cortesanos.",
       },
       {
         warningId: "sexual",
@@ -990,7 +1036,17 @@ export const INITIAL_CATALOG: MediaWork[] = [
       {
         warningId: "abuso",
         intensity: 4,
-        note: "Tortura física y lavado de cerebro psicológico en la recta final.",
+        note: "Lavado de cerebro psicológico y opresión total en la recta final.",
+      },
+      {
+        warningId: "tortura",
+        intensity: 4,
+        note: "Tortura física y psicológica sistemática en el Ministerio del Amor (Habitación 101).",
+      },
+      {
+        warningId: "secuestro_esclavitud",
+        intensity: 3,
+        note: "Detención arbitraria y cautiverio prolongado bajo vigilancia estatal.",
       },
       {
         warningId: "violencia",
@@ -1045,7 +1101,17 @@ export const INITIAL_CATALOG: MediaWork[] = [
       {
         warningId: "abuso",
         intensity: 4,
-        note: "Deshumanización absoluta, cautiverio y violencia sobre cuerpos.",
+        note: "Deshumanización absoluta y violencia sobre cuerpos.",
+      },
+      {
+        warningId: "secuestro_esclavitud",
+        intensity: 4,
+        note: "Cautiverio industrial y cría forzada de seres humanos privados de libertad.",
+      },
+      {
+        warningId: "tortura",
+        intensity: 3,
+        note: "Prácticas crueles y sufrimiento físico sistemático en el entorno distópico.",
       },
       {
         warningId: "sexual",
@@ -1180,6 +1246,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         note: "Altísima carga erótica, dinámicas de seducción y tensión romántica constante.",
       },
       {
+        warningId: "bdsm",
+        intensity: 3,
+        note: "Dinámicas marcadas de dominación/sumisión y juegos de control adulto.",
+      },
+      {
         warningId: "abuso",
         intensity: 3,
         note: "Desequilibrio emocional inicial, trato frío, celos intensos y manipulación afectiva.",
@@ -1228,6 +1299,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "picante",
         intensity: 4,
         note: "Tensión erótica extrema y tono abiertamente adulto en casi todos los capítulos.",
+      },
+      {
+        warningId: "bdsm",
+        intensity: 3,
+        note: "Dinámicas intensas de dominación, control y juegos de poder eróticos.",
       },
       {
         warningId: "abuso",
@@ -1293,6 +1369,16 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "abuso",
         intensity: 4,
         note: "Trauma severo de infancia y violencia física y psicológica.",
+      },
+      {
+        warningId: "tortura",
+        intensity: 4,
+        note: "Escenas gráficas de tortura prolongada y mutilación en mazmorras.",
+      },
+      {
+        warningId: "secuestro_esclavitud",
+        intensity: 3,
+        note: "Cautiverio brutal y servidumbre en el mundo medieval oscuro.",
       },
       {
         warningId: "guerra",
@@ -1560,6 +1646,16 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "violencia",
         intensity: 3,
         note: "Ejecuciones y brutalidad histórica en blanco y negro.",
+      },
+      {
+        warningId: "secuestro_esclavitud",
+        intensity: 4,
+        note: "Deportaciones, trabajos forzados y privación total de libertad en campos.",
+      },
+      {
+        warningId: "tortura",
+        intensity: 3,
+        note: "Maltrato extremo y castigos crueles documentados en los campos.",
       },
     ],
   },

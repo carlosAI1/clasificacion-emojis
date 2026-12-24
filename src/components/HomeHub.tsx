@@ -19,6 +19,7 @@ import {
 import { IntensityLevel, WarningId } from "@/types/content";
 import { BrandLogo } from "./BrandLogo";
 import { EmojiBubble } from "./EmojiBubble";
+import { SiteFooter } from "./SiteFooter";
 import {
   ArrowRight,
   ArrowRightLeft,
@@ -59,49 +60,49 @@ export function HomeHub() {
         className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(99,102,241,0.2),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(244,63,94,0.14),transparent_50%)]"
       />
 
-      {/* Cabecera */}
+      {/* Cabecera responsive */}
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#060812]/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-          <Link href="/" className="flex items-center gap-3 group">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-3 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3.5">
+          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
             <BrandLogo
               size="md"
-              className="transition-transform duration-200 group-hover:scale-105"
+              className="shrink-0 transition-transform duration-200 group-hover:scale-105"
             />
-            <div>
-              <span className="block text-base font-bold tracking-tight text-white">
+            <div className="min-w-0">
+              <span className="block truncate text-sm sm:text-base font-bold tracking-tight text-white">
                 CareMoji
               </span>
-              <span className="block text-[11px] text-slate-400">
+              <span className="hidden sm:block text-[11px] text-slate-400">
                 Clasificador visual de advertencias de contenido
               </span>
             </div>
           </Link>
 
-          <nav className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/50 bg-indigo-500/25 px-3.5 py-2 text-xs font-semibold text-white">
-              <Home className="h-3.5 w-3.5" />
-              <span>Inicio</span>
+          <nav className="grid grid-cols-4 gap-1 sm:flex sm:flex-wrap sm:items-center sm:gap-2 w-full sm:w-auto">
+            <span className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-indigo-400/50 bg-indigo-500/25 px-2 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-white">
+              <Home className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">Inicio</span>
             </span>
             <Link
               href="/catalogo"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-indigo-400/50 hover:bg-indigo-500/15 hover:text-white"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-2 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-slate-200 transition hover:border-indigo-400/50 hover:bg-indigo-500/15 hover:text-white"
             >
-              <LayoutGrid className="h-3.5 w-3.5 text-indigo-300" />
-              <span>Catálogo</span>
+              <LayoutGrid className="h-3.5 w-3.5 shrink-0 text-indigo-300" />
+              <span className="truncate">Catálogo</span>
             </Link>
             <Link
               href="/simulador"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-cyan-400/50 hover:bg-cyan-500/15 hover:text-white"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-2 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-slate-200 transition hover:border-cyan-400/50 hover:bg-cyan-500/15 hover:text-white"
             >
-              <Sparkles className="h-3.5 w-3.5 text-cyan-300" />
-              <span>Simulador</span>
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-cyan-300" />
+              <span className="truncate">Simulador</span>
             </Link>
             <Link
               href="/glosario"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-indigo-400/50 hover:bg-indigo-500/15 hover:text-white"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-2 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-slate-200 transition hover:border-indigo-400/50 hover:bg-indigo-500/15 hover:text-white"
             >
-              <BookOpen className="h-3.5 w-3.5 text-indigo-300" />
-              <span>Glosario</span>
+              <BookOpen className="h-3.5 w-3.5 shrink-0 text-indigo-300" />
+              <span className="truncate">Glosario</span>
             </Link>
           </nav>
         </div>
@@ -352,17 +353,7 @@ export function HomeHub() {
         </section>
       </main>
 
-      {/* Pie de página */}
-      <footer className="mt-12 border-t border-white/10 bg-slate-950/60">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:px-6">
-          <span className="inline-flex items-center gap-2">
-            <BrandLogo size="sm" />
-            <strong className="text-slate-200">CareMoji</strong> ·
-            Clasificación visual de advertencias de contenido
-          </span>
-          <span>© 2026 carlosAI1 · Licencia MIT</span>
-        </div>
-      </footer>
+      <SiteFooter sectionLabel="Clasificación visual de advertencias de contenido" />
     </div>
   );
 }

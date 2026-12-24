@@ -37,6 +37,7 @@ import {
 import { BrandLogo } from "./BrandLogo";
 import { LiquidGlassBar } from "./LiquidGlassBar";
 import { RtveGraphicBar } from "./RtveGraphicBar";
+import { SiteFooter } from "./SiteFooter";
 import {
   ArrowLeft,
   ArrowRightLeft,
@@ -394,7 +395,7 @@ export function SimulatorView() {
 
       {/* Barra de navegación unificada y adaptable */}
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#060812]/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-3 py-3 sm:px-6 sm:py-3.5">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-3 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3.5">
           <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
             <BrandLogo
               size="md"
@@ -405,36 +406,36 @@ export function SimulatorView() {
                 CareMoji · Simulador
               </span>
               <span className="hidden sm:block text-[11px] text-slate-400">
-                Barra Liquid Glass con edad en Quicksand y bloqueo por edad
+                Barra Liquid Glass y Línea rtve con edad en Quicksand
               </span>
             </div>
           </Link>
 
-          <nav className="flex flex-wrap items-center gap-1 sm:gap-1.5">
+          <nav className="grid grid-cols-4 gap-1 sm:flex sm:flex-wrap sm:items-center sm:gap-1.5 w-full sm:w-auto">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2 py-1.5 sm:px-3 sm:py-2 text-[11px] sm:text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
             >
-              <Home className="h-3.5 w-3.5" />
-              <span className="hidden xs:inline sm:inline">Inicio</span>
+              <Home className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">Inicio</span>
             </Link>
             <Link
               href="/catalogo"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2 py-1.5 sm:px-3 sm:py-2 text-[11px] sm:text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
             >
-              <LayoutGrid className="h-3.5 w-3.5" />
-              <span>Catálogo</span>
+              <LayoutGrid className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">Catálogo</span>
             </Link>
-            <span className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs font-semibold text-white">
-              <Sparkles className="h-3.5 w-3.5 text-cyan-300" />
-              <span>Simulador</span>
+            <span className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-2 py-1.5 sm:px-3 sm:py-2 text-[11px] sm:text-xs font-semibold text-white">
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-cyan-300" />
+              <span className="truncate">Simulador</span>
             </span>
             <Link
               href="/glosario"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2 py-1.5 sm:px-3 sm:py-2 text-[11px] sm:text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
             >
-              <BookOpen className="h-3.5 w-3.5" />
-              <span>Glosario</span>
+              <BookOpen className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">Glosario</span>
             </Link>
           </nav>
         </div>
@@ -860,7 +861,7 @@ export function SimulatorView() {
                 <div className="flex flex-wrap items-center gap-2 text-[11px]">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 font-semibold text-emerald-200">
                     <Unlock className="h-3 w-3" />
-                    {customAgeStats.unlocked}/12 desbloqueadas
+                    {customAgeStats.unlocked}/{WARNING_CATEGORIES.length} desbloqueadas
                   </span>
                   {customAgeStats.locked > 0 && (
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-400/35 bg-rose-500/15 px-3 py-1 font-semibold text-rose-200">
@@ -1084,17 +1085,7 @@ export function SimulatorView() {
         )}
       </main>
 
-      {/* Pie de página */}
-      <footer className="mt-12 border-t border-white/10 bg-slate-950/60">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:px-6">
-          <span className="inline-flex items-center gap-2">
-            <BrandLogo size="sm" />
-            <strong className="text-slate-200">CareMoji</strong> · Simulador
-            Liquid Glass
-          </span>
-          <span>© 2026 carlosAI1 · Licencia MIT</span>
-        </div>
-      </footer>
+      <SiteFooter sectionLabel="Simulador visual · Liquid Glass y Línea rtve" />
     </div>
   );
 }

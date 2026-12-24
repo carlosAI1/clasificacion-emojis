@@ -21,7 +21,10 @@ export type WarningId =
   | "abuso"
   | "estimulos"
   | "guerra"
-  | "muerte";
+  | "muerte"
+  | "secuestro_esclavitud"
+  | "tortura"
+  | "bdsm";
 
 /**
  * 1 = Leve (Verde)

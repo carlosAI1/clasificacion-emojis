@@ -114,60 +114,33 @@ export const LiquidGlassBar = memo(function LiquidGlassBar({
         </div>
 
         {/* Círculo de color con la edad en tipografía Quicksand */}
-        <div className="group/age relative z-10 hover:z-30 flex shrink-0 items-center justify-center">
-          <div
-            aria-label={`Clasificación por edad: ${ageConfig.label}, ${ageConfig.title}`}
+        <div
+          aria-label={`Clasificación por edad: ${ageConfig.label}, ${ageConfig.title}`}
+          className={[
+            "relative z-10 flex shrink-0 items-center justify-center rounded-full border-2 select-none",
+            dims.circle,
+            ageConfig.circleBg,
+            ageConfig.circleBorder,
+            ageConfig.circleGlow,
+          ].join(" ")}
+        >
+          {/* Brillo especular superior del círculo de edad */}
+          <span
+            aria-hidden="true"
             className={[
-              "relative flex shrink-0 items-center justify-center rounded-full border-2 select-none",
-              dims.circle,
-              ageConfig.circleBg,
-              ageConfig.circleBorder,
-              ageConfig.circleGlow,
+              "pointer-events-none absolute rounded-full bg-white/50 blur-[2px] -rotate-20",
+              dims.circleGloss,
+            ].join(" ")}
+          />
+          <span
+            className={[
+              "font-quicksand relative z-10 font-bold leading-none tracking-tight antialiased [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]",
+              dims.ageText,
+              ageConfig.textColor,
             ].join(" ")}
           >
-            {/* Brillo especular superior del círculo de edad */}
-            <span
-              aria-hidden="true"
-              className={[
-                "pointer-events-none absolute rounded-full bg-white/50 blur-[2px] -rotate-20",
-                dims.circleGloss,
-              ].join(" ")}
-            />
-            <span
-              className={[
-                "font-quicksand relative z-10 font-bold leading-none tracking-tight antialiased [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]",
-                dims.ageText,
-                ageConfig.textColor,
-              ].join(" ")}
-            >
-              {ageLabel ?? ageConfig.label}
-            </span>
-          </div>
-
-          {/* Tooltip informativo de edad */}
-          <div
-            role="tooltip"
-            className="pointer-events-none invisible absolute bottom-full left-1/2 z-50 mb-3 w-56 -translate-x-1/2 translate-y-1.5 rounded-xl border border-white/15 bg-slate-950/95 p-2.5 text-left opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-200 ease-out group-hover/age:visible group-hover/age:translate-y-0 group-hover/age:opacity-100"
-          >
-            <div className="flex items-center gap-2">
-              <span
-                className={[
-                  "font-quicksand inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold",
-                  ageConfig.circleBg,
-                  ageConfig.circleBorder,
-                  ageConfig.textColor,
-                ].join(" ")}
-              >
-                {ageConfig.label}
-              </span>
-              <span className="text-xs font-bold text-white leading-tight">
-                {ageConfig.title}
-              </span>
-            </div>
-            <p className="mt-1.5 text-[11px] leading-snug text-slate-300">
-              {ageConfig.description}
-            </p>
-          </div>
+            {ageLabel ?? ageConfig.label}
+          </span>
         </div>
 
         {/* Separador y burbujas de advertencia (solo visibles si hay advertencias) */}
@@ -195,6 +168,7 @@ export const LiquidGlassBar = memo(function LiquidGlassBar({
                   note={entry.note}
                   size={dims.bubbleSize}
                   showLevelBadge={showLevelBadges}
+                  showTooltip={false}
                 />
               ))}
             </div>
