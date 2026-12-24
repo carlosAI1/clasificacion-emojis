@@ -46,284 +46,182 @@ body {
 @keyframes modalPop {
   from {
     opacity: 0;
-    transform: translateY(16px) scale(0.96);
+    transform: translate3d(0, 12px, 0) scale(0.97);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes bubblePop {
-  0% {
-    opacity: 0;
-    transform: scale(0.68) translateY(6px);
-  }
-  65% {
-    opacity: 1;
-    transform: scale(1.08) translateY(-1px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes agePulse {
-  0% {
-    transform: scale(0.84);
-    opacity: 0.7;
-  }
-  60% {
-    transform: scale(1.06);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-@keyframes floatSlow {
-  0%,
-  100% {
     transform: translate3d(0, 0, 0) scale(1);
   }
-  50% {
-    transform: translate3d(0, -10px, 0) scale(1.03);
-  }
 }
 
-@keyframes liquidShimmer {
-  0% {
-    transform: translateX(-140%) skewX(-22deg);
+@keyframes intensityRise {
+  from {
+    transform: scaleX(0);
   }
-  55%,
-  100% {
-    transform: translateX(240%) skewX(-22deg);
-  }
-}
-
-@keyframes ambientDrift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  33% {
-    transform: translate3d(18px, -12px, 0) scale(1.05);
-  }
-  66% {
-    transform: translate3d(-14px, 10px, 0) scale(0.97);
-  }
-}
-
-@keyframes intensityRise1 {
-  0% {
-    width: 0%;
-    background-color: #10b981;
-    box-shadow: 0 0 8px rgba(16, 185, 129, 0.35);
-  }
-  100% {
-    width: 25%;
-    background-color: #10b981;
-    box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
-  }
-}
-
-@keyframes intensityRise2 {
-  0% {
-    width: 0%;
-    background-color: #10b981;
-    box-shadow: 0 0 8px rgba(16, 185, 129, 0.35);
-  }
-  50% {
-    width: 25%;
-    background-color: #10b981;
-    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
-  }
-  100% {
-    width: 50%;
-    background-color: #f59e0b;
-    box-shadow: 0 0 14px rgba(245, 158, 11, 0.65);
-  }
-}
-
-@keyframes intensityRise3 {
-  0% {
-    width: 0%;
-    background-color: #10b981;
-    box-shadow: 0 0 8px rgba(16, 185, 129, 0.35);
-  }
-  33% {
-    width: 25%;
-    background-color: #10b981;
-    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
-  }
-  66% {
-    width: 50%;
-    background-color: #f59e0b;
-    box-shadow: 0 0 12px rgba(245, 158, 11, 0.58);
-  }
-  100% {
-    width: 75%;
-    background-color: #f97316;
-    box-shadow: 0 0 15px rgba(249, 115, 22, 0.68);
-  }
-}
-
-@keyframes intensityRise4 {
-  0% {
-    width: 0%;
-    background-color: #10b981;
-    box-shadow: 0 0 8px rgba(16, 185, 129, 0.35);
-  }
-  25% {
-    width: 25%;
-    background-color: #10b981;
-    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
-  }
-  50% {
-    width: 50%;
-    background-color: #f59e0b;
-    box-shadow: 0 0 12px rgba(245, 158, 11, 0.55);
-  }
-  75% {
-    width: 75%;
-    background-color: #f97316;
-    box-shadow: 0 0 14px rgba(249, 115, 22, 0.62);
-  }
-  100% {
-    width: 100%;
-    background-color: #f43f5e;
-    box-shadow: 0 0 18px rgba(244, 63, 94, 0.72);
-  }
-}
-
-@keyframes glassEnter {
-  0% {
-    opacity: 0;
-    transform: translateY(10px) scale(0.94);
-  }
-  65% {
-    opacity: 1;
-    transform: translateY(-2px) scale(1.015);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes glassFloat {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -5px, 0);
-  }
-}
-
-@keyframes glassAuraBreathe {
-  0%,
-  100% {
-    opacity: 0.38;
-    transform: scale(0.97);
-  }
-  50% {
-    opacity: 0.64;
-    transform: scale(1.04);
-  }
-}
-
-@keyframes glassCaustic {
-  0% {
-    transform: translateX(140%) skewX(20deg);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.55;
-  }
-  55% {
-    transform: translateX(-140%) skewX(20deg);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(-140%) skewX(20deg);
-    opacity: 0;
+  to {
+    transform: scaleX(1);
   }
 }
 
 .animate-fade-in {
-  animation: fadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeInUp 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-modal-pop {
-  animation: modalPop 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: modalPop 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.animate-bubble-pop {
-  animation: bubblePop 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-age-pop {
-  animation: agePulse 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-float-slow {
-  animation: floatSlow 6s ease-in-out infinite;
-}
-
-.animate-ambient-drift {
-  animation: ambientDrift 12s ease-in-out infinite;
-}
-
-.animate-liquid-shimmer {
-  animation: liquidShimmer 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.animate-intensity-rise-1,
+.animate-intensity-rise-2,
+.animate-intensity-rise-3,
+.animate-intensity-rise-4 {
+  transform-origin: left center;
+  will-change: transform;
 }
 
 .animate-intensity-rise-1 {
   width: 25%;
   background-color: #10b981;
-  animation: intensityRise1 1050ms cubic-bezier(0.25, 0.85, 0.25, 1) both;
+  animation: intensityRise 950ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
 }
 
 .animate-intensity-rise-2 {
   width: 50%;
   background-color: #f59e0b;
-  animation: intensityRise2 1650ms cubic-bezier(0.25, 0.85, 0.25, 1) both;
+  animation: intensityRise 1350ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
 }
 
 .animate-intensity-rise-3 {
   width: 75%;
   background-color: #f97316;
-  animation: intensityRise3 2200ms cubic-bezier(0.25, 0.85, 0.25, 1) both;
+  animation: intensityRise 1750ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
 }
 
 .animate-intensity-rise-4 {
   width: 100%;
   background-color: #f43f5e;
-  animation: intensityRise4 2750ms cubic-bezier(0.25, 0.85, 0.25, 1) both;
+  animation: intensityRise 2200ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
 }
 
-.animate-glass-enter {
-  animation: glassEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+/* ==================== Animaciones naturales de aparición de barras ==================== */
+
+@keyframes barGlassIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
-.animate-glass-float {
-  animation: glassFloat 5.5s ease-in-out infinite;
+@keyframes barItemIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
-.animate-glass-aura {
-  animation: glassAuraBreathe 4.8s ease-in-out infinite;
+@keyframes barDividerIn {
+  0% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
 }
 
-.animate-glass-caustic {
-  animation: glassCaustic 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+@keyframes barBubbleIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes barRtveIn {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0 round 16px);
+    transform: translate3d(-20px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0 round 16px);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes barRtveItemIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(-14px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes barRtveBubbleIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(-14px, 0, 0) scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-bar-glass-in {
+  animation: barGlassIn 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-bar-item-in {
+  animation: barItemIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-bar-divider-in {
+  animation: barDividerIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.animate-bar-bubble-in {
+  animation: barBubbleIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-bar-rtve-in {
+  animation: barRtveIn 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity, clip-path;
+}
+
+.animate-bar-rtve-item-in {
+  animation: barRtveItemIn 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-bar-rtve-bubble-in {
+  animation: barRtveBubbleIn 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
 }
 
 /* ==================== Estilo Liquid Glass ==================== */
@@ -336,34 +234,13 @@ body {
     rgba(255, 255, 255, 0.06) 48%,
     rgba(255, 255, 255, 0.12) 100%
   );
-  backdrop-filter: blur(28px) saturate(175%);
-  -webkit-backdrop-filter: blur(28px) saturate(175%);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
   box-shadow:
-    0 20px 50px -15px rgba(0, 0, 0, 0.65),
+    0 16px 36px -14px rgba(0, 0, 0, 0.6),
     0 0 0 1px rgba(255, 255, 255, 0.22),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
-    inset 0 -1.5px 3px rgba(0, 0, 0, 0.25);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-fade-in,
-  .animate-fade-in-up,
-  .animate-modal-pop,
-  .animate-bubble-pop,
-  .animate-age-pop,
-  .animate-float-slow,
-  .animate-ambient-drift,
-  .animate-liquid-shimmer,
-  .animate-intensity-rise-1,
-  .animate-intensity-rise-2,
-  .animate-intensity-rise-3,
-  .animate-intensity-rise-4,
-  .animate-glass-enter,
-  .animate-glass-float,
-  .animate-glass-aura,
-  .animate-glass-caustic {
-    animation: none !important;
-  }
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.25);
 }
 
 /* ==================== Modo claro (html.light) ==================== */
@@ -382,8 +259,9 @@ html.light .bg-\[\#080a10\] {
   background-color: #f3f6fb;
 }
 
-html.light .bg-\[\#080a10\]\/90 {
-  background-color: rgba(255, 255, 255, 0.9);
+html.light .bg-\[\#080a10\]\/90,
+html.light .bg-\[\#080a10\]\/95 {
+  background-color: rgba(255, 255, 255, 0.94);
 }
 
 /* Tarjetas y contenedores principales */

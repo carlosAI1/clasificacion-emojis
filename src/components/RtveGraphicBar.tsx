@@ -40,24 +40,15 @@ export const RtveGraphicBar = memo(function RtveGraphicBar({
 
   return (
     <div className="relative inline-flex max-w-full items-center justify-center">
-      {/* Halo exterior uniforme en el color del canal */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-3 rounded-3xl opacity-45 blur-2xl"
-        style={{
-          background: `radial-gradient(ellipse at 30% 50%, ${channel.primaryHex}cc 0%, ${channel.secondaryHex}55 60%, transparent 100%)`,
-        }}
-      />
-
       {/* Cápsula principal estilo broadcast RTVE con contorno continuo y limpio */}
       <div
         style={{
           background: channel.barGradient,
           boxShadow:
-            "0 20px 44px -14px rgba(0,0,0,0.82), inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.45)",
+            "0 16px 36px -14px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.45)",
         }}
         className={[
-          "relative flex max-w-full flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 rounded-2xl border px-4 py-2 sm:px-5 sm:py-2.5 backdrop-blur-xl ring-1 ring-inset ring-white/10",
+          "animate-bar-rtve-in relative flex max-w-full flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 rounded-2xl border px-4 py-2 sm:px-5 sm:py-2.5 ring-1 ring-inset ring-white/10",
           channel.borderClass,
         ].join(" ")}
       >
@@ -94,7 +85,8 @@ export const RtveGraphicBar = memo(function RtveGraphicBar({
 
         {/* Mosca limpia blanca minimalista de la nueva línea gráfica de rtve */}
         <div
-          className="relative z-10 flex items-baseline gap-1.5 pr-1 select-none antialiased"
+          style={{ animationDelay: "140ms" }}
+          className="animate-bar-rtve-item-in relative z-10 flex items-baseline gap-1.5 pr-1 select-none antialiased"
           title={`Línea gráfica rtve · ${channel.name}`}
         >
           <span className="font-quicksand text-lg sm:text-xl font-extrabold lowercase leading-none tracking-tight text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.55),0_2px_8px_rgba(0,0,0,0.45)]">
@@ -108,14 +100,16 @@ export const RtveGraphicBar = memo(function RtveGraphicBar({
         {/* Separador vertical luminoso con desvanecido suave */}
         <div
           aria-hidden="true"
-          className="relative z-10 h-7 w-px shrink-0 bg-linear-to-b from-transparent via-white/35 to-transparent"
+          style={{ animationDelay: "240ms" }}
+          className="animate-bar-divider-in relative z-10 h-7 w-px shrink-0 bg-linear-to-b from-transparent via-white/35 to-transparent"
         />
 
         {/* Círculo de edad normativa española en Quicksand */}
         <div
           aria-label={`Clasificación por edad: ${ageConfig.label}, ${ageConfig.title}`}
+          style={{ animationDelay: "280ms" }}
           className={[
-            "relative z-10 flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border-2 select-none",
+            "animate-bar-rtve-item-in relative z-10 flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border-2 select-none",
             ageConfig.circleBg,
             ageConfig.circleBorder,
             ageConfig.circleGlow,
@@ -123,7 +117,7 @@ export const RtveGraphicBar = memo(function RtveGraphicBar({
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-1 left-1.5 h-3 w-4 -rotate-20 rounded-full bg-white/50 blur-[2px]"
+            className="pointer-events-none absolute top-1 left-1.5 h-3 w-4 -rotate-20 rounded-full bg-white/35"
           />
           <span
             className={[
@@ -140,20 +134,26 @@ export const RtveGraphicBar = memo(function RtveGraphicBar({
           <>
             <div
               aria-hidden="true"
-              className="relative z-10 hidden h-7 w-px shrink-0 bg-linear-to-b from-transparent via-white/25 to-transparent sm:block"
+              style={{ animationDelay: "380ms" }}
+              className="animate-bar-divider-in relative z-10 hidden h-7 w-px shrink-0 bg-linear-to-b from-transparent via-white/25 to-transparent sm:block"
             />
 
             <div className="relative z-10 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-              {sortedWarnings.map((entry) => (
-                <EmojiBubble
+              {sortedWarnings.map((entry, idx) => (
+                <div
                   key={entry.warningId}
-                  warningId={entry.warningId}
-                  intensity={entry.intensity}
-                  note={entry.note}
-                  size="sm"
-                  showLevelBadge={showLevelBadges}
-                  showTooltip={false}
-                />
+                  className="animate-bar-rtve-bubble-in"
+                  style={{ animationDelay: `${430 + idx * 100}ms` }}
+                >
+                  <EmojiBubble
+                    warningId={entry.warningId}
+                    intensity={entry.intensity}
+                    note={entry.note}
+                    size="sm"
+                    showLevelBadge={showLevelBadges}
+                    showTooltip={false}
+                  />
+                </div>
               ))}
             </div>
           </>

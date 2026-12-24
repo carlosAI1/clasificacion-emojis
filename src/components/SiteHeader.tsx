@@ -38,7 +38,7 @@ const NAV_ITEMS: {
 
 export function SiteHeader({ active, actions }: SiteHeaderProps) {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#080a10]/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#080a10]/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-3 py-3 lg:flex-row lg:items-center lg:justify-between sm:px-6">
         <div className="flex items-center justify-between gap-2">
           <Link

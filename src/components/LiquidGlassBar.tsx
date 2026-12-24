@@ -10,7 +10,6 @@
 
 import React, { memo, useMemo } from "react";
 import { AGE_RATING_MAP, AgeRatingId } from "@/data/ageRules";
-import { INTENSITY_MAP, getMaxIntensity } from "@/data/warnings";
 import { WarningEntry } from "@/types/content";
 import { EmojiBubble } from "./EmojiBubble";
 
@@ -81,26 +80,12 @@ export const LiquidGlassBar = memo(function LiquidGlassBar({
     [warnings]
   );
 
-  const maxIntensity = getMaxIntensity(sortedWarnings);
-  const auraRightHex = maxIntensity
-    ? INTENSITY_MAP[maxIntensity].accentHex
-    : ageConfig.accentHex;
-
   return (
     <div className="relative inline-flex max-w-full items-center justify-center">
-      {/* Halo ambiental tintado por la edad y la intensidad máxima */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-4 rounded-full opacity-45 blur-2xl"
-        style={{
-          background: `linear-gradient(90deg, ${ageConfig.accentHex}99 0%, ${auraRightHex}77 100%)`,
-        }}
-      />
-
       {/* Contenedor principal Liquid Glass */}
       <div
         className={[
-          "liquid-glass-bar relative flex max-w-full flex-wrap items-center justify-center rounded-4xl sm:rounded-full",
+          "liquid-glass-bar animate-bar-glass-in relative flex max-w-full flex-wrap items-center justify-center rounded-4xl sm:rounded-full",
           dims.container,
         ].join(" ")}
       >
@@ -116,8 +101,9 @@ export const LiquidGlassBar = memo(function LiquidGlassBar({
         {/* Círculo de color con la edad en tipografía Quicksand */}
         <div
           aria-label={`Clasificación por edad: ${ageConfig.label}, ${ageConfig.title}`}
+          style={{ animationDelay: "140ms" }}
           className={[
-            "relative z-10 flex shrink-0 items-center justify-center rounded-full border-2 select-none",
+            "animate-bar-item-in relative z-10 flex shrink-0 items-center justify-center rounded-full border-2 select-none",
             dims.circle,
             ageConfig.circleBg,
             ageConfig.circleBorder,
@@ -128,7 +114,7 @@ export const LiquidGlassBar = memo(function LiquidGlassBar({
           <span
             aria-hidden="true"
             className={[
-              "pointer-events-none absolute rounded-full bg-white/50 blur-[2px] -rotate-20",
+              "pointer-events-none absolute rounded-full bg-white/35 -rotate-20",
               dims.circleGloss,
             ].join(" ")}
           />
@@ -148,8 +134,9 @@ export const LiquidGlassBar = memo(function LiquidGlassBar({
           <>
             <div
               aria-hidden="true"
+              style={{ animationDelay: "260ms" }}
               className={[
-                "relative z-10 hidden w-px shrink-0 bg-linear-to-b from-transparent via-white/30 to-transparent sm:block",
+                "animate-bar-divider-in relative z-10 hidden w-px shrink-0 bg-linear-to-b from-transparent via-white/30 to-transparent sm:block",
                 dims.divider,
               ].join(" ")}
             />
@@ -160,16 +147,21 @@ export const LiquidGlassBar = memo(function LiquidGlassBar({
                 dims.gap,
               ].join(" ")}
             >
-              {sortedWarnings.map((entry) => (
-                <EmojiBubble
+              {sortedWarnings.map((entry, idx) => (
+                <div
                   key={entry.warningId}
-                  warningId={entry.warningId}
-                  intensity={entry.intensity}
-                  note={entry.note}
-                  size={dims.bubbleSize}
-                  showLevelBadge={showLevelBadges}
-                  showTooltip={false}
-                />
+                  className="animate-bar-bubble-in"
+                  style={{ animationDelay: `${320 + idx * 105}ms` }}
+                >
+                  <EmojiBubble
+                    warningId={entry.warningId}
+                    intensity={entry.intensity}
+                    note={entry.note}
+                    size={dims.bubbleSize}
+                    showLevelBadge={showLevelBadges}
+                    showTooltip={false}
+                  />
+                </div>
               ))}
             </div>
           </>

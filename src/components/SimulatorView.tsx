@@ -111,6 +111,7 @@ export function SimulatorView() {
   const [backdrop, setBackdrop] = useState<BackdropId>("cinema");
   const [showLevelBadges, setShowLevelBadges] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [replayCount, setReplayCount] = useState(0);
 
   // Catálogo (incluye obras propias guardadas en localStorage)
   const [customWorks, setCustomWorks] = useState<MediaWork[]>([]);
@@ -434,7 +435,7 @@ export function SimulatorView() {
                   <div
                     role="listbox"
                     aria-label="Selector de obras"
-                    className="animate-modal-pop absolute left-0 sm:right-0 sm:left-auto top-full z-50 mt-2 w-full sm:w-80 rounded-2xl border border-white/15 bg-[#0d1018]/98 p-2.5 shadow-2xl backdrop-blur-xl space-y-2"
+                    className="animate-modal-pop absolute left-0 sm:right-0 sm:left-auto top-full z-50 mt-2 w-full sm:w-80 rounded-2xl border border-white/15 bg-[#0d1018]/98 p-2.5 shadow-2xl space-y-2"
                   >
                     <div className="relative">
                       <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
@@ -543,7 +544,7 @@ export function SimulatorView() {
         {/* Escenario interactivo */}
         <section
           className={[
-            "keep-dark relative z-10 overflow-visible rounded-2xl border border-white/15 p-4 sm:p-8 lg:p-10 shadow-xl transition-all duration-500",
+            "keep-dark relative z-10 overflow-visible rounded-2xl border border-white/15 p-4 sm:p-8 lg:p-10 shadow-xl transition-colors duration-300",
             stageBgClass,
           ].join(" ")}
         >
@@ -574,7 +575,7 @@ export function SimulatorView() {
             {mode === "obras" &&
               selectedWork.segments &&
               selectedWork.segments.length > 0 && (
-                <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-white/20 bg-black/30 p-1.5 backdrop-blur-md">
+                <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-white/20 bg-black/45 p-1.5">
                   <span className="inline-flex items-center gap-1 px-2 text-[11px] font-semibold text-amber-200">
                     <ArrowRightLeft className="h-3.5 w-3.5" />
                     Cambio de tono:
@@ -615,6 +616,7 @@ export function SimulatorView() {
             <div className="relative z-20 py-4 sm:py-6 flex min-h-24 sm:min-h-28 w-full items-center justify-center">
               {graphicLine === "liquid-glass" ? (
                 <LiquidGlassBar
+                  key={`glass-${mode === "obras" ? `${selectedWork.id}-${segmentIndex}` : `custom-${customAge}`}-${replayCount}`}
                   ageId={activeAgeId}
                   warnings={activeWarnings}
                   size="sm"
@@ -622,6 +624,7 @@ export function SimulatorView() {
                 />
               ) : (
                 <RtveGraphicBar
+                  key={`rtve-${rtveChannel}-${mode === "obras" ? `${selectedWork.id}-${segmentIndex}` : `custom-${customAge}`}-${replayCount}`}
                   ageId={activeAgeId}
                   warnings={activeWarnings}
                   channelId={rtveChannel}
@@ -631,7 +634,7 @@ export function SimulatorView() {
             </div>
 
             {/* Selector de línea gráfica y canales RTVE */}
-            <div className="flex w-full flex-col gap-2.5 rounded-2xl border border-white/15 bg-black/35 px-3.5 py-3 text-slate-200 backdrop-blur-xl">
+            <div className="flex w-full flex-col gap-2.5 rounded-2xl border border-white/15 bg-black/50 px-3.5 py-3 text-slate-200">
               <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                 {/* Línea gráfica: Liquid Glass vs RTVE */}
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -718,8 +721,18 @@ export function SimulatorView() {
                   ))}
                 </div>
 
-                {/* Niveles y copiar */}
+                {/* Niveles, repetir entrada y copiar */}
                 <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setReplayCount((c) => c + 1)}
+                    title="Repetir animación de aparición"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-200 transition hover:bg-white/15 hover:text-white cursor-pointer"
+                  >
+                    <RotateCcw className="h-3 w-3" />
+                    <span>Repetir</span>
+                  </button>
+
                   <button
                     type="button"
                     onClick={() => setShowLevelBadges((v) => !v)}
