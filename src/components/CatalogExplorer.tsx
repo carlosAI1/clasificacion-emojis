@@ -438,7 +438,6 @@ export function CatalogExplorer() {
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
       <SiteHeader
         active="catalogo"
-        subtitle={`${allWorks.length} obras clasificadas`}
         actions={
           <>
             <button
@@ -450,7 +449,7 @@ export function CatalogExplorer() {
                 "inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer",
                 safeMode
                   ? "border-emerald-400/60 bg-emerald-500/20 text-emerald-200"
-                  : "border-white/15 bg-white/[0.04] text-slate-300 hover:border-white/30 hover:text-white",
+                  : "border-white/15 bg-white/4 text-slate-300 hover:border-white/30 hover:text-white",
               ].join(" ")}
             >
               {safeMode ? (

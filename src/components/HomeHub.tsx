@@ -43,10 +43,7 @@ export function HomeHub() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
-      <SiteHeader
-        active="inicio"
-        subtitle="Clasificador visual de advertencias de contenido"
-      />
+      <SiteHeader active="inicio" />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 space-y-8">
         {/* Hero principal */}
@@ -74,14 +71,14 @@ export function HomeHub() {
                 </Link>
                 <Link
                   href="/simulador"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-white/30 hover:bg-white/[0.08]"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/4 px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-white/30 hover:bg-white/8"
                 >
                   <SlidersHorizontal className="h-4 w-4 text-slate-300" />
                   <span>Abrir simulador</span>
                 </Link>
                 <Link
                   href="/glosario"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-white/30 hover:bg-white/[0.08]"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/4 px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-white/30 hover:bg-white/8"
                 >
                   <BookOpen className="h-4 w-4 text-slate-300" />
                   <span>Glosario ({WARNING_CATEGORIES.length})</span>
@@ -225,7 +222,7 @@ export function HomeHub() {
                 <Link
                   key={m.id}
                   href={`/catalogo?formato=${m.id}`}
-                  className="flex flex-col items-center rounded-xl border border-white/10 bg-black/25 p-3.5 text-center transition hover:border-white/25 hover:bg-white/[0.04]"
+                  className="flex flex-col items-center rounded-xl border border-white/10 bg-black/25 p-3.5 text-center transition hover:border-white/25 hover:bg-white/4"
                 >
                   <span className="text-xl">{m.emoji}</span>
                   <span className="mt-1.5 text-xs font-semibold text-white">

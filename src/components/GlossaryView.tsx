@@ -187,10 +187,7 @@ export function GlossaryView() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
-      <SiteHeader
-        active="glosario"
-        subtitle={`Guía detallada de los ${WARNING_CATEGORIES.length} emojis de advertencia`}
-      />
+      <SiteHeader active="glosario" />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
         {/* Cabecera explicativa */}
@@ -364,22 +361,7 @@ export function GlossaryView() {
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <div
-                        className="flex items-center gap-1 rounded-xl border border-white/10 bg-black/30 px-2 py-1"
-                        aria-hidden="true"
-                      >
-                        {items.map((cat) => (
-                          <span
-                            key={cat.id}
-                            title={cat.label}
-                            className="text-sm leading-none"
-                          >
-                            {cat.emoji}
-                          </span>
-                        ))}
-                      </div>
-
+                    <div className="flex shrink-0 items-center gap-2">
                       <span className="rounded-lg border border-white/10 bg-white/4 px-2.5 py-1 text-[11px] font-medium text-slate-300">
                         {items.length}{" "}
                         {items.length === 1 ? "advertencia" : "advertencias"}

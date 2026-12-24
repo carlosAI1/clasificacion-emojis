@@ -384,10 +384,7 @@ export function SimulatorView() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
-      <SiteHeader
-        active="simulador"
-        subtitle="Simulador visual · Liquid Glass y Línea rtve"
-      />
+      <SiteHeader active="simulador" />
 
       <main className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8 space-y-6">
         {/* Barra superior de modo y desplegable de obras */}
