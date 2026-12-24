@@ -365,3 +365,197 @@ body {
     animation: none !important;
   }
 }
+
+/* ==================== Modo claro (html.light) ==================== */
+
+html.light {
+  color-scheme: light;
+}
+
+html.light body {
+  background-color: #f3f6fb;
+  color: #0f172a;
+}
+
+/* Fondos base de página */
+html.light .bg-\[\#080a10\] {
+  background-color: #f3f6fb;
+}
+
+html.light .bg-\[\#080a10\]\/90 {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Tarjetas y contenedores principales */
+html.light .bg-\[\#0f131d\],
+html.light .bg-\[\#0f131d\]\/60,
+html.light .bg-\[\#0f131d\]\/70,
+html.light .bg-slate-950:not(.keep-dark):not(.keep-dark *),
+html.light .bg-slate-900\/75:not(.keep-dark):not(.keep-dark *),
+html.light .bg-slate-900\/65:not(.keep-dark):not(.keep-dark *),
+html.light .bg-slate-900\/55:not(.keep-dark):not(.keep-dark *) {
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+/* Superficies secundarias, inputs y paneles interiores */
+html.light .bg-slate-950\/90:not(.keep-dark):not(.keep-dark *),
+html.light .bg-slate-950\/80:not(.keep-dark):not(.keep-dark *),
+html.light .bg-slate-950\/75:not(.keep-dark):not(.keep-dark *),
+html.light .bg-slate-950\/70:not(.keep-dark):not(.keep-dark *),
+html.light .bg-slate-950\/60:not(.keep-dark):not(.keep-dark *),
+html.light .bg-slate-950\/55:not(.keep-dark):not(.keep-dark *),
+html.light .bg-slate-950\/35:not(.keep-dark):not(.keep-dark *),
+html.light .bg-slate-900:not(.keep-dark):not(.keep-dark *),
+html.light .bg-slate-900\/70:not(.keep-dark):not(.keep-dark *),
+html.light .bg-slate-900\/50:not(.keep-dark):not(.keep-dark *),
+html.light .bg-slate-900\/40:not(.keep-dark):not(.keep-dark *),
+html.light .bg-black\/50:not(.keep-dark):not(.keep-dark *),
+html.light .bg-black\/40:not(.keep-dark):not(.keep-dark *),
+html.light .bg-black\/30:not(.keep-dark):not(.keep-dark *),
+html.light .bg-black\/25:not(.keep-dark):not(.keep-dark *) {
+  background-color: #f1f5f9;
+}
+
+html.light .bg-white\/3:not(.keep-dark):not(.keep-dark *),
+html.light .bg-white\/\[0\.03\]:not(.keep-dark):not(.keep-dark *),
+html.light .bg-white\/\[0\.04\]:not(.keep-dark):not(.keep-dark *),
+html.light .bg-white\/5:not(.keep-dark):not(.keep-dark *),
+html.light .bg-white\/\[0\.06\]:not(.keep-dark):not(.keep-dark *),
+html.light .bg-white\/\[0\.08\]:not(.keep-dark):not(.keep-dark *),
+html.light .bg-white\/10:not(.keep-dark):not(.keep-dark *),
+html.light .bg-white\/12:not(.keep-dark):not(.keep-dark *),
+html.light .bg-white\/15:not(.keep-dark):not(.keep-dark *) {
+  background-color: rgba(15, 23, 42, 0.06);
+}
+
+/* Botones/pestañas activas que eran blancas con texto oscuro en modo oscuro */
+html.light .bg-white.text-slate-950:not(.keep-dark):not(.keep-dark *) {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+html.light .bg-white.text-slate-950:not(.keep-dark):not(.keep-dark *):hover {
+  background-color: #1e293b;
+}
+
+/* Hover sobre superficies claras */
+html.light .hover\:bg-white\/\[0\.03\]:hover:not(.keep-dark):not(.keep-dark *),
+html.light .hover\:bg-white\/5:hover:not(.keep-dark):not(.keep-dark *),
+html.light .hover\:bg-white\/\[0\.08\]:hover:not(.keep-dark):not(.keep-dark *),
+html.light .hover\:bg-white\/8:hover:not(.keep-dark):not(.keep-dark *),
+html.light .hover\:bg-white\/10:hover:not(.keep-dark):not(.keep-dark *),
+html.light .hover\:bg-white\/15:hover:not(.keep-dark):not(.keep-dark *),
+html.light .hover\:bg-slate-900:hover:not(.keep-dark):not(.keep-dark *),
+html.light .hover\:bg-slate-900\/95:hover:not(.keep-dark):not(.keep-dark *) {
+  background-color: rgba(15, 23, 42, 0.08);
+}
+
+/* Bordes */
+html.light .border-white\/5:not(.keep-dark):not(.keep-dark *),
+html.light .border-white\/10:not(.keep-dark):not(.keep-dark *) {
+  border-color: rgba(15, 23, 42, 0.11);
+}
+
+html.light .border-white\/15:not(.keep-dark):not(.keep-dark *),
+html.light .border-white\/20:not(.keep-dark):not(.keep-dark *) {
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+html.light .border-white\/25:not(.keep-dark):not(.keep-dark *),
+html.light .border-white\/30:not(.keep-dark):not(.keep-dark *),
+html.light .border-white\/35:not(.keep-dark):not(.keep-dark *),
+html.light .border-white\/40:not(.keep-dark):not(.keep-dark *),
+html.light .border-white\/45:not(.keep-dark):not(.keep-dark *) {
+  border-color: rgba(15, 23, 42, 0.28);
+}
+
+html.light .hover\:border-white\/15:hover:not(.keep-dark):not(.keep-dark *),
+html.light .hover\:border-white\/20:hover:not(.keep-dark):not(.keep-dark *),
+html.light .hover\:border-white\/25:hover:not(.keep-dark):not(.keep-dark *),
+html.light .hover\:border-white\/30:hover:not(.keep-dark):not(.keep-dark *) {
+  border-color: rgba(15, 23, 42, 0.3);
+}
+
+/* Textos neutros */
+html.light .text-white:not(.keep-dark):not(.keep-dark *):not(.bg-indigo-500):not(.bg-emerald-500):not(.bg-rose-500):not(.bg-amber-500) {
+  color: #0f172a;
+}
+
+html.light .hover\:text-white:hover:not(.keep-dark):not(.keep-dark *):not(.bg-indigo-500):not(.bg-emerald-500):not(.bg-rose-500) {
+  color: #020617;
+}
+
+html.light .text-slate-100:not(.keep-dark):not(.keep-dark *),
+html.light .text-slate-200:not(.keep-dark):not(.keep-dark *) {
+  color: #1e293b;
+}
+
+html.light .text-slate-300:not(.keep-dark):not(.keep-dark *) {
+  color: #334155;
+}
+
+html.light .text-slate-400:not(.keep-dark):not(.keep-dark *) {
+  color: #475569;
+}
+
+html.light .text-slate-500:not(.keep-dark):not(.keep-dark *) {
+  color: #64748b;
+}
+
+html.light .placeholder-slate-400::placeholder,
+html.light .placeholder-slate-500::placeholder {
+  color: #64748b;
+}
+
+/* Textos de acento adaptados a contraste claro */
+html.light .text-emerald-100:not(.keep-dark):not(.keep-dark *),
+html.light .text-emerald-200:not(.keep-dark):not(.keep-dark *),
+html.light .text-emerald-300:not(.keep-dark):not(.keep-dark *) {
+  color: #047857;
+}
+
+html.light .text-amber-100:not(.keep-dark):not(.keep-dark *),
+html.light .text-amber-200:not(.keep-dark):not(.keep-dark *),
+html.light .text-amber-300:not(.keep-dark):not(.keep-dark *) {
+  color: #b45309;
+}
+
+html.light .text-orange-200:not(.keep-dark):not(.keep-dark *),
+html.light .text-orange-300:not(.keep-dark):not(.keep-dark *) {
+  color: #c2410c;
+}
+
+html.light .text-rose-100:not(.keep-dark):not(.keep-dark *),
+html.light .text-rose-200:not(.keep-dark):not(.keep-dark *),
+html.light .text-rose-300:not(.keep-dark):not(.keep-dark *) {
+  color: #be123c;
+}
+
+html.light .text-indigo-100:not(.keep-dark):not(.keep-dark *),
+html.light .text-indigo-200:not(.keep-dark):not(.keep-dark *),
+html.light .text-indigo-300:not(.keep-dark):not(.keep-dark *) {
+  color: #4338ca;
+}
+
+html.light .text-cyan-300:not(.keep-dark):not(.keep-dark *) {
+  color: #0e7490;
+}
+
+html.light .text-sky-300:not(.keep-dark):not(.keep-dark *) {
+  color: #0369a1;
+}
+
+html.light .text-violet-300:not(.keep-dark):not(.keep-dark *) {
+  color: #6d28d9;
+}
+
+html.light .text-fuchsia-200:not(.keep-dark):not(.keep-dark *) {
+  color: #86198f;
+}
+
+/* Opciones de <select> en modo claro */
+html.light select option {
+  background-color: #ffffff;
+  color: #0f172a;
+}

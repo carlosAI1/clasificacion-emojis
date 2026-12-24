@@ -8,6 +8,7 @@
 import React from "react";
 import Link from "next/link";
 import { BrandLogo } from "./BrandLogo";
+import { ThemeToggle } from "./ThemeToggle";
 import { BookOpen, Home, LayoutGrid, SlidersHorizontal } from "lucide-react";
 
 export type NavSection = "inicio" | "catalogo" | "simulador" | "glosario";
@@ -61,15 +62,16 @@ export function SiteHeader({ active, subtitle, actions }: SiteHeaderProps) {
             </div>
           </Link>
 
-          {actions && (
-            <div className="flex items-center gap-1.5 lg:hidden">{actions}</div>
-          )}
+          <div className="flex items-center gap-1.5 lg:hidden">
+            {actions}
+            <ThemeToggle />
+          </div>
         </div>
 
         <div className="flex items-center gap-2.5">
           <nav
             aria-label="Navegación principal"
-            className="grid grid-cols-4 gap-1 sm:flex sm:items-center sm:gap-1 w-full lg:w-auto rounded-xl border border-white/10 bg-white/[0.03] p-1"
+            className="grid grid-cols-4 gap-1 sm:flex sm:items-center sm:gap-1 w-full lg:w-auto rounded-xl border border-white/10 bg-white/3 p-1"
           >
             {NAV_ITEMS.map(({ id, label, href, icon: Icon }) => {
               const isActive = id === active;
@@ -99,9 +101,10 @@ export function SiteHeader({ active, subtitle, actions }: SiteHeaderProps) {
             })}
           </nav>
 
-          {actions && (
-            <div className="hidden lg:flex items-center gap-2">{actions}</div>
-          )}
+          <div className="hidden lg:flex items-center gap-2">
+            {actions}
+            <ThemeToggle />
+          </div>
         </div>
       </div>
     </header>

@@ -58,7 +58,7 @@ export const WorkCard = memo(function WorkCard({
     >
       {/* Top gradient banner */}
       <div
-        className={`relative rounded-t-2xl bg-linear-to-br ${work.accentGradient} p-4 pb-3 border-b border-white/10`}
+        className={`keep-dark relative rounded-t-2xl bg-linear-to-br ${work.accentGradient} p-4 pb-3 border-b border-white/10`}
       >
         <div className="flex items-center justify-between gap-2">
           <span

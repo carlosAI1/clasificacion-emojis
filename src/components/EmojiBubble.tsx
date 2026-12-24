@@ -120,7 +120,7 @@ export const EmojiBubble = memo(function EmojiBubble({
       {showTooltip && (
         <div
           role="tooltip"
-          className="pointer-events-none invisible absolute bottom-full left-1/2 z-40 mb-2.5 w-52 -translate-x-1/2 translate-y-1.5 rounded-xl border border-white/15 bg-slate-950/95 p-2.5 text-left opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-200 ease-out group-hover/bubble:visible group-hover/bubble:translate-y-0 group-hover/bubble:opacity-100"
+          className="keep-dark pointer-events-none invisible absolute bottom-full left-1/2 z-40 mb-2.5 w-52 -translate-x-1/2 translate-y-1.5 rounded-xl border border-white/15 bg-slate-950/95 p-2.5 text-left opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-200 ease-out group-hover/bubble:visible group-hover/bubble:translate-y-0 group-hover/bubble:opacity-100"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-white">

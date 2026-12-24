@@ -546,7 +546,7 @@ export function SimulatorView() {
         {/* Escenario interactivo */}
         <section
           className={[
-            "relative z-10 overflow-visible rounded-2xl border border-white/15 p-4 sm:p-8 lg:p-10 shadow-xl transition-all duration-500",
+            "keep-dark relative z-10 overflow-visible rounded-2xl border border-white/15 p-4 sm:p-8 lg:p-10 shadow-xl transition-all duration-500",
             stageBgClass,
           ].join(" ")}
         >
@@ -806,7 +806,7 @@ export function SimulatorView() {
                     >
                       <span
                         className={[
-                          "font-quicksand flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border-2 text-xl sm:text-2xl font-bold transition-transform duration-200 group-hover:scale-110 drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]",
+                          "keep-dark font-quicksand flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border-2 text-xl sm:text-2xl font-bold transition-transform duration-200 group-hover:scale-110 drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]",
                           age.circleBg,
                           age.circleBorder,
                           age.circleGlow,

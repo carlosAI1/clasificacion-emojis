@@ -286,6 +286,101 @@ export const INITIAL_CATALOG: MediaWork[] = [
       },
     ],
   },
+  {
+    id: "cine-red-one",
+    title: "Red One",
+    mediaType: "cine",
+    year: 2024,
+    creator: "Jake Kasdan",
+    studio: "Amazon MGM Studios",
+    genre: "Acción / Aventura / Comedia navideña",
+    ageGuidance: "12",
+    synopsis:
+      "Tras el secuestro de Papá Noel en vísperas de Navidad, el jefe de seguridad del Polo Norte debe aliarse con un cazarrecompensas cínico para rescatarlo antes de Nochebuena.",
+    accentGradient: "from-red-950 via-slate-900 to-sky-950",
+    warnings: [
+      {
+        warningId: "violencia",
+        intensity: 2,
+        note: "Peleas cuerpo a cuerpo, combates contra criaturas mitológicas y acción explosiva de estilo aventura.",
+      },
+      {
+        warningId: "secuestro_esclavitud",
+        intensity: 1,
+        note: "Secuestro de Papá Noel como detonante de la trama y retención mágica sin crudeza.",
+      },
+      {
+        warningId: "terror",
+        intensity: 1,
+        note: "Criaturas navideñas oscuras como Krampus y brujas con estética fantástica que puede impresionar a niños pequeños.",
+      },
+      {
+        warningId: "lenguaje",
+        intensity: 1,
+        note: "Expresiones coloquiales y tacos suaves propios de una comedia de acción.",
+      },
+    ],
+  },
+  {
+    id: "cine-solo-en-casa",
+    title: "Solo en casa",
+    mediaType: "cine",
+    year: 1990,
+    creator: "Chris Columbus",
+    studio: "20th Century Fox",
+    genre: "Comedia familiar / Navidad",
+    ageGuidance: "7",
+    synopsis:
+      "Kevin McCallister, un niño de ocho años olvidado accidentalmente en casa durante las vacaciones de Navidad, debe defender su hogar de dos ladrones torpes con trampas ingeniosas.",
+    accentGradient: "from-red-950 via-emerald-950/75 to-amber-950/70",
+    warnings: [
+      {
+        warningId: "violencia",
+        intensity: 1,
+        note: "Violencia cómica tipo slapstick con trampas caseras, golpes, quemaduras y caídas exageradas sin sangre.",
+      },
+      {
+        warningId: "terror",
+        intensity: 1,
+        note: "Tensión leve por el allanamiento nocturno y sustos cómicos puntuales para los más pequeños.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 1,
+        note: "Burlas y trato brusco entre hermanos al comienzo antes de la reconciliación familiar.",
+      },
+    ],
+  },
+  {
+    id: "cine-solo-en-casa-2",
+    title: "Solo en casa 2: Perdido en Nueva York",
+    mediaType: "cine",
+    year: 1992,
+    creator: "Chris Columbus",
+    studio: "20th Century Fox",
+    genre: "Comedia familiar / Navidad",
+    ageGuidance: "7",
+    synopsis:
+      "Al equivocarse de avión en el aeropuerto, Kevin acaba solo en Nueva York con la tarjeta de su padre y vuelve a cruzarse con los mismos ladrones recién fugados de prisión.",
+    accentGradient: "from-emerald-950 via-red-950/70 to-amber-950/70",
+    warnings: [
+      {
+        warningId: "violencia",
+        intensity: 1,
+        note: "Trampas cómicas aún más exageradas (ladrillos, descargas y caídas slapstick) y amenaza breve con arma sin sangre.",
+      },
+      {
+        warningId: "terror",
+        intensity: 1,
+        note: "Persecución nocturna por Central Park y momentos de tensión infantil con los ladrones.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 1,
+        note: "Burlas familiares al comienzo y amenazas verbales de los villanos.",
+      },
+    ],
+  },
 
   // ==================== SERIES ====================
   {
@@ -755,6 +850,41 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "desnudez",
         intensity: 1,
         note: "Desnudez parcial puntual en escenas puntuales de ambiente adulto.",
+      },
+    ],
+  },
+  {
+    id: "series-galactik-football",
+    title: "Galactik Football",
+    mediaType: "series",
+    year: 2006,
+    creator: "Vincent Vandelli & Charles Barrez",
+    studio: "Alphanim / Jetix",
+    genre: "Animación / Ciencia ficción / Deportes",
+    ageGuidance: "7",
+    synopsis:
+      "En el planeta helado de Akillian, un antiguo campeón reúne a siete jóvenes futbolistas para formar los Snow Kids, recuperar el poder del Fluido y competir en la Copa Galactik Football.",
+    accentGradient: "from-sky-950 via-cyan-950/80 to-indigo-950",
+    warnings: [
+      {
+        warningId: "estimulos",
+        intensity: 2,
+        note: "Destellos frecuentes del Fluido, efectos de energía luminosa y cortes rápidos durante los partidos.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 1,
+        note: "Partidos futuristas con placajes intensos, energía del Fluido y enfrentamientos de acción sin sangre.",
+      },
+      {
+        warningId: "terror",
+        intensity: 1,
+        note: "Intrigas corporativas, estadios en peligro y momentos de tensión dramática suaves.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 1,
+        note: "Presión competitiva, dudas personales y superación en equipo.",
       },
     ],
   },

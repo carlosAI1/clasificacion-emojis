@@ -36,7 +36,7 @@ export function AgeBadge({
           backgroundImage: `linear-gradient(90deg, ${start.accentHex} 0%, ${end.accentHex} 100%)`,
         }}
         className={[
-          "font-quicksand inline-flex items-center justify-center rounded-full border border-white/30 font-bold text-white shadow-sm [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]",
+          "keep-dark font-quicksand inline-flex items-center justify-center rounded-full border border-white/30 font-bold text-white shadow-sm [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]",
           SIZE_CLASSES[size],
           className,
         ].join(" ")}
@@ -51,7 +51,7 @@ export function AgeBadge({
       title={start.title}
       style={{ backgroundColor: start.accentHex }}
       className={[
-        "font-quicksand inline-flex items-center justify-center rounded-full border border-white/25 font-bold text-white shadow-sm [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]",
+        "keep-dark font-quicksand inline-flex items-center justify-center rounded-full border border-white/25 font-bold text-white shadow-sm [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]",
         SIZE_CLASSES[size],
         className,
       ].join(" ")}
