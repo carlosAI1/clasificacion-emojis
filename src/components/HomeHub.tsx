@@ -18,7 +18,6 @@ import { IntensityLevel, WarningId } from "@/types/content";
 import { AgeBadge } from "./AgeBadge";
 import { EmojiBubble } from "./EmojiBubble";
 import { SiteFooter } from "./SiteFooter";
-import { SiteHeader } from "./SiteHeader";
 import { ArrowRight, BookOpen, LayoutGrid, SlidersHorizontal } from "lucide-react";
 
 const FEATURED_SHORTCUTS = [
@@ -43,8 +42,6 @@ export function HomeHub() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
-      <SiteHeader active="inicio" />
-
       <main className="w-full px-4 py-8 sm:px-6 lg:px-10 xl:px-12 sm:py-10 space-y-8">
         {/* Hero principal */}
         <section className="rounded-2xl border border-white/10 bg-[#0f131d] p-6 sm:p-10">

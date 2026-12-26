@@ -10,6 +10,7 @@ import type { Metadata } from "next";
 import { Inter, Quicksand } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
 const inter = Inter({
@@ -55,6 +56,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased selection:bg-indigo-500/35 selection:text-white">
+        <SiteHeader />
         {children}
         <Analytics />
         <SpeedInsights />

@@ -29,7 +29,10 @@ import type { CatalogFilters } from "./FilterModal";
 import { CatalogHeroAccordion } from "./CatalogHeroAccordion";
 import { CatalogRail } from "./CatalogRail";
 import { SiteFooter } from "./SiteFooter";
-import { SiteHeader } from "./SiteHeader";
+import {
+  CUSTOM_WORKS_EVENT,
+  SAFE_MODE_EVENT,
+} from "./SiteSettingsMenu";
 import { WorkCard } from "./WorkCard";
 
 const AddWorkModal = dynamic(
@@ -67,7 +70,6 @@ import {
   Rows3,
   Search,
   ShieldCheck,
-  ShieldOff,
   SlidersHorizontal,
   X,
 } from "lucide-react";
@@ -143,6 +145,30 @@ export function CatalogExplorer() {
     if (Object.keys(next).length > 0) {
       setFilters((prev) => ({ ...prev, ...next }));
     }
+
+    const handleSafeModeEvent = (e: Event) => {
+      const nextSafe = (e as CustomEvent<boolean>).detail;
+      if (typeof nextSafe === "boolean") {
+        setSafeMode(nextSafe);
+        if (nextSafe) {
+          setFilters((f) =>
+            f.intensity === "exact-4" ? { ...f, intensity: "all" } : f
+          );
+        }
+      }
+    };
+
+    const handleCustomWorksEvent = (e: Event) => {
+      const updated = (e as CustomEvent<MediaWork[]>).detail;
+      if (Array.isArray(updated)) setCustomWorks(updated);
+    };
+
+    window.addEventListener(SAFE_MODE_EVENT, handleSafeModeEvent);
+    window.addEventListener(CUSTOM_WORKS_EVENT, handleCustomWorksEvent);
+    return () => {
+      window.removeEventListener(SAFE_MODE_EVENT, handleSafeModeEvent);
+      window.removeEventListener(CUSTOM_WORKS_EVENT, handleCustomWorksEvent);
+    };
   }, []);
 
   const toggleSafeMode = () => {
@@ -153,6 +179,9 @@ export function CatalogExplorer() {
       } catch {
         // Ignora errores de almacenamiento local
       }
+      window.dispatchEvent(
+        new CustomEvent<boolean>(SAFE_MODE_EVENT, { detail: next })
+      );
       if (next && filters.intensity === "exact-4") {
         setFilters((f) => ({ ...f, intensity: "all" }));
       }
@@ -544,42 +573,6 @@ export function CatalogExplorer() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
-      <SiteHeader
-        active="catalogo"
-        actions={
-          <>
-            <button
-              type="button"
-              onClick={toggleSafeMode}
-              aria-pressed={safeMode}
-              title="Oculta obras con intensidad Extrema (4/4), Sexual/Desnudez/Picante/BDSM/Cautiverio (≥ 3/4) o Tortura (≥ 2/4)"
-              className={[
-                "inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer",
-                safeMode
-                  ? "border-emerald-400/60 bg-emerald-500/20 text-emerald-200"
-                  : "border-white/15 bg-white/4 text-slate-300 hover:border-white/30 hover:text-white",
-              ].join(" ")}
-            >
-              {safeMode ? (
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-300" />
-              ) : (
-                <ShieldOff className="h-3.5 w-3.5 text-slate-400" />
-              )}
-              <span>Seguro: {safeMode ? "ON" : "OFF"}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIsAddOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-slate-200 cursor-pointer"
-            >
-              <Plus className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Clasificar</span>
-            </button>
-          </>
-        }
-      />
-
       <main className="w-full px-4 py-6 sm:px-6 lg:px-10 xl:px-12 sm:py-8 space-y-7">
         {/* Banner visible cuando el Modo seguro está activado */}
         {safeMode && (

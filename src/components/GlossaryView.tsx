@@ -32,7 +32,7 @@ import {
 } from "@/types/content";
 import { EmojiBubble } from "./EmojiBubble";
 import { SiteFooter } from "./SiteFooter";
-import { SiteHeader } from "./SiteHeader";
+import { CUSTOM_WORKS_EVENT } from "./SiteSettingsMenu";
 import {
   ChevronDown,
   ChevronsDownUp,
@@ -94,6 +94,14 @@ export function GlossaryView() {
     } catch {
       // Ignora errores de almacenamiento local
     }
+
+    const handleCustomWorksEvent = (e: Event) => {
+      const updated = (e as CustomEvent<MediaWork[]>).detail;
+      if (Array.isArray(updated)) setCustomWorks(updated);
+    };
+    window.addEventListener(CUSTOM_WORKS_EVENT, handleCustomWorksEvent);
+    return () =>
+      window.removeEventListener(CUSTOM_WORKS_EVENT, handleCustomWorksEvent);
   }, []);
 
   const allWorks = useMemo(
@@ -197,8 +205,6 @@ export function GlossaryView() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
-      <SiteHeader active="glosario" />
-
       <main className="w-full px-4 py-8 sm:px-6 lg:px-10 xl:px-12 space-y-6">
         {/* Cabecera explicativa */}
         <section className="rounded-2xl border border-white/10 bg-[#0f131d] p-6 sm:p-8 space-y-6">

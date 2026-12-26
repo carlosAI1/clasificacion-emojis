@@ -38,7 +38,7 @@ import { AgeBadge } from "./AgeBadge";
 import { LiquidGlassBar } from "./LiquidGlassBar";
 import { RtveGraphicBar } from "./RtveGraphicBar";
 import { SiteFooter } from "./SiteFooter";
-import { SiteHeader } from "./SiteHeader";
+import { CUSTOM_WORKS_EVENT } from "./SiteSettingsMenu";
 import { playAgeSound } from "@/lib/ageSounds";
 import {
   ArrowRightLeft,
@@ -158,6 +158,14 @@ export function SimulatorView() {
     } catch {
       // Ignora errores de almacenamiento local
     }
+
+    const handleCustomWorksEvent = (e: Event) => {
+      const updated = (e as CustomEvent<MediaWork[]>).detail;
+      if (Array.isArray(updated)) setCustomWorks(updated);
+    };
+    window.addEventListener(CUSTOM_WORKS_EVENT, handleCustomWorksEvent);
+    return () =>
+      window.removeEventListener(CUSTOM_WORKS_EVENT, handleCustomWorksEvent);
   }, []);
 
   // Cierra el desplegable de obras al hacer clic fuera o pulsar Escape
@@ -405,8 +413,6 @@ export function SimulatorView() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
-      <SiteHeader active="simulador" />
-
       <main className="w-full px-3 py-6 sm:px-6 lg:px-10 xl:px-12 sm:py-8 space-y-6">
         {/* Barra superior de modo y desplegable de obras */}
         <div className="relative z-30 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
