@@ -21,6 +21,12 @@ const SIZE_CLASSES = {
   md: "px-3 py-1 text-xs",
 };
 
+const CHIP_SIZE_CLASSES = {
+  xs: "min-w-4.5 px-1.5 py-0.5 text-[10px]",
+  sm: "min-w-5 px-1.5 py-0.5 text-[10px]",
+  md: "min-w-6 px-2 py-0.5 text-[11px]",
+};
+
 export function AgeBadge({
   ageGuidance,
   size = "sm",
@@ -32,16 +38,32 @@ export function AgeBadge({
     return (
       <span
         title={`Cambio de tono: ${start.title} → ${end.title}`}
-        style={{
-          backgroundImage: `linear-gradient(90deg, ${start.accentHex} 0%, ${end.accentHex} 100%)`,
-        }}
         className={[
-          "keep-dark font-quicksand inline-flex items-center justify-center rounded-full border border-white/30 font-bold text-white shadow-sm [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]",
-          SIZE_CLASSES[size],
+          "keep-dark font-quicksand inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-white/20 bg-slate-950/75 p-0.5 font-bold text-white shadow-sm",
           className,
         ].join(" ")}
       >
-        {label}
+        <span
+          style={{ backgroundColor: start.accentHex }}
+          className={[
+            "inline-flex items-center justify-center rounded-full leading-none text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]",
+            CHIP_SIZE_CLASSES[size],
+          ].join(" ")}
+        >
+          {start.label}
+        </span>
+        <span className="text-[10px] leading-none text-white/75" aria-hidden="true">
+          →
+        </span>
+        <span
+          style={{ backgroundColor: end.accentHex }}
+          className={[
+            "inline-flex items-center justify-center rounded-full leading-none text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]",
+            CHIP_SIZE_CLASSES[size],
+          ].join(" ")}
+        >
+          {end.label}
+        </span>
       </span>
     );
   }
@@ -51,7 +73,7 @@ export function AgeBadge({
       title={start.title}
       style={{ backgroundColor: start.accentHex }}
       className={[
-        "keep-dark font-quicksand inline-flex items-center justify-center rounded-full border border-white/25 font-bold text-white shadow-sm [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]",
+        "keep-dark font-quicksand inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/25 font-bold text-white shadow-sm [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]",
         SIZE_CLASSES[size],
         className,
       ].join(" ")}

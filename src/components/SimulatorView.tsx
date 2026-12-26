@@ -39,6 +39,7 @@ import { LiquidGlassBar } from "./LiquidGlassBar";
 import { RtveGraphicBar } from "./RtveGraphicBar";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
+import { playAgeSound } from "@/lib/ageSounds";
 import {
   ArrowRightLeft,
   Check,
@@ -52,6 +53,8 @@ import {
   Sparkles,
   Tv,
   Unlock,
+  Volume2,
+  VolumeX,
   Wand2,
 } from "lucide-react";
 
@@ -110,8 +113,15 @@ export function SimulatorView() {
   const [rtveChannel, setRtveChannel] = useState<RtveChannelId>("la1");
   const [backdrop, setBackdrop] = useState<BackdropId>("cinema");
   const [showLevelBadges, setShowLevelBadges] = useState(true);
+  const [soundEnabled, setSoundEnabled] = useState(true);
   const [copied, setCopied] = useState(false);
   const [replayCount, setReplayCount] = useState(0);
+
+  const triggerAgeSound = (ageId: AgeRatingId) => {
+    if (soundEnabled) {
+      playAgeSound(ageId);
+    }
+  };
 
   // Catálogo (incluye obras propias guardadas en localStorage)
   const [customWorks, setCustomWorks] = useState<MediaWork[]>([]);
@@ -203,6 +213,10 @@ export function SimulatorView() {
     setSelectedWorkId(work.id);
     setSegmentIndex(0);
     setIsWorksDropdownOpen(false);
+    const nextAge = resolveAgeRatingId(
+      work.segments?.[0]?.ageGuidance ?? work.ageGuidance
+    );
+    triggerAgeSound(nextAge);
   };
 
   // Datos activos de la obra (respetando el segmento si tiene cambio de tono)
@@ -226,6 +240,7 @@ export function SimulatorView() {
   // Cambio de edad en modo Personalizado: bloquea advertencias e intensidades incompatibles
   const handleCustomAgeChange = (nextAge: AgeRatingId) => {
     setCustomAge(nextAge);
+    triggerAgeSound(nextAge);
     const { warnings: clamped, removedCount, clampedCount } =
       clampWarningsToAge(customWarnings, nextAge);
     setCustomWarnings(clamped);
@@ -589,7 +604,10 @@ export function SimulatorView() {
                       <button
                         key={seg.id}
                         type="button"
-                        onClick={() => setSegmentIndex(idx)}
+                        onClick={() => {
+                          setSegmentIndex(idx);
+                          triggerAgeSound(segAge);
+                        }}
                         className={[
                           "inline-flex items-center gap-2 rounded-xl px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition cursor-pointer",
                           isSelected
@@ -643,7 +661,10 @@ export function SimulatorView() {
                   </span>
                   <button
                     type="button"
-                    onClick={() => setGraphicLine("liquid-glass")}
+                    onClick={() => {
+                      setGraphicLine("liquid-glass");
+                      triggerAgeSound(activeAgeId);
+                    }}
                     className={[
                       "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
                       graphicLine === "liquid-glass"
@@ -656,7 +677,10 @@ export function SimulatorView() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setGraphicLine("rtve")}
+                    onClick={() => {
+                      setGraphicLine("rtve");
+                      triggerAgeSound(activeAgeId);
+                    }}
                     className={[
                       "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
                       graphicLine === "rtve"
@@ -679,7 +703,10 @@ export function SimulatorView() {
                       <button
                         key={ch.id}
                         type="button"
-                        onClick={() => setRtveChannel(ch.id)}
+                        onClick={() => {
+                          setRtveChannel(ch.id);
+                          triggerAgeSound(activeAgeId);
+                        }}
                         className={[
                           "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
                           rtveChannel === ch.id
@@ -721,12 +748,43 @@ export function SimulatorView() {
                   ))}
                 </div>
 
-                {/* Niveles, repetir entrada y copiar */}
+                {/* Niveles, sonido, repetir entrada y copiar */}
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => setReplayCount((c) => c + 1)}
-                    title="Repetir animación de aparición"
+                    onClick={() => {
+                      const next = !soundEnabled;
+                      setSoundEnabled(next);
+                      if (next) playAgeSound(activeAgeId);
+                    }}
+                    aria-pressed={soundEnabled}
+                    title={
+                      soundEnabled
+                        ? "Silenciar sonidos vinculados a la edad"
+                        : "Activar sonidos vinculados a la edad"
+                    }
+                    className={[
+                      "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
+                      soundEnabled
+                        ? "border-emerald-400/50 bg-emerald-500/20 text-emerald-100"
+                        : "border-white/15 bg-white/5 text-slate-400 hover:text-slate-200",
+                    ].join(" ")}
+                  >
+                    {soundEnabled ? (
+                      <Volume2 className="h-3 w-3 text-emerald-300" />
+                    ) : (
+                      <VolumeX className="h-3 w-3" />
+                    )}
+                    <span>Sonido {soundEnabled ? "ON" : "OFF"}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setReplayCount((c) => c + 1);
+                      triggerAgeSound(activeAgeId);
+                    }}
+                    title="Repetir animación de aparición y sonido de edad"
                     className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-200 transition hover:bg-white/15 hover:text-white cursor-pointer"
                   >
                     <RotateCcw className="h-3 w-3" />

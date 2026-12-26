@@ -2,8 +2,9 @@
 
 /**
  * @file GlossaryWorksModal.tsx
- * @description Pop-up modal dentro del glosario que muestra las obras filtradas por un emoji
- * de advertencia concreto, con filtros rápidos por intensidad, formato y búsqueda sin salir del glosario.
+ * @description Pop-up simplificado dentro del glosario que lista de forma compacta
+ * las obras filtradas por un emoji de advertencia, con filtro rápido por intensidad
+ * y acceso directo a la ficha sin spoilers sin salir del glosario.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -11,17 +12,13 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   INTENSITY_LEVELS,
-  MEDIA_TYPES,
+  INTENSITY_MAP,
+  MEDIA_TYPE_MAP,
   WARNING_MAP,
 } from "@/data/warnings";
-import {
-  IntensityLevel,
-  MediaType,
-  MediaWork,
-  WarningId,
-} from "@/types/content";
-import { WorkCard } from "./WorkCard";
-import { ArrowUpRight, Search, X } from "lucide-react";
+import { IntensityLevel, MediaWork, WarningId } from "@/types/content";
+import { AgeBadge } from "./AgeBadge";
+import { ArrowUpRight, ChevronRight, X } from "lucide-react";
 
 interface GlossaryWorksModalProps {
   warningId: WarningId;
@@ -63,8 +60,6 @@ export function GlossaryWorksModal({
   const [selectedIntensity, setSelectedIntensity] = useState<
     IntensityLevel | "all"
   >("all");
-  const [selectedMedia, setSelectedMedia] = useState<MediaType | "all">("all");
-  const [search, setSearch] = useState("");
 
   const category = WARNING_MAP[warningId];
 
@@ -101,45 +96,12 @@ export function GlossaryWorksModal({
     return counts;
   }, [matchingWorks]);
 
-  const countsByMedia = useMemo(() => {
-    const counts: Record<MediaType, number> = {
-      cine: 0,
-      series: 0,
-      novelas: 0,
-      manga: 0,
-      comics: 0,
-    };
-    for (const entry of matchingWorks) {
-      counts[entry.work.mediaType] += 1;
-    }
-    return counts;
-  }, [matchingWorks]);
-
-  const visibleWorks = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return matchingWorks
-      .filter((entry) => {
-        if (
-          selectedIntensity !== "all" &&
-          entry.intensity !== selectedIntensity
-        ) {
-          return false;
-        }
-        if (
-          selectedMedia !== "all" &&
-          entry.work.mediaType !== selectedMedia
-        ) {
-          return false;
-        }
-        if (q) {
-          const hay =
-            `${entry.work.title} ${entry.work.creator} ${entry.work.studio ?? ""} ${entry.work.genre} ${entry.work.year}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      })
-      .map((entry) => entry.work);
-  }, [matchingWorks, selectedIntensity, selectedMedia, search]);
+  const visibleEntries = useMemo(() => {
+    if (selectedIntensity === "all") return matchingWorks;
+    return matchingWorks.filter(
+      (entry) => entry.intensity === selectedIntensity
+    );
+  }, [matchingWorks, selectedIntensity]);
 
   return (
     <div
@@ -150,29 +112,25 @@ export function GlossaryWorksModal({
       aria-labelledby="glossary-works-modal-title"
     >
       <div
-        className="animate-modal-pop relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-slate-950 shadow-2xl"
+        className="animate-modal-pop relative flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-slate-950 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Cabecera */}
-        <div className="flex items-start justify-between gap-4 border-b border-white/10 px-6 py-4">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/6 text-2xl">
+        {/* Cabecera compacta */}
+        <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-xl">
               {category.emoji}
             </span>
             <div className="min-w-0">
               <h2
                 id="glossary-works-modal-title"
-                className="truncate text-lg font-bold text-white"
+                className="truncate text-base font-bold text-white"
               >
-                Obras con {category.label}
+                {category.label}
               </h2>
               <p className="text-xs text-slate-400">
                 {matchingWorks.length}{" "}
-                {matchingWorks.length === 1
-                  ? "obra clasificada"
-                  : "obras clasificadas"}{" "}
-                con esta advertencia. Haz clic en una tarjeta para ver su ficha
-                sin spoilers.
+                {matchingWorks.length === 1 ? "obra" : "obras"} en el catálogo
               </p>
             </div>
           </div>
@@ -181,166 +139,121 @@ export function GlossaryWorksModal({
             type="button"
             onClick={onClose}
             aria-label="Cerrar listado de obras"
-            className="shrink-0 rounded-full border border-white/15 bg-white/5 p-2 text-slate-300 transition hover:bg-white/15 hover:text-white cursor-pointer"
+            className="shrink-0 rounded-full border border-white/15 bg-white/5 p-1.5 text-slate-300 transition hover:bg-white/15 hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Barra de filtros rápidos dentro del pop-up */}
-        <div className="space-y-3 border-b border-white/10 bg-slate-900/50 px-6 py-3.5">
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-            {/* Filtro por nivel de intensidad de este emoji */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setSelectedIntensity("all")}
-                className={[
-                  "rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
-                  selectedIntensity === "all"
-                    ? "border-white bg-white text-slate-950"
-                    : "border-white/10 bg-slate-950/70 text-slate-300 hover:border-white/25 hover:text-white",
-                ].join(" ")}
-              >
-                Todos ({matchingWorks.length})
-              </button>
-              {INTENSITY_LEVELS.map((lvl) => {
-                const count = countsByIntensity[lvl.level];
-                if (count === 0) return null;
-                const active = selectedIntensity === lvl.level;
-                return (
-                  <button
-                    key={lvl.level}
-                    type="button"
-                    onClick={() =>
-                      setSelectedIntensity(active ? "all" : lvl.level)
-                    }
-                    className={[
-                      "inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
-                      active
-                        ? `${lvl.badgeBg} ${lvl.badgeText} ring-1 ${lvl.ringColor}`
-                        : "border-white/10 bg-slate-950/70 text-slate-300 hover:border-white/25 hover:text-white",
-                    ].join(" ")}
-                  >
-                    <span>{lvl.dotEmoji}</span>
-                    <span>{lvl.label}</span>
-                    <span className="opacity-75">({count})</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Búsqueda rápida */}
-            <div className="relative w-full sm:w-56">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Filtrar título o autor..."
-                className="w-full rounded-lg border border-white/15 bg-slate-950/80 py-1.5 pl-8 pr-2.5 text-xs text-white placeholder-slate-400 focus:border-indigo-400 focus:outline-none"
-              />
-            </div>
-          </div>
-
-          {/* Filtro por formato */}
-          <div className="flex flex-wrap items-center gap-1.5">
+        {/* Filtro rápido por intensidad */}
+        {matchingWorks.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5 border-b border-white/10 bg-slate-900/40 px-5 py-2.5">
             <button
               type="button"
-              onClick={() => setSelectedMedia("all")}
+              onClick={() => setSelectedIntensity("all")}
               className={[
-                "rounded-lg border px-2.5 py-1 text-[11px] font-medium transition cursor-pointer",
-                selectedMedia === "all"
-                  ? "border-indigo-400 bg-indigo-500/25 text-white font-semibold"
-                  : "border-white/10 bg-slate-950/60 text-slate-300 hover:border-white/25 hover:text-white",
+                "rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
+                selectedIntensity === "all"
+                  ? "border-white bg-white text-slate-950"
+                  : "border-white/10 bg-slate-950/70 text-slate-300 hover:border-white/25 hover:text-white",
               ].join(" ")}
             >
-              ✨ Todos los formatos
+              Todas ({matchingWorks.length})
             </button>
-            {MEDIA_TYPES.map((media) => {
-              const count = countsByMedia[media.id];
+            {INTENSITY_LEVELS.map((lvl) => {
+              const count = countsByIntensity[lvl.level];
               if (count === 0) return null;
-              const active = selectedMedia === media.id;
+              const active = selectedIntensity === lvl.level;
               return (
                 <button
-                  key={media.id}
+                  key={lvl.level}
                   type="button"
                   onClick={() =>
-                    setSelectedMedia(active ? "all" : media.id)
+                    setSelectedIntensity(active ? "all" : lvl.level)
                   }
                   className={[
-                    "inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition cursor-pointer",
+                    "inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
                     active
-                      ? "border-indigo-400 bg-indigo-500/25 text-white font-semibold"
-                      : "border-white/10 bg-slate-950/60 text-slate-300 hover:border-white/25 hover:text-white",
+                      ? `${lvl.badgeBg} ${lvl.badgeText}`
+                      : "border-white/10 bg-slate-950/70 text-slate-300 hover:border-white/25 hover:text-white",
                   ].join(" ")}
                 >
-                  <span>{media.emoji}</span>
-                  <span>{media.label}</span>
+                  <span>{lvl.dotEmoji}</span>
+                  <span>Nv. {lvl.level}</span>
                   <span className="opacity-75">({count})</span>
                 </button>
               );
             })}
           </div>
-        </div>
+        )}
 
-        {/* Resultados */}
-        <div className="flex-1 overflow-y-auto p-6">
-          {visibleWorks.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/15 bg-slate-900/40 px-6 py-12 text-center">
-              <span className="text-3xl">{category.emoji}</span>
-              <p className="mt-3 text-sm font-semibold text-white">
-                No hay obras con esa combinación de filtros
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedIntensity("all");
-                  setSelectedMedia("all");
-                  setSearch("");
-                }}
-                className="mt-3 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white cursor-pointer"
-              >
-                Restablecer filtros
-              </button>
+        {/* Lista compacta de obras */}
+        <div className="flex-1 overflow-y-auto divide-y divide-white/10">
+          {visibleEntries.length === 0 ? (
+            <div className="px-6 py-10 text-center text-xs text-slate-400">
+              No hay obras clasificadas con este nivel.
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {visibleWorks.map((work) => (
-                <WorkCard
+            visibleEntries.map(({ work, intensity }) => {
+              const media = MEDIA_TYPE_MAP[work.mediaType];
+              const lvl = INTENSITY_MAP[intensity as IntensityLevel];
+              return (
+                <button
                   key={work.id}
-                  work={work}
-                  onSelect={onSelectWork}
-                />
-              ))}
-            </div>
+                  type="button"
+                  onClick={() => onSelectWork(work)}
+                  className="group flex w-full items-center justify-between gap-3 px-5 py-3 text-left transition hover:bg-white/5 cursor-pointer"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span
+                      className="text-base shrink-0"
+                      title={media.singularLabel}
+                    >
+                      {media.emoji}
+                    </span>
+                    <div className="min-w-0">
+                      <span className="block truncate text-sm font-semibold text-white group-hover:text-indigo-300 transition-colors">
+                        {work.title}
+                      </span>
+                      <span className="block truncate text-[11px] text-slate-400">
+                        {work.creator} · {work.year}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-2">
+                    <AgeBadge ageGuidance={work.ageGuidance} size="xs" />
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${lvl.badgeBg} ${lvl.badgeText}`}
+                    >
+                      <span>{lvl.dotEmoji}</span>
+                      <span>{intensity}/4</span>
+                    </span>
+                    <ChevronRight className="h-4 w-4 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:text-slate-200" />
+                  </div>
+                </button>
+              );
+            })
           )}
         </div>
 
-        {/* Pie del pop-up */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-slate-950 px-6 py-3.5">
-          <span className="text-xs text-slate-400">
-            Mostrando <strong className="text-white">{visibleWorks.length}</strong>{" "}
-            de {matchingWorks.length}{" "}
-            {matchingWorks.length === 1 ? "obra" : "obras"}
-          </span>
+        {/* Pie compacto */}
+        <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-slate-950 px-5 py-3">
+          <Link
+            href={`/catalogo?emoji=${warningId}`}
+            className="inline-flex items-center gap-1 text-xs font-semibold text-slate-300 transition hover:text-white"
+          >
+            <span>Abrir en catálogo</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
 
-          <div className="flex items-center gap-2.5">
-            <Link
-              href={`/catalogo?emoji=${warningId}`}
-              className="inline-flex items-center gap-1 rounded-xl border border-white/15 bg-white/4 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-white/30 hover:text-white"
-            >
-              <span>Abrir en el catálogo</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-            <button
-              type="button"
-              onClick={onClose}
-              className="rounded-xl bg-white px-4 py-2 text-xs font-semibold text-slate-950 transition hover:bg-slate-200 cursor-pointer"
-            >
-              Cerrar
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-xl bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-slate-200 cursor-pointer"
+          >
+            Cerrar
+          </button>
         </div>
       </div>
     </div>

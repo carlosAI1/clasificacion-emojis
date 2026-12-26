@@ -33,6 +33,7 @@ export const WorkCard = memo(function WorkCard({
   const displayedWarnings = activeSegment
     ? activeSegment.warnings
     : work.warnings;
+  const displayedAgeGuidance = activeSegment?.ageGuidance ?? work.ageGuidance;
 
   const media = MEDIA_TYPE_MAP[work.mediaType];
   const maxIntensity = getMaxIntensity(displayedWarnings);
@@ -68,7 +69,7 @@ export const WorkCard = memo(function WorkCard({
             <span>{media.label}</span>
           </span>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center justify-end gap-1.5">
             {hasSegments && (
               <span
                 title="Esta obra cambia de tono entre etapas o temporadas"
@@ -84,7 +85,7 @@ export const WorkCard = memo(function WorkCard({
                 Propia
               </span>
             )}
-            <AgeBadge ageGuidance={work.ageGuidance} size="sm" />
+            <AgeBadge ageGuidance={displayedAgeGuidance} size="sm" />
           </div>
         </div>
 

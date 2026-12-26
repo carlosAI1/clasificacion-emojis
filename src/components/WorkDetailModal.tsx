@@ -166,7 +166,10 @@ export function WorkDetailModal({
               <span>{media.emoji}</span>
               <span>{media.singularLabel}</span>
             </span>
-            <AgeBadge ageGuidance={work.ageGuidance} size="md" />
+            <AgeBadge
+              ageGuidance={selectedSegment?.ageGuidance ?? work.ageGuidance}
+              size="md"
+            />
             {hasSegments && (
               <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-amber-500/20 px-2.5 py-1 text-xs font-semibold text-amber-200">
                 <ArrowRightLeft className="h-3.5 w-3.5" />
