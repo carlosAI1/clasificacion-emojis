@@ -112,6 +112,10 @@ export interface MediaWork {
   ageGuidance: string;
   synopsis: string;
   accentGradient: string;
+  /** Ruta local o URL del póster / portada principal de la obra. */
+  posterUrl?: string;
+  /** Ruta local o URL del fondo panorámico (backdrop) de la obra. */
+  backdropUrl?: string;
   warnings: WarningEntry[];
   toneShiftNote?: string;
   segments?: ContentSegment[];

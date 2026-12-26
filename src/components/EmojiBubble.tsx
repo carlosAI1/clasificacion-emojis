@@ -16,13 +16,18 @@ interface EmojiBubbleProps {
   warningId: WarningId;
   intensity: IntensityLevel;
   note?: string;
-  size?: "sm" | "md" | "lg";
+  size?: "xs" | "sm" | "md" | "lg";
   showLevelBadge?: boolean;
   showTooltip?: boolean;
   onClick?: () => void;
 }
 
 const SIZE_CLASSES = {
+  xs: {
+    bubble: "h-7 w-7 text-sm",
+    gloss: "h-2 w-2.5 top-0.5 left-1",
+    pip: "h-3.5 w-3.5 text-[8px] -bottom-0.5 -right-0.5",
+  },
   sm: {
     bubble: "h-10 w-10 text-lg",
     gloss: "h-3 w-4 top-1 left-1.5",

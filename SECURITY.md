@@ -58,4 +58,4 @@ CareMoji es una aplicación web construida con **Next.js**, **React** y **TypeSc
 
 ---
 
-Copyright © 2026 **carlosAI1**. Distribuido bajo licencia MIT.
+Copyright © 2027 **carlosAI1**. Distribuido bajo licencia MIT.

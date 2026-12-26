@@ -2,8 +2,9 @@
 
 /**
  * @file CatalogRail.tsx
- * @description Carrusel horizontal estilo Netflix / Prime Video para explorar filas
- * temáticas del catálogo con desplazamiento suave y botones laterales de navegación.
+ * @description Carrusel horizontal de pósteres estilo plataforma de streaming para
+ * explorar filas temáticas del catálogo con desplazamiento suave, botones laterales
+ * reactivos sincronizados con `ResizeObserver` y soporte completo en modo claro y oscuro.
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -33,7 +34,7 @@ export const CatalogRail = memo(function CatalogRail({
 }: CatalogRailProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
 
   const updateScrollState = useCallback(() => {
     const el = scrollerRef.current;
@@ -44,13 +45,22 @@ export const CatalogRail = memo(function CatalogRail({
   }, []);
 
   useEffect(() => {
-    updateScrollState();
     const el = scrollerRef.current;
     if (!el) return;
 
-    const handleResize = () => updateScrollState();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    updateScrollState();
+
+    const observer =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => updateScrollState())
+        : null;
+    observer?.observe(el);
+
+    window.addEventListener("resize", updateScrollState);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", updateScrollState);
+    };
   }, [updateScrollState, works.length]);
 
   if (works.length === 0) return null;
@@ -123,7 +133,7 @@ export const CatalogRail = memo(function CatalogRail({
         {displayedWorks.map((work) => (
           <div
             key={work.id}
-            className="w-72.5 sm:w-81.25 shrink-0 snap-start"
+            className="w-56 sm:w-62 shrink-0 snap-start"
           >
             <WorkCard work={work} onSelect={onSelectWork} />
           </div>

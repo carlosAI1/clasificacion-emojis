@@ -2,9 +2,10 @@
 
 /**
  * @file CatalogExplorer.tsx
- * @description Sección dedicada del catálogo (`/catalogo`): cabecera con navegación unificada,
- * Modo seguro, barra de búsqueda, desplegable de filtros avanzados (año, categoría, estudio, autoría,
- * género, edad, emoji, intensidad, cambio de tono), chips de filtros activos y persistencia local.
+ * @description Sección dedicada del catálogo (`/catalogo`): Hero Acordeón sincronizado
+ * con Inicio, barra minimalista de formatos/filtros/vista, integración en tiempo real con
+ * el buscador global del header (`?q=`), carruseles horizontales de pósteres, Modo seguro,
+ * chips de filtros activos y persistencia local de obras propias.
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -18,7 +19,6 @@ import React, {
 import dynamic from "next/dynamic";
 import { INITIAL_CATALOG } from "@/data/catalog";
 import {
-  INTENSITY_MAP,
   MEDIA_TYPE_MAP,
   MEDIA_TYPES,
   WARNING_MAP,
@@ -27,10 +27,10 @@ import {
 } from "@/data/warnings";
 import { MediaType, MediaWork, WarningId } from "@/types/content";
 import type { CatalogFilters } from "./FilterModal";
-import { AgeBadge } from "./AgeBadge";
 import { CatalogRail } from "./CatalogRail";
-import { EmojiBubble } from "./EmojiBubble";
+import { HeroAccordion } from "./HeroAccordion";
 import { SiteFooter } from "./SiteFooter";
+import { CATALOG_SEARCH_EVENT } from "./SiteSearch";
 import {
   CUSTOM_WORKS_EVENT,
   SAFE_MODE_EVENT,
@@ -66,32 +66,14 @@ const INITIAL_FILTERS: CatalogFilters = {
 
 const PAGE_SIZE = 12;
 import {
-  ArrowRightLeft,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Info,
   LayoutGrid,
   Plus,
   Rows3,
-  Search,
   ShieldCheck,
-  Shuffle,
   SlidersHorizontal,
   X,
 } from "lucide-react";
-
-const HERO_ROTATION_COUNT = 6;
-const HERO_AUTOPLAY_MS = 5000;
-
-function pickRandomWorks(pool: MediaWork[], count: number): MediaWork[] {
-  const copy = [...pool];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy.slice(0, Math.min(count, copy.length));
-}
 
 function indexWork(work: MediaWork) {
   return {
@@ -126,10 +108,6 @@ export function CatalogExplorer() {
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [viewMode, setViewMode] = useState<"rails" | "grid">("rails");
-  const [heroWorks, setHeroWorks] = useState<MediaWork[]>(() =>
-    INITIAL_CATALOG.slice(0, HERO_ROTATION_COUNT)
-  );
-  const [heroIndex, setHeroIndex] = useState(0);
 
   // Carga obras personalizadas, Modo seguro y parámetros URL (?formato=, ?emoji=, ?estudio=, ?autor=, ?cambioTono=)
   useEffect(() => {
@@ -166,9 +144,20 @@ export function CatalogExplorer() {
 
     if (params.get("cambioTono") === "true") next.onlyToneShift = true;
 
+    const urlQuery = params.get("q");
+    if (urlQuery) setSearchQuery(urlQuery);
+
     if (Object.keys(next).length > 0) {
       setFilters((prev) => ({ ...prev, ...next }));
     }
+
+    const handleHeaderSearch = (e: Event) => {
+      const detail = (e as CustomEvent<{ query: string; source?: string }>)
+        .detail;
+      if (detail && detail.source === "header") {
+        setSearchQuery(detail.query);
+      }
+    };
 
     const handleSafeModeEvent = (e: Event) => {
       const nextSafe = (e as CustomEvent<boolean>).detail;
@@ -187,9 +176,11 @@ export function CatalogExplorer() {
       if (Array.isArray(updated)) setCustomWorks(updated);
     };
 
+    window.addEventListener(CATALOG_SEARCH_EVENT, handleHeaderSearch);
     window.addEventListener(SAFE_MODE_EVENT, handleSafeModeEvent);
     window.addEventListener(CUSTOM_WORKS_EVENT, handleCustomWorksEvent);
     return () => {
+      window.removeEventListener(CATALOG_SEARCH_EVENT, handleHeaderSearch);
       window.removeEventListener(SAFE_MODE_EVENT, handleSafeModeEvent);
       window.removeEventListener(CUSTOM_WORKS_EVENT, handleCustomWorksEvent);
     };
@@ -392,19 +383,10 @@ export function CatalogExplorer() {
   );
   const remainingCount = Math.max(0, filteredWorks.length - visibleWorks.length);
 
-  // Selección aleatoria de 6 obras para el Hero Billboard (en cliente para evitar hydration mismatch)
-  const reshuffleHeroWorks = useCallback(() => {
-    const pool = safeFilteredPool.map((item) => item.work);
-    setHeroWorks(pickRandomWorks(pool, HERO_ROTATION_COUNT));
-    setHeroIndex(0);
-  }, [safeFilteredPool]);
-
-  useEffect(() => {
-    reshuffleHeroWorks();
-  }, [reshuffleHeroWorks]);
-
-  const featuredWork =
-    heroWorks.length > 0 ? heroWorks[heroIndex % heroWorks.length] : null;
+  const heroPool = useMemo(
+    () => safeFilteredPool.map((item) => item.work),
+    [safeFilteredPool]
+  );
 
   const isBrowseMode =
     viewMode === "rails" &&
@@ -420,17 +402,6 @@ export function CatalogExplorer() {
     !filters.yearTo &&
     !filters.onlyToneShift &&
     filters.sortBy === "default";
-
-  // Rotación automática continua del banner cinematográfico cada 5 s (solo se detiene si hay un modal abierto)
-  useEffect(() => {
-    if (!isBrowseMode || activeWork || isAddOpen || heroWorks.length <= 1) {
-      return;
-    }
-    const timer = window.setInterval(() => {
-      setHeroIndex((idx) => (idx + 1) % heroWorks.length);
-    }, HERO_AUTOPLAY_MS);
-    return () => window.clearInterval(timer);
-  }, [isBrowseMode, activeWork, isAddOpen, heroWorks.length, heroIndex]);
 
   // Filas temáticas estilo Netflix / Prime Video para el modo exploración
   const catalogRails = useMemo(() => {
@@ -501,6 +472,11 @@ export function CatalogExplorer() {
   const clearAllFilters = useCallback(() => {
     setFilters(INITIAL_FILTERS);
     setSearchQuery("");
+    window.dispatchEvent(
+      new CustomEvent(CATALOG_SEARCH_EVENT, {
+        detail: { query: "", source: "catalog" },
+      })
+    );
   }, []);
 
   // Chips visibles para desactivar filtros individuales con 1 clic
@@ -618,234 +594,33 @@ export function CatalogExplorer() {
           </div>
         )}
 
-        {/* Hero Billboard cinematográfico estilo Netflix / Prime Video con rotación aleatoria */}
-        {isBrowseMode && featuredWork && (() => {
-          const featuredSortedWarnings = [...featuredWork.warnings].sort(
-            (a, b) => b.intensity - a.intensity
-          );
-          const featuredMax = getMaxIntensity(featuredWork.warnings);
-          const featuredMaxConfig = featuredMax
-            ? INTENSITY_MAP[featuredMax]
-            : null;
-          const activeSlide = heroIndex % heroWorks.length;
+        {/* Hero Acordeón sincronizado con Inicio */}
+        {isBrowseMode && (
+          <HeroAccordion
+            works={heroPool}
+            paused={Boolean(activeWork || isAddOpen)}
+            onSelectWork={setActiveWork}
+          />
+        )}
 
-          return (
-            <section
-              className={`keep-dark relative flex h-115 sm:h-107.5 lg:h-105 flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-linear-to-br ${featuredWork.accentGradient} p-6 sm:p-9 lg:p-10 shadow-2xl transition-colors duration-500`}
-            >
-              {/* Capas cinematográficas: foco lateral + viñeta profunda */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-linear-to-r from-slate-950/95 via-slate-950/65 to-slate-950/25"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/90 via-transparent to-black/30"
-              />
-
-              {/* Contenido principal animado al cambiar de obra */}
-              <div
-                key={featuredWork.id}
-                className="animate-fade-in relative z-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end"
-              >
-                {/* Columna izquierda: información y acciones */}
-                <div className="lg:col-span-7 space-y-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <AgeBadge
-                      ageGuidance={featuredWork.ageGuidance}
-                      size="sm"
-                    />
-                    {featuredWork.segments &&
-                      featuredWork.segments.length >= 2 && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/45 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200">
-                          <ArrowRightLeft className="h-3 w-3" />
-                          <span>Cambio de tono</span>
-                        </span>
-                      )}
-                  </div>
-
-                  <div>
-                    <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.06]">
-                      {featuredWork.title}
-                    </h1>
-                    <p className="mt-2 text-xs sm:text-sm font-medium text-slate-300">
-                      {featuredWork.year} · {featuredWork.creator}
-                      {featuredWork.studio ? ` · ${featuredWork.studio}` : ""} ·{" "}
-                      {featuredWork.genre}
-                    </p>
-                  </div>
-
-                  <p className="line-clamp-3 max-w-xl text-xs sm:text-sm leading-relaxed text-slate-200/90">
-                    {featuredWork.synopsis}
-                  </p>
-
-                  {/* Burbujas visibles en móvil/tablet */}
-                  <div className="flex flex-wrap items-center gap-2 lg:hidden">
-                    {featuredSortedWarnings.slice(0, 6).map((w) => (
-                      <EmojiBubble
-                        key={w.warningId}
-                        warningId={w.warningId}
-                        intensity={w.intensity}
-                        note={w.note}
-                        size="sm"
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                {/* Columna derecha (escritorio): panel resumen de advertencias */}
-                <div className="hidden lg:flex lg:col-span-5 flex-col gap-3 rounded-2xl border border-white/15 bg-black/45 p-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-300">
-                      Advertencias ({featuredSortedWarnings.length})
-                    </span>
-                    {featuredMaxConfig ? (
-                      <span
-                        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${featuredMaxConfig.badgeBg} ${featuredMaxConfig.badgeText}`}
-                      >
-                        Pico: {featuredMaxConfig.label}
-                      </span>
-                    ) : (
-                      <span className="text-[11px] font-semibold text-emerald-300">
-                        Sin alertas destacadas
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    {featuredSortedWarnings.length > 0 ? (
-                      featuredSortedWarnings.slice(0, 6).map((w) => (
-                        <EmojiBubble
-                          key={w.warningId}
-                          warningId={w.warningId}
-                          intensity={w.intensity}
-                          note={w.note}
-                          size="md"
-                        />
-                      ))
-                    ) : (
-                      <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-xs text-emerald-200">
-                        🌿 Apta sin alertas destacadas
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Barra inferior: CTAs + controles de rotación e indicadores */}
-              <div className="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setActiveWork(featuredWork)}
-                    className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-950 shadow-lg transition hover:bg-slate-200 cursor-pointer"
-                  >
-                    <Info className="h-4 w-4" />
-                    <span>Ver ficha sin spoilers</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={reshuffleHeroWorks}
-                    title="Generar otra selección aleatoria de 6 obras"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20 cursor-pointer"
-                  >
-                    <Shuffle className="h-3.5 w-3.5" />
-                    <span>Otra selección</span>
-                  </button>
-                </div>
-
-                {heroWorks.length > 1 && (
-                  <div className="flex items-center gap-3">
-                    {/* Indicadores de los 6 destacados */}
-                    <div
-                      className="flex items-center gap-1.5"
-                      role="tablist"
-                      aria-label="Obras destacadas"
-                    >
-                      {heroWorks.map((w, idx) => {
-                        const isCurrent = idx === activeSlide;
-                        return (
-                          <button
-                            key={w.id}
-                            type="button"
-                            role="tab"
-                            aria-selected={isCurrent}
-                            aria-label={`Ver destacado ${idx + 1}: ${w.title}`}
-                            title={w.title}
-                            onClick={() => setHeroIndex(idx)}
-                            className={[
-                              "relative h-1.5 overflow-hidden rounded-full transition-all duration-300 cursor-pointer",
-                              isCurrent
-                                ? "w-9 bg-white/30"
-                                : "w-2 bg-white/35 hover:bg-white/60",
-                            ].join(" ")}
-                          >
-                            {isCurrent && (
-                              <span
-                                key={`progress-${featuredWork.id}-${heroIndex}`}
-                                className="animate-hero-progress absolute inset-0 rounded-full bg-white"
-                              />
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    {/* Botones anterior / siguiente */}
-                    <div className="flex items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setHeroIndex(
-                            (idx) =>
-                              (idx - 1 + heroWorks.length) % heroWorks.length
-                          )
-                        }
-                        aria-label="Destacado anterior"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white transition hover:bg-white/20 cursor-pointer"
-                      >
-                        <ChevronLeft className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setHeroIndex((idx) => (idx + 1) % heroWorks.length)
-                        }
-                        aria-label="Siguiente destacado"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white transition hover:bg-white/20 cursor-pointer"
-                      >
-                        <ChevronRight className="h-4 w-4" />
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </section>
-          );
-        })()}
-
-        {/* Controles del catálogo: pestañas de formato + búsqueda + desplegable de filtros + vista */}
-        <section className="space-y-4 rounded-2xl border border-white/10 bg-[#0f131d] p-4 sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            {/* Pestañas rápidas de los 5 formatos */}
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        {/* Barra compacta de formatos, filtros y modo de vista */}
+        <section className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            {/* Pestañas minimalistas de formato */}
+            <div className="no-scrollbar flex max-w-full items-center gap-1.5 overflow-x-auto py-0.5">
               <button
                 type="button"
                 onClick={() =>
                   setFilters((f) => ({ ...f, mediaType: "all" }))
                 }
                 className={[
-                  "inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition cursor-pointer",
+                  "shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer",
                   filters.mediaType === "all"
-                    ? "border-white/30 bg-white text-slate-950 shadow"
-                    : "border-white/10 bg-slate-950/60 text-slate-300 hover:border-white/25 hover:text-white",
+                    ? "bg-white text-slate-950 shadow-sm"
+                    : "bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white",
                 ].join(" ")}
               >
-                <span>✨ Todos</span>
-                <span className="rounded-full bg-black/15 px-1.5 py-0.5 text-[10px]">
-                  {countsByMedia.all}
-                </span>
+                Todos
               </button>
 
               {MEDIA_TYPES.map((media) => {
@@ -858,95 +633,80 @@ export function CatalogExplorer() {
                       setFilters((f) => ({ ...f, mediaType: media.id }))
                     }
                     className={[
-                      "inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition cursor-pointer",
+                      "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer",
                       active
-                        ? "border-indigo-400 bg-indigo-500/25 text-white"
-                        : "border-white/10 bg-slate-950/60 text-slate-300 hover:border-white/25 hover:text-white",
+                        ? "bg-white text-slate-950 shadow-sm"
+                        : "bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white",
                     ].join(" ")}
                   >
                     <span>{media.emoji}</span>
                     <span>{media.label}</span>
-                    <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-200">
-                      {countsByMedia[media.id]}
-                    </span>
                   </button>
                 );
               })}
             </div>
 
-            {/* Buscador + Desplegable de filtros + Selector Filas / Cuadrícula */}
-            <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-              <div className="relative flex-1 sm:w-64">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Buscar título, autor, estudio..."
-                  className="w-full rounded-xl border border-white/15 bg-slate-950/80 py-2 pl-9 pr-3 text-xs text-white placeholder-slate-400 focus:border-indigo-400 focus:outline-none"
-                />
-              </div>
-
+            {/* Controles compactos: Filtros + Filas / Cuadrícula */}
+            <div className="flex items-center gap-2 ml-auto">
               <button
                 type="button"
                 aria-expanded={isFilterOpen}
                 aria-controls="catalog-advanced-filters"
                 onClick={() => setIsFilterOpen((prev) => !prev)}
                 className={[
-                  "inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition cursor-pointer",
+                  "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition cursor-pointer",
                   activeModalFilterCount > 0 || isFilterOpen
-                    ? "border-indigo-400 bg-indigo-500/25 text-white"
-                    : "border-white/15 bg-slate-950/80 text-slate-200 hover:border-white/30 hover:text-white",
+                    ? "border-indigo-400/70 bg-indigo-500/20 text-white"
+                    : "border-white/12 bg-white/5 text-slate-200 hover:border-white/25 hover:text-white",
                 ].join(" ")}
               >
                 <SlidersHorizontal className="h-3.5 w-3.5 text-indigo-300" />
                 <span>Filtros</span>
                 {activeModalFilterCount > 0 && (
-                  <span className="flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-indigo-400 px-1 text-[10px] font-bold text-slate-950">
+                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-indigo-400 px-1 text-[10px] font-bold text-slate-950">
                     {activeModalFilterCount}
                   </span>
                 )}
                 <ChevronDown
                   className={[
-                    "h-3.5 w-3.5 text-slate-300 transition-transform duration-200",
+                    "h-3.5 w-3.5 opacity-75 transition-transform duration-200",
                     isFilterOpen ? "rotate-180" : "rotate-0",
                   ].join(" ")}
                 />
               </button>
 
-              {/* Conmutador Filas (streaming) / Cuadrícula */}
               <div
-                className="inline-flex items-center rounded-xl border border-white/15 bg-slate-950/80 p-0.5"
+                className="inline-flex items-center rounded-full border border-white/12 bg-white/5 p-0.5"
                 role="group"
                 aria-label="Modo de vista"
               >
                 <button
                   type="button"
                   onClick={() => setViewMode("rails")}
-                  title="Vista por filas estilo streaming"
+                  title="Vista por filas"
+                  aria-label="Vista por filas"
                   className={[
-                    "inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition cursor-pointer",
+                    "inline-flex h-7 w-7 items-center justify-center rounded-full transition cursor-pointer",
                     viewMode === "rails"
                       ? "bg-white text-slate-950"
                       : "text-slate-400 hover:text-white",
                   ].join(" ")}
                 >
                   <Rows3 className="h-3.5 w-3.5" />
-                  <span className="hidden md:inline">Filas</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setViewMode("grid")}
-                  title="Vista en cuadrícula completa"
+                  title="Vista en cuadrícula"
+                  aria-label="Vista en cuadrícula"
                   className={[
-                    "inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition cursor-pointer",
+                    "inline-flex h-7 w-7 items-center justify-center rounded-full transition cursor-pointer",
                     viewMode === "grid"
                       ? "bg-white text-slate-950"
                       : "text-slate-400 hover:text-white",
                   ].join(" ")}
                 >
                   <LayoutGrid className="h-3.5 w-3.5" />
-                  <span className="hidden md:inline">Cuadrícula</span>
                 </button>
               </div>
             </div>
@@ -954,27 +714,26 @@ export function CatalogExplorer() {
 
           {/* Desplegable de filtros avanzados */}
           {isFilterOpen && (
-            <FilterModal
-              open={isFilterOpen}
-              onClose={() => setIsFilterOpen(false)}
-              filters={filters}
-              onChange={setFilters}
-              onReset={clearAllFilters}
-              safeMode={safeMode}
-              resultCount={filteredWorks.length}
-              studios={filterOptions.studios}
-              creators={filterOptions.creators}
-              genres={filterOptions.genres}
-              ageOptions={filterOptions.ages}
-            />
+            <div className="rounded-2xl border border-white/10 bg-[#0f131d] p-4">
+              <FilterModal
+                open={isFilterOpen}
+                onClose={() => setIsFilterOpen(false)}
+                filters={filters}
+                onChange={setFilters}
+                onReset={clearAllFilters}
+                safeMode={safeMode}
+                resultCount={filteredWorks.length}
+                studios={filterOptions.studios}
+                creators={filterOptions.creators}
+                genres={filterOptions.genres}
+                ageOptions={filterOptions.ages}
+              />
+            </div>
           )}
 
           {/* Chips de filtros activos */}
           {activeChips.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
-              <span className="text-[11px] font-medium text-slate-400">
-                Filtros activos:
-              </span>
+            <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
               {activeChips.map((chip) => (
                 <button
                   key={chip.key}
@@ -989,10 +748,10 @@ export function CatalogExplorer() {
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="ml-auto inline-flex items-center gap-1 rounded-full border border-rose-400/30 bg-rose-500/15 px-2.5 py-1 text-[11px] font-semibold text-rose-200 transition hover:bg-rose-500/25 cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full border border-rose-400/30 bg-rose-500/15 px-2.5 py-1 text-[11px] font-semibold text-rose-200 transition hover:bg-rose-500/25 cursor-pointer"
               >
                 <X className="h-3 w-3" />
-                Limpiar todo
+                Limpiar
               </button>
             </div>
           )}

@@ -23,6 +23,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Simba, un joven cachorro de león destinado a heredar la sabana, huye tras una tragedia orquestada por su tío Scar hasta que debe afrontar su pasado.",
     accentGradient: "from-amber-950 via-orange-950/75 to-stone-950",
+    posterUrl: "/works/cine-rey-leon-poster.jpg",
     warnings: [
       {
         warningId: "muerte",
@@ -58,6 +59,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Mirabel, la única integrante sin un don mágico de la extraordinaria familia Madrigal, descubre que la magia que protege su hogar corre peligro.",
     accentGradient: "from-fuchsia-950 via-amber-950/60 to-emerald-950",
+    posterUrl: "/works/cine-encanto-poster.jpg",
     warnings: [
       {
         warningId: "salud_mental",
@@ -88,6 +90,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Batman, el teniente Gordon y el fiscal Harvey Dent unen fuerzas contra el crimen organizado de Gotham hasta que el Joker desata el caos moral en la ciudad.",
     accentGradient: "from-slate-950 via-zinc-900 to-indigo-950",
+    posterUrl: "/works/cine-caballero-oscuro-poster.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -128,6 +131,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "En la posguerra española, una niña descubre un laberinto antiguo y debe superar tres pruebas mientras convive con la brutalidad de su padrastro.",
     accentGradient: "from-emerald-950 via-teal-900/70 to-slate-900",
+    posterUrl: "/works/cine-laberinto-fauno-poster.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -173,6 +177,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Una familia sin recursos se infiltra poco a poco en la vida cotidiana de una familia adinerada hasta que un secreto desata el caos.",
     accentGradient: "from-slate-900 via-zinc-800 to-emerald-950",
+    posterUrl: "/works/cine-parasitos-poster.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -223,6 +228,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Miles Morales atraviesa el Multiverso y se enfrenta a una sociedad de Spider-People sobre cómo proteger a las personas que ama.",
     accentGradient: "from-fuchsia-950 via-indigo-950 to-slate-900",
+    posterUrl: "/works/cine-spiderverse-poster.jpg",
     warnings: [
       {
         warningId: "estimulos",
@@ -263,6 +269,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Chihiro queda atrapada en un mundo de espíritus tras la transformación de sus padres y debe trabajar en una casa de baños para rescatarlos.",
     accentGradient: "from-cyan-950 via-teal-950 to-amber-950/60",
+    posterUrl: "/works/cine-viaje-chihiro-poster.jpg",
     warnings: [
       {
         warningId: "terror",
@@ -298,6 +305,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Tras el secuestro de Papá Noel en vísperas de Navidad, el jefe de seguridad del Polo Norte debe aliarse con un cazarrecompensas cínico para rescatarlo antes de Nochebuena.",
     accentGradient: "from-red-950 via-slate-900 to-sky-950",
+    posterUrl: "/works/cine-red-one-poster.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -333,6 +341,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Kevin McCallister, un niño de ocho años olvidado accidentalmente en casa durante las vacaciones de Navidad, debe defender su hogar de dos ladrones torpes con trampas ingeniosas.",
     accentGradient: "from-red-950 via-emerald-950/75 to-amber-950/70",
+    posterUrl: "/works/cine-solo-en-casa-poster.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -363,6 +372,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Al equivocarse de avión en el aeropuerto, Kevin acaba solo en Nueva York con la tarjeta de su padre y vuelve a cruzarse con los mismos ladrones recién fugados de prisión.",
     accentGradient: "from-emerald-950 via-red-950/70 to-amber-950/70",
+    posterUrl: "/works/cine-solo-en-casa-2-poster.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -395,6 +405,8 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Los mellizos Dipper y Mabel pasan el verano con su tío abuelo Stan en un pueblo repleto de criaturas extrañas, diarios secretos y una conspiración dimensional.",
     accentGradient: "from-teal-950 via-amber-950/60 to-indigo-950",
+    posterUrl: "/works/series-gravity-falls-poster.jpg",
+    backdropUrl: "/works/series-gravity-falls-backdrop.jpg",
     toneShiftNote:
       "Evoluciona de aventuras cómicas ligeras en la temporada 1 a misterio más oscuro, horror surrealista suave y apocalipsis dimensional en la temporada 2.",
     warnings: [
@@ -480,6 +492,8 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "En una Gotham gótica y atemporal, Batman combate a una galería de villanos tan peligrosos como trágicos mientras protege a la ciudad desde las sombras.",
     accentGradient: "from-zinc-950 via-red-950/60 to-slate-900",
+    posterUrl: "/works/series-batman-tas-poster.jpg",
+    backdropUrl: "/works/series-batman-tas-backdrop.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -520,6 +534,8 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Un equipo encubierto de jóvenes héroes de DC ejecuta misiones secretas mientras crece y afronta conspiraciones globales cada vez más oscuras.",
     accentGradient: "from-sky-950 via-indigo-950 to-rose-950/80",
+    posterUrl: "/works/series-young-justice-poster.jpg",
+    backdropUrl: "/works/series-young-justice-backdrop.jpg",
     toneShiftNote:
       "Salto tonal muy marcado: las temporadas 1 y 2 (Cartoon Network) mantienen acción juvenil sin sangre; las temporadas 3 y 4 (Outsiders y Phantoms) pasan a violencia gráfica, tráfico de menores y salud mental adulta.",
     warnings: [
@@ -680,6 +696,8 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Veinte años después de una pandemia fúngica, un superviviente endurecido escolta a una adolescente a través de un país devastado.",
     accentGradient: "from-stone-900 via-amber-950/70 to-emerald-950",
+    posterUrl: "/works/series-the-last-of-us-poster.jpg",
+    backdropUrl: "/works/series-the-last-of-us-backdrop.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -725,6 +743,8 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Dos hermanas luchan en bandos opuestos de una guerra entre la utópica Piltover y la oprimida ciudad subterránea de Zaun.",
     accentGradient: "from-blue-950 via-purple-950 to-rose-950/70",
+    posterUrl: "/works/series-arcane-poster.jpg",
+    backdropUrl: "/works/series-arcane-backdrop.jpg",
     warnings: [
       {
         warningId: "salud_mental",
@@ -770,6 +790,8 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Tras la desaparición de un niño en Hawkins, sus amigos descubren experimentos secretos y una dimensión paralela aterradora.",
     accentGradient: "from-red-950 via-slate-900 to-indigo-950",
+    posterUrl: "/works/series-stranger-things-poster.jpg",
+    backdropUrl: "/works/series-stranger-things-backdrop.jpg",
     warnings: [
       {
         warningId: "terror",
@@ -815,6 +837,8 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Los hijos del patriarca de un imperio mediático compiten sin piedad por controlar la empresa mientras se destruyen emocionalmente.",
     accentGradient: "from-zinc-900 via-slate-800 to-amber-950/60",
+    posterUrl: "/works/series-succession-poster.jpg",
+    backdropUrl: "/works/series-succession-backdrop.jpg",
     warnings: [
       {
         warningId: "lenguaje",
@@ -865,6 +889,8 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "En el planeta helado de Akillian, un antiguo campeón reúne a siete jóvenes futbolistas para formar los Snow Kids, recuperar el poder del Fluido y competir en la Copa Galactik Football.",
     accentGradient: "from-sky-950 via-cyan-950/80 to-indigo-950",
+    posterUrl: "/works/series-galactik-football-poster.jpg",
+    backdropUrl: "/works/series-galactik-football-backdrop.jpg",
     warnings: [
       {
         warningId: "estimulos",
@@ -902,6 +928,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Traicionado por su propio hermano, Damen —heredero legítimo de Akielos— es despojado de su identidad y enviado como esclavo a la corte enemiga de Vere, al servicio del calculador príncipe Laurent.",
     accentGradient: "from-amber-950 via-rose-950/80 to-slate-950",
+    posterUrl: "/works/novelas-principe-cautivo-1-poster.jpg",
     warnings: [
       {
         warningId: "abuso",
@@ -962,6 +989,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Con ambos reinos al borde de la guerra, Damen y Laurent marchan hacia la frontera y deben formar una alianza frágil entre conspiraciones, batallas y una atracción cada vez más peligrosa.",
     accentGradient: "from-orange-950 via-amber-950/75 to-zinc-950",
+    posterUrl: "/works/novelas-principe-cautivo-2-poster.jpg",
     warnings: [
       {
         warningId: "picante",
@@ -1012,6 +1040,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Revelada la verdadera identidad de Damen y con el conflicto abierto en ambos reinos, Damen y Laurent libran la batalla definitiva por el trono, la confianza y su futuro juntos.",
     accentGradient: "from-red-950 via-amber-900/60 to-slate-950",
+    posterUrl: "/works/novelas-principe-cautivo-3-poster.jpg",
     warnings: [
       {
         warningId: "picante",
@@ -1067,6 +1096,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Kian Walker, tetracampeón de Fórmula 1 marcado por el legado de su padre, choca con su nuevo e impulsivo compañero de escudería, Harper James, en una temporada de rivalidad y química explosiva.",
     accentGradient: "from-red-950 via-rose-950/75 to-slate-900",
+    posterUrl: "/works/novelas-pole-position-poster.jpg",
     warnings: [
       {
         warningId: "picante",
@@ -1112,6 +1142,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Tras una ruptura secreta que hunde su rendimiento en la Fórmula 1, el piloto Johannes Muller trabaja codo con codo con su ingeniero de carrera, Caleb Hughes, desatando una atracción inevitable.",
     accentGradient: "from-orange-950 via-red-950/70 to-zinc-900",
+    posterUrl: "/works/novelas-first-to-finish-poster.jpg",
     warnings: [
       {
         warningId: "picante",
@@ -1157,6 +1188,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Bajo la vigilancia total del Gran Hermano, Winston Smith intenta preservar su pensamiento libre y un amor prohibido en Oceanía.",
     accentGradient: "from-red-950/90 via-zinc-900 to-stone-950",
+    posterUrl: "/works/novelas-1984-poster.jpg",
     warnings: [
       {
         warningId: "guerra",
@@ -1217,6 +1249,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Cuando un virus hace letal la carne animal, la sociedad legaliza la cría y consumo de seres humanos bajo un lenguaje industrial frío.",
     accentGradient: "from-rose-950 via-neutral-900 to-red-950",
+    posterUrl: "/works/novelas-cadaver-exquisito-poster.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -1277,6 +1310,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Juan Preciado viaja al pueblo fantasmal de Comala para reclamar a su padre lo que le corresponde, encontrando solo ecos y murmullos.",
     accentGradient: "from-amber-950 via-stone-900 to-zinc-900",
+    posterUrl: "/works/novelas-pedro-paramo-poster.jpg",
     warnings: [
       {
         warningId: "muerte",
@@ -1317,6 +1351,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Kvothe, músico, mago y leyenda viva retirado en una posada, narra su infancia marcada por la tragedia y su paso por la Universidad.",
     accentGradient: "from-emerald-950 via-amber-950/60 to-slate-900",
+    posterUrl: "/works/novelas-nombre-viento-poster.jpg",
     warnings: [
       {
         warningId: "muerte",
@@ -1359,6 +1394,8 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Dong-gyun, un estudiante universitario tímido, descubre que el popular streamer adulto «BJ Alex» es en realidad Ji-won, el chico más admirado y distante de su facultad.",
     accentGradient: "from-fuchsia-950 via-rose-950/80 to-slate-950",
+    posterUrl: "/works/manga-bj-alex-poster.jpg",
+    backdropUrl: "/works/manga-bj-alex-backdrop.jpg",
     warnings: [
       {
         warningId: "sexual",
@@ -1414,6 +1451,8 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Kim Dan, un fisioterapeuta acorralado por deudas y la enfermedad de su abuela, acepta un acuerdo secreto y exigente con Joo Jaekyung, un campeón invicto de MMA tan brillante como implacable.",
     accentGradient: "from-rose-950 via-red-950/80 to-neutral-950",
+    posterUrl: "/works/manga-jinx-poster.jpg",
+    backdropUrl: "/works/manga-jinx-backdrop.jpg",
     warnings: [
       {
         warningId: "sexual",
@@ -1469,6 +1508,8 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Guts, el Espadachín Negro, recorre un mundo medieval asolado por demonios en busca de venganza y redención tras una traición devastadora.",
     accentGradient: "from-rose-950 via-zinc-950 to-red-900/70",
+    posterUrl: "/works/manga-berserk-poster.jpg",
+    backdropUrl: "/works/manga-berserk-backdrop.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -1534,6 +1575,8 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Denji, un joven endeudado que se fusiona con su demonio motosierra Pochita, trabaja como cazador de demonios buscando una vida digna.",
     accentGradient: "from-orange-950 via-red-950 to-zinc-900",
+    posterUrl: "/works/manga-chainsaw-man-poster.jpg",
+    backdropUrl: "/works/manga-chainsaw-man-backdrop.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -1584,6 +1627,8 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Sigue el crecimiento de Punpun, dibujado como un pájaro minimalista, desde la infancia hasta la adultez en un retrato crudo de la soledad.",
     accentGradient: "from-slate-900 via-indigo-950 to-neutral-950",
+    posterUrl: "/works/manga-oyasumi-punpun-poster.jpg",
+    backdropUrl: "/works/manga-oyasumi-punpun-backdrop.jpg",
     warnings: [
       {
         warningId: "salud_mental",
@@ -1634,6 +1679,8 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Un espía, una asesina y una niña telépata forman una familia falsa para cumplir una misión secreta mientras intentan llevarse bien.",
     accentGradient: "from-emerald-950 via-rose-950/50 to-amber-950/60",
+    posterUrl: "/works/manga-spy-x-family-poster.jpg",
+    backdropUrl: "/works/manga-spy-x-family-backdrop.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -1671,6 +1718,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Nicholas Cox, hijo ilegítimo de un legendario campeón de esgrima, consigue una beca en la prestigiosa escuela Kings Row, donde se enfrenta a su prodigioso y frío rival Seiji Katayama.",
     accentGradient: "from-sky-950 via-indigo-950 to-amber-950/70",
+    posterUrl: "/works/comics-fence-poster.jpg",
     warnings: [
       {
         warningId: "salud_mental",
@@ -1706,6 +1754,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "En una Guerra Fría alternativa de 1985, el asesinato de un antiguo vigilante destapa una conspiración que cuestiona el papel de los héroes.",
     accentGradient: "from-amber-950 via-yellow-900/40 to-zinc-950",
+    posterUrl: "/works/comics-watchmen-poster.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -1756,6 +1805,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Art Spiegelman entrevista a su padre, superviviente del Holocausto, representando a los distintos grupos como animales antropomorfos.",
     accentGradient: "from-stone-900 via-neutral-800 to-zinc-950",
+    posterUrl: "/works/comics-maus-poster.jpg",
     warnings: [
       {
         warningId: "guerra",
@@ -1801,6 +1851,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Tras décadas de cautiverio, Morfeo, el Señor de los Sueños, reconstruye su reino mientras interactúa con mortales, dioses y pesadillas.",
     accentGradient: "from-indigo-950 via-purple-950 to-slate-950",
+    posterUrl: "/works/comics-sandman-poster.jpg",
     warnings: [
       {
         warningId: "terror",
@@ -1851,6 +1902,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
     synopsis:
       "Alana y Marko, dos soldados de especies enemigas, huyen por la galaxia para proteger a su hija recién nacida de ambos bandos.",
     accentGradient: "from-fuchsia-950 via-violet-950 to-sky-950",
+    posterUrl: "/works/comics-saga-poster.jpg",
     warnings: [
       {
         warningId: "sexual",

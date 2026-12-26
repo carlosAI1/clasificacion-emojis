@@ -1,8 +1,8 @@
 /**
  * @file SiteHeader.tsx
  * @description Cabecera unificada y responsive de CareMoji compartida entre Inicio,
- * Catálogo, Simulador y Glosario, incluyendo selector de tema Claro / Oscuro y
- * barra de navegación deslizante adaptada de Uiverse.io.
+ * Catálogo, Simulador y Glosario, incluyendo buscador global, selector de ajustes
+ * y barra de navegación deslizante adaptada de Uiverse.io.
  *
  * From Uiverse.io by devsebastian44 - https://uiverse.io/devsebastian44/orange-badger-71
  * MIT License, Copyright (c) devsebastian44 (Sebastian Zhunaula)
@@ -14,6 +14,7 @@ import React from "react";
 import Link from "next/link";
 import { BrandLogo } from "./BrandLogo";
 import { SiteNav } from "./SiteNav";
+import { SiteSearch } from "./SiteSearch";
 import { SiteSettingsMenu } from "./SiteSettingsMenu";
 
 export type NavSection = "inicio" | "catalogo" | "simulador" | "glosario";
@@ -41,7 +42,9 @@ export function SiteHeader() {
           </div>
         </div>
 
-        <div className="flex w-full items-center justify-center gap-2.5 lg:w-auto lg:justify-end">
+        <div className="flex w-full flex-col items-center gap-2.5 lg:w-auto lg:flex-row lg:justify-end">
+          <SiteSearch />
+
           <SiteNav />
 
           <div className="hidden lg:flex items-center gap-2">

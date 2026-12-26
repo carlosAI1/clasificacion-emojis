@@ -1,8 +1,8 @@
 /**
  * @file HomeHub.tsx
- * @description Portada principal de CareMoji (`/`) renderizada como Server Component.
- * Presenta el sistema visual de burbujas de intensidad y da acceso directo a las
- * secciones de Catálogo (`/catalogo`), Simulador (`/simulador`) y Glosario (`/glosario`).
+ * @description Portada principal de CareMoji (`/`) con el Hero Acordeón sincronizado
+ * con el catálogo, resumen del sistema visual de burbujas de intensidad y acceso
+ * directo a Catálogo (`/catalogo`), Simulador (`/simulador`) y Glosario (`/glosario`).
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -18,6 +18,7 @@ import { IntensityLevel, WarningId } from "@/types/content";
 import { AgeBadge } from "./AgeBadge";
 import { EmojiBubble } from "./EmojiBubble";
 import { GlossaryEmojiMarquee } from "./GlossaryEmojiMarquee";
+import { HeroAccordion } from "./HeroAccordion";
 import { SiteFooter } from "./SiteFooter";
 import { ArrowRight, BookOpen, LayoutGrid, SlidersHorizontal } from "lucide-react";
 
@@ -43,25 +44,28 @@ export function HomeHub() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
-      <main className="w-full px-4 py-8 sm:px-6 lg:px-10 xl:px-12 sm:py-10 space-y-8">
-        {/* Hero principal */}
-        <section className="rounded-2xl border border-white/10 bg-[#0f131d] p-6 sm:p-10">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl leading-[1.12]">
+      <main className="mx-auto w-full max-w-[1600px] px-5 py-6 sm:px-8 lg:px-12 xl:px-16 sm:py-8 space-y-7">
+        {/* Hero Acordeón sincronizado con el Catálogo */}
+        <HeroAccordion />
+
+        {/* Presentación compacta del sistema y escala de 4 intensidades */}
+        <section className="rounded-3xl border border-white/10 bg-[#0f131d] p-6 sm:p-8">
+          <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-6 space-y-4">
+              <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-4xl leading-[1.12]">
                 Advertencias de contenido en burbujas de intensidad
               </h1>
-              <p className="max-w-xl text-sm sm:text-base leading-relaxed text-slate-400">
+              <p className="max-w-xl text-xs sm:text-sm leading-relaxed text-slate-400">
                 Consulta sin spoilers la carga temática de cine, series,
                 novelas, manga y cómics. Cada emoji identifica un tema y su
-                burbuja indica la intensidad de 1 a 4 junto a la edad oficial
-                española.
+                burbuja indica la intensidad de 1 a 4 junto a la clasificación
+                oficial española por edad.
               </p>
 
-              <div className="flex flex-wrap gap-2.5 pt-2">
+              <div className="flex flex-wrap gap-2.5 pt-1">
                 <Link
                   href="/catalogo"
-                  className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-slate-200"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-950 transition hover:bg-slate-200"
                 >
                   <LayoutGrid className="h-4 w-4" />
                   <span>Explorar catálogo ({INITIAL_CATALOG.length})</span>
@@ -69,14 +73,14 @@ export function HomeHub() {
                 </Link>
                 <Link
                   href="/simulador"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/4 px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-white/30 hover:bg-white/8"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/4 px-4 py-2.5 text-xs sm:text-sm font-medium text-slate-100 transition hover:border-white/30 hover:bg-white/8"
                 >
                   <SlidersHorizontal className="h-4 w-4 text-slate-300" />
                   <span>Abrir simulador</span>
                 </Link>
                 <Link
                   href="/glosario"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/4 px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-white/30 hover:bg-white/8"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/4 px-4 py-2.5 text-xs sm:text-sm font-medium text-slate-100 transition hover:border-white/30 hover:bg-white/8"
                 >
                   <BookOpen className="h-4 w-4 text-slate-300" />
                   <span>Glosario ({WARNING_CATEGORIES.length})</span>
@@ -85,8 +89,8 @@ export function HomeHub() {
             </div>
 
             {/* Escala visual de las 4 burbujas */}
-            <div className="lg:col-span-5">
-              <div className="grid grid-cols-2 gap-3">
+            <div className="lg:col-span-6">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {INTENSITY_LEVELS.map((lvl, idx) => {
                   const demo: WarningId[] = [
                     "terror",
@@ -97,7 +101,7 @@ export function HomeHub() {
                   return (
                     <div
                       key={lvl.level}
-                      className="flex flex-col items-center rounded-xl border border-white/10 bg-black/30 p-4 text-center"
+                      className="flex flex-col items-center rounded-2xl border border-white/10 bg-black/30 p-3.5 text-center"
                     >
                       <EmojiBubble
                         warningId={demo[idx]}
@@ -136,9 +140,9 @@ export function HomeHub() {
                 Catálogo
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-                Filtra por formato, estudio, autoría, género, año, edad, emoji,
-                intensidad y cambio de tono. Incluye Modo seguro y creación de
-                fichas propias.
+                Explora por pósteres, carruseles y filtros avanzados por
+                formato, estudio, autoría, género, año, edad, emoji, intensidad
+                y cambio de tono. Incluye Modo seguro y fichas propias.
               </p>
             </div>
             <div className="mt-5 flex flex-wrap gap-1.5">
@@ -161,9 +165,9 @@ export function HomeHub() {
                 Simulador
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-                Previsualiza la barra en estilo Liquid Glass o Línea rtve por
-                canales. Alterna entre Modo Obras y Modo Personalizado con
-                bloqueo automático por edad.
+                Previsualiza la barra en Liquid Glass, Línea RTVE o Línea
+                Atresmedia por canales. Alterna entre Modo Obras y Modo
+                Personalizado con bloqueo automático por edad.
               </p>
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-1.5">

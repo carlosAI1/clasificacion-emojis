@@ -165,55 +165,87 @@ export function WorkDetailModal({
         className="animate-modal-pop relative max-h-[90vh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-3xl border border-white/15 bg-slate-950 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header banner */}
+        {/* Header banner con fondo panorámico y póster */}
         <div
-          className={`keep-dark relative bg-linear-to-br ${work.accentGradient} p-6 pb-5 border-b border-white/10`}
+          className={`keep-dark relative overflow-hidden bg-linear-to-br ${work.accentGradient} p-6 pb-5 border-b border-white/10`}
         >
+          {(work.backdropUrl || work.posterUrl) && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={work.backdropUrl ?? work.posterUrl}
+              alt=""
+              aria-hidden="true"
+              className={[
+                "pointer-events-none absolute inset-0 h-full w-full object-cover object-center",
+                work.backdropUrl
+                  ? "opacity-45"
+                  : "scale-110 blur-xs opacity-30",
+              ].join(" ")}
+            />
+          )}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/95 via-slate-950/65 to-slate-950/40"
+          />
+
           <button
             type="button"
             onClick={onClose}
             aria-label="Cerrar detalle"
-            className="absolute right-4 top-4 rounded-full border border-white/15 bg-black/40 p-2 text-slate-200 transition hover:bg-black/70 hover:text-white cursor-pointer"
+            className="absolute right-4 top-4 z-20 rounded-full border border-white/15 bg-black/50 p-2 text-slate-200 transition hover:bg-black/80 hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
 
-          <div className="flex flex-wrap items-center gap-2 pr-10">
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${media.accentClass}`}
-            >
-              <span>{media.emoji}</span>
-              <span>{media.singularLabel}</span>
-            </span>
-            <AgeBadge
-              ageGuidance={selectedSegment?.ageGuidance ?? work.ageGuidance}
-              size="md"
-            />
-            {hasSegments && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-amber-500/20 px-2.5 py-1 text-xs font-semibold text-amber-200">
-                <ArrowRightLeft className="h-3.5 w-3.5" />
-                Cambio de tono por etapas
-              </span>
+          <div className="relative z-10 flex items-end gap-4 sm:gap-5 pr-10">
+            {work.posterUrl && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={work.posterUrl}
+                alt={`Póster de ${work.title}`}
+                className="h-28 w-19 sm:h-40 sm:w-28 shrink-0 rounded-xl object-cover shadow-2xl ring-1 ring-white/30"
+              />
             )}
-            {maxConfig && (
-              <span
-                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold ${maxConfig.badgeBg} ${maxConfig.badgeText}`}
-              >
-                Pico máx: {maxConfig.label}
-              </span>
-            )}
-          </div>
 
-          <h2
-            id="modal-work-title"
-            className="mt-3 text-2xl font-bold tracking-tight text-white"
-          >
-            {work.title}
-          </h2>
-          <p className="mt-1 text-sm text-slate-200/90">
-            <span className="text-slate-400">{media.creatorLabel}:</span>{" "}
-            {work.creator} · {work.year} · {work.genre}
-          </p>
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${media.accentClass}`}
+                >
+                  <span>{media.emoji}</span>
+                  <span>{media.singularLabel}</span>
+                </span>
+                <AgeBadge
+                  ageGuidance={selectedSegment?.ageGuidance ?? work.ageGuidance}
+                  size="md"
+                />
+                {hasSegments && (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-amber-500/20 px-2.5 py-1 text-xs font-semibold text-amber-200">
+                    <ArrowRightLeft className="h-3.5 w-3.5" />
+                    Cambio de tono por etapas
+                  </span>
+                )}
+                {maxConfig && (
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold ${maxConfig.badgeBg} ${maxConfig.badgeText}`}
+                  >
+                    Pico máx: {maxConfig.label}
+                  </span>
+                )}
+              </div>
+
+              <h2
+                id="modal-work-title"
+                className="mt-3 text-2xl font-bold tracking-tight text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]"
+              >
+                {work.title}
+              </h2>
+              <p className="mt-1 text-sm text-slate-200/90">
+                <span className="text-slate-300">{media.creatorLabel}:</span>{" "}
+                {work.creator} · {work.year} · {work.genre}
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* Content */}

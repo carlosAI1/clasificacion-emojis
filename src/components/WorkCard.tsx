@@ -2,9 +2,10 @@
 
 /**
  * @file WorkCard.tsx
- * @description Tarjeta estilo plataforma de streaming (Netflix / Prime Video) con
- * portada panorámica degradada, marcador circular de edad, conmutador de etapas
- * para obras con cambio de tono y burbujas de advertencia ordenadas por intensidad.
+ * @description Tarjeta cinematográfica centrada en el póster vertical de la obra,
+ * con marco especular, degradado limpio para respetar el arte del póster, cabecera
+ * flotante (formato, cambio de tono y marcador de edad) y bandeja translúcida inferior
+ * con todas las burbujas de advertencia en tamaño compacto.
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -25,25 +26,20 @@ export const WorkCard = memo(function WorkCard({
   onSelect,
 }: WorkCardProps) {
   const hasSegments = Boolean(work.segments && work.segments.length > 0);
-  const [segmentIndex, setSegmentIndex] = useState(0);
-
-  const activeSegment = hasSegments
-    ? work.segments![segmentIndex] ?? work.segments![0]
-    : null;
-
-  const displayedWarnings = activeSegment
-    ? activeSegment.warnings
-    : work.warnings;
-  const displayedAgeGuidance = activeSegment?.ageGuidance ?? work.ageGuidance;
+  const [posterFailed, setPosterFailed] = useState(false);
 
   const media = MEDIA_TYPE_MAP[work.mediaType];
-  const maxIntensity = getMaxIntensity(displayedWarnings);
+  const maxIntensity = getMaxIntensity(work.warnings);
   const maxConfig = maxIntensity ? INTENSITY_MAP[maxIntensity] : null;
 
   const sortedWarnings = useMemo(
-    () => [...displayedWarnings].sort((a, b) => b.intensity - a.intensity),
-    [displayedWarnings]
+    () => [...work.warnings].sort((a, b) => b.intensity - a.intensity),
+    [work.warnings]
   );
+
+  const coverSrc = !posterFailed
+    ? work.posterUrl ?? work.backdropUrl
+    : undefined;
 
   return (
     <article
@@ -56,135 +52,113 @@ export const WorkCard = memo(function WorkCard({
       }}
       role="button"
       tabIndex={0}
-      className="group relative z-0 hover:z-20 focus-within:z-20 flex h-full flex-col justify-between overflow-visible rounded-2xl border border-white/10 bg-[#0f131d] transition-[transform,border-color,box-shadow] duration-200 hover:scale-[1.02] hover:border-white/30 hover:shadow-[0_20px_40px_-18px_rgba(0,0,0,0.85)] focus:outline-none focus:ring-2 focus:ring-indigo-400/70 cursor-pointer contain-[layout_style]"
+      className={`keep-dark group relative z-0 hover:z-20 focus-within:z-20 flex aspect-2/3 w-full flex-col justify-between overflow-hidden rounded-2xl bg-linear-to-br ${work.accentGradient} ring-1 ring-white/15 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.7)] transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:ring-white/35 hover:shadow-[0_24px_48px_-14px_rgba(0,0,0,0.92)] focus:outline-none focus:ring-2 focus:ring-indigo-400/80 cursor-pointer contain-[layout_style]`}
     >
-      {/* Portada panorámica estilo Netflix / Prime Video */}
-      <div
-        className={`keep-dark relative flex min-h-36 flex-col justify-between overflow-hidden rounded-t-2xl bg-linear-to-br ${work.accentGradient} p-4 border-b border-white/10`}
-      >
-        {/* Viñeta cinematográfica inferior para máxima legibilidad del título */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/90 via-slate-950/25 to-black/20"
+      {/* Póster a sangre completa */}
+      {coverSrc && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={coverSrc}
+          alt={`Póster de ${work.title}`}
+          loading="lazy"
+          decoding="async"
+          onError={() => setPosterFailed(true)}
+          className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.06]"
         />
+      )}
 
-        {/* Fila superior: formato + badges + edad circular */}
-        <div className="relative z-10 flex items-start justify-between gap-2">
-          <span
-            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${media.accentClass}`}
-          >
-            <span>{media.emoji}</span>
-            <span>{media.label}</span>
-          </span>
+      {/* Brillo diagonal sutil al pasar el cursor */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-linear-to-tr from-transparent via-white/10 to-white/20 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+      />
 
-          <div className="flex flex-wrap items-center justify-end gap-1.5">
-            {hasSegments && (
-              <span
-                title="Esta obra cambia de tono entre etapas o temporadas"
-                className="inline-flex items-center gap-1 rounded-full border border-amber-400/45 bg-amber-500/20 px-2 py-0.5 text-[10px] font-semibold text-amber-200"
-              >
-                <ArrowRightLeft className="h-2.5 w-2.5" />
-                <span>Tono</span>
-              </span>
-            )}
-            {work.isCustom && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-fuchsia-400/40 bg-fuchsia-500/20 px-2 py-0.5 text-[10px] font-semibold text-fuchsia-200">
-                <Sparkles className="h-2.5 w-2.5" />
-                <span>Propia</span>
-              </span>
-            )}
-            <AgeBadge ageGuidance={displayedAgeGuidance} size="sm" />
-          </div>
-        </div>
+      {/* Viñeta superior discreta para no tapar el arte del póster */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-linear-to-b from-black/65 via-black/20 to-transparent"
+      />
 
-        {/* Bloque inferior sobre portada: título + metadatos */}
-        <div className="relative z-10 mt-5">
-          <h3 className="line-clamp-1 text-base sm:text-lg font-extrabold tracking-tight text-white group-hover:text-indigo-200 transition-colors">
-            {work.title}
-          </h3>
-          <p className="mt-0.5 truncate text-[11px] font-medium text-slate-300/90">
-            {work.year} · {work.genre}
-          </p>
+      {/* Viñeta inferior cinematográfica progresiva */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] bg-linear-to-t from-black/95 via-black/65 via-45% to-transparent"
+      />
+
+      {/* Filete especular interior superior */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-4 top-0 h-px bg-linear-to-r from-transparent via-white/40 to-transparent"
+      />
+
+      {/* Barra superior flotante: formato + indicadores + edad */}
+      <div className="relative z-10 flex items-start justify-between gap-2 p-2.5">
+        <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold text-white/95 backdrop-blur-md shadow-sm">
+          <span>{media.emoji}</span>
+          <span>{media.label}</span>
+        </span>
+
+        <div className="flex items-center justify-end gap-1.5">
+          {hasSegments && (
+            <span
+              title="Esta obra cambia de tono entre etapas o temporadas"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-amber-400/45 bg-black/60 text-amber-200 backdrop-blur-md shadow-sm"
+            >
+              <ArrowRightLeft className="h-3 w-3" />
+            </span>
+          )}
+          {work.isCustom && (
+            <span
+              title="Obra propia"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-fuchsia-400/45 bg-black/60 text-fuchsia-200 backdrop-blur-md shadow-sm"
+            >
+              <Sparkles className="h-3 w-3" />
+            </span>
+          )}
+          <AgeBadge ageGuidance={work.ageGuidance} size="sm" />
         </div>
       </div>
 
-      {/* Cuerpo compacto estilo ficha rápida */}
-      <div className="flex flex-1 flex-col justify-between gap-3 p-3.5">
-        <div className="space-y-2.5">
-          <p className="line-clamp-2 text-xs leading-relaxed text-slate-300">
-            {work.synopsis}
-          </p>
+      {/* Zona inferior: metadato breve + título + bandeja translúcida de burbujas */}
+      <div className="relative z-10 space-y-2 p-3">
+        <div className="space-y-0.5 px-0.5">
+          <div className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wide text-white/75">
+            <span>{work.year}</span>
+            <span aria-hidden="true" className="opacity-50">
+              ·
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  maxConfig ? maxConfig.barColor : "bg-emerald-400"
+                }`}
+              />
+              <span>{maxConfig ? maxConfig.label : "Sin alertas"}</span>
+            </span>
+          </div>
 
-          {/* Selector de etapas si la obra cambia de tono */}
-          {hasSegments && work.segments && (
-            <div
-              className="flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-slate-950/75 p-1"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {work.segments.map((seg, idx) => {
-                const segMax = getMaxIntensity(seg.warnings);
-                const segDot = segMax
-                  ? INTENSITY_MAP[segMax].barColor
-                  : "bg-emerald-400";
-                const isSelected = idx === segmentIndex;
-                return (
-                  <button
-                    key={seg.id}
-                    type="button"
-                    onClick={() => setSegmentIndex(idx)}
-                    className={[
-                      "flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1 text-[10px] font-semibold transition cursor-pointer",
-                      isSelected
-                        ? "bg-white/15 text-white"
-                        : "text-slate-400 hover:bg-white/5 hover:text-slate-200",
-                    ].join(" ")}
-                  >
-                    <span className={`h-1.5 w-1.5 rounded-full ${segDot}`} />
-                    <span className="truncate">{seg.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
+          <h3 className="line-clamp-2 text-[15px] sm:text-base font-extrabold leading-snug tracking-tight text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.85)] transition-colors group-hover:text-indigo-200">
+            {work.title}
+          </h3>
         </div>
 
-        {/* Fila inferior: burbujas + pico máximo */}
-        <div className="border-t border-white/10 pt-3">
-          <div className="mb-2 flex items-center justify-between gap-2">
-            <span className="truncate text-[10px] font-medium text-slate-400">
-              {work.creator}
-              {work.studio ? ` · ${work.studio}` : ""}
+        {/* Bandeja translúcida para que todas las burbujas destaquen sobre cualquier póster */}
+        <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/12 bg-black/45 p-1.5 backdrop-blur-md">
+          {sortedWarnings.length > 0 ? (
+            sortedWarnings.map((w) => (
+              <EmojiBubble
+                key={w.warningId}
+                warningId={w.warningId}
+                intensity={w.intensity}
+                note={w.note}
+                size="xs"
+              />
+            ))
+          ) : (
+            <span className="px-1.5 py-0.5 text-[10.5px] font-semibold text-emerald-200">
+              🌿 Apta sin alertas destacadas
             </span>
-            {maxConfig ? (
-              <span
-                className={`shrink-0 inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold ${maxConfig.badgeBg} ${maxConfig.badgeText}`}
-              >
-                {maxConfig.label}
-              </span>
-            ) : (
-              <span className="shrink-0 text-[10px] font-medium text-emerald-300">
-                Sin alertas
-              </span>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {sortedWarnings.length > 0 ? (
-              sortedWarnings.map((w) => (
-                <EmojiBubble
-                  key={`${activeSegment?.id ?? "base"}-${w.warningId}`}
-                  warningId={w.warningId}
-                  intensity={w.intensity}
-                  note={w.note}
-                  size="sm"
-                />
-              ))
-            ) : (
-              <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] text-emerald-200">
-                🌿 Apta sin alertas destacadas
-              </span>
-            )}
-          </div>
+          )}
         </div>
       </div>
     </article>
