@@ -107,6 +107,11 @@ const DEFAULT_CUSTOM_WARNINGS: WarningEntry[] = [
   { warningId: "picante", intensity: 1 },
 ];
 
+const GROUPED_WARNING_CATEGORIES = WARNING_GROUPS.map((group) => ({
+  group,
+  items: WARNING_CATEGORIES.filter((c) => c.group === group.id),
+}));
+
 export function SimulatorView() {
   const [mode, setMode] = useState<SimulatorMode>("obras");
   const [graphicLine, setGraphicLine] = useState<GraphicLine>("liquid-glass");
@@ -939,11 +944,7 @@ export function SimulatorView() {
               </div>
 
               <div className="space-y-6">
-                {WARNING_GROUPS.map((group) => {
-                  const groupItems = WARNING_CATEGORIES.filter(
-                    (c) => c.group === group.id
-                  );
-                  return (
+                {GROUPED_WARNING_CATEGORIES.map(({ group, items: groupItems }) => (
                     <div key={group.id} className="space-y-2.5">
                       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/10 pb-1.5">
                         <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
@@ -1092,8 +1093,7 @@ export function SimulatorView() {
                         })}
                       </div>
                     </div>
-                  );
-                })}
+                  ))}
               </div>
             </div>
           </section>

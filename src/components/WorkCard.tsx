@@ -2,8 +2,9 @@
 
 /**
  * @file WorkCard.tsx
- * @description Tarjeta individual animada del catálogo. Muestra el formato, edad orientativa,
- * burbujas de advertencia ordenadas por intensidad y selector de etapas para obras con cambio de tono.
+ * @description Tarjeta estilo plataforma de streaming (Netflix / Prime Video) con
+ * portada panorámica degradada, marcador circular de edad, conmutador de etapas
+ * para obras con cambio de tono y burbujas de advertencia ordenadas por intensidad.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -55,15 +56,22 @@ export const WorkCard = memo(function WorkCard({
       }}
       role="button"
       tabIndex={0}
-      className="animate-fade-in-up group relative z-0 hover:z-20 focus-within:z-20 flex flex-col justify-between overflow-visible rounded-2xl border border-white/10 bg-slate-900/75 transition-[transform,border-color,background-color] duration-200 hover:-translate-y-1 hover:border-white/25 hover:bg-slate-900/95 focus:outline-none focus:ring-2 focus:ring-indigo-400/60 cursor-pointer [content-visibility:auto] [contain-intrinsic-size:auto_360px]"
+      className="group relative z-0 hover:z-20 focus-within:z-20 flex h-full flex-col justify-between overflow-visible rounded-2xl border border-white/10 bg-[#0f131d] transition-[transform,border-color,box-shadow] duration-200 hover:scale-[1.02] hover:border-white/30 hover:shadow-[0_20px_40px_-18px_rgba(0,0,0,0.85)] focus:outline-none focus:ring-2 focus:ring-indigo-400/70 cursor-pointer"
     >
-      {/* Top gradient banner */}
+      {/* Portada panorámica estilo Netflix / Prime Video */}
       <div
-        className={`keep-dark relative rounded-t-2xl bg-linear-to-br ${work.accentGradient} p-4 pb-3 border-b border-white/10`}
+        className={`keep-dark relative flex min-h-36 flex-col justify-between overflow-hidden rounded-t-2xl bg-linear-to-br ${work.accentGradient} p-4 border-b border-white/10`}
       >
-        <div className="flex items-center justify-between gap-2">
+        {/* Viñeta cinematográfica inferior para máxima legibilidad del título */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/90 via-slate-950/25 to-black/20"
+        />
+
+        {/* Fila superior: formato + badges + edad circular */}
+        <div className="relative z-10 flex items-start justify-between gap-2">
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${media.accentClass}`}
+            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${media.accentClass}`}
           >
             <span>{media.emoji}</span>
             <span>{media.label}</span>
@@ -75,48 +83,49 @@ export const WorkCard = memo(function WorkCard({
                 title="Esta obra cambia de tono entre etapas o temporadas"
                 className="inline-flex items-center gap-1 rounded-full border border-amber-400/45 bg-amber-500/20 px-2 py-0.5 text-[10px] font-semibold text-amber-200"
               >
-                <ArrowRightLeft className="h-3 w-3" />
-                Cambio de tono
+                <ArrowRightLeft className="h-2.5 w-2.5" />
+                <span>Tono</span>
               </span>
             )}
             {work.isCustom && (
               <span className="inline-flex items-center gap-1 rounded-full border border-fuchsia-400/40 bg-fuchsia-500/20 px-2 py-0.5 text-[10px] font-semibold text-fuchsia-200">
-                <Sparkles className="h-3 w-3" />
-                Propia
+                <Sparkles className="h-2.5 w-2.5" />
+                <span>Propia</span>
               </span>
             )}
             <AgeBadge ageGuidance={displayedAgeGuidance} size="sm" />
           </div>
         </div>
 
-        <h3 className="mt-3 text-lg font-bold tracking-tight text-white group-hover:text-indigo-200 transition-colors">
-          {work.title}
-        </h3>
-        <p className="mt-0.5 text-xs text-slate-300/90">
-          {work.creator} · {work.year}
-          {work.studio ? ` · ${work.studio}` : ""}
-        </p>
+        {/* Bloque inferior sobre portada: título + metadatos */}
+        <div className="relative z-10 mt-5">
+          <h3 className="line-clamp-1 text-base sm:text-lg font-extrabold tracking-tight text-white group-hover:text-indigo-200 transition-colors">
+            {work.title}
+          </h3>
+          <p className="mt-0.5 truncate text-[11px] font-medium text-slate-300/90">
+            {work.year} · {work.genre}
+          </p>
+        </div>
       </div>
 
-      {/* Body */}
-      <div className="flex flex-1 flex-col justify-between p-4 pt-3.5">
-        <div>
-          <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
-            {work.genre}
-          </span>
-          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-300">
+      {/* Cuerpo compacto estilo ficha rápida */}
+      <div className="flex flex-1 flex-col justify-between gap-3 p-3.5">
+        <div className="space-y-2.5">
+          <p className="line-clamp-2 text-xs leading-relaxed text-slate-300">
             {work.synopsis}
           </p>
 
-          {/* Interactive stage switcher for tonal-shift works */}
+          {/* Selector de etapas si la obra cambia de tono */}
           {hasSegments && work.segments && (
             <div
-              className="mt-3 flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-slate-950/75 p-1"
+              className="flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-slate-950/75 p-1"
               onClick={(e) => e.stopPropagation()}
             >
               {work.segments.map((seg, idx) => {
                 const segMax = getMaxIntensity(seg.warnings);
-                const segDot = segMax ? INTENSITY_MAP[segMax].barColor : "bg-emerald-400";
+                const segDot = segMax
+                  ? INTENSITY_MAP[segMax].barColor
+                  : "bg-emerald-400";
                 const isSelected = idx === segmentIndex;
                 return (
                   <button
@@ -124,14 +133,14 @@ export const WorkCard = memo(function WorkCard({
                     type="button"
                     onClick={() => setSegmentIndex(idx)}
                     className={[
-                      "flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition cursor-pointer",
+                      "flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1 text-[10px] font-semibold transition cursor-pointer",
                       isSelected
-                        ? "bg-white/15 text-white shadow-sm"
+                        ? "bg-white/15 text-white"
                         : "text-slate-400 hover:bg-white/5 hover:text-slate-200",
                     ].join(" ")}
                   >
-                    <span className={`h-2 w-2 rounded-full ${segDot}`} />
-                    <span>{seg.label}</span>
+                    <span className={`h-1.5 w-1.5 rounded-full ${segDot}`} />
+                    <span className="truncate">{seg.label}</span>
                   </button>
                 );
               })}
@@ -139,28 +148,27 @@ export const WorkCard = memo(function WorkCard({
           )}
         </div>
 
-        {/* Colored Emoji Intensity Bubbles */}
-        <div className="mt-4 pt-3.5 border-t border-white/10">
-          <div className="mb-2.5 flex items-center justify-between">
-            <span className="text-[11px] font-medium text-slate-400">
-              {activeSegment
-                ? `${activeSegment.label} · Advertencias (${displayedWarnings.length})`
-                : `Advertencias (${displayedWarnings.length})`}
+        {/* Fila inferior: burbujas + pico máximo */}
+        <div className="border-t border-white/10 pt-3">
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <span className="truncate text-[10px] font-medium text-slate-400">
+              {work.creator}
+              {work.studio ? ` · ${work.studio}` : ""}
             </span>
             {maxConfig ? (
               <span
-                className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${maxConfig.badgeBg} ${maxConfig.badgeText}`}
+                className={`shrink-0 inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold ${maxConfig.badgeBg} ${maxConfig.badgeText}`}
               >
-                Máx: {maxConfig.label}
+                {maxConfig.label}
               </span>
             ) : (
-              <span className="text-[10px] font-medium text-emerald-300">
-                Sin advertencias
+              <span className="shrink-0 text-[10px] font-medium text-emerald-300">
+                Sin alertas
               </span>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             {sortedWarnings.length > 0 ? (
               sortedWarnings.map((w) => (
                 <EmojiBubble
@@ -172,7 +180,7 @@ export const WorkCard = memo(function WorkCard({
                 />
               ))
             ) : (
-              <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-xs text-emerald-200">
+              <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] text-emerald-200">
                 🌿 Apta sin alertas destacadas
               </span>
             )}

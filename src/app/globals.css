@@ -17,8 +17,22 @@ body {
   min-height: 100vh;
 }
 
+button,
+a {
+  touch-action: manipulation;
+}
+
 .font-quicksand {
   font-family: var(--font-quicksand);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* ==================== Animaciones de interfaz ==================== */
@@ -61,6 +75,21 @@ body {
   to {
     transform: scaleX(1);
   }
+}
+
+@keyframes heroProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-hero-progress {
+  transform-origin: left center;
+  animation: heroProgress 5000ms linear both;
+  will-change: transform;
 }
 
 .animate-fade-in {

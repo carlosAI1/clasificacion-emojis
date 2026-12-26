@@ -9,7 +9,13 @@
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, {
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import dynamic from "next/dynamic";
 import { INITIAL_CATALOG } from "@/data/catalog";
 import {
@@ -57,8 +63,15 @@ const INITIAL_OPEN_GROUPS: Record<WarningGroupId, boolean> =
     {} as Record<WarningGroupId, boolean>
   );
 
+const INDEXED_WARNINGS = WARNING_CATEGORIES.map((cat) => ({
+  cat,
+  haystack:
+    `${cat.emoji} ${cat.label} ${cat.shortLabel} ${cat.description} ${cat.formatNotes} ${Object.values(cat.levelExamples).join(" ")}`.toLowerCase(),
+}));
+
 export function GlossaryView() {
   const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
   const [selectedGroup, setSelectedGroup] = useState<WarningGroupId | "all">(
     "all"
   );
@@ -125,16 +138,13 @@ export function GlossaryView() {
   });
 
   const filteredCategories = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return WARNING_CATEGORIES.filter((cat) => {
+    const q = deferredQuery.trim().toLowerCase();
+    return INDEXED_WARNINGS.filter(({ cat, haystack }) => {
       if (selectedGroup !== "all" && cat.group !== selectedGroup) return false;
       if (!q) return true;
-      const examplesText = Object.values(cat.levelExamples).join(" ");
-      const haystack =
-        `${cat.emoji} ${cat.label} ${cat.shortLabel} ${cat.description} ${cat.formatNotes} ${examplesText}`.toLowerCase();
       return haystack.includes(q);
-    });
-  }, [query, selectedGroup]);
+    }).map(({ cat }) => cat);
+  }, [deferredQuery, selectedGroup]);
 
   const groupedCategories = useMemo(
     () =>
@@ -145,7 +155,7 @@ export function GlossaryView() {
     [filteredCategories]
   );
 
-  const isSearching = query.trim().length > 0;
+  const isSearching = deferredQuery.trim().length > 0;
 
   const allVisibleExpanded =
     groupedCategories.length > 0 &&
@@ -173,17 +183,17 @@ export function GlossaryView() {
     }
   };
 
-  const setLevel = (id: WarningId, level: IntensityLevel) => {
+  const setLevel = useCallback((id: WarningId, level: IntensityLevel) => {
     setPreviewLevels((prev) => ({ ...prev, [id]: level }));
-  };
+  }, []);
 
-  const cycleLevel = (id: WarningId) => {
+  const cycleLevel = useCallback((id: WarningId) => {
     setPreviewLevels((prev) => {
       const current = prev[id] ?? 2;
       const next = (current < 4 ? current + 1 : 1) as IntensityLevel;
       return { ...prev, [id]: next };
     });
-  };
+  }, []);
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">

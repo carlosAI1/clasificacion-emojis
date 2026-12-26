@@ -8,7 +8,7 @@
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { memo, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   INTENSITY_LEVELS,
@@ -50,7 +50,7 @@ function getWarningIntensityInWork(
   return max;
 }
 
-export function GlossaryWorksModal({
+export const GlossaryWorksModal = memo(function GlossaryWorksModal({
   warningId,
   works,
   disableEscape = false,
@@ -222,7 +222,11 @@ export function GlossaryWorksModal({
                   </div>
 
                   <div className="flex shrink-0 items-center gap-2">
-                    <AgeBadge ageGuidance={work.ageGuidance} size="xs" />
+                    <AgeBadge
+                      ageGuidance={work.ageGuidance}
+                      size="xs"
+                      shape="circle"
+                    />
                     <span
                       className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${lvl.badgeBg} ${lvl.badgeText}`}
                     >
@@ -258,4 +262,4 @@ export function GlossaryWorksModal({
       </div>
     </div>
   );
-}
+});

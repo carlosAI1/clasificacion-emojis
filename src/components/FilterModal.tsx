@@ -8,7 +8,7 @@
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
-import React from "react";
+import React, { memo } from "react";
 import { WARNING_CATEGORIES, WARNING_GROUPS } from "@/data/warnings";
 import { MediaType, WarningId } from "@/types/content";
 import {
@@ -83,7 +83,12 @@ const YEAR_PRESETS = [
   { label: "Recientes (2023+)", from: "2023", to: "" },
 ];
 
-export function FilterModal({
+const GROUPED_WARNINGS = WARNING_GROUPS.map((group) => ({
+  group,
+  items: WARNING_CATEGORIES.filter((c) => c.group === group.id),
+}));
+
+export const FilterModal = memo(function FilterModal({
   open,
   onClose,
   filters,
@@ -371,11 +376,7 @@ export function FilterModal({
         </div>
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          {WARNING_GROUPS.map((group) => {
-            const items = WARNING_CATEGORIES.filter(
-              (c) => c.group === group.id
-            );
-            return (
+          {GROUPED_WARNINGS.map(({ group, items }) => (
               <div key={group.id} className="space-y-1.5">
                 <span className="block text-[11px] font-medium text-slate-400">
                   {group.label}
@@ -404,8 +405,7 @@ export function FilterModal({
                   ))}
                 </div>
               </div>
-            );
-          })}
+          ))}
         </div>
       </div>
 
@@ -434,4 +434,4 @@ export function FilterModal({
       </div>
     </div>
   );
-}
+});
