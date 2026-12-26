@@ -95,7 +95,7 @@ export const CatalogRail = memo(function CatalogRail({
         {works.map((work) => (
           <div
             key={work.id}
-            className="w-[290px] sm:w-[325px] shrink-0 snap-start"
+            className="w-72.5 sm:w-81.25 shrink-0 snap-start"
           >
             <WorkCard work={work} onSelect={onSelectWork} />
           </div>

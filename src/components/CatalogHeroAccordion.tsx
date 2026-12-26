@@ -103,21 +103,25 @@ export const CatalogHeroAccordion = memo(function CatalogHeroAccordion({
               {/* ESTADO CONTRAÍDO: Número + edad circular + título en vertical */}
               <div
                 className={[
-                  "absolute inset-0 z-10 flex flex-col items-center justify-between py-5 px-2 transition-opacity duration-300",
+                  "absolute inset-0 z-10 flex flex-col items-center justify-between py-5 px-2",
                   isActive
-                    ? "pointer-events-none opacity-0"
-                    : "opacity-100 delay-150",
+                    ? "pointer-events-none opacity-0 transition-opacity duration-150"
+                    : "opacity-100 transition-opacity duration-300 delay-300",
                 ].join(" ")}
               >
                 <div className="flex flex-col items-center gap-2">
                   <span className="font-quicksand text-[11px] font-bold tracking-widest text-white/60">
                     {slideNumber}
                   </span>
-                  <AgeBadge ageGuidance={work.ageGuidance} size="xs" />
+                  <AgeBadge
+                    ageGuidance={work.ageGuidance}
+                    size="xs"
+                    orientation="vertical"
+                  />
                 </div>
 
                 <div className="flex flex-1 items-center justify-center overflow-hidden py-3">
-                  <span className="hero-vertical-title max-h-60 truncate text-xs xl:text-sm font-bold uppercase tracking-[0.18em] text-white/90 group-hover:text-white transition-colors">
+                  <span className="hero-vertical-title max-h-60 truncate text-xs xl:text-sm font-bold uppercase tracking-[0.18em] text-white/85 transition-[color,transform] duration-200 group-hover:text-white">
                     {work.title}
                   </span>
                 </div>
@@ -127,13 +131,13 @@ export const CatalogHeroAccordion = memo(function CatalogHeroAccordion({
                 </span>
               </div>
 
-              {/* ESTADO EXPANDIDO (ACTIVO): Contenido cinematográfico completo */}
+              {/* ESTADO EXPANDIDO (ACTIVO): Contenido con ancho mínimo fijo para evitar reflow al plegarse */}
               <div
                 className={[
-                  "relative z-10 flex h-full w-full flex-col justify-between p-8 xl:p-10 transition-[opacity,transform] duration-500",
+                  "absolute inset-0 z-10 flex h-full min-w-150 xl:min-w-185 flex-col justify-between p-8 xl:p-10",
                   isActive
-                    ? "opacity-100 translate-y-0 delay-200 pointer-events-auto"
-                    : "opacity-0 translate-y-3 pointer-events-none",
+                    ? "opacity-100 translate-x-0 transition-[opacity,transform] duration-400 delay-220 ease-out pointer-events-auto"
+                    : "opacity-0 -translate-x-2 transition-[opacity,transform] duration-150 ease-in pointer-events-none",
                 ].join(" ")}
               >
                 {/* Fila superior: badges + contador */}
@@ -200,6 +204,7 @@ export const CatalogHeroAccordion = memo(function CatalogHeroAccordion({
                         intensity={w.intensity}
                         note={w.note}
                         size="sm"
+                        showTooltip={false}
                       />
                     ))}
                   </div>

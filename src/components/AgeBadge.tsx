@@ -13,6 +13,7 @@ interface AgeBadgeProps {
   ageGuidance: string;
   size?: "xs" | "sm" | "md";
   shape?: "pill" | "circle";
+  orientation?: "horizontal" | "vertical";
   className?: string;
 }
 
@@ -44,17 +45,20 @@ export const AgeBadge = memo(function AgeBadge({
   ageGuidance,
   size = "sm",
   shape = "circle",
+  orientation = "horizontal",
   className = "",
 }: AgeBadgeProps) {
   const { start, end, isRange, label } = parseAgeRange(ageGuidance);
 
   if (shape === "circle") {
     if (isRange) {
+      const isVertical = orientation === "vertical";
       return (
         <span
           title={`Cambio de tono: ${start.title} → ${end.title}`}
           className={[
-            "keep-dark font-quicksand inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-bold text-white",
+            "keep-dark font-quicksand inline-flex shrink-0 items-center whitespace-nowrap font-bold text-white",
+            isVertical ? "flex-col gap-0.5" : "flex-row gap-1",
             className,
           ].join(" ")}
         >
@@ -68,10 +72,10 @@ export const AgeBadge = memo(function AgeBadge({
             {start.label}
           </span>
           <span
-            className="text-[10px] leading-none text-slate-400"
+            className="text-[10px] leading-none text-slate-300"
             aria-hidden="true"
           >
-            →
+            {isVertical ? "↓" : "→"}
           </span>
           <span
             style={{ backgroundColor: end.accentHex }}
