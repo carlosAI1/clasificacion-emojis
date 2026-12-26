@@ -1,18 +1,32 @@
 /**
  * @file rtveChannels.ts
- * @description Paleta oficial de canales de RTVE para la línea gráfica inspirada en
- * la renovación visual de RTVE (moscas limpias en blanco con haces de luz y colores
- * identitarios de cada cadena: La 1, La 2, 24h, Teledeporte, Clan y RTVE Play).
+ * @description Paleta oficial de canales de RTVE para la línea gráfica basada en la
+ * renovación visual de 2026 (logotipos oficiales blancos en SVG y colores identitarios
+ * de cada cadena: La 1, La 2, 24h, Teledeporte, Clan, RTVE Play, TVE Internacional y Star TVE).
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
-export type RtveChannelId = "la1" | "la2" | "24h" | "tdp" | "clan" | "play";
+export type RtveChannelId =
+  | "la1"
+  | "la2"
+  | "24h"
+  | "tdp"
+  | "clan"
+  | "play"
+  | "internacional"
+  | "star";
 
 export interface RtveChannelConfig {
   id: RtveChannelId;
   name: string;
-  /** Etiqueta minimalista de la mosca blanca en antena. */
+  /** Etiqueta textual corta para accesibilidad y resumen. */
   mosca: string;
+  /** Ruta pública del logotipo oficial 2026 en SVG blanco. */
+  logoSrc: string;
+  /** Altura óptica del SVG dentro de la barra broadcast. */
+  logoHeightClass: string;
+  /** Dimensiones ópticas del SVG en el selector de canales. */
+  selectorSizeClass: string;
   primaryHex: string;
   secondaryHex: string;
   /** Degradado luminoso principal de la barra. */
@@ -28,6 +42,9 @@ export const RTVE_CHANNELS: RtveChannelConfig[] = [
     id: "la1",
     name: "La 1",
     mosca: "1",
+    logoSrc: "/logos/rtve/la1.svg",
+    logoHeightClass: "h-7 sm:h-8",
+    selectorSizeClass: "h-4.5 w-3",
     primaryHex: "#0066FF",
     secondaryHex: "#38BDF8",
     barGradient:
@@ -41,6 +58,9 @@ export const RTVE_CHANNELS: RtveChannelConfig[] = [
     id: "la2",
     name: "La 2",
     mosca: "2",
+    logoSrc: "/logos/rtve/la2.svg",
+    logoHeightClass: "h-7 sm:h-8",
+    selectorSizeClass: "h-4.5 w-3.5",
     primaryHex: "#00B894",
     secondaryHex: "#34D399",
     barGradient:
@@ -54,6 +74,9 @@ export const RTVE_CHANNELS: RtveChannelConfig[] = [
     id: "24h",
     name: "24h",
     mosca: "24h",
+    logoSrc: "/logos/rtve/24h.svg",
+    logoHeightClass: "h-5 sm:h-6",
+    selectorSizeClass: "h-4 w-8.5",
     primaryHex: "#E11D48",
     secondaryHex: "#FB7185",
     barGradient:
@@ -67,6 +90,9 @@ export const RTVE_CHANNELS: RtveChannelConfig[] = [
     id: "tdp",
     name: "Teledeporte",
     mosca: "tdp",
+    logoSrc: "/logos/rtve/tdp.svg",
+    logoHeightClass: "h-5.5 sm:h-6.5",
+    selectorSizeClass: "h-4 w-6.5",
     primaryHex: "#F97316",
     secondaryHex: "#FDBA74",
     barGradient:
@@ -80,6 +106,9 @@ export const RTVE_CHANNELS: RtveChannelConfig[] = [
     id: "clan",
     name: "Clan",
     mosca: "clan",
+    logoSrc: "/logos/rtve/clan.svg",
+    logoHeightClass: "h-5 sm:h-6",
+    selectorSizeClass: "h-4 w-9.5",
     primaryHex: "#EC4899",
     secondaryHex: "#F472B6",
     barGradient:
@@ -93,6 +122,9 @@ export const RTVE_CHANNELS: RtveChannelConfig[] = [
     id: "play",
     name: "RTVE Play",
     mosca: "play",
+    logoSrc: "/logos/rtve/play.svg",
+    logoHeightClass: "h-5 sm:h-6",
+    selectorSizeClass: "h-4 w-12",
     primaryHex: "#FF6B00",
     secondaryHex: "#F59E0B",
     barGradient:
@@ -101,6 +133,38 @@ export const RTVE_CHANNELS: RtveChannelConfig[] = [
     dotClass: "bg-[#FF6B00]",
     activeButtonClass:
       "border-amber-400/70 bg-[#FF6B00]/25 text-white ring-1 ring-amber-400/40",
+  },
+  {
+    id: "internacional",
+    name: "TVE Internacional",
+    mosca: "tve",
+    logoSrc: "/logos/rtve/internacional.svg",
+    logoHeightClass: "h-5.5 sm:h-6.5",
+    selectorSizeClass: "h-4 w-7",
+    primaryHex: "#0172FF",
+    secondaryHex: "#60A5FA",
+    barGradient:
+      "linear-gradient(115deg, rgba(1,114,255,0.92) 0%, rgba(12,24,48,0.93) 42%, rgba(8,14,28,0.95) 100%)",
+    borderClass: "border-blue-400/55",
+    dotClass: "bg-[#0172FF]",
+    activeButtonClass:
+      "border-blue-400/70 bg-[#0172FF]/25 text-white ring-1 ring-blue-400/40",
+  },
+  {
+    id: "star",
+    name: "Star TVE",
+    mosca: "star",
+    logoSrc: "/logos/rtve/star.svg",
+    logoHeightClass: "h-5 sm:h-6",
+    selectorSizeClass: "h-4 w-9.5",
+    primaryHex: "#00C54E",
+    secondaryHex: "#4ADE80",
+    barGradient:
+      "linear-gradient(115deg, rgba(0,197,78,0.9) 0%, rgba(10,32,22,0.93) 42%, rgba(7,18,14,0.95) 100%)",
+    borderClass: "border-green-400/55",
+    dotClass: "bg-[#00C54E]",
+    activeButtonClass:
+      "border-green-400/70 bg-[#00C54E]/25 text-white ring-1 ring-green-400/40",
   },
 ];
 

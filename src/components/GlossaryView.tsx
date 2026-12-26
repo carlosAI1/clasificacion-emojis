@@ -199,7 +199,7 @@ export function GlossaryView() {
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
       <SiteHeader active="glosario" />
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
+      <main className="w-full px-4 py-8 sm:px-6 lg:px-10 xl:px-12 space-y-6">
         {/* Cabecera explicativa */}
         <section className="rounded-2xl border border-white/10 bg-[#0f131d] p-6 sm:p-8 space-y-6">
           <div className="max-w-3xl space-y-2">
@@ -393,7 +393,7 @@ export function GlossaryView() {
                       id={`glossary-group-${group.id}`}
                       className="border-t border-white/10 p-4 sm:p-5"
                     >
-                      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+                      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 2xl:grid-cols-3">
                         {items.map((cat) => {
                           const currentLevel = previewLevels[cat.id] ?? 2;
                           return (

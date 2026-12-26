@@ -407,7 +407,7 @@ export function SimulatorView() {
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
       <SiteHeader active="simulador" />
 
-      <main className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8 space-y-6">
+      <main className="w-full px-3 py-6 sm:px-6 lg:px-10 xl:px-12 sm:py-8 space-y-6">
         {/* Barra superior de modo y desplegable de obras */}
         <div className="relative z-30 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -704,27 +704,52 @@ export function SimulatorView() {
                     <span className="mr-0.5 text-[11px] font-semibold opacity-75">
                       Canal:
                     </span>
-                    {RTVE_CHANNELS.map((ch) => (
-                      <button
-                        key={ch.id}
-                        type="button"
-                        onClick={() => {
-                          setRtveChannel(ch.id);
-                          triggerAgeSound(activeAgeId);
-                        }}
-                        className={[
-                          "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
-                          rtveChannel === ch.id
-                            ? ch.activeButtonClass
-                            : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white",
-                        ].join(" ")}
-                      >
-                        <span
-                          className={`h-2 w-2 rounded-full ${ch.dotClass}`}
-                        />
-                        <span>{ch.name}</span>
-                      </button>
-                    ))}
+                    {RTVE_CHANNELS.map((ch) => {
+                      const isActive = rtveChannel === ch.id;
+                      return (
+                        <button
+                          key={ch.id}
+                          type="button"
+                          aria-label={ch.name}
+                          aria-pressed={isActive}
+                          title={ch.name}
+                          onClick={() => {
+                            setRtveChannel(ch.id);
+                            triggerAgeSound(activeAgeId);
+                          }}
+                          style={
+                            isActive
+                              ? {
+                                  borderColor: ch.primaryHex,
+                                  boxShadow: `0 0 0 1px ${ch.primaryHex}66`,
+                                }
+                              : undefined
+                          }
+                          className={[
+                            "inline-flex h-8 items-center justify-center rounded-lg border px-2.5 transition cursor-pointer",
+                            isActive
+                              ? "bg-slate-950/90"
+                              : "border-white/10 bg-white/5 opacity-80 hover:border-white/25 hover:bg-white/10 hover:opacity-100",
+                          ].join(" ")}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`block ${ch.selectorSizeClass}`}
+                            style={{
+                              backgroundColor: ch.primaryHex,
+                              WebkitMaskImage: `url(${ch.logoSrc})`,
+                              maskImage: `url(${ch.logoSrc})`,
+                              WebkitMaskRepeat: "no-repeat",
+                              maskRepeat: "no-repeat",
+                              WebkitMaskPosition: "center",
+                              maskPosition: "center",
+                              WebkitMaskSize: "contain",
+                              maskSize: "contain",
+                            }}
+                          />
+                        </button>
+                      );
+                    })}
                   </div>
                 )}
               </div>
@@ -955,7 +980,7 @@ export function SimulatorView() {
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                         {groupItems.map((cat) => {
                           const maxAllowed =
                             AGE_RATING_MAP[customAge].maxByWarning[cat.id];

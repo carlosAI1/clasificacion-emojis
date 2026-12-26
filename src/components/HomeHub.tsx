@@ -45,7 +45,7 @@ export function HomeHub() {
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
       <SiteHeader active="inicio" />
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 space-y-8">
+      <main className="w-full px-4 py-8 sm:px-6 lg:px-10 xl:px-12 sm:py-10 space-y-8">
         {/* Hero principal */}
         <section className="rounded-2xl border border-white/10 bg-[#0f131d] p-6 sm:p-10">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">

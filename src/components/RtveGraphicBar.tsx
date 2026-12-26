@@ -2,10 +2,10 @@
 
 /**
  * @file RtveGraphicBar.tsx
- * @description Línea gráfica alternativa basada en la última identidad visual de RTVE:
- * cápsula broadcast uniforme de bordes redondeados sin rupturas, degradado en el color
- * oficial de cada canal (La 1, La 2, 24h, Teledeporte, Clan y RTVE Play), mosca limpia
- * en blanco (`rtve` + canal en Quicksand), círculo de edad español y burbujas de advertencia.
+ * @description Línea gráfica alternativa basada en la renovación visual de RTVE 2026:
+ * cápsula broadcast uniforme de bordes redondeados, degradado en el color oficial de
+ * cada canal (La 1, La 2, 24h, Teledeporte, Clan, RTVE Play, TVE Internacional y Star TVE),
+ * logotipo oficial blanco en formato SVG, círculo de edad español y burbujas de advertencia.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -83,18 +83,19 @@ export const RtveGraphicBar = memo(function RtveGraphicBar({
           />
         </div>
 
-        {/* Mosca limpia blanca minimalista de la nueva línea gráfica de rtve */}
+        {/* Logotipo oficial 2026 en blanco (SVG) */}
         <div
           style={{ animationDelay: "140ms" }}
-          className="animate-bar-rtve-item-in relative z-10 flex items-baseline gap-1.5 pr-1 select-none antialiased"
-          title={`Línea gráfica rtve · ${channel.name}`}
+          className="animate-bar-rtve-item-in relative z-10 flex items-center justify-center pr-1 select-none"
+          title={`Línea gráfica RTVE 2026 · ${channel.name}`}
         >
-          <span className="font-quicksand text-lg sm:text-xl font-extrabold lowercase leading-none tracking-tight text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.55),0_2px_8px_rgba(0,0,0,0.45)]">
-            rtve
-          </span>
-          <span className="font-quicksand text-lg sm:text-xl font-extrabold leading-none tracking-tight text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.55),0_2px_8px_rgba(0,0,0,0.45)]">
-            {channel.mosca}
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={channel.logoSrc}
+            alt={channel.name}
+            draggable={false}
+            className={`${channel.logoHeightClass} w-auto max-w-28 object-contain`}
+          />
         </div>
 
         {/* Separador vertical luminoso con desvanecido suave */}
