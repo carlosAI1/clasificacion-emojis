@@ -2,10 +2,10 @@
 
 /**
  * @file SimulatorView.tsx
- * @description Sección interactiva y responsive del Simulador (`/simulador`) de CareMoji con barra
- * Liquid Glass en tamaño compacto (aparición secuencial: edad en Quicksand -> advertencias con nombre ->
- * repliegue automático de nombres), desplegable simplificado de obras junto a Modo Obras y modo
- * Personalizado con bloqueo automático de advertencias e intensidades según la normativa española.
+ * @description Sección interactiva y responsive del Simulador (`/simulador`) de CareMoji con
+ * barra Liquid Glass y Línea Gráfica RTVE (animaciones naturales de aparición, sonidos
+ * sintetizados vinculados a la edad vía Web Audio API, botón de repetición), desplegable de
+ * obras en Modo Obras y Modo Personalizado con bloqueo automático según la normativa española.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 

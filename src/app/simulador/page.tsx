@@ -7,6 +7,8 @@
 
 import type { Metadata } from "next";
 import { SimulatorView } from "@/components/SimulatorView";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 export const metadata: Metadata = {
   title: "Simulador Liquid Glass · CareMoji",
@@ -15,5 +17,11 @@ export const metadata: Metadata = {
 };
 
 export default function SimulatorPage() {
-  return <SimulatorView />;
+  return (
+    <>
+      <SimulatorView />
+      <Analytics />
+      <SpeedInsights />
+    </>
+  );
 }

@@ -7,6 +7,8 @@
 
 import type { Metadata } from "next";
 import { GlossaryView } from "@/components/GlossaryView";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 export const metadata: Metadata = {
   title: "Glosario de Emojis · CareMoji",
@@ -15,5 +17,11 @@ export const metadata: Metadata = {
 };
 
 export default function GlossaryPage() {
-  return <GlossaryView />;
+  return (
+    <>
+      <GlossaryView />
+      <Analytics />
+      <SpeedInsights />
+    </>
+  );
 }

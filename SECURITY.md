@@ -33,11 +33,13 @@ Si descubres una vulnerabilidad de seguridad en este proyecto, te agradecemos qu
 
 ## Alcance y modelo de seguridad
 
-CareMoji es una aplicación web construida con **Next.js (App Router)**, **React** y **TypeScript** con arquitectura orientada al cliente:
+CareMoji es una aplicación web construida con **Next.js**, **React** y **TypeScript** con arquitectura orientada al cliente:
 
 - **Sin base de datos ni autenticación de usuarios:** no se recopilan contraseñas, datos personales ni información financiera.
 - **Almacenamiento local (`localStorage`):** las obras personalizadas, la preferencia de *Modo seguro* y la selección de tema (*Claro / Oscuro*) se guardan únicamente en el navegador del usuario y nunca se envían a servidores externos.
-- **Renderizado seguro:** todo el contenido dinámico se renderiza mediante JSX de React sin uso de `dangerouslySetInnerHTML`, reduciendo el riesgo de XSS.
+- **Telemetría agregada y sin cookies:** `@vercel/analytics/next` y `@vercel/speed-insights/next` (en `src/app/layout.tsx`) recogen métricas agregadas de tráfico y rendimiento (*Core Web Vitals*) sin seguimiento personal ni cookies de terceros.
+- **Síntesis de audio en cliente:** los avisos sonoros del simulador (`src/lib/ageSounds.ts`) se generan localmente con Web Audio API, sin descargar recursos multimedia externos ni solicitar permisos de micrófono.
+- **Renderizado seguro:** todo el contenido dinámico se renderiza mediante JSX de React. El único uso de `dangerouslySetInnerHTML` es un script estático en `src/app/layout.tsx` sin entrada de usuario para aplicar el tema guardado (`caremoji_theme_v1`) antes del primer pintado.
 - **Dependencias:** se revisan periódicamente con `npm audit` para mitigar vulnerabilidades en paquetes de terceros.
 
 ### Fuera de alcance

@@ -7,6 +7,8 @@
 
 import type { Metadata } from "next";
 import { CatalogExplorer } from "@/components/CatalogExplorer";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 export const metadata: Metadata = {
   title: "Catálogo · CareMoji",
@@ -15,5 +17,11 @@ export const metadata: Metadata = {
 };
 
 export default function CatalogPage() {
-  return <CatalogExplorer />;
+  return (
+    <>
+      <CatalogExplorer />
+      <Analytics />
+      <SpeedInsights />
+    </>
+  );
 }

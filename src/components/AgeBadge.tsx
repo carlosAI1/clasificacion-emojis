@@ -1,8 +1,8 @@
 /**
  * @file AgeBadge.tsx
  * @description Pastilla unificada de clasificación por edad (normativa española en Quicksand).
- * Para obras con cambio de tono (ej. "7 → 16"), aplica un gradiente lineal horizontal desde
- * el color de la edad inicial a la izquierda hasta el color de la edad final a la derecha.
+ * Para obras con cambio de tono (ej. "7 → 16"), renderiza una cápsula compacta con dos
+ * pastillas independientes en sus colores oficiales separadas por una flecha.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
