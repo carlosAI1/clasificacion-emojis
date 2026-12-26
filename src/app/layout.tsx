@@ -1,12 +1,15 @@
 /**
  * @file layout.tsx
  * @description Layout raíz de Next.js con configuración de idioma, fuentes Inter y Quicksand
- * (vía next/font/google), inicialización sin parpadeos del tema Claro/Oscuro y metadatos SEO.
+ * (vía next/font/google), inicialización sin parpadeos del tema Claro/Oscuro, metadatos SEO
+ * e integración de Vercel Analytics y Speed Insights.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import type { Metadata } from "next";
 import { Inter, Quicksand } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 const inter = Inter({
@@ -53,6 +56,8 @@ export default function RootLayout({
       </head>
       <body className="antialiased selection:bg-indigo-500/35 selection:text-white">
         {children}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
