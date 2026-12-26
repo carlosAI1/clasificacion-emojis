@@ -8,7 +8,7 @@
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
-import React, { memo, useRef } from "react";
+import React, { memo, useMemo } from "react";
 import { INTENSITY_MAP, MEDIA_TYPE_MAP, getMaxIntensity } from "@/data/warnings";
 import { MediaWork } from "@/types/content";
 import { AgeBadge } from "./AgeBadge";
@@ -18,8 +18,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Info,
-  Pause,
-  Play,
   Shuffle,
   Sparkles,
 } from "lucide-react";
@@ -27,8 +25,6 @@ import {
 interface CatalogHeroAccordionProps {
   works: MediaWork[];
   activeIndex: number;
-  isPaused: boolean;
-  onTogglePause: () => void;
   onChangeIndex: (nextIndex: number) => void;
   onSelectWork: (work: MediaWork) => void;
   onReshuffle: () => void;
@@ -37,50 +33,44 @@ interface CatalogHeroAccordionProps {
 export const CatalogHeroAccordion = memo(function CatalogHeroAccordion({
   works,
   activeIndex,
-  isPaused,
-  onTogglePause,
   onChangeIndex,
   onSelectWork,
   onReshuffle,
 }: CatalogHeroAccordionProps) {
-  const touchStartX = useRef<number | null>(null);
-
-  if (works.length === 0) return null;
-
-  const safeIndex = activeIndex % works.length;
-  const activeWork = works[safeIndex];
-  const activeSortedWarnings = [...activeWork.warnings].sort(
-    (a, b) => b.intensity - a.intensity
+  const preparedWorks = useMemo(
+    () =>
+      works.map((work, idx) => {
+        const sortedWarnings = [...work.warnings].sort(
+          (a, b) => b.intensity - a.intensity
+        );
+        const maxIntensity = getMaxIntensity(work.warnings);
+        return {
+          work,
+          media: MEDIA_TYPE_MAP[work.mediaType],
+          sortedWarnings,
+          maxConfig: maxIntensity ? INTENSITY_MAP[maxIntensity] : null,
+          slideNumber: String(idx + 1).padStart(2, "0"),
+        };
+      }),
+    [works]
   );
 
-  const goPrev = () =>
-    onChangeIndex((safeIndex - 1 + works.length) % works.length);
-  const goNext = () => onChangeIndex((safeIndex + 1) % works.length);
+  if (preparedWorks.length === 0) return null;
+
+  const safeIndex = activeIndex % preparedWorks.length;
+  const activeEntry = preparedWorks[safeIndex];
+  const activeWork = activeEntry.work;
+  const activeSortedWarnings = activeEntry.sortedWarnings;
 
   return (
-    <section
-      aria-label="Obras destacadas"
-      aria-roledescription="carousel"
-      className="w-full"
-    >
-      {/* Anuncio accesible para lectores de pantalla al cambiar de obra */}
-      <span className="sr-only" aria-live="polite" aria-atomic="true">
-        Destacado {safeIndex + 1} de {works.length}: {activeWork.title},{" "}
-        {MEDIA_TYPE_MAP[activeWork.mediaType].singularLabel} ({activeWork.year})
-      </span>
+    <section aria-label="Obras destacadas" className="w-full">
       {/* ==================== ESCRITORIO (lg+): Acordeón expandible con títulos en vertical ==================== */}
       <div className="hidden lg:flex h-102.5 xl:h-110 w-full gap-2.5">
-        {works.map((work, idx) => {
-          const isActive = idx === safeIndex;
-          const media = MEDIA_TYPE_MAP[work.mediaType];
-          const sortedWarnings = [...work.warnings].sort(
-            (a, b) => b.intensity - a.intensity
-          );
-          const maxIntensity = getMaxIntensity(work.warnings);
-          const maxConfig = maxIntensity ? INTENSITY_MAP[maxIntensity] : null;
-          const slideNumber = String(idx + 1).padStart(2, "0");
+        {preparedWorks.map(
+          ({ work, media, sortedWarnings, maxConfig, slideNumber }, idx) => {
+            const isActive = idx === safeIndex;
 
-          return (
+            return (
             <div
               key={work.id}
               data-active={isActive}
@@ -106,24 +96,19 @@ export const CatalogHeroAccordion = memo(function CatalogHeroAccordion({
                   : "border-white/12 cursor-pointer hover:border-white/30",
               ].join(" ")}
             >
-              {/* Viñetas cinematográficas con fundido cruzado suave */}
+              {/* Viñetas cinematográficas */}
               <div
                 aria-hidden="true"
                 className={[
-                  "pointer-events-none absolute inset-0 bg-linear-to-r from-slate-950/92 via-slate-950/60 to-slate-950/20 transition-opacity duration-500",
-                  isActive ? "opacity-100" : "opacity-0",
+                  "pointer-events-none absolute inset-0 transition-opacity duration-500",
+                  isActive
+                    ? "bg-linear-to-r from-slate-950/92 via-slate-950/60 to-slate-950/25 opacity-100"
+                    : "bg-slate-950/55 group-hover:bg-slate-950/35 opacity-100",
                 ].join(" ")}
               />
               <div
                 aria-hidden="true"
-                className={[
-                  "pointer-events-none absolute inset-0 bg-slate-950/55 transition-opacity duration-500 group-hover:bg-slate-950/35",
-                  isActive ? "opacity-0" : "opacity-100",
-                ].join(" ")}
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/90 via-transparent to-black/25"
+                className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/90 via-transparent to-black/30"
               />
 
               {/* ESTADO CONTRAÍDO: Número + edad circular + título en vertical */}
@@ -147,7 +132,7 @@ export const CatalogHeroAccordion = memo(function CatalogHeroAccordion({
                 </div>
 
                 <div className="flex flex-1 items-center justify-center overflow-hidden py-3">
-                  <span className="hero-vertical-title max-h-60 truncate text-xs xl:text-sm font-bold uppercase tracking-[0.18em] text-white/85 transition-colors duration-200 group-hover:text-white">
+                  <span className="hero-vertical-title max-h-60 truncate text-xs xl:text-sm font-bold uppercase tracking-[0.18em] text-white/85 transition-[color,transform] duration-200 group-hover:text-white">
                     {work.title}
                   </span>
                 </div>
@@ -162,8 +147,8 @@ export const CatalogHeroAccordion = memo(function CatalogHeroAccordion({
                 className={[
                   "absolute inset-0 z-10 flex h-full min-w-150 xl:min-w-185 flex-col justify-between p-8 xl:p-10",
                   isActive
-                    ? "opacity-100 translate-y-0 transition-[opacity,transform] duration-400 delay-200 ease-out pointer-events-auto"
-                    : "opacity-0 translate-y-2 transition-[opacity,transform] duration-150 ease-in pointer-events-none",
+                    ? "opacity-100 translate-x-0 transition-[opacity,transform] duration-400 delay-220 ease-out pointer-events-auto"
+                    : "opacity-0 -translate-x-2 transition-[opacity,transform] duration-150 ease-in pointer-events-none",
                 ].join(" ")}
               >
                 {/* Fila superior: badges + contador */}
@@ -255,28 +240,9 @@ export const CatalogHeroAccordion = memo(function CatalogHeroAccordion({
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
-                        onTogglePause();
-                      }}
-                      aria-label={
-                        isPaused
-                          ? "Reanudar rotación automática"
-                          : "Pausar rotación automática"
-                      }
-                      aria-pressed={isPaused}
-                      title={isPaused ? "Reanudar rotación" : "Pausar rotación"}
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white transition hover:bg-white/20 cursor-pointer"
-                    >
-                      {isPaused ? (
-                        <Play className="h-3.5 w-3.5" />
-                      ) : (
-                        <Pause className="h-3.5 w-3.5" />
-                      )}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        goPrev();
+                        onChangeIndex(
+                          (safeIndex - 1 + works.length) % works.length
+                        );
                       }}
                       aria-label="Destacado anterior"
                       className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white transition hover:bg-white/20 cursor-pointer"
@@ -287,7 +253,7 @@ export const CatalogHeroAccordion = memo(function CatalogHeroAccordion({
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
-                        goNext();
+                        onChangeIndex((safeIndex + 1) % works.length);
                       }}
                       aria-label="Siguiente destacado"
                       className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white transition hover:bg-white/20 cursor-pointer"
@@ -299,7 +265,7 @@ export const CatalogHeroAccordion = memo(function CatalogHeroAccordion({
               </div>
 
               {/* Barra inferior de progreso automático (5 s) solo en el panel activo */}
-              {isActive && !isPaused && (
+              {isActive && (
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1 bg-white/15"
@@ -315,23 +281,10 @@ export const CatalogHeroAccordion = memo(function CatalogHeroAccordion({
         })}
       </div>
 
-      {/* ==================== MÓVIL / TABLET (< lg): Banner accesible con gestos y controles táctiles ==================== */}
+      {/* ==================== MÓVIL / TABLET (< lg): Banner fluido + barra de próximos ==================== */}
       <div className="lg:hidden">
         <div
-          onTouchStart={(e) => {
-            touchStartX.current = e.touches[0]?.clientX ?? null;
-          }}
-          onTouchEnd={(e) => {
-            if (touchStartX.current === null) return;
-            const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
-            const delta = endX - touchStartX.current;
-            touchStartX.current = null;
-            if (Math.abs(delta) > 45) {
-              if (delta < 0) goNext();
-              else goPrev();
-            }
-          }}
-          className={`keep-dark relative flex min-h-85 flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-linear-to-br ${activeWork.accentGradient} p-5 sm:p-6 shadow-2xl transition-colors duration-500`}
+          className={`keep-dark relative flex min-h-85 flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-linear-to-br ${activeWork.accentGradient} p-6 shadow-2xl transition-colors duration-500`}
         >
           <div
             aria-hidden="true"
@@ -346,47 +299,27 @@ export const CatalogHeroAccordion = memo(function CatalogHeroAccordion({
             key={activeWork.id}
             className="animate-fade-in relative z-10 space-y-3.5"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
-                  <Sparkles className="h-3 w-3 text-amber-300" />
-                  <span>
-                    {safeIndex + 1}/{works.length} ·{" "}
-                    {MEDIA_TYPE_MAP[activeWork.mediaType].label}
-                  </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+                <Sparkles className="h-3 w-3 text-amber-300" />
+                <span>
+                  {safeIndex + 1}/{works.length} ·{" "}
+                  {MEDIA_TYPE_MAP[activeWork.mediaType].label}
                 </span>
-                <AgeBadge ageGuidance={activeWork.ageGuidance} size="sm" />
-              </div>
-
-              <button
-                type="button"
-                onClick={onTogglePause}
-                aria-label={
-                  isPaused
-                    ? "Reanudar rotación automática"
-                    : "Pausar rotación automática"
-                }
-                aria-pressed={isPaused}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/45 text-white transition hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
-              >
-                {isPaused ? (
-                  <Play className="h-4 w-4" />
-                ) : (
-                  <Pause className="h-4 w-4" />
-                )}
-              </button>
+              </span>
+              <AgeBadge ageGuidance={activeWork.ageGuidance} size="sm" />
             </div>
 
             <div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
                 {activeWork.title}
               </h1>
-              <p className="mt-1 text-xs text-slate-200/90">
+              <p className="mt-1 text-xs text-slate-300">
                 {activeWork.year} · {activeWork.creator} · {activeWork.genre}
               </p>
             </div>
 
-            <p className="line-clamp-3 text-xs sm:text-sm leading-relaxed text-slate-100/90">
+            <p className="line-clamp-3 text-xs leading-relaxed text-slate-200/90">
               {activeWork.synopsis}
             </p>
 
@@ -398,88 +331,51 @@ export const CatalogHeroAccordion = memo(function CatalogHeroAccordion({
                   intensity={w.intensity}
                   note={w.note}
                   size="sm"
-                  showTooltip={false}
                 />
               ))}
             </div>
           </div>
 
-          {/* Controles táctiles accesibles (área >= 40px) */}
-          <div className="relative z-10 mt-5 space-y-3 border-t border-white/15 pt-4">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => onSelectWork(activeWork)}
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-bold text-slate-950 shadow transition hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 cursor-pointer"
-                >
-                  <Info className="h-4 w-4" />
-                  <span>Ver ficha</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={onReshuffle}
-                  aria-label="Generar otra selección aleatoria de destacados"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/25 bg-white/10 text-white transition hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
-                >
-                  <Shuffle className="h-4 w-4" />
-                </button>
-              </div>
-
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={goPrev}
-                  aria-label="Obra destacada anterior"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white transition hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={goNext}
-                  aria-label="Siguiente obra destacada"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white transition hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
-                >
-                  <ChevronRight className="h-5 w-5" />
-                </button>
-              </div>
+          <div className="relative z-10 mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onSelectWork(activeWork)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-bold text-slate-950 shadow transition hover:bg-slate-200 cursor-pointer"
+              >
+                <Info className="h-3.5 w-3.5" />
+                <span>Ver ficha</span>
+              </button>
+              <button
+                type="button"
+                onClick={onReshuffle}
+                aria-label="Otra selección aleatoria"
+                className="inline-flex items-center gap-1 rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/20 cursor-pointer"
+              >
+                <Shuffle className="h-3.5 w-3.5" />
+              </button>
             </div>
 
-            {/* Indicadores de diapositiva accesibles */}
-            <div
-              className="flex items-center justify-center gap-1.5"
-              role="tablist"
-              aria-label="Seleccionar obra destacada"
-            >
+            <div className="flex items-center gap-1.5">
               {works.map((w, idx) => {
                 const isCurrent = idx === safeIndex;
                 return (
                   <button
                     key={w.id}
                     type="button"
-                    role="tab"
-                    aria-selected={isCurrent}
-                    aria-label={`Destacado ${idx + 1} de ${works.length}: ${w.title}`}
+                    aria-label={`Ver ${w.title}`}
                     onClick={() => onChangeIndex(idx)}
-                    className="flex h-6 items-center justify-center px-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full cursor-pointer"
+                    className={[
+                      "relative h-1.5 overflow-hidden rounded-full transition-all duration-300 cursor-pointer",
+                      isCurrent ? "w-8 bg-white/30" : "w-2 bg-white/35",
+                    ].join(" ")}
                   >
-                    <span
-                      className={[
-                        "relative block h-1.5 overflow-hidden rounded-full transition-all duration-300",
-                        isCurrent ? "w-8 bg-white/30" : "w-2 bg-white/40",
-                      ].join(" ")}
-                    >
-                      {isCurrent && !isPaused && (
-                        <span
-                          key={`mobile-progress-${activeWork.id}-${safeIndex}`}
-                          className="animate-hero-progress absolute inset-0 rounded-full bg-white"
-                        />
-                      )}
-                      {isCurrent && isPaused && (
-                        <span className="absolute inset-0 rounded-full bg-white" />
-                      )}
-                    </span>
+                    {isCurrent && (
+                      <span
+                        key={`mobile-progress-${activeWork.id}-${safeIndex}`}
+                        className="animate-hero-progress absolute inset-0 rounded-full bg-white"
+                      />
+                    )}
                   </button>
                 );
               })}

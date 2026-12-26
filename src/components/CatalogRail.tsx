@@ -21,6 +21,8 @@ interface CatalogRailProps {
   onViewAll?: () => void;
 }
 
+const MAX_RAIL_ITEMS = 10;
+
 export const CatalogRail = memo(function CatalogRail({
   title,
   emoji,
@@ -33,6 +35,9 @@ export const CatalogRail = memo(function CatalogRail({
 
   if (works.length === 0) return null;
 
+  const displayedWorks = works.slice(0, MAX_RAIL_ITEMS);
+  const remaining = works.length - displayedWorks.length;
+
   const scrollByAmount = (direction: "left" | "right") => {
     const el = scrollerRef.current;
     if (!el) return;
@@ -44,7 +49,7 @@ export const CatalogRail = memo(function CatalogRail({
   };
 
   return (
-    <section className="space-y-3">
+    <section className="space-y-3 [content-visibility:auto] [contain-intrinsic-size:auto_360px]">
       {/* Cabecera de la fila */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0">
@@ -87,12 +92,12 @@ export const CatalogRail = memo(function CatalogRail({
         </div>
       </div>
 
-      {/* Carrusel horizontal con snap suave */}
+      {/* Carrusel horizontal con snap suave respetando los márgenes laterales */}
       <div
         ref={scrollerRef}
         className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pt-1"
       >
-        {works.map((work) => (
+        {displayedWorks.map((work) => (
           <div
             key={work.id}
             className="w-72.5 sm:w-81.25 shrink-0 snap-start"
@@ -100,6 +105,19 @@ export const CatalogRail = memo(function CatalogRail({
             <WorkCard work={work} onSelect={onSelectWork} />
           </div>
         ))}
+
+        {remaining > 0 && onViewAll && (
+          <button
+            type="button"
+            onClick={onViewAll}
+            className="flex w-44 shrink-0 snap-start flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 bg-white/3 px-4 text-center text-xs font-semibold text-slate-300 transition hover:border-white/30 hover:bg-white/6 hover:text-white cursor-pointer"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5">
+              <ChevronRight className="h-5 w-5" />
+            </span>
+            <span>Ver {remaining} más</span>
+          </button>
+        )}
       </div>
     </section>
   );

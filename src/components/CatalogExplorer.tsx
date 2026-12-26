@@ -86,6 +86,23 @@ function pickRandomWorks(pool: MediaWork[], count: number): MediaWork[] {
   return copy.slice(0, Math.min(count, copy.length));
 }
 
+function indexWork(work: MediaWork) {
+  return {
+    work,
+    searchText: `${work.title} ${work.creator} ${work.studio ?? ""} ${
+      work.genre
+    } ${work.synopsis} ${work.year}`.toLowerCase(),
+    normalizedGenres: new Set(
+      work.genre.split("/").map((g) => g.trim().toLowerCase())
+    ),
+    maxIntensity: getMaxIntensity(work.warnings),
+    warningIds: new Set(work.warnings.map((w) => w.warningId)),
+    allowedInSafeMode: isWorkAllowedInSafeMode(work),
+  };
+}
+
+const INITIAL_INDEXED_CATALOG = INITIAL_CATALOG.map(indexWork);
+
 const STORAGE_KEY = "caremoji_custom_works_v1";
 const LEGACY_STORAGE_KEY = "selloemoji_custom_works_v1";
 const SAFE_MODE_STORAGE_KEY = "caremoji_safe_mode_v1";
@@ -106,7 +123,6 @@ export function CatalogExplorer() {
     INITIAL_CATALOG.slice(0, HERO_ROTATION_COUNT)
   );
   const [heroIndex, setHeroIndex] = useState(0);
-  const [isHeroPaused, setIsHeroPaused] = useState(false);
 
   // Carga obras personalizadas, Modo seguro y parámetros URL (?formato=, ?emoji=, ?estudio=, ?autor=, ?cambioTono=)
   useEffect(() => {
@@ -195,22 +211,13 @@ export function CatalogExplorer() {
     [customWorks]
   );
 
-  // Índice ligero precalculado una sola vez por obra para filtrado y ordenación O(1)
+  // Índice precalculado: reutiliza INITIAL_INDEXED_CATALOG y solo indexa obras propias nuevas
   const indexedWorks = useMemo(
     () =>
-      allWorks.map((work) => ({
-        work,
-        searchText: `${work.title} ${work.creator} ${work.studio ?? ""} ${
-          work.genre
-        } ${work.synopsis} ${work.year}`.toLowerCase(),
-        normalizedGenres: new Set(
-          work.genre.split("/").map((g) => g.trim().toLowerCase())
-        ),
-        maxIntensity: getMaxIntensity(work.warnings),
-        warningIds: new Set(work.warnings.map((w) => w.warningId)),
-        allowedInSafeMode: isWorkAllowedInSafeMode(work),
-      })),
-    [allWorks]
+      customWorks.length === 0
+        ? INITIAL_INDEXED_CATALOG
+        : [...customWorks.map(indexWork), ...INITIAL_INDEXED_CATALOG],
+    [customWorks]
   );
 
   const safeFilteredPool = useMemo(() => {
@@ -404,29 +411,16 @@ export function CatalogExplorer() {
     !filters.onlyToneShift &&
     filters.sortBy === "default";
 
-  // Rotación automática continua del banner cinematográfico cada 5 s (se pausa manualmente o con modal abierto)
+  // Rotación automática continua del banner cinematográfico cada 5 s (solo se detiene si hay un modal abierto)
   useEffect(() => {
-    if (
-      !isBrowseMode ||
-      isHeroPaused ||
-      activeWork ||
-      isAddOpen ||
-      heroWorks.length <= 1
-    ) {
+    if (!isBrowseMode || activeWork || isAddOpen || heroWorks.length <= 1) {
       return;
     }
     const timer = window.setInterval(() => {
       setHeroIndex((idx) => (idx + 1) % heroWorks.length);
     }, HERO_AUTOPLAY_MS);
     return () => window.clearInterval(timer);
-  }, [
-    isBrowseMode,
-    isHeroPaused,
-    activeWork,
-    isAddOpen,
-    heroWorks.length,
-    heroIndex,
-  ]);
+  }, [isBrowseMode, activeWork, isAddOpen, heroWorks.length, heroIndex]);
 
   // Filas temáticas estilo Netflix / Prime Video para el modo exploración
   const catalogRails = useMemo(() => {
@@ -587,7 +581,7 @@ export function CatalogExplorer() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
-      <main className="mx-auto w-full max-w-[1600px] px-5 py-6 sm:px-8 lg:px-12 sm:py-8 space-y-7">
+      <main className="mx-auto w-full max-w-[1600px] px-5 py-6 sm:px-8 lg:px-12 xl:px-16 sm:py-8 space-y-7">
         {/* Banner visible cuando el Modo seguro está activado */}
         {safeMode && (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-400/35 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-100">
@@ -619,8 +613,6 @@ export function CatalogExplorer() {
           <CatalogHeroAccordion
             works={heroWorks}
             activeIndex={heroIndex}
-            isPaused={isHeroPaused}
-            onTogglePause={() => setIsHeroPaused((p) => !p)}
             onChangeIndex={setHeroIndex}
             onSelectWork={setActiveWork}
             onReshuffle={reshuffleHeroWorks}
@@ -685,19 +677,8 @@ export function CatalogExplorer() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Buscar título, autor, estudio..."
-                  aria-label="Buscar en el catálogo"
-                  className="w-full rounded-xl border border-white/15 bg-slate-950/80 py-2 pl-9 pr-8 text-xs text-white placeholder-slate-400 focus:border-indigo-400 focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-slate-950/80 py-2 pl-9 pr-3 text-xs text-white placeholder-slate-400 focus:border-indigo-400 focus:outline-none"
                 />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery("")}
-                    aria-label="Limpiar búsqueda"
-                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-slate-400 transition hover:bg-white/10 hover:text-white cursor-pointer"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                )}
               </div>
 
               <button

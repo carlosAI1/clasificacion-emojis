@@ -69,6 +69,23 @@ const INDEXED_WARNINGS = WARNING_CATEGORIES.map((cat) => ({
     `${cat.emoji} ${cat.label} ${cat.shortLabel} ${cat.description} ${cat.formatNotes} ${Object.values(cat.levelExamples).join(" ")}`.toLowerCase(),
 }));
 
+const BASE_WARNING_COUNTS: Partial<Record<WarningId, number>> = (() => {
+  const counts: Partial<Record<WarningId, number>> = {};
+  for (const work of INITIAL_CATALOG) {
+    const seen = new Set<WarningId>();
+    for (const w of work.warnings) seen.add(w.warningId);
+    if (work.segments) {
+      for (const seg of work.segments) {
+        for (const w of seg.warnings) seen.add(w.warningId);
+      }
+    }
+    for (const id of seen) {
+      counts[id] = (counts[id] ?? 0) + 1;
+    }
+  }
+  return counts;
+})();
+
 export function GlossaryView() {
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
@@ -110,8 +127,11 @@ export function GlossaryView() {
   );
 
   const workCountsByWarning = useMemo(() => {
-    const counts: Partial<Record<WarningId, number>> = {};
-    for (const work of allWorks) {
+    if (customWorks.length === 0) return BASE_WARNING_COUNTS;
+    const counts: Partial<Record<WarningId, number>> = {
+      ...BASE_WARNING_COUNTS,
+    };
+    for (const work of customWorks) {
       const seen = new Set<WarningId>();
       for (const w of work.warnings) seen.add(w.warningId);
       if (work.segments) {
@@ -124,7 +144,7 @@ export function GlossaryView() {
       }
     }
     return counts;
-  }, [allWorks]);
+  }, [customWorks]);
   const [previewLevels, setPreviewLevels] = useState<
     Partial<Record<WarningId, IntensityLevel>>
   >({
@@ -205,7 +225,7 @@ export function GlossaryView() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
-      <main className="mx-auto w-full max-w-[1600px] px-5 py-8 sm:px-8 lg:px-12 space-y-6">
+      <main className="w-full px-4 py-8 sm:px-6 lg:px-10 xl:px-12 space-y-6">
         {/* Cabecera explicativa */}
         <section className="rounded-2xl border border-white/10 bg-[#0f131d] p-6 sm:p-8 space-y-6">
           <div className="max-w-3xl space-y-2">

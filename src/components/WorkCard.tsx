@@ -56,7 +56,7 @@ export const WorkCard = memo(function WorkCard({
       }}
       role="button"
       tabIndex={0}
-      className="group relative z-0 hover:z-20 focus-within:z-20 flex h-full flex-col justify-between overflow-visible rounded-2xl border border-white/10 bg-[#0f131d] transition-[transform,border-color,box-shadow] duration-200 hover:scale-[1.02] hover:border-white/30 hover:shadow-[0_20px_40px_-18px_rgba(0,0,0,0.85)] focus:outline-none focus:ring-2 focus:ring-indigo-400/70 cursor-pointer"
+      className="group relative z-0 hover:z-20 focus-within:z-20 flex h-full flex-col justify-between overflow-visible rounded-2xl border border-white/10 bg-[#0f131d] transition-[transform,border-color,box-shadow] duration-200 hover:scale-[1.02] hover:border-white/30 hover:shadow-[0_20px_40px_-18px_rgba(0,0,0,0.85)] focus:outline-none focus:ring-2 focus:ring-indigo-400/70 cursor-pointer [contain:layout_style]"
     >
       {/* Portada panorámica estilo Netflix / Prime Video */}
       <div
