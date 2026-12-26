@@ -95,7 +95,7 @@ export const CatalogRail = memo(function CatalogRail({
       {/* Carrusel horizontal con snap suave respetando los márgenes laterales */}
       <div
         ref={scrollerRef}
-        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pt-1"
+        className="no-scrollbar -mx-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-2 pb-4 pt-3"
       >
         {displayedWorks.map((work) => (
           <div

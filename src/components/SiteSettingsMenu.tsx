@@ -11,13 +11,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { MediaWork } from "@/types/content";
+import { ThemeToggle } from "./ThemeToggle";
 import {
-  Moon,
   Plus,
   Settings,
   ShieldCheck,
   ShieldOff,
-  Sun,
   X,
 } from "lucide-react";
 
@@ -30,7 +29,6 @@ const STORAGE_KEY = "caremoji_custom_works_v1";
 const LEGACY_STORAGE_KEY = "selloemoji_custom_works_v1";
 const SAFE_MODE_STORAGE_KEY = "caremoji_safe_mode_v1";
 const LEGACY_SAFE_MODE_STORAGE_KEY = "selloemoji_safe_mode_v1";
-const THEME_STORAGE_KEY = "caremoji_theme_v1";
 
 export const SAFE_MODE_EVENT = "caremoji:safe-mode-change";
 export const CUSTOM_WORKS_EVENT = "caremoji:custom-works-change";
@@ -39,11 +37,11 @@ export function SiteSettingsMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [safeMode, setSafeMode] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [themeLabel, setThemeLabel] = useState<"dark" | "light">("dark");
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setTheme(
+    setThemeLabel(
       document.documentElement.classList.contains("light") ? "light" : "dark"
     );
 
@@ -95,23 +93,6 @@ export function SiteSettingsMenu() {
       // Ignora errores de almacenamiento local
     }
     window.dispatchEvent(new CustomEvent<boolean>(SAFE_MODE_EVENT, { detail: next }));
-  };
-
-  const applyTheme = (next: "dark" | "light") => {
-    setTheme(next);
-    const root = document.documentElement;
-    if (next === "light") {
-      root.classList.remove("dark");
-      root.classList.add("light");
-    } else {
-      root.classList.remove("light");
-      root.classList.add("dark");
-    }
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, next);
-    } catch {
-      // Ignora errores de almacenamiento local
-    }
   };
 
   const handleAddWork = (work: MediaWork) => {
@@ -232,44 +213,16 @@ export function SiteSettingsMenu() {
 
             {/* 2. Modo claro / oscuro */}
             <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-3">
-              <span className="text-xs font-semibold text-white">
-                Apariencia
-              </span>
-
-              <div
-                role="group"
-                aria-label="Selector de tema"
-                className="inline-flex shrink-0 items-center rounded-xl border border-white/15 bg-white/4 p-0.5"
-              >
-                <button
-                  type="button"
-                  onClick={() => applyTheme("dark")}
-                  aria-pressed={theme === "dark"}
-                  className={[
-                    "inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
-                    theme === "dark"
-                      ? "bg-white text-slate-950"
-                      : "text-slate-300 hover:text-white",
-                  ].join(" ")}
-                >
-                  <Moon className="h-3 w-3" />
-                  <span>Oscuro</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => applyTheme("light")}
-                  aria-pressed={theme === "light"}
-                  className={[
-                    "inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
-                    theme === "light"
-                      ? "bg-white text-slate-950"
-                      : "text-slate-300 hover:text-white",
-                  ].join(" ")}
-                >
-                  <Sun className="h-3 w-3" />
-                  <span>Claro</span>
-                </button>
+              <div className="min-w-0">
+                <span className="block text-xs font-semibold text-white">
+                  Apariencia
+                </span>
+                <span className="block text-[11px] text-slate-400">
+                  {themeLabel === "light" ? "Modo claro" : "Modo oscuro"}
+                </span>
               </div>
+
+              <ThemeToggle onThemeChange={setThemeLabel} />
             </div>
 
             {/* 3. Clasificar obra */}

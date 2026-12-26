@@ -18,6 +18,7 @@ import React, {
 import dynamic from "next/dynamic";
 import { INITIAL_CATALOG } from "@/data/catalog";
 import {
+  INTENSITY_MAP,
   MEDIA_TYPE_MAP,
   MEDIA_TYPES,
   WARNING_MAP,
@@ -26,8 +27,9 @@ import {
 } from "@/data/warnings";
 import { MediaType, MediaWork, WarningId } from "@/types/content";
 import type { CatalogFilters } from "./FilterModal";
-import { CatalogHeroAccordion } from "./CatalogHeroAccordion";
+import { AgeBadge } from "./AgeBadge";
 import { CatalogRail } from "./CatalogRail";
+import { EmojiBubble } from "./EmojiBubble";
 import { SiteFooter } from "./SiteFooter";
 import {
   CUSTOM_WORKS_EVENT,
@@ -64,12 +66,17 @@ const INITIAL_FILTERS: CatalogFilters = {
 
 const PAGE_SIZE = 12;
 import {
+  ArrowRightLeft,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Info,
   LayoutGrid,
   Plus,
   Rows3,
   Search,
   ShieldCheck,
+  Shuffle,
   SlidersHorizontal,
   X,
 } from "lucide-react";
@@ -396,6 +403,9 @@ export function CatalogExplorer() {
     reshuffleHeroWorks();
   }, [reshuffleHeroWorks]);
 
+  const featuredWork =
+    heroWorks.length > 0 ? heroWorks[heroIndex % heroWorks.length] : null;
+
   const isBrowseMode =
     viewMode === "rails" &&
     deferredSearchQuery.trim() === "" &&
@@ -608,16 +618,212 @@ export function CatalogExplorer() {
           </div>
         )}
 
-        {/* Hero Billboard cinematográfico tipo acordeón con próximos en vertical */}
-        {isBrowseMode && heroWorks.length > 0 && (
-          <CatalogHeroAccordion
-            works={heroWorks}
-            activeIndex={heroIndex}
-            onChangeIndex={setHeroIndex}
-            onSelectWork={setActiveWork}
-            onReshuffle={reshuffleHeroWorks}
-          />
-        )}
+        {/* Hero Billboard cinematográfico estilo Netflix / Prime Video con rotación aleatoria */}
+        {isBrowseMode && featuredWork && (() => {
+          const featuredSortedWarnings = [...featuredWork.warnings].sort(
+            (a, b) => b.intensity - a.intensity
+          );
+          const featuredMax = getMaxIntensity(featuredWork.warnings);
+          const featuredMaxConfig = featuredMax
+            ? INTENSITY_MAP[featuredMax]
+            : null;
+          const activeSlide = heroIndex % heroWorks.length;
+
+          return (
+            <section
+              className={`keep-dark relative flex h-115 sm:h-107.5 lg:h-105 flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-linear-to-br ${featuredWork.accentGradient} p-6 sm:p-9 lg:p-10 shadow-2xl transition-colors duration-500`}
+            >
+              {/* Capas cinematográficas: foco lateral + viñeta profunda */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-linear-to-r from-slate-950/95 via-slate-950/65 to-slate-950/25"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/90 via-transparent to-black/30"
+              />
+
+              {/* Contenido principal animado al cambiar de obra */}
+              <div
+                key={featuredWork.id}
+                className="animate-fade-in relative z-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end"
+              >
+                {/* Columna izquierda: información y acciones */}
+                <div className="lg:col-span-7 space-y-4">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <AgeBadge
+                      ageGuidance={featuredWork.ageGuidance}
+                      size="sm"
+                    />
+                    {featuredWork.segments &&
+                      featuredWork.segments.length >= 2 && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/45 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200">
+                          <ArrowRightLeft className="h-3 w-3" />
+                          <span>Cambio de tono</span>
+                        </span>
+                      )}
+                  </div>
+
+                  <div>
+                    <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.06]">
+                      {featuredWork.title}
+                    </h1>
+                    <p className="mt-2 text-xs sm:text-sm font-medium text-slate-300">
+                      {featuredWork.year} · {featuredWork.creator}
+                      {featuredWork.studio ? ` · ${featuredWork.studio}` : ""} ·{" "}
+                      {featuredWork.genre}
+                    </p>
+                  </div>
+
+                  <p className="line-clamp-3 max-w-xl text-xs sm:text-sm leading-relaxed text-slate-200/90">
+                    {featuredWork.synopsis}
+                  </p>
+
+                  {/* Burbujas visibles en móvil/tablet */}
+                  <div className="flex flex-wrap items-center gap-2 lg:hidden">
+                    {featuredSortedWarnings.slice(0, 6).map((w) => (
+                      <EmojiBubble
+                        key={w.warningId}
+                        warningId={w.warningId}
+                        intensity={w.intensity}
+                        note={w.note}
+                        size="sm"
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Columna derecha (escritorio): panel resumen de advertencias */}
+                <div className="hidden lg:flex lg:col-span-5 flex-col gap-3 rounded-2xl border border-white/15 bg-black/45 p-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+                      Advertencias ({featuredSortedWarnings.length})
+                    </span>
+                    {featuredMaxConfig ? (
+                      <span
+                        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${featuredMaxConfig.badgeBg} ${featuredMaxConfig.badgeText}`}
+                      >
+                        Pico: {featuredMaxConfig.label}
+                      </span>
+                    ) : (
+                      <span className="text-[11px] font-semibold text-emerald-300">
+                        Sin alertas destacadas
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {featuredSortedWarnings.length > 0 ? (
+                      featuredSortedWarnings.slice(0, 6).map((w) => (
+                        <EmojiBubble
+                          key={w.warningId}
+                          warningId={w.warningId}
+                          intensity={w.intensity}
+                          note={w.note}
+                          size="md"
+                        />
+                      ))
+                    ) : (
+                      <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-xs text-emerald-200">
+                        🌿 Apta sin alertas destacadas
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Barra inferior: CTAs + controles de rotación e indicadores */}
+              <div className="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setActiveWork(featuredWork)}
+                    className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-950 shadow-lg transition hover:bg-slate-200 cursor-pointer"
+                  >
+                    <Info className="h-4 w-4" />
+                    <span>Ver ficha sin spoilers</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={reshuffleHeroWorks}
+                    title="Generar otra selección aleatoria de 6 obras"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20 cursor-pointer"
+                  >
+                    <Shuffle className="h-3.5 w-3.5" />
+                    <span>Otra selección</span>
+                  </button>
+                </div>
+
+                {heroWorks.length > 1 && (
+                  <div className="flex items-center gap-3">
+                    {/* Indicadores de los 6 destacados */}
+                    <div
+                      className="flex items-center gap-1.5"
+                      role="tablist"
+                      aria-label="Obras destacadas"
+                    >
+                      {heroWorks.map((w, idx) => {
+                        const isCurrent = idx === activeSlide;
+                        return (
+                          <button
+                            key={w.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isCurrent}
+                            aria-label={`Ver destacado ${idx + 1}: ${w.title}`}
+                            title={w.title}
+                            onClick={() => setHeroIndex(idx)}
+                            className={[
+                              "relative h-1.5 overflow-hidden rounded-full transition-all duration-300 cursor-pointer",
+                              isCurrent
+                                ? "w-9 bg-white/30"
+                                : "w-2 bg-white/35 hover:bg-white/60",
+                            ].join(" ")}
+                          >
+                            {isCurrent && (
+                              <span
+                                key={`progress-${featuredWork.id}-${heroIndex}`}
+                                className="animate-hero-progress absolute inset-0 rounded-full bg-white"
+                              />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {/* Botones anterior / siguiente */}
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setHeroIndex(
+                            (idx) =>
+                              (idx - 1 + heroWorks.length) % heroWorks.length
+                          )
+                        }
+                        aria-label="Destacado anterior"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white transition hover:bg-white/20 cursor-pointer"
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setHeroIndex((idx) => (idx + 1) % heroWorks.length)
+                        }
+                        aria-label="Siguiente destacado"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white transition hover:bg-white/20 cursor-pointer"
+                      >
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </section>
+          );
+        })()}
 
         {/* Controles del catálogo: pestañas de formato + búsqueda + desplegable de filtros + vista */}
         <section className="space-y-4 rounded-2xl border border-white/10 bg-[#0f131d] p-4 sm:p-5">

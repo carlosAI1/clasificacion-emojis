@@ -17,6 +17,7 @@ import {
 import { IntensityLevel, WarningId } from "@/types/content";
 import { AgeBadge } from "./AgeBadge";
 import { EmojiBubble } from "./EmojiBubble";
+import { GlossaryEmojiMarquee } from "./GlossaryEmojiMarquee";
 import { SiteFooter } from "./SiteFooter";
 import { ArrowRight, BookOpen, LayoutGrid, SlidersHorizontal } from "lucide-react";
 
@@ -191,20 +192,7 @@ export function HomeHub() {
                 del nivel 1 al 4 y revisa ejemplos concretos por formato.
               </p>
             </div>
-            <div className="mt-5 flex flex-wrap gap-1 text-sm">
-              {WARNING_CATEGORIES.slice(0, 10).map((c) => (
-                <span
-                  key={c.id}
-                  title={c.label}
-                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-black/30"
-                >
-                  {c.emoji}
-                </span>
-              ))}
-              <span className="flex h-7 items-center justify-center rounded-lg border border-white/10 bg-black/30 px-2 text-[11px] font-medium text-slate-400">
-                +{WARNING_CATEGORIES.length - 10}
-              </span>
-            </div>
+            <GlossaryEmojiMarquee />
           </Link>
         </section>
 

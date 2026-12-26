@@ -1,10 +1,14 @@
 "use client";
 
 /**
+ * From Uiverse.io by Smit-Prajapati - https://uiverse.io/Smit-Prajapati/great-bat-98
+ * MIT License, Copyright (c) Smit-Prajapati (Smit Prajapati)
+ *
  * @file WorkCard.tsx
- * @description Tarjeta estilo plataforma de streaming (Netflix / Prime Video) con
- * portada panorámica degradada, marcador circular de edad, conmutador de etapas
- * para obras con cambio de tono y burbujas de advertencia ordenadas por intensidad.
+ * @description Tarjeta de obra adaptada del diseño de Uiverse.io (Smit-Prajapati/great-bat-98)
+ * a la línea gráfica de CareMoji: cabecera degradada con muesca diagonal superior, marcador
+ * circular de edad, burbujas de advertencia por intensidad, conmutador de etapas para obras
+ * con cambio de tono y fila inferior de métricas rápidas.
  * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -56,62 +60,81 @@ export const WorkCard = memo(function WorkCard({
       }}
       role="button"
       tabIndex={0}
-      className="group relative z-0 hover:z-20 focus-within:z-20 flex h-full flex-col justify-between overflow-visible rounded-2xl border border-white/10 bg-[#0f131d] transition-[transform,border-color,box-shadow] duration-200 hover:scale-[1.02] hover:border-white/30 hover:shadow-[0_20px_40px_-18px_rgba(0,0,0,0.85)] focus:outline-none focus:ring-2 focus:ring-indigo-400/70 cursor-pointer [contain:layout_style]"
+      className="caremoji-work-card group focus:outline-none focus:ring-2 focus:ring-indigo-400/70 cursor-pointer"
     >
-      {/* Portada panorámica estilo Netflix / Prime Video */}
-      <div
-        className={`keep-dark relative flex min-h-36 flex-col justify-between overflow-hidden rounded-t-2xl bg-linear-to-br ${work.accentGradient} p-4 border-b border-white/10`}
-      >
-        {/* Viñeta cinematográfica inferior para máxima legibilidad del título */}
+      {/* Sección superior con degradado de la obra y muesca diagonal superior */}
+      <div className="caremoji-work-card-top">
+        {/* Fondo degradado + muesca recortados al radio interior sin recortar tooltips */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/90 via-slate-950/25 to-black/20"
-        />
+          className={`caremoji-work-card-top-bg keep-dark bg-linear-to-br ${work.accentGradient}`}
+        >
+          <div className="absolute inset-0 bg-linear-to-t from-slate-950/75 via-slate-950/20 to-black/15" />
+          <div className="caremoji-work-card-notch" />
+        </div>
 
-        {/* Fila superior: formato + badges + edad circular */}
-        <div className="relative z-10 flex items-start justify-between gap-2">
-          <span
-            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${media.accentClass}`}
-          >
-            <span>{media.emoji}</span>
-            <span>{media.label}</span>
-          </span>
+        {/* Barra superior: formato en la muesca izquierda + indicadores y edad a la derecha */}
+        <div className="caremoji-work-card-icons">
+          <div className="caremoji-work-card-logo">
+            <span aria-hidden="true">{media.emoji}</span>
+            <span className="truncate">{media.label}</span>
+          </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-1.5">
+          <div className="caremoji-work-card-badges keep-dark">
             {hasSegments && (
               <span
                 title="Esta obra cambia de tono entre etapas o temporadas"
-                className="inline-flex items-center gap-1 rounded-full border border-amber-400/45 bg-amber-500/20 px-2 py-0.5 text-[10px] font-semibold text-amber-200"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-amber-400/45 bg-slate-950/65 text-amber-200 transition hover:bg-amber-500/30 hover:text-white"
               >
-                <ArrowRightLeft className="h-2.5 w-2.5" />
-                <span>Tono</span>
+                <ArrowRightLeft className="h-3 w-3" />
               </span>
             )}
             {work.isCustom && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-fuchsia-400/40 bg-fuchsia-500/20 px-2 py-0.5 text-[10px] font-semibold text-fuchsia-200">
-                <Sparkles className="h-2.5 w-2.5" />
-                <span>Propia</span>
+              <span
+                title="Obra añadida por ti"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-fuchsia-400/45 bg-slate-950/65 text-fuchsia-200 transition hover:bg-fuchsia-500/30 hover:text-white"
+              >
+                <Sparkles className="h-3 w-3" />
               </span>
             )}
             <AgeBadge ageGuidance={displayedAgeGuidance} size="sm" />
           </div>
         </div>
 
-        {/* Bloque inferior sobre portada: título + metadatos */}
-        <div className="relative z-10 mt-5">
-          <h3 className="line-clamp-1 text-base sm:text-lg font-extrabold tracking-tight text-white group-hover:text-indigo-200 transition-colors">
-            {work.title}
-          </h3>
-          <p className="mt-0.5 truncate text-[11px] font-medium text-slate-300/90">
-            {work.year} · {work.genre}
-          </p>
+        {/* Burbujas de advertencia centradas sobre la portada degradada */}
+        <div className="relative z-10 flex flex-1 flex-wrap items-center justify-center gap-2 px-3 pb-3.5 pt-4">
+          {sortedWarnings.length > 0 ? (
+            sortedWarnings.map((w) => (
+              <EmojiBubble
+                key={`${activeSegment?.id ?? "base"}-${w.warningId}`}
+                warningId={w.warningId}
+                intensity={w.intensity}
+                note={w.note}
+                size="sm"
+              />
+            ))
+          ) : (
+            <span className="keep-dark rounded-full border border-emerald-400/40 bg-slate-950/65 px-3 py-1 text-[11px] font-semibold text-emerald-200">
+              🌿 Apta sin alertas destacadas
+            </span>
+          )}
         </div>
       </div>
 
-      {/* Cuerpo compacto estilo ficha rápida */}
-      <div className="flex flex-1 flex-col justify-between gap-3 p-3.5">
-        <div className="space-y-2.5">
-          <p className="line-clamp-2 text-xs leading-relaxed text-slate-300">
+      {/* Sección inferior: título, sinopsis/etapas y fila de 3 métricas */}
+      <div className="caremoji-work-card-bottom">
+        <div className="space-y-2">
+          <div>
+            <h3 className="caremoji-work-card-title line-clamp-1">
+              {work.title}
+            </h3>
+            <p className="mt-1 truncate text-center text-[11px] font-medium text-slate-400">
+              {work.genre}
+              {work.creator ? ` · ${work.creator}` : ""}
+            </p>
+          </div>
+
+          <p className="line-clamp-2 text-center text-[11px] leading-relaxed text-slate-300">
             {work.synopsis}
           </p>
 
@@ -148,42 +171,32 @@ export const WorkCard = memo(function WorkCard({
           )}
         </div>
 
-        {/* Fila inferior: burbujas + pico máximo */}
-        <div className="border-t border-white/10 pt-3">
-          <div className="mb-2 flex items-center justify-between gap-2">
-            <span className="truncate text-[10px] font-medium text-slate-400">
-              {work.creator}
-              {work.studio ? ` · ${work.studio}` : ""}
-            </span>
-            {maxConfig ? (
-              <span
-                className={`shrink-0 inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold ${maxConfig.badgeBg} ${maxConfig.badgeText}`}
-              >
-                {maxConfig.label}
-              </span>
-            ) : (
-              <span className="shrink-0 text-[10px] font-medium text-emerald-300">
-                Sin alertas
-              </span>
-            )}
+        {/* Fila de 3 columnas al estilo de la tarjeta original */}
+        <div className="caremoji-work-card-row">
+          <div className="caremoji-work-card-item">
+            <span className="caremoji-work-card-big">{work.year}</span>
+            <span className="caremoji-work-card-regular">Año</span>
           </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {sortedWarnings.length > 0 ? (
-              sortedWarnings.map((w) => (
-                <EmojiBubble
-                  key={`${activeSegment?.id ?? "base"}-${w.warningId}`}
-                  warningId={w.warningId}
-                  intensity={w.intensity}
-                  note={w.note}
-                  size="sm"
-                />
-              ))
-            ) : (
-              <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] text-emerald-200">
-                🌿 Apta sin alertas destacadas
-              </span>
-            )}
+          <div className="caremoji-work-card-item">
+            <span
+              className={[
+                "caremoji-work-card-big",
+                maxIntensity
+                  ? `caremoji-intensity-${maxIntensity}`
+                  : "caremoji-intensity-1",
+              ].join(" ")}
+            >
+              {maxConfig ? maxConfig.label : "Apta"}
+            </span>
+            <span className="caremoji-work-card-regular">Intensidad</span>
+          </div>
+          <div className="caremoji-work-card-item">
+            <span className="caremoji-work-card-big">
+              {sortedWarnings.length}
+            </span>
+            <span className="caremoji-work-card-regular">
+              {sortedWarnings.length === 1 ? "Alerta" : "Alertas"}
+            </span>
           </div>
         </div>
       </div>
