@@ -58,8 +58,8 @@ export const ATRESMEDIA_CHANNELS: AtresmediaChannelConfig[] = [
     name: "laSexta",
     mosca: "laSexta",
     logoSrc: "/logos/atresmedia/lasexta.svg",
-    logoHeightClass: "h-7.5 sm:h-8.5",
-    selectorSizeClass: "h-5 w-4",
+    logoHeightClass: "h-7 sm:h-8",
+    selectorSizeClass: "h-5 w-4.5",
     primaryHex: "#0AD27D",
     secondaryHex: "#34D399",
     barGradient:
@@ -138,8 +138,8 @@ export const ATRESMEDIA_CHANNELS: AtresmediaChannelConfig[] = [
     name: "atresplayer",
     mosca: "atresplayer",
     logoSrc: "/logos/atresmedia/atresplayer.svg",
-    logoHeightClass: "h-4 sm:h-4.5",
-    selectorSizeClass: "h-3.5 w-14",
+    logoHeightClass: "h-6.5 sm:h-7.5",
+    selectorSizeClass: "h-5 w-5",
     primaryHex: "#FF104F",
     secondaryHex: "#F472B6",
     barGradient:

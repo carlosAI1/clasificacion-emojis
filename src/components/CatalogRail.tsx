@@ -128,14 +128,18 @@ export const CatalogRail = memo(function CatalogRail({
       <div
         ref={scrollerRef}
         onScroll={updateScrollState}
-        className="no-scrollbar -mx-3 -mb-4 flex snap-x snap-proximity items-stretch gap-5 overflow-x-auto scroll-px-3 px-3 pb-7 pt-4"
+        className="no-scrollbar -mx-3 -mb-4 flex snap-x snap-proximity items-stretch gap-3.5 sm:gap-4 overflow-x-auto scroll-px-3 px-3 pb-7 pt-3"
       >
         {displayedWorks.map((work) => (
           <div
             key={work.id}
-            className="w-56 sm:w-62 shrink-0 snap-start"
+            className="w-44 sm:w-48 lg:w-52 shrink-0 snap-start"
           >
-            <WorkCard work={work} onSelect={onSelectWork} />
+            <WorkCard
+              work={work}
+              onSelect={onSelectWork}
+              showWarnings={false}
+            />
           </div>
         ))}
 
@@ -143,7 +147,7 @@ export const CatalogRail = memo(function CatalogRail({
           <button
             type="button"
             onClick={onViewAll}
-            className="flex w-44 shrink-0 snap-start flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 bg-white/3 px-4 text-center text-xs font-semibold text-slate-300 transition hover:border-white/30 hover:bg-white/6 hover:text-white cursor-pointer"
+            className="flex w-36 sm:w-40 shrink-0 snap-start flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 bg-white/3 px-4 text-center text-xs font-semibold text-slate-300 transition hover:border-white/30 hover:bg-white/6 hover:text-white cursor-pointer"
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5">
               <ChevronRight className="h-5 w-5" />

@@ -59,7 +59,7 @@ export const RtveGraphicBar = memo(function RtveGraphicBar({
         >
           {/* Difusión luminosa suave integrada en el degradado del canal */}
           <div
-            className="absolute inset-0 opacity-60"
+            className="absolute inset-0 opacity-30"
             style={{
               background: `radial-gradient(ellipse 55% 130% at 8% 50%, ${channel.secondaryHex}50 0%, ${channel.primaryHex}22 48%, transparent 100%)`,
             }}
@@ -76,7 +76,7 @@ export const RtveGraphicBar = memo(function RtveGraphicBar({
 
           {/* Filete de luz superior continuo dentro del radio */}
           <div
-            className="absolute inset-x-3 top-0 h-px opacity-85"
+            className="absolute inset-x-3 top-0 h-px opacity-45"
             style={{
               background: `linear-gradient(90deg, transparent 0%, ${channel.secondaryHex} 22%, ${channel.primaryHex} 55%, rgba(255,255,255,0.2) 85%, transparent 100%)`,
             }}

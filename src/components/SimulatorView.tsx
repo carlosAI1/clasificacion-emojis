@@ -54,6 +54,7 @@ import {
   Film,
   Lock,
   RotateCcw,
+  RotateCw,
   Search,
   Sliders,
   Sparkles,
@@ -61,6 +62,7 @@ import {
   Volume2,
   VolumeX,
   Wand2,
+  X,
 } from "lucide-react";
 
 const STORAGE_KEY = "caremoji_custom_works_v1";
@@ -83,19 +85,19 @@ const BACKDROPS: BackdropOption[] = [
     id: "cinema",
     label: "Cine oscuro",
     className:
-      "bg-[radial-gradient(circle_at_20%_25%,rgba(99,102,241,0.42),transparent_48%),radial-gradient(circle_at_80%_75%,rgba(244,63,94,0.34),transparent_52%),linear-gradient(135deg,#070b18_0%,#111827_55%,#090d1a_100%)]",
+      "bg-[radial-gradient(circle_at_20%_25%,rgba(99,102,241,0.22),transparent_48%),radial-gradient(circle_at_80%_75%,rgba(244,63,94,0.18),transparent_52%),linear-gradient(135deg,#070b18_0%,#111827_55%,#090d1a_100%)]",
   },
   {
     id: "neon",
     label: "Neón",
     className:
-      "bg-[radial-gradient(circle_at_15%_30%,rgba(236,72,153,0.48),transparent_45%),radial-gradient(circle_at_50%_80%,rgba(245,158,11,0.36),transparent_50%),radial-gradient(circle_at_85%_25%,rgba(6,182,212,0.45),transparent_48%),linear-gradient(135deg,#120824_0%,#0f172a_100%)]",
+      "bg-[radial-gradient(circle_at_15%_30%,rgba(236,72,153,0.24),transparent_45%),radial-gradient(circle_at_50%_80%,rgba(245,158,11,0.2),transparent_50%),radial-gradient(circle_at_85%_25%,rgba(6,182,212,0.24),transparent_48%),linear-gradient(135deg,#120824_0%,#0f172a_100%)]",
   },
   {
     id: "emerald",
     label: "Bosque",
     className:
-      "bg-[radial-gradient(circle_at_22%_30%,rgba(16,185,129,0.44),transparent_48%),radial-gradient(circle_at_80%_70%,rgba(14,165,233,0.38),transparent_50%),linear-gradient(135deg,#041a17_0%,#082032_100%)]",
+      "bg-[radial-gradient(circle_at_22%_30%,rgba(16,185,129,0.24),transparent_48%),radial-gradient(circle_at_80%_70%,rgba(14,165,233,0.2),transparent_50%),linear-gradient(135deg,#041a17_0%,#082032_100%)]",
   },
   {
     id: "work",
@@ -128,6 +130,7 @@ export function SimulatorView() {
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [copied, setCopied] = useState(false);
   const [replayCount, setReplayCount] = useState(0);
+  const [hideRotateNotice, setHideRotateNotice] = useState(false);
 
   const triggerAgeSound = (ageId: AgeRatingId) => {
     if (soundEnabled) {
@@ -421,6 +424,31 @@ export function SimulatorView() {
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
       <main className="w-full px-3 py-6 sm:px-6 lg:px-10 xl:px-12 sm:py-8 space-y-6">
+        {/* Aviso en móvil vertical recomendando girar el dispositivo a horizontal */}
+        {!hideRotateNotice && (
+          <div className="hidden portrait:flex sm:hidden items-center justify-between gap-3 rounded-2xl border border-indigo-400/30 bg-indigo-500/12 px-3.5 py-2.5 text-xs text-indigo-100">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-indigo-400/30 bg-indigo-500/20 text-indigo-300">
+                <RotateCw className="h-4 w-4" />
+              </span>
+              <p className="leading-snug">
+                <strong className="font-semibold text-white">
+                  Mejor en horizontal:
+                </strong>{" "}
+                gira el móvil para previsualizar la barra broadcast al completo.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setHideRotateNotice(true)}
+              aria-label="Ocultar aviso de rotación"
+              className="shrink-0 rounded-full p-1 text-indigo-200/80 transition hover:bg-white/10 hover:text-white cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        )}
+
         {/* Barra superior de modo y desplegable de obras */}
         <div className="relative z-30 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div>

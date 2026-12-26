@@ -47,7 +47,8 @@ export const AtresmediaGraphicBar = memo(function AtresmediaGraphicBar({
       {/* Contenedor broadcast Atresmedia: bloque corporativo diagonal + cuerpo oscuro */}
       <div
         style={{
-          boxShadow: `0 18px 40px -14px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.14), 0 0 28px -12px ${channel.primaryHex}66`,
+          boxShadow:
+            "0 16px 36px -14px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.12)",
         }}
         className="animate-bar-atresmedia-in relative flex max-w-full flex-wrap sm:flex-nowrap items-stretch overflow-hidden rounded-xl bg-[#0b0e16]"
       >
@@ -62,7 +63,7 @@ export const AtresmediaGraphicBar = memo(function AtresmediaGraphicBar({
           {/* Reflejo diagonal sutil sobre el bloque de color */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-linear-to-b from-white/20 via-transparent to-black/20"
+            className="pointer-events-none absolute inset-0 bg-linear-to-b from-white/10 via-transparent to-black/20"
           />
 
           {/* Corte diagonal limpio del lado derecho integrando el cuerpo oscuro */}

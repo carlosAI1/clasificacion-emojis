@@ -2,8 +2,8 @@
 
 /**
  * @file CatalogExplorer.tsx
- * @description Sección dedicada del catálogo (`/catalogo`): Hero Acordeón sincronizado
- * con Inicio, barra minimalista de formatos/filtros/vista, integración en tiempo real con
+ * @description Sección dedicada del catálogo (`/catalogo`): Hero Acordeón de obras
+ * destacadas, barra minimalista de formatos/filtros/vista, integración en tiempo real con
  * el buscador global del header (`?q=`), carruseles horizontales de pósteres, Modo seguro,
  * chips de filtros activos y persistencia local de obras propias.
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
@@ -594,7 +594,7 @@ export function CatalogExplorer() {
           </div>
         )}
 
-        {/* Hero Acordeón sincronizado con Inicio */}
+        {/* Hero Acordeón de obras destacadas */}
         {isBrowseMode && (
           <HeroAccordion
             works={heroPool}

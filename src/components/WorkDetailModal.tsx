@@ -155,19 +155,19 @@ export function WorkDetailModal({
 
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 overscroll-contain"
+      className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-0 sm:items-center sm:p-4 overscroll-contain"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-work-title"
     >
       <div
-        className="animate-modal-pop relative max-h-[90vh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-3xl border border-white/15 bg-slate-950 shadow-2xl"
+        className="animate-modal-pop relative max-h-[92dvh] sm:max-h-[90vh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-t-3xl sm:rounded-3xl border-t sm:border border-white/15 bg-slate-950 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header banner con fondo panorámico y póster */}
         <div
-          className={`keep-dark relative overflow-hidden bg-linear-to-br ${work.accentGradient} p-6 pb-5 border-b border-white/10`}
+          className={`keep-dark relative overflow-hidden bg-linear-to-br ${work.accentGradient} px-4 pt-3 pb-4 sm:p-6 sm:pb-5 border-b border-white/10`}
         >
           {(work.backdropUrl || work.posterUrl) && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -188,16 +188,22 @@ export function WorkDetailModal({
             className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/95 via-slate-950/65 to-slate-950/40"
           />
 
+          {/* Indicador visual de hoja inferior en móvil */}
+          <div
+            aria-hidden="true"
+            className="relative z-10 mx-auto mb-3 h-1 w-10 rounded-full bg-white/30 sm:hidden"
+          />
+
           <button
             type="button"
             onClick={onClose}
             aria-label="Cerrar detalle"
-            className="absolute right-4 top-4 z-20 rounded-full border border-white/15 bg-black/50 p-2 text-slate-200 transition hover:bg-black/80 hover:text-white cursor-pointer"
+            className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 rounded-full border border-white/15 bg-black/55 p-2 text-slate-200 backdrop-blur-xs transition hover:bg-black/80 hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
 
-          <div className="relative z-10 flex items-end gap-4 sm:gap-5 pr-10">
+          <div className="relative z-10 flex items-end gap-3.5 sm:gap-5 pr-8 sm:pr-10">
             {work.posterUrl && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -208,26 +214,27 @@ export function WorkDetailModal({
             )}
 
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${media.accentClass}`}
+                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 sm:px-3 sm:py-1 text-[10.5px] sm:text-xs font-semibold ${media.accentClass}`}
                 >
                   <span>{media.emoji}</span>
                   <span>{media.singularLabel}</span>
                 </span>
                 <AgeBadge
                   ageGuidance={selectedSegment?.ageGuidance ?? work.ageGuidance}
-                  size="md"
+                  size="sm"
                 />
                 {hasSegments && (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-amber-500/20 px-2.5 py-1 text-xs font-semibold text-amber-200">
-                    <ArrowRightLeft className="h-3.5 w-3.5" />
-                    Cambio de tono por etapas
+                  <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-amber-500/20 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10.5px] sm:text-xs font-semibold text-amber-200">
+                    <ArrowRightLeft className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                    <span className="sm:hidden">Tono</span>
+                    <span className="hidden sm:inline">Cambio de tono por etapas</span>
                   </span>
                 )}
                 {maxConfig && (
                   <span
-                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold ${maxConfig.badgeBg} ${maxConfig.badgeText}`}
+                    className={`hidden sm:inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold ${maxConfig.badgeBg} ${maxConfig.badgeText}`}
                   >
                     Pico máx: {maxConfig.label}
                   </span>
@@ -236,12 +243,14 @@ export function WorkDetailModal({
 
               <h2
                 id="modal-work-title"
-                className="mt-3 text-2xl font-bold tracking-tight text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]"
+                className="mt-2 sm:mt-3 text-lg sm:text-2xl font-extrabold leading-tight tracking-tight text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]"
               >
                 {work.title}
               </h2>
-              <p className="mt-1 text-sm text-slate-200/90">
-                <span className="text-slate-300">{media.creatorLabel}:</span>{" "}
+              <p className="mt-1 text-xs sm:text-sm text-slate-200/90 leading-snug">
+                <span className="hidden sm:inline text-slate-300">
+                  {media.creatorLabel}:{" "}
+                </span>
                 {work.creator} · {work.year} · {work.genre}
               </p>
             </div>
@@ -249,8 +258,8 @@ export function WorkDetailModal({
         </div>
 
         {/* Content */}
-        <div className="p-6 space-y-6">
-          <p className="text-sm leading-relaxed text-slate-300">
+        <div className="p-4 pb-8 sm:p-6 space-y-4 sm:space-y-6">
+          <p className="text-xs sm:text-sm leading-relaxed text-slate-300">
             {work.synopsis}
           </p>
 
@@ -398,9 +407,9 @@ export function WorkDetailModal({
                       )}
                     </div>
 
-                    <div className="grid grid-cols-11 items-center gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-11 items-center gap-3 sm:gap-2">
                       {/* Stage 1 bubble */}
-                      <div className="col-span-5 flex items-center gap-3">
+                      <div className="sm:col-span-5 flex items-center gap-3">
                         {first ? (
                           <>
                             <EmojiBubble
@@ -446,12 +455,12 @@ export function WorkDetailModal({
                       </div>
 
                       {/* Arrow */}
-                      <div className="col-span-1 flex justify-center text-slate-500">
-                        <ArrowRight className="h-4 w-4" />
+                      <div className="sm:col-span-1 flex justify-center text-slate-500">
+                        <ArrowRight className="h-4 w-4 rotate-90 sm:rotate-0" />
                       </div>
 
                       {/* Stage 2 bubble */}
-                      <div className="col-span-5 flex items-center gap-3">
+                      <div className="sm:col-span-5 flex items-center gap-3">
                         {second ? (
                           <>
                             <EmojiBubble

@@ -43,7 +43,7 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
       "bg-[radial-gradient(circle_at_30%_25%,#86efac_0%,#22c55e_52%,#15803d_100%)]",
     circleBorder: "border-green-200/90",
     circleGlow:
-      "shadow-[0_0_24px_rgba(34,197,94,0.55),inset_0_2px_6px_rgba(255,255,255,0.55)]",
+      "shadow-[0_3px_10px_rgba(0,0,0,0.34),inset_0_1px_3px_rgba(255,255,255,0.25)]",
     textColor: "text-white",
     accentHex: "#22c55e",
     maxByWarning: {
@@ -75,7 +75,7 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
       "bg-[radial-gradient(circle_at_30%_25%,#7dd3fc_0%,#0284c7_52%,#1d4ed8_100%)]",
     circleBorder: "border-sky-200/90",
     circleGlow:
-      "shadow-[0_0_24px_rgba(14,165,233,0.58),inset_0_2px_6px_rgba(255,255,255,0.55)]",
+      "shadow-[0_3px_10px_rgba(0,0,0,0.34),inset_0_1px_3px_rgba(255,255,255,0.25)]",
     textColor: "text-white",
     accentHex: "#0ea5e9",
     maxByWarning: {
@@ -107,7 +107,7 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
       "bg-[radial-gradient(circle_at_30%_25%,#fde047_0%,#eab308_52%,#b45309_100%)]",
     circleBorder: "border-yellow-200/90",
     circleGlow:
-      "shadow-[0_0_24px_rgba(234,179,8,0.58),inset_0_2px_6px_rgba(255,255,255,0.55)]",
+      "shadow-[0_3px_10px_rgba(0,0,0,0.34),inset_0_1px_3px_rgba(255,255,255,0.25)]",
     textColor: "text-white",
     accentHex: "#eab308",
     maxByWarning: {
@@ -139,7 +139,7 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
       "bg-[radial-gradient(circle_at_30%_25%,#fdba74_0%,#f97316_55%,#c2410c_100%)]",
     circleBorder: "border-orange-200/90",
     circleGlow:
-      "shadow-[0_0_24px_rgba(249,115,22,0.6),inset_0_2px_6px_rgba(255,255,255,0.52)]",
+      "shadow-[0_3px_10px_rgba(0,0,0,0.34),inset_0_1px_3px_rgba(255,255,255,0.25)]",
     textColor: "text-white",
     accentHex: "#f97316",
     maxByWarning: {
@@ -171,7 +171,7 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
       "bg-[radial-gradient(circle_at_30%_25%,#fca5a5_0%,#ef4444_52%,#b91c1c_100%)]",
     circleBorder: "border-red-200/90",
     circleGlow:
-      "shadow-[0_0_26px_rgba(239,68,68,0.65),inset_0_2px_6px_rgba(255,255,255,0.5)]",
+      "shadow-[0_3px_10px_rgba(0,0,0,0.36),inset_0_1px_3px_rgba(255,255,255,0.25)]",
     textColor: "text-white",
     accentHex: "#ef4444",
     maxByWarning: {

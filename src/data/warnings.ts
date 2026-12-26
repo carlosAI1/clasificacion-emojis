@@ -366,7 +366,7 @@ export const INTENSITY_LEVELS: IntensityConfig[] = [
       "bg-[radial-gradient(circle_at_30%_25%,rgba(110,231,183,0.75),rgba(16,185,129,0.42)_55%,rgba(5,150,105,0.68)_100%)]",
     bubbleBorder: "border-emerald-300/75",
     bubbleGlow:
-      "shadow-[0_0_16px_rgba(16,185,129,0.45),inset_0_2px_6px_rgba(255,255,255,0.45)]",
+      "shadow-[0_2px_8px_rgba(0,0,0,0.3),inset_0_1px_2px_rgba(255,255,255,0.22)]",
     badgeBg: "bg-emerald-500/20 border-emerald-400/50",
     badgeText: "text-emerald-200",
     ringColor: "ring-emerald-400/50",
@@ -383,7 +383,7 @@ export const INTENSITY_LEVELS: IntensityConfig[] = [
       "bg-[radial-gradient(circle_at_30%_25%,rgba(253,224,71,0.82),rgba(245,158,11,0.48)_55%,rgba(217,119,6,0.72)_100%)]",
     bubbleBorder: "border-amber-300/80",
     bubbleGlow:
-      "shadow-[0_0_18px_rgba(245,158,11,0.5),inset_0_2px_6px_rgba(255,255,255,0.48)]",
+      "shadow-[0_2px_8px_rgba(0,0,0,0.3),inset_0_1px_2px_rgba(255,255,255,0.22)]",
     badgeBg: "bg-amber-500/20 border-amber-400/50",
     badgeText: "text-amber-200",
     ringColor: "ring-amber-400/50",
@@ -400,7 +400,7 @@ export const INTENSITY_LEVELS: IntensityConfig[] = [
       "bg-[radial-gradient(circle_at_30%_25%,rgba(253,186,116,0.85),rgba(249,115,22,0.58)_55%,rgba(234,88,12,0.8)_100%)]",
     bubbleBorder: "border-orange-300/85",
     bubbleGlow:
-      "shadow-[0_0_20px_rgba(249,115,22,0.58),inset_0_2px_6px_rgba(255,255,255,0.45)]",
+      "shadow-[0_2px_8px_rgba(0,0,0,0.32),inset_0_1px_2px_rgba(255,255,255,0.22)]",
     badgeBg: "bg-orange-500/20 border-orange-400/55",
     badgeText: "text-orange-200",
     ringColor: "ring-orange-400/55",
@@ -417,7 +417,7 @@ export const INTENSITY_LEVELS: IntensityConfig[] = [
       "bg-[radial-gradient(circle_at_30%_25%,rgba(253,164,175,0.88),rgba(244,63,94,0.68)_55%,rgba(190,18,60,0.88)_100%)]",
     bubbleBorder: "border-rose-300/90",
     bubbleGlow:
-      "shadow-[0_0_22px_rgba(244,63,94,0.68),inset_0_2px_6px_rgba(255,255,255,0.45)]",
+      "shadow-[0_2px_8px_rgba(0,0,0,0.34),inset_0_1px_2px_rgba(255,255,255,0.22)]",
     badgeBg: "bg-rose-500/20 border-rose-400/60",
     badgeText: "text-rose-200",
     ringColor: "ring-rose-500/60",

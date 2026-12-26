@@ -643,17 +643,17 @@ html.light .caremoji-marquee-tile:hover {
   position: relative;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(255, 255, 255, 0.06) 48%,
-    rgba(255, 255, 255, 0.12) 100%
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.05) 48%,
+    rgba(255, 255, 255, 0.09) 100%
   );
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(125%);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
   box-shadow:
-    0 16px 36px -14px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(255, 255, 255, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.25);
+    0 14px 32px -14px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.22);
 }
 
 /* ==================== Modo claro (html.light) ==================== */
@@ -663,32 +663,34 @@ html.light {
 }
 
 html.light body {
-  background-color: #f3f6fb;
+  background-color: #eaf0f7;
   color: #0f172a;
 }
 
 /* Fondos base de página */
 html.light .bg-\[\#080a10\] {
-  background-color: #f3f6fb;
+  background-color: #eaf0f7;
 }
 
 html.light .bg-\[\#080a10\]\/90,
 html.light .bg-\[\#080a10\]\/95,
 html.light .bg-\[\#080a10\]\/96 {
-  background-color: rgba(255, 255, 255, 0.96);
+  background-color: rgba(248, 250, 252, 0.94);
+  backdrop-filter: blur(12px);
 }
 
-/* Tarjetas y contenedores principales */
+/* Tarjetas y contenedores principales (blanco roto suave sin deslumbrar) */
 html.light .bg-\[\#0f131d\],
 html.light .bg-\[\#0f131d\]\/60,
 html.light .bg-\[\#0f131d\]\/70,
 html.light .bg-slate-950:not(.keep-dark):not(.keep-dark *),
+html.light .bg-slate-950\/98:not(.keep-dark):not(.keep-dark *),
 html.light .bg-slate-900\/80:not(.keep-dark):not(.keep-dark *),
 html.light .bg-slate-900\/75:not(.keep-dark):not(.keep-dark *),
 html.light .bg-slate-900\/65:not(.keep-dark):not(.keep-dark *),
 html.light .bg-slate-900\/55:not(.keep-dark):not(.keep-dark *) {
-  background-color: #ffffff;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  background-color: #f8fafc;
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.06);
 }
 
 /* Superficies secundarias, inputs y paneles interiores */
@@ -707,10 +709,11 @@ html.light .bg-black\/50:not(.keep-dark):not(.keep-dark *),
 html.light .bg-black\/40:not(.keep-dark):not(.keep-dark *),
 html.light .bg-black\/30:not(.keep-dark):not(.keep-dark *),
 html.light .bg-black\/25:not(.keep-dark):not(.keep-dark *) {
-  background-color: #f1f5f9;
+  background-color: #e9eff6;
 }
 
 html.light .bg-white\/3:not(.keep-dark):not(.keep-dark *),
+html.light .bg-white\/4:not(.keep-dark):not(.keep-dark *),
 html.light .bg-white\/\[0\.03\]:not(.keep-dark):not(.keep-dark *),
 html.light .bg-white\/\[0\.04\]:not(.keep-dark):not(.keep-dark *),
 html.light .bg-white\/5:not(.keep-dark):not(.keep-dark *),
@@ -719,7 +722,12 @@ html.light .bg-white\/\[0\.08\]:not(.keep-dark):not(.keep-dark *),
 html.light .bg-white\/10:not(.keep-dark):not(.keep-dark *),
 html.light .bg-white\/12:not(.keep-dark):not(.keep-dark *),
 html.light .bg-white\/15:not(.keep-dark):not(.keep-dark *) {
-  background-color: rgba(15, 23, 42, 0.06);
+  background-color: rgba(15, 23, 42, 0.055);
+}
+
+/* Bordes adicionales */
+html.light .border-white\/12:not(.keep-dark):not(.keep-dark *) {
+  border-color: rgba(15, 23, 42, 0.13);
 }
 
 /* Botones/pestañas activas que eran blancas con texto oscuro en modo oscuro */
@@ -728,17 +736,23 @@ html.light .bg-white.text-slate-950:not(.keep-dark):not(.keep-dark *) {
   color: #ffffff;
 }
 
-html.light .bg-white.text-slate-950:not(.keep-dark):not(.keep-dark *):hover {
+html.light .bg-white.text-slate-950:not(.keep-dark):not(.keep-dark *):hover,
+html.light .bg-white.text-slate-950.hover\:bg-slate-200:not(.keep-dark):not(.keep-dark *):hover {
   background-color: #1e293b;
+  color: #ffffff;
 }
 
-/* Hover sobre superficies claras */
+/* Hover sobre superficies claras (sin destellos blancos) */
 html.light .hover\:bg-white\/\[0\.03\]:hover:not(.keep-dark):not(.keep-dark *),
+html.light .hover\:bg-white\/4:hover:not(.keep-dark):not(.keep-dark *),
 html.light .hover\:bg-white\/5:hover:not(.keep-dark):not(.keep-dark *),
+html.light .hover\:bg-white\/6:hover:not(.keep-dark):not(.keep-dark *),
 html.light .hover\:bg-white\/\[0\.08\]:hover:not(.keep-dark):not(.keep-dark *),
 html.light .hover\:bg-white\/8:hover:not(.keep-dark):not(.keep-dark *),
 html.light .hover\:bg-white\/10:hover:not(.keep-dark):not(.keep-dark *),
+html.light .hover\:bg-white\/12:hover:not(.keep-dark):not(.keep-dark *),
 html.light .hover\:bg-white\/15:hover:not(.keep-dark):not(.keep-dark *),
+html.light .hover\:bg-white\/20:hover:not(.keep-dark):not(.keep-dark *),
 html.light .hover\:bg-slate-900:hover:not(.keep-dark):not(.keep-dark *),
 html.light .hover\:bg-slate-900\/95:hover:not(.keep-dark):not(.keep-dark *) {
   background-color: rgba(15, 23, 42, 0.08);
@@ -847,8 +861,17 @@ html.light .text-fuchsia-200:not(.keep-dark):not(.keep-dark *) {
   color: #86198f;
 }
 
-/* Opciones de <select> en modo claro */
-html.light select option {
+/* Opciones de <select> en modo claro (respetando zonas .keep-dark como el Simulador) */
+html.light select:not(.keep-dark):not(.keep-dark *) option {
   background-color: #ffffff;
   color: #0f172a;
+}
+
+html.light .keep-dark select {
+  color-scheme: dark;
+}
+
+html.light .keep-dark select option {
+  background-color: #020617;
+  color: #f8fafc;
 }

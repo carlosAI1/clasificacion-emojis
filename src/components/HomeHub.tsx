@@ -1,7 +1,7 @@
 /**
  * @file HomeHub.tsx
- * @description Portada principal de CareMoji (`/`) con el Hero Acordeón sincronizado
- * con el catálogo, resumen del sistema visual de burbujas de intensidad y acceso
+ * @description Portada principal de CareMoji (`/`) con el Hero Acordeón de obras
+ * destacadas, resumen del sistema visual de burbujas de intensidad y acceso
  * directo a Catálogo (`/catalogo`), Simulador (`/simulador`) y Glosario (`/glosario`).
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
@@ -45,7 +45,7 @@ export function HomeHub() {
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
       <main className="mx-auto w-full max-w-[1600px] px-5 py-6 sm:px-8 lg:px-12 xl:px-16 sm:py-8 space-y-7">
-        {/* Hero Acordeón sincronizado con el Catálogo */}
+        {/* Hero Acordeón de obras destacadas */}
         <HeroAccordion />
 
         {/* Presentación compacta del sistema y escala de 4 intensidades */}

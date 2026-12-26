@@ -3,13 +3,12 @@
 /**
  * @file HeroAccordion.tsx
  * @description Hero cinematográfico en formato acordeón horizontal con pósteres
- * verticales, rotación cada 15 s (con pausa al hacer hover o abrir un modal) y
- * sincronización de selección e índice activo entre Inicio (`/`) y Catálogo (`/catalogo`)
- * vía `sessionStorage` y eventos personalizados.
+ * verticales en escritorio (rotación cada 15 s con pausa al hacer hover o abrir
+ * un modal) y diseño compacto y sutil para móvil y tablet.
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
-import React, { useCallback, useEffect, useId, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { INITIAL_CATALOG } from "@/data/catalog";
 import {
@@ -22,7 +21,13 @@ import { MediaWork } from "@/types/content";
 import { AgeBadge } from "./AgeBadge";
 import { EmojiBubble } from "./EmojiBubble";
 import { SAFE_MODE_EVENT } from "./SiteSettingsMenu";
-import { ArrowRightLeft, Info, Shuffle } from "lucide-react";
+import {
+  ArrowRightLeft,
+  ChevronLeft,
+  ChevronRight,
+  Info,
+  Shuffle,
+} from "lucide-react";
 
 const WorkDetailModal = dynamic(
   () => import("./WorkDetailModal").then((m) => m.WorkDetailModal),
@@ -31,16 +36,8 @@ const WorkDetailModal = dynamic(
 
 const HERO_ROTATION_COUNT = 6;
 const HERO_AUTOPLAY_MS = 15000;
-const HERO_SYNC_STORAGE_KEY = "caremoji_hero_sync_v1";
-const HERO_SYNC_EVENT = "caremoji:hero-sync";
 const SAFE_MODE_STORAGE_KEY = "caremoji_safe_mode_v1";
 const LEGACY_SAFE_MODE_STORAGE_KEY = "selloemoji_safe_mode_v1";
-
-interface HeroSyncPayload {
-  ids: string[];
-  activeIndex: number;
-  sourceId?: string;
-}
 
 function pickRandomWorks(pool: MediaWork[], count: number): MediaWork[] {
   const copy = [...pool];
@@ -49,38 +46,6 @@ function pickRandomWorks(pool: MediaWork[], count: number): MediaWork[] {
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy.slice(0, Math.min(count, copy.length));
-}
-
-function readHeroSync(): HeroSyncPayload | null {
-  try {
-    const raw = window.sessionStorage.getItem(HERO_SYNC_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as HeroSyncPayload;
-    if (
-      Array.isArray(parsed.ids) &&
-      parsed.ids.length > 0 &&
-      typeof parsed.activeIndex === "number"
-    ) {
-      return parsed;
-    }
-  } catch {
-    // Ignora errores de almacenamiento de sesión
-  }
-  return null;
-}
-
-function writeHeroSync(payload: HeroSyncPayload) {
-  try {
-    window.sessionStorage.setItem(
-      HERO_SYNC_STORAGE_KEY,
-      JSON.stringify({ ids: payload.ids, activeIndex: payload.activeIndex })
-    );
-    window.dispatchEvent(
-      new CustomEvent<HeroSyncPayload>(HERO_SYNC_EVENT, { detail: payload })
-    );
-  } catch {
-    // Ignora errores de almacenamiento de sesión
-  }
 }
 
 interface HeroAccordionProps {
@@ -97,13 +62,17 @@ export function HeroAccordion({
   paused = false,
   onSelectWork,
 }: HeroAccordionProps) {
-  const instanceId = useId();
   const [internalSafeMode, setInternalSafeMode] = useState(false);
   const [internalActiveWork, setInternalActiveWork] =
     useState<MediaWork | null>(null);
   const [isHovered, setIsHovered] = useState(false);
+  const [dragOffsetX, setDragOffsetX] = useState(0);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const didSwipeRef = useRef(false);
+  const remainingMsRef = useRef(HERO_AUTOPLAY_MS);
+  const lastTickStartRef = useRef<number | null>(null);
 
-  // Si no se recibe un pool externo, sincroniza Modo seguro desde localStorage/evento
+  // Si no se recibe un pool externo, escucha el estado de Modo seguro
   useEffect(() => {
     if (works) return;
     try {
@@ -134,106 +103,112 @@ export function HeroAccordion({
   );
   const [heroIndex, setHeroIndex] = useState(0);
 
-  // Resuelve o inicializa la selección sincronizada cuando cambia el pool disponible
-  useEffect(() => {
+  // Genera una selección aleatoria independiente en cliente al montar o cambiar el pool
+  const reshuffleHeroWorks = useCallback(() => {
     if (pool.length === 0) {
       setHeroWorks([]);
       setHeroIndex(0);
       return;
     }
-
-    const poolMap = new Map(pool.map((w) => [w.id, w]));
-    const saved = readHeroSync();
-    const resolved = saved
-      ? saved.ids
-          .map((id) => poolMap.get(id))
-          .filter((w): w is MediaWork => Boolean(w))
-      : [];
-
-    const targetCount = Math.min(HERO_ROTATION_COUNT, pool.length);
-    if (resolved.length === targetCount) {
-      setHeroWorks(resolved);
-      setHeroIndex(saved!.activeIndex % resolved.length);
-    } else {
-      const fresh = pickRandomWorks(pool, targetCount);
-      setHeroWorks(fresh);
-      setHeroIndex(0);
-      writeHeroSync({
-        ids: fresh.map((w) => w.id),
-        activeIndex: 0,
-        sourceId: instanceId,
-      });
-    }
-  }, [pool, instanceId]);
-
-  // Escucha cambios sincronizados únicamente desde otras instancias
-  useEffect(() => {
-    const poolMap = new Map(pool.map((w) => [w.id, w]));
-    const handleSync = (e: Event) => {
-      const detail = (e as CustomEvent<HeroSyncPayload>).detail;
-      if (!detail?.ids?.length || detail.sourceId === instanceId) return;
-      const resolved = detail.ids
-        .map((id) => poolMap.get(id))
-        .filter((w): w is MediaWork => Boolean(w));
-      if (resolved.length > 0) {
-        setHeroWorks(resolved);
-        setHeroIndex(detail.activeIndex % resolved.length);
-      }
-    };
-    window.addEventListener(HERO_SYNC_EVENT, handleSync);
-    return () => window.removeEventListener(HERO_SYNC_EVENT, handleSync);
-  }, [pool, instanceId]);
-
-  const selectSlide = useCallback(
-    (nextIndex: number) => {
-      if (heroWorks.length === 0) return;
-      const normalized =
-        ((nextIndex % heroWorks.length) + heroWorks.length) % heroWorks.length;
-      setHeroIndex(normalized);
-      writeHeroSync({
-        ids: heroWorks.map((w) => w.id),
-        activeIndex: normalized,
-        sourceId: instanceId,
-      });
-    },
-    [heroWorks, instanceId]
-  );
-
-  const reshuffleHeroWorks = useCallback(() => {
-    if (pool.length === 0) return;
-    const fresh = pickRandomWorks(pool, HERO_ROTATION_COUNT);
-    setHeroWorks(fresh);
+    setHeroWorks(pickRandomWorks(pool, HERO_ROTATION_COUNT));
     setHeroIndex(0);
-    writeHeroSync({
-      ids: fresh.map((w) => w.id),
-      activeIndex: 0,
-      sourceId: instanceId,
-    });
-  }, [pool, instanceId]);
+  }, [pool]);
+
+  useEffect(() => {
+    reshuffleHeroWorks();
+  }, [reshuffleHeroWorks]);
 
   const isPaused = paused || Boolean(internalActiveWork) || isHovered;
 
-  // Rotación automática sincronizada cada 15 s (se pausa en hover o al abrir un modal)
+  // Reinicia el tiempo restante cada vez que cambia la obra activa o la selección
   useEffect(() => {
-    if (isPaused || heroWorks.length <= 1) return;
+    remainingMsRef.current = HERO_AUTOPLAY_MS;
+    lastTickStartRef.current = null;
+  }, [heroIndex, heroWorks]);
+
+  // Rotación automática cada 15 s con pausa y reanudación natural (sin reiniciar al pasar el cursor)
+  useEffect(() => {
+    if (heroWorks.length <= 1) return;
+
+    if (isPaused) {
+      if (lastTickStartRef.current !== null) {
+        const elapsed = Date.now() - lastTickStartRef.current;
+        remainingMsRef.current = Math.max(0, remainingMsRef.current - elapsed);
+        lastTickStartRef.current = null;
+      }
+      return;
+    }
+
+    lastTickStartRef.current = Date.now();
+    const delay = Math.max(50, remainingMsRef.current);
     const timer = window.setTimeout(() => {
-      const next = (heroIndex + 1) % heroWorks.length;
-      setHeroIndex(next);
-      writeHeroSync({
-        ids: heroWorks.map((w) => w.id),
-        activeIndex: next,
-        sourceId: instanceId,
-      });
-    }, HERO_AUTOPLAY_MS);
-    return () => window.clearTimeout(timer);
-  }, [isPaused, heroWorks, heroIndex, instanceId]);
+      remainingMsRef.current = HERO_AUTOPLAY_MS;
+      lastTickStartRef.current = null;
+      setHeroIndex((prev) => (prev + 1) % heroWorks.length);
+    }, delay);
+
+    return () => {
+      window.clearTimeout(timer);
+      if (lastTickStartRef.current !== null) {
+        const elapsed = Date.now() - lastTickStartRef.current;
+        remainingMsRef.current = Math.max(0, remainingMsRef.current - elapsed);
+        lastTickStartRef.current = null;
+      }
+    };
+  }, [isPaused, heroWorks.length, heroIndex]);
 
   const handleOpenDetail = useCallback(
     (work: MediaWork) => {
+      if (didSwipeRef.current) {
+        didSwipeRef.current = false;
+        return;
+      }
       if (onSelectWork) onSelectWork(work);
       else setInternalActiveWork(work);
     },
     [onSelectWork]
+  );
+
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+    didSwipeRef.current = false;
+    setDragOffsetX(0);
+  }, []);
+
+  const handleTouchMove = useCallback((e: React.TouchEvent) => {
+    const start = touchStartRef.current;
+    const touch = e.touches[0];
+    if (!start || !touch) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) {
+      didSwipeRef.current = true;
+      setDragOffsetX(Math.max(-48, Math.min(48, dx * 0.35)));
+    }
+  }, []);
+
+  const handleTouchEnd = useCallback(
+    (e: React.TouchEvent) => {
+      const start = touchStartRef.current;
+      touchStartRef.current = null;
+      setDragOffsetX(0);
+      if (!start || heroWorks.length <= 1) return;
+      const touch = e.changedTouches[0];
+      if (!touch) return;
+      const dx = touch.clientX - start.x;
+      const dy = touch.clientY - start.y;
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) >= 40) {
+        didSwipeRef.current = true;
+        setHeroIndex((prev) =>
+          dx < 0
+            ? (prev + 1) % heroWorks.length
+            : (prev - 1 + heroWorks.length) % heroWorks.length
+        );
+      }
+    },
+    [heroWorks.length]
   );
 
   if (heroWorks.length === 0) return null;
@@ -249,9 +224,12 @@ export function HeroAccordion({
     <>
       <section
         aria-label="Obras destacadas"
-        className="space-y-3"
+        className="touch-pan-y"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
       >
         {/* Acordeón horizontal de pósteres en escritorio (lg+) */}
         <div className="hidden lg:flex h-107.5 w-full items-stretch gap-3">
@@ -276,20 +254,20 @@ export function HeroAccordion({
                     : `Expandir obra destacada: ${work.title}`
                 }
                 onClick={() => {
-                  if (!isCurrent) selectSlide(idx);
+                  if (!isCurrent) setHeroIndex(idx);
                 }}
                 onKeyDown={(e) => {
                   if (!isCurrent && (e.key === "Enter" || e.key === " ")) {
                     e.preventDefault();
-                    selectSlide(idx);
+                    setHeroIndex(idx);
                   }
                 }}
                 className={[
-                  "keep-dark group/acc relative flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border bg-linear-to-br shadow-2xl transition-[flex-grow,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  "keep-dark group/acc relative flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border bg-linear-to-br shadow-xl transition-[flex-grow,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
                   work.accentGradient,
                   isCurrent
-                    ? "flex-[5.6] border-white/25"
-                    : "flex-[0.85] hover:flex-[1.15] border-white/12 hover:border-white/30 cursor-pointer",
+                    ? "flex-[5.8] border-white/20"
+                    : "flex-[0.88] hover:flex-[1.2] border-white/10 hover:border-white/25 cursor-pointer",
                 ].join(" ")}
               >
                 {/* Fondo: backdrop panorámico cuando está expandido, póster vertical cuando está plegado */}
@@ -309,7 +287,7 @@ export function HeroAccordion({
                         ? work.backdropUrl
                           ? "object-center opacity-50"
                           : "object-center scale-110 blur-xs opacity-35"
-                        : "object-top opacity-80 group-hover/acc:opacity-95 group-hover/acc:scale-105",
+                        : "object-top brightness-[0.8] group-hover/acc:brightness-95 group-hover/acc:scale-105",
                     ].join(" ")}
                   />
                 )}
@@ -354,29 +332,69 @@ export function HeroAccordion({
                           )}
                         </div>
 
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            reshuffleHeroWorks();
-                          }}
-                          title="Generar otra selección aleatoria de 6 obras"
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-black/40 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-xs transition hover:bg-white/20 cursor-pointer"
-                        >
-                          <Shuffle className="h-3.5 w-3.5" />
-                          <span>Otra selección</span>
-                        </button>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setHeroIndex(
+                                (prev) =>
+                                  (prev - 1 + heroWorks.length) %
+                                  heroWorks.length
+                              );
+                            }}
+                            aria-label="Destacado anterior"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/40 text-slate-200 backdrop-blur-xs transition hover:bg-black/65 hover:text-white cursor-pointer"
+                          >
+                            <ChevronLeft className="h-4 w-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setHeroIndex(
+                                (prev) => (prev + 1) % heroWorks.length
+                              );
+                            }}
+                            aria-label="Siguiente destacado"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/40 text-slate-200 backdrop-blur-xs transition hover:bg-black/65 hover:text-white cursor-pointer"
+                          >
+                            <ChevronRight className="h-4 w-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              reshuffleHeroWorks();
+                            }}
+                            title="Generar otra selección aleatoria de 6 obras"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-xs transition hover:bg-black/65 cursor-pointer"
+                          >
+                            <Shuffle className="h-3.5 w-3.5" />
+                            <span>Otra selección</span>
+                          </button>
+                        </div>
                       </div>
 
-                      {/* Bloque central: póster vertical + info + burbujas + CTA */}
+                      {/* Bloque central: póster vertical clicable + info + burbujas + CTA */}
                       <div className="flex items-end gap-6">
                         {work.posterUrl && (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={work.posterUrl}
-                            alt={`Póster de ${work.title}`}
-                            className="h-60 w-40 xl:h-64 xl:w-44 shrink-0 rounded-2xl object-cover shadow-2xl ring-1 ring-white/25"
-                          />
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleOpenDetail(work);
+                            }}
+                            aria-label={`Abrir ficha de ${work.title}`}
+                            className="shrink-0 overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/25 transition-transform duration-300 hover:scale-[1.03] cursor-pointer"
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={work.posterUrl}
+                              alt={`Póster de ${work.title}`}
+                              className="h-60 w-40 xl:h-64 xl:w-44 object-cover"
+                            />
+                          </button>
                         )}
 
                         <div className="min-w-0 flex-1 space-y-3.5">
@@ -431,20 +449,26 @@ export function HeroAccordion({
                       </div>
                     </div>
 
-                    {/* Barra de progreso de rotación (15 s) en la base del panel activo */}
-                    <div className="relative z-10 h-1 w-full bg-white/15">
-                      {!isPaused && (
+                    {/* Barra de progreso natural (15 s) que se pausa sin reiniciarse al hacer hover */}
+                    <div className="relative z-10 px-7 pb-3 xl:px-8">
+                      <div className="h-0.5 w-full overflow-hidden rounded-full bg-white/12">
                         <span
                           key={`progress-${work.id}-${heroIndex}`}
-                          className="animate-hero-progress block h-full bg-white"
+                          style={{
+                            animationPlayState: isPaused ? "paused" : "running",
+                          }}
+                          className="animate-hero-progress block h-full rounded-full bg-linear-to-r from-white/40 via-white/80 to-white shadow-[0_0_8px_rgba(255,255,255,0.45)]"
                         />
-                      )}
+                      </div>
                     </div>
                   </>
                 ) : (
-                  /* Panel plegado: póster vertical con edad arriba y título compacto abajo */
-                  <div className="relative z-10 flex h-full flex-col justify-between overflow-hidden p-3">
-                    <div className="flex justify-center">
+                  /* Panel plegado: índice editorial, edad y título compacto */
+                  <div className="relative z-10 flex h-full flex-col items-center justify-between overflow-hidden p-3">
+                    <div className="flex flex-col items-center gap-1.5">
+                      <span className="text-[10px] font-bold tracking-widest text-white/65">
+                        0{idx + 1}
+                      </span>
                       <AgeBadge ageGuidance={work.ageGuidance} size="xs" />
                     </div>
 
@@ -463,82 +487,89 @@ export function HeroAccordion({
           })}
         </div>
 
-        {/* Versión móvil y tablet (< lg): tarjeta destacada con póster + fila de 6 pósteres */}
-        <div className="lg:hidden space-y-2.5">
-          <div
-            className={`keep-dark relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-linear-to-br ${featuredWork.accentGradient} p-5 shadow-2xl`}
-          >
-            {(featuredWork.backdropUrl || featuredWork.posterUrl) && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={`hero-mob-bg-${featuredWork.id}`}
-                src={featuredWork.backdropUrl ?? featuredWork.posterUrl}
-                alt=""
-                aria-hidden="true"
-                className={[
-                  "animate-fade-in pointer-events-none absolute inset-0 h-full w-full object-cover object-center",
-                  featuredWork.backdropUrl
-                    ? "opacity-45"
-                    : "scale-110 blur-xs opacity-30",
-                ].join(" ")}
-              />
-            )}
-            <div
+        {/* Versión móvil y tablet (< lg): presencia cinematográfica equilibrada y limpia */}
+        <div
+          onClick={() => handleOpenDetail(featuredWork)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleOpenDetail(featuredWork);
+            }
+          }}
+          role="button"
+          tabIndex={0}
+          className={`keep-dark relative overflow-hidden rounded-3xl border border-white/15 bg-linear-to-br ${featuredWork.accentGradient} shadow-xl cursor-pointer lg:hidden`}
+        >
+          {(featuredWork.backdropUrl || featuredWork.posterUrl) && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={`hero-mob-bg-${featuredWork.id}`}
+              src={featuredWork.backdropUrl ?? featuredWork.posterUrl}
+              alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/95 via-slate-950/70 to-black/45"
+              className={[
+                "animate-fade-in pointer-events-none absolute inset-0 h-full w-full object-cover object-center",
+                featuredWork.backdropUrl
+                  ? "opacity-50"
+                  : "scale-110 blur-xs opacity-35",
+              ].join(" ")}
             />
+          )}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/95 via-slate-950/65 to-black/35"
+          />
 
-            <div
-              key={`mob-${featuredWork.id}`}
-              className="animate-fade-in relative z-10 space-y-4"
-            >
-              <div className="flex items-center justify-between gap-2">
+          <div
+            key={`mob-${featuredWork.id}`}
+            style={{
+              transform:
+                dragOffsetX !== 0
+                  ? `translate3d(${dragOffsetX}px, 0, 0)`
+                  : undefined,
+            }}
+            className="animate-fade-in relative z-10 p-5 space-y-4 transition-transform duration-150 ease-out"
+          >
+            <div className="flex items-end gap-4">
+              {featuredWork.posterUrl && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={featuredWork.posterUrl}
+                  alt={`Póster de ${featuredWork.title}`}
+                  className="h-36 w-24 sm:h-42 sm:w-28 shrink-0 rounded-2xl object-cover shadow-2xl ring-1 ring-white/25"
+                />
+              )}
+
+              <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span
-                    className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold ${featuredMedia.accentClass}`}
+                    className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold backdrop-blur-xs ${featuredMedia.accentClass}`}
                   >
                     <span>{featuredMedia.emoji}</span>
                     <span>{featuredMedia.singularLabel}</span>
                   </span>
-                  <AgeBadge ageGuidance={featuredWork.ageGuidance} size="sm" />
+                  <AgeBadge ageGuidance={featuredWork.ageGuidance} size="xs" />
                 </div>
 
-                <button
-                  type="button"
-                  onClick={reshuffleHeroWorks}
-                  aria-label="Otra selección"
-                  className="inline-flex items-center gap-1 rounded-xl border border-white/20 bg-black/40 px-2.5 py-1 text-[11px] font-semibold text-white cursor-pointer"
-                >
-                  <Shuffle className="h-3 w-3" />
-                  <span>Otra</span>
-                </button>
-              </div>
+                <h2 className="line-clamp-2 text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-tight [text-shadow:0_2px_8px_rgba(0,0,0,0.75)]">
+                  {featuredWork.title}
+                </h2>
 
-              <div className="flex items-end gap-3.5">
-                {featuredWork.posterUrl && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={featuredWork.posterUrl}
-                    alt={`Póster de ${featuredWork.title}`}
-                    className="h-36 w-24 shrink-0 rounded-xl object-cover shadow-xl ring-1 ring-white/25"
-                  />
-                )}
-                <div className="min-w-0 flex-1 space-y-1.5">
-                  <h2 className="line-clamp-2 text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-tight">
-                    {featuredWork.title}
-                  </h2>
-                  <p className="truncate text-[11px] font-medium text-slate-300">
-                    {featuredWork.year} · {featuredWork.genre}
-                  </p>
-                  <p className="line-clamp-2 text-xs leading-relaxed text-slate-200/90">
-                    {featuredWork.synopsis}
-                  </p>
-                </div>
-              </div>
+                <p className="truncate text-[11px] font-medium text-slate-300">
+                  {featuredWork.year} · {featuredWork.genre}
+                </p>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {featuredSortedWarnings.map((w) => (
+                <p className="line-clamp-2 text-xs leading-relaxed text-slate-200/85">
+                  {featuredWork.synopsis}
+                </p>
+              </div>
+            </div>
+
+            {/* Burbujas compactas + botón de ficha */}
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {featuredSortedWarnings.length > 0 ? (
+                  featuredSortedWarnings.map((w) => (
                     <EmojiBubble
                       key={w.warningId}
                       warningId={w.warningId}
@@ -546,49 +577,71 @@ export function HeroAccordion({
                       note={w.note}
                       size="xs"
                     />
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => handleOpenDetail(featuredWork)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-bold text-slate-950 shadow-lg transition hover:bg-slate-200 cursor-pointer"
-                >
-                  <Info className="h-3.5 w-3.5" />
-                  <span>Ver ficha</span>
-                </button>
+                  ))
+                ) : (
+                  <span className="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-0.5 text-[10.5px] font-medium text-emerald-200">
+                    🌿 Sin alertas
+                  </span>
+                )}
               </div>
-            </div>
-          </div>
 
-          {/* Selector compacto de pósteres en móvil/tablet */}
-          <div className="grid grid-cols-6 gap-2">
-            {heroWorks.map((w, idx) => {
-              const isCurrent = idx === activeSlide;
-              return (
-                <button
-                  key={w.id}
-                  type="button"
-                  onClick={() => selectSlide(idx)}
-                  aria-label={`Seleccionar ${w.title}`}
-                  className={[
-                    "relative aspect-2/3 overflow-hidden rounded-xl border transition-all duration-300 cursor-pointer",
-                    isCurrent
-                      ? "border-white ring-2 ring-white/80 scale-[1.03]"
-                      : "border-white/15 opacity-60 hover:opacity-95",
-                  ].join(" ")}
-                >
-                  {w.posterUrl && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={w.posterUrl}
-                      alt={w.title}
-                      className="h-full w-full object-cover object-top"
-                    />
-                  )}
-                </button>
-              );
-            })}
+              <span className="inline-flex items-center gap-1 rounded-xl bg-white px-3.5 py-1.5 text-[11px] font-bold text-slate-950 shadow-md">
+                <Info className="h-3.5 w-3.5" />
+                <span>Ver ficha</span>
+              </span>
+            </div>
+
+            {/* Indicadores discretos + botón aleatorio */}
+            <div
+              className="flex items-center justify-between gap-2 border-t border-white/10 pt-2.5"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div
+                className="flex items-center gap-1.5"
+                role="tablist"
+                aria-label="Cambiar obra destacada"
+              >
+                {heroWorks.map((w, idx) => {
+                  const isCurrent = idx === activeSlide;
+                  return (
+                    <button
+                      key={w.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isCurrent}
+                      aria-label={`Ver ${w.title}`}
+                      onClick={() => setHeroIndex(idx)}
+                      className={[
+                        "relative h-1.5 overflow-hidden rounded-full transition-all duration-300 cursor-pointer",
+                        isCurrent
+                          ? "w-8 bg-white/30"
+                          : "w-1.5 bg-white/35 hover:bg-white/65",
+                      ].join(" ")}
+                    >
+                      {isCurrent && (
+                        <span
+                          key={`mob-progress-${featuredWork.id}-${heroIndex}`}
+                          style={{
+                            animationPlayState: isPaused ? "paused" : "running",
+                          }}
+                          className="animate-hero-progress absolute inset-0 rounded-full bg-linear-to-r from-white/60 to-white"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={reshuffleHeroWorks}
+                aria-label="Otra selección"
+                title="Otra selección"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-black/40 text-slate-200 transition hover:bg-white/15 hover:text-white cursor-pointer"
+              >
+                <Shuffle className="h-3 w-3" />
+              </button>
+            </div>
           </div>
         </div>
       </section>
