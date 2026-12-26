@@ -2,7 +2,7 @@
  * @file page.tsx
  * @description Ruta independiente `/glosario` con el glosario detallado de emojis
  * y niveles de intensidad en burbujas de colores.
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import type { Metadata } from "next";

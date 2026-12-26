@@ -8,7 +8,7 @@
  * From Uiverse.io by JustCode14 - https://uiverse.io/JustCode14/red-dingo-61
  * MIT License, Copyright (c) JustCode14
  *
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import React, { useEffect, useState } from "react";

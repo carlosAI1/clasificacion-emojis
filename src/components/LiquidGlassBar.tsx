@@ -5,7 +5,7 @@
  * @description Representación visual de la barra Liquid Glass de CareMoji:
  * círculo de color con la edad en Quicksand según la normativa española y burbujas
  * de advertencia coloreadas según su intensidad (1 a 4).
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import React, { memo, useMemo } from "react";

@@ -3,7 +3,7 @@
  * @description Marcador circular oficial de clasificación por edad (normativa española en Quicksand).
  * Para obras con cambio de tono (ej. "7 → 16"), renderiza dos círculos independientes en sus
  * colores oficiales separados por una flecha.
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import React, { memo } from "react";

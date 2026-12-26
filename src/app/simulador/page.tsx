@@ -2,7 +2,7 @@
  * @file page.tsx
  * @description Ruta independiente `/simulador` con el simulador de barra Liquid Glass,
  * modos Obras y Personalizado con bloqueo automático de advertencias e intensidades por edad.
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import type { Metadata } from "next";

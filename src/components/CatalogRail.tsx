@@ -4,10 +4,10 @@
  * @file CatalogRail.tsx
  * @description Carrusel horizontal estilo Netflix / Prime Video para explorar filas
  * temáticas del catálogo con desplazamiento suave y botones laterales de navegación.
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
-import React, { memo, useRef } from "react";
+import React, { memo, useCallback, useEffect, useRef, useState } from "react";
 import { MediaWork } from "@/types/content";
 import { WorkCard } from "./WorkCard";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -32,6 +32,26 @@ export const CatalogRail = memo(function CatalogRail({
   onViewAll,
 }: CatalogRailProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const updateScrollState = useCallback(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(maxScroll - el.scrollLeft > 4);
+  }, []);
+
+  useEffect(() => {
+    updateScrollState();
+    const el = scrollerRef.current;
+    if (!el) return;
+
+    const handleResize = () => updateScrollState();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [updateScrollState, works.length]);
 
   if (works.length === 0) return null;
 
@@ -49,7 +69,7 @@ export const CatalogRail = memo(function CatalogRail({
   };
 
   return (
-    <section className="space-y-3 [content-visibility:auto] [contain-intrinsic-size:auto_360px]">
+    <section className="space-y-2">
       {/* Cabecera de la fila */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0">
@@ -76,26 +96,29 @@ export const CatalogRail = memo(function CatalogRail({
           <button
             type="button"
             onClick={() => scrollByAmount("left")}
+            disabled={!canScrollLeft}
             aria-label={`Desplazar ${title} a la izquierda`}
-            className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-slate-900/80 text-slate-300 transition hover:border-white/30 hover:bg-white/10 hover:text-white cursor-pointer"
+            className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-slate-900/80 text-slate-300 transition hover:border-white/30 hover:bg-white/10 hover:text-white disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
           <button
             type="button"
             onClick={() => scrollByAmount("right")}
+            disabled={!canScrollRight}
             aria-label={`Desplazar ${title} a la derecha`}
-            className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-slate-900/80 text-slate-300 transition hover:border-white/30 hover:bg-white/10 hover:text-white cursor-pointer"
+            className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-slate-900/80 text-slate-300 transition hover:border-white/30 hover:bg-white/10 hover:text-white disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
       </div>
 
-      {/* Carrusel horizontal con snap suave respetando los márgenes laterales */}
+      {/* Carrusel horizontal con espacio suficiente para la escala y sombra al hacer hover */}
       <div
         ref={scrollerRef}
-        className="no-scrollbar -mx-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-2 pb-4 pt-3"
+        onScroll={updateScrollState}
+        className="no-scrollbar -mx-3 -mb-4 flex snap-x snap-proximity items-stretch gap-5 overflow-x-auto scroll-px-3 px-3 pb-7 pt-4"
       >
         {displayedWorks.map((work) => (
           <div

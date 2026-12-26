@@ -5,7 +5,7 @@
  * @description Botón y pop-up global de Ajustes presente en todas las páginas de CareMoji.
  * Agrupa el interruptor de Modo seguro (diseño circular giratorio), el selector de tema
  * Claro / Oscuro y el acceso para clasificar una nueva obra en cualquier sección.
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import React, { useEffect, useRef, useState } from "react";

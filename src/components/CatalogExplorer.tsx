@@ -5,7 +5,7 @@
  * @description Sección dedicada del catálogo (`/catalogo`): cabecera con navegación unificada,
  * Modo seguro, barra de búsqueda, desplegable de filtros avanzados (año, categoría, estudio, autoría,
  * género, edad, emoji, intensidad, cambio de tono), chips de filtros activos y persistencia local.
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import React, {

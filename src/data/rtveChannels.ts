@@ -3,7 +3,7 @@
  * @description Paleta oficial de canales de RTVE para la línea gráfica basada en la
  * renovación visual de 2026 (logotipos oficiales blancos en SVG y colores identitarios
  * de cada cadena: La 1, La 2, 24h, Teledeporte, Clan, RTVE Play, TVE Internacional y Star TVE).
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 export type RtveChannelId =

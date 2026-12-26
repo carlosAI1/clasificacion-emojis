@@ -3,7 +3,7 @@
  * @description Layout raíz de Next.js con configuración de idioma, fuentes Inter y Quicksand
  * (vía next/font/google), inicialización sin parpadeos del tema Claro/Oscuro, metadatos SEO
  * e integración de Vercel Analytics y Speed Insights.
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import type { Metadata } from "next";

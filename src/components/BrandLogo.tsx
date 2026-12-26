@@ -5,7 +5,7 @@
  * @description Logotipo oficial de CareMoji en formato SVG escalable.
  * Representa una burbuja luminosa rodeada por los 4 colores de intensidad
  * (verde, ámbar, naranja y carmesí) con un sello emoji minimalista en su interior.
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import React, { useId } from "react";

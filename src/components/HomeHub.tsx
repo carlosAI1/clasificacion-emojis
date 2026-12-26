@@ -3,7 +3,7 @@
  * @description Portada principal de CareMoji (`/`) renderizada como Server Component.
  * Presenta el sistema visual de burbujas de intensidad y da acceso directo a las
  * secciones de Catálogo (`/catalogo`), Simulador (`/simulador`) y Glosario (`/glosario`).
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import React from "react";

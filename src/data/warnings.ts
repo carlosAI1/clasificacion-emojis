@@ -3,7 +3,7 @@
  * @description Configuración de formatos, catálogo detallado de 15 advertencias por emoji
  * (separando 🔞 Contenido sexual, 🫣 Desnudez, 🌶️ Picante y 🪢 BDSM, e incluyendo ⛓️ Secuestro y
  * esclavitud y 🔪 Tortura), escala visual de 4 niveles de intensidad y reglas de Modo seguro.
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import {

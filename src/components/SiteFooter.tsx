@@ -2,7 +2,7 @@
  * @file SiteFooter.tsx
  * @description Pie de página unificado y responsive de CareMoji compartido en todas
  * las secciones (Inicio, Catálogo, Simulador y Glosario).
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import React from "react";
@@ -61,7 +61,7 @@ export function SiteFooter({
         </nav>
 
         <span className="text-[11px] text-slate-500">
-          © 2026 carlosAI1 · Licencia MIT
+          © 2027 carlosAI1 · Licencia MIT
         </span>
       </div>
     </footer>

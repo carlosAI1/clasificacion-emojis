@@ -5,7 +5,7 @@
  * @description Pop-up simplificado dentro del glosario que lista de forma compacta
  * las obras filtradas por un emoji de advertencia, con filtro rápido por intensidad
  * y acceso directo a la ficha sin spoilers sin salir del glosario.
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import React, { memo, useEffect, useMemo, useState } from "react";

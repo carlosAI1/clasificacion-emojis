@@ -6,7 +6,7 @@
  * cápsula broadcast uniforme de bordes redondeados, degradado en el color oficial de
  * cada canal (La 1, La 2, 24h, Teledeporte, Clan, RTVE Play, TVE Internacional y Star TVE),
  * logotipo oficial blanco en formato SVG, círculo de edad español y burbujas de advertencia.
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import React, { memo, useMemo } from "react";

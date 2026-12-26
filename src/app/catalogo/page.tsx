@@ -2,7 +2,7 @@
  * @file page.tsx
  * @description Ruta independiente `/catalogo` con el catálogo completo, Modo seguro
  * y pop-up de filtros avanzados (año, categoría, estudio, autoría, género, edad y emojis).
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import type { Metadata } from "next";

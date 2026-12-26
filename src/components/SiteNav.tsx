@@ -8,7 +8,7 @@
  * From Uiverse.io by devsebastian44 - https://uiverse.io/devsebastian44/orange-badger-71
  * MIT License, Copyright (c) devsebastian44 (Sebastian Zhunaula)
  *
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import React, { useEffect, useRef, useState } from "react";

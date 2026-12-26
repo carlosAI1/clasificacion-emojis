@@ -6,7 +6,7 @@
  * From Uiverse.io by barisdogansutcu - https://uiverse.io/barisdogansutcu/blue-badger-94
  * MIT License, Copyright (c) barisdogansutcu (Barış Doğan Sütçü)
  *
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import React from "react";

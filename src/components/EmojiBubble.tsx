@@ -2,10 +2,10 @@
 
 /**
  * @file EmojiBubble.tsx
- * @description Renderiza un emoji de advertencia envuelto en una burbuja
- * coloreada con brillo especular, halo, transiciones animadas e indicador numérico
- * según su intensidad (1 a 4).
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @description Renderiza un emoji de advertencia envuelto en una burbuja coloreada
+ * con brillo especular, halo, transiciones animadas e indicador numérico según su
+ * intensidad (1 a 4), sin tooltip emergente al hacer hover para mantener limpia la UI.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import React, { memo } from "react";
@@ -46,7 +46,6 @@ export const EmojiBubble = memo(function EmojiBubble({
   note,
   size = "md",
   showLevelBadge = true,
-  showTooltip = true,
   onClick,
 }: EmojiBubbleProps) {
   const warning = WARNING_MAP[warningId];
@@ -56,7 +55,7 @@ export const EmojiBubble = memo(function EmojiBubble({
   const Tag = onClick ? "button" : "div";
 
   return (
-    <div className="group/bubble relative hover:z-30 focus-within:z-30 inline-flex flex-col items-center">
+    <div className="relative inline-flex flex-col items-center">
       <Tag
         type={onClick ? "button" : undefined}
         onClick={onClick}
@@ -106,36 +105,6 @@ export const EmojiBubble = memo(function EmojiBubble({
           </span>
         )}
       </Tag>
-
-      {/* Hover tooltip */}
-      {showTooltip && (
-        <div
-          role="tooltip"
-          className="keep-dark pointer-events-none invisible absolute bottom-full left-1/2 z-40 mb-2.5 w-52 -translate-x-1/2 translate-y-1.5 rounded-xl border border-white/15 bg-slate-950/95 p-2.5 text-left opacity-0 shadow-xl transition-[opacity,transform] duration-150 ease-out group-hover/bubble:visible group-hover/bubble:translate-y-0 group-hover/bubble:opacity-100"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-white">
-              {warning.emoji} {warning.label}
-            </span>
-          </div>
-          <div className="mt-1.5 flex items-center gap-1.5">
-            <span
-              className={[
-                "inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide",
-                config.badgeBg,
-                config.badgeText,
-              ].join(" ")}
-            >
-              {config.label} · {intensity}/4
-            </span>
-          </div>
-          {note && (
-            <p className="mt-1.5 text-[11px] leading-snug text-slate-300">
-              {note}
-            </p>
-          )}
-        </div>
-      )}
     </div>
   );
 });

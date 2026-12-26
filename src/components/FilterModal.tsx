@@ -5,7 +5,7 @@
  * @description Panel desplegable de filtros avanzados para el catálogo de CareMoji.
  * Permite filtrar por estudio/editorial, autoría, género, rango de años, edad orientativa,
  * emoji de advertencia, intensidad máxima, cambio de tono y ordenación.
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import React, { memo } from "react";

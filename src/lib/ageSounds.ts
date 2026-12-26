@@ -4,7 +4,7 @@
  * tipo broadcast vinculados a cada clasificación de edad española (TP, 7, 12, 16 y 18).
  * Combina múltiples osciladores desafinados, envolventes de filtro paso bajo, subgraves,
  * compresión dinámica y reverberación estéreo generada por algoritmo, sin archivos externos.
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import type { AgeRatingId } from "@/data/ageRules";

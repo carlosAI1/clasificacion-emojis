@@ -3,10 +3,11 @@
 /**
  * @file SimulatorView.tsx
  * @description Sección interactiva y responsive del Simulador (`/simulador`) de CareMoji con
- * barra Liquid Glass y Línea Gráfica RTVE (animaciones naturales de aparición, sonidos
- * sintetizados vinculados a la edad vía Web Audio API, botón de repetición), desplegable de
- * obras en Modo Obras y Modo Personalizado con bloqueo automático según la normativa española.
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * desplegable de estilos (Liquid Glass, Línea Gráfica RTVE y Línea Gráfica Atresmedia),
+ * selector de canales oficiales, animaciones naturales de aparición, sonidos sintetizados
+ * vinculados a la edad vía Web Audio API, botón de repetición, desplegable de obras en
+ * Modo Obras y Modo Personalizado con bloqueo automático según la normativa española.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
@@ -18,6 +19,10 @@ import {
   getMinAgeForWarning,
   resolveAgeRatingId,
 } from "@/data/ageRules";
+import {
+  ATRESMEDIA_CHANNELS,
+  AtresmediaChannelId,
+} from "@/data/atresmediaChannels";
 import { INITIAL_CATALOG } from "@/data/catalog";
 import { RTVE_CHANNELS, RtveChannelId } from "@/data/rtveChannels";
 import {
@@ -35,6 +40,7 @@ import {
   WarningId,
 } from "@/types/content";
 import { AgeBadge } from "./AgeBadge";
+import { AtresmediaGraphicBar } from "./AtresmediaGraphicBar";
 import { LiquidGlassBar } from "./LiquidGlassBar";
 import { RtveGraphicBar } from "./RtveGraphicBar";
 import { SiteFooter } from "./SiteFooter";
@@ -51,7 +57,6 @@ import {
   Search,
   Sliders,
   Sparkles,
-  Tv,
   Unlock,
   Volume2,
   VolumeX,
@@ -63,7 +68,7 @@ const LEGACY_STORAGE_KEY = "selloemoji_custom_works_v1";
 
 type SimulatorMode = "obras" | "personalizado";
 
-type GraphicLine = "liquid-glass" | "rtve";
+type GraphicLine = "liquid-glass" | "rtve" | "atresmedia";
 
 type BackdropId = "cinema" | "neon" | "emerald" | "work";
 
@@ -116,6 +121,8 @@ export function SimulatorView() {
   const [mode, setMode] = useState<SimulatorMode>("obras");
   const [graphicLine, setGraphicLine] = useState<GraphicLine>("liquid-glass");
   const [rtveChannel, setRtveChannel] = useState<RtveChannelId>("la1");
+  const [atresmediaChannel, setAtresmediaChannel] =
+    useState<AtresmediaChannelId>("antena3");
   const [backdrop, setBackdrop] = useState<BackdropId>("cinema");
   const [showLevelBadges, setShowLevelBadges] = useState(true);
   const [soundEnabled, setSoundEnabled] = useState(true);
@@ -422,7 +429,7 @@ export function SimulatorView() {
             </h1>
             <p className="text-xs text-slate-400">
               {mode === "obras"
-                ? "Previsualiza obras del catálogo en Liquid Glass o Línea rtve."
+                ? "Previsualiza obras del catálogo en Liquid Glass, Línea RTVE o Línea Atresmedia."
                 : "Personaliza advertencias con bloqueo automático según la edad española."}
             </p>
           </div>
@@ -641,7 +648,7 @@ export function SimulatorView() {
                 </div>
               )}
 
-            {/* BARRA ACTIVA (Liquid Glass o Línea Gráfica RTVE) */}
+            {/* BARRA ACTIVA (Liquid Glass, Línea Gráfica RTVE o Línea Gráfica Atresmedia) */}
             <div className="relative z-20 py-4 sm:py-6 flex min-h-24 sm:min-h-28 w-full items-center justify-center">
               {graphicLine === "liquid-glass" ? (
                 <LiquidGlassBar
@@ -651,7 +658,7 @@ export function SimulatorView() {
                   size="sm"
                   showLevelBadges={showLevelBadges}
                 />
-              ) : (
+              ) : graphicLine === "rtve" ? (
                 <RtveGraphicBar
                   key={`rtve-${rtveChannel}-${mode === "obras" ? `${selectedWork.id}-${segmentIndex}` : `custom-${customAge}`}-${replayCount}`}
                   ageId={activeAgeId}
@@ -659,49 +666,50 @@ export function SimulatorView() {
                   channelId={rtveChannel}
                   showLevelBadges={showLevelBadges}
                 />
+              ) : (
+                <AtresmediaGraphicBar
+                  key={`atresmedia-${atresmediaChannel}-${mode === "obras" ? `${selectedWork.id}-${segmentIndex}` : `custom-${customAge}`}-${replayCount}`}
+                  ageId={activeAgeId}
+                  warnings={activeWarnings}
+                  channelId={atresmediaChannel}
+                  showLevelBadges={showLevelBadges}
+                />
               )}
             </div>
 
-            {/* Selector de línea gráfica y canales RTVE */}
+            {/* Selector desplegable de línea gráfica y canales broadcast */}
             <div className="flex w-full flex-col gap-2.5 rounded-2xl border border-white/15 bg-black/50 px-3.5 py-3 text-slate-200">
               <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-                {/* Línea gráfica: Liquid Glass vs RTVE */}
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="mr-0.5 text-[11px] font-semibold opacity-75">
+                {/* Desplegable simple de estilos */}
+                <div className="flex items-center gap-2">
+                  <label
+                    htmlFor="simulator-graphic-line"
+                    className="text-[11px] font-semibold opacity-75"
+                  >
                     Estilo:
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setGraphicLine("liquid-glass");
-                      triggerAgeSound(activeAgeId);
-                    }}
-                    className={[
-                      "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
-                      graphicLine === "liquid-glass"
-                        ? "border-cyan-400/60 bg-cyan-500/20 text-white"
-                        : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white",
-                    ].join(" ")}
-                  >
-                    <Sparkles className="h-3 w-3 text-cyan-300" />
-                    <span>Liquid Glass</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setGraphicLine("rtve");
-                      triggerAgeSound(activeAgeId);
-                    }}
-                    className={[
-                      "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
-                      graphicLine === "rtve"
-                        ? "border-sky-400/60 bg-sky-500/20 text-white"
-                        : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white",
-                    ].join(" ")}
-                  >
-                    <Tv className="h-3 w-3 text-sky-300" />
-                    <span>Línea RTVE</span>
-                  </button>
+                  </label>
+                  <div className="relative inline-flex items-center">
+                    <select
+                      id="simulator-graphic-line"
+                      value={graphicLine}
+                      onChange={(e) => {
+                        setGraphicLine(e.target.value as GraphicLine);
+                        triggerAgeSound(activeAgeId);
+                      }}
+                      className="appearance-none rounded-lg border border-white/20 bg-slate-950/90 py-1.5 pl-3 pr-8 text-[11px] font-semibold text-white transition hover:border-white/35 focus:border-indigo-400 focus:outline-none cursor-pointer"
+                    >
+                      <option value="liquid-glass" className="bg-slate-950 text-white">
+                        Liquid Glass
+                      </option>
+                      <option value="rtve" className="bg-slate-950 text-white">
+                        Línea RTVE
+                      </option>
+                      <option value="atresmedia" className="bg-slate-950 text-white">
+                        Línea Atresmedia
+                      </option>
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-slate-300" />
+                  </div>
                 </div>
 
                 {/* Canales RTVE (solo visibles en estilo Línea RTVE) */}
@@ -721,6 +729,61 @@ export function SimulatorView() {
                           title={ch.name}
                           onClick={() => {
                             setRtveChannel(ch.id);
+                            triggerAgeSound(activeAgeId);
+                          }}
+                          style={
+                            isActive
+                              ? {
+                                  borderColor: ch.primaryHex,
+                                  boxShadow: `0 0 0 1px ${ch.primaryHex}66`,
+                                }
+                              : undefined
+                          }
+                          className={[
+                            "inline-flex h-8 items-center justify-center rounded-lg border px-2.5 transition cursor-pointer",
+                            isActive
+                              ? "bg-slate-950/90"
+                              : "border-white/10 bg-white/5 opacity-80 hover:border-white/25 hover:bg-white/10 hover:opacity-100",
+                          ].join(" ")}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`block ${ch.selectorSizeClass}`}
+                            style={{
+                              backgroundColor: ch.primaryHex,
+                              WebkitMaskImage: `url(${ch.logoSrc})`,
+                              maskImage: `url(${ch.logoSrc})`,
+                              WebkitMaskRepeat: "no-repeat",
+                              maskRepeat: "no-repeat",
+                              WebkitMaskPosition: "center",
+                              maskPosition: "center",
+                              WebkitMaskSize: "contain",
+                              maskSize: "contain",
+                            }}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {/* Canales Atresmedia (solo visibles en estilo Línea Atresmedia) */}
+                {graphicLine === "atresmedia" && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="mr-0.5 text-[11px] font-semibold opacity-75">
+                      Canal:
+                    </span>
+                    {ATRESMEDIA_CHANNELS.map((ch) => {
+                      const isActive = atresmediaChannel === ch.id;
+                      return (
+                        <button
+                          key={ch.id}
+                          type="button"
+                          aria-label={ch.name}
+                          aria-pressed={isActive}
+                          title={ch.name}
+                          onClick={() => {
+                            setAtresmediaChannel(ch.id);
                             triggerAgeSound(activeAgeId);
                           }}
                           style={

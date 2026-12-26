@@ -4,7 +4,7 @@
  * en cine, series (incluyendo cambios de tono como Young Justice), novelas, manga y cómics.
  * Todos los registros están auditados con las 15 categorías (incluyendo ⛓️ Secuestro y esclavitud,
  * 🔪 Tortura y 🪢 BDSM).
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import { MediaWork } from "@/types/content";

@@ -4,7 +4,7 @@
  * vigente (ICAA / CNMC, sin ERI ni 13 y sin signo +): TP (Verde), 7 (Azul), 12 (Amarillo),
  * 16 (Naranja) y 18 (Rojo), junto con la matriz de bloqueo de advertencias e
  * intensidad máxima permitida por edad para el Simulador Liquid Glass.
- * @copyright Copyright (c) 2026 carlosAI1. Distribuido bajo licencia MIT.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import { IntensityLevel, WarningEntry, WarningId } from "@/types/content";
