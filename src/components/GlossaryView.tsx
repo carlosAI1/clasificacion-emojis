@@ -205,7 +205,7 @@ export function GlossaryView() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
-      <main className="w-full px-4 py-8 sm:px-6 lg:px-10 xl:px-12 space-y-6">
+      <main className="mx-auto w-full max-w-[1600px] px-5 py-8 sm:px-8 lg:px-12 space-y-6">
         {/* Cabecera explicativa */}
         <section className="rounded-2xl border border-white/10 bg-[#0f131d] p-6 sm:p-8 space-y-6">
           <div className="max-w-3xl space-y-2">

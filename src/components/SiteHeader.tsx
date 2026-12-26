@@ -21,7 +21,7 @@ export type NavSection = "inicio" | "catalogo" | "simulador" | "glosario";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#080a10]/95 backdrop-blur-sm">
-      <div className="w-full flex flex-col gap-2.5 px-3 py-3 lg:flex-row lg:items-center lg:justify-between sm:px-6 lg:px-10 xl:px-12">
+      <div className="mx-auto w-full max-w-[1600px] flex flex-col gap-2.5 px-5 py-3 lg:flex-row lg:items-center lg:justify-between sm:px-8 lg:px-12">
         <div className="flex items-center justify-between gap-2">
           <Link
             href="/"

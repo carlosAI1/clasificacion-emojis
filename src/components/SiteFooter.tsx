@@ -18,7 +18,7 @@ export function SiteFooter({
 }: SiteFooterProps) {
   return (
     <footer className="mt-14 border-t border-white/10 bg-slate-950/90">
-      <div className="w-full flex flex-col items-center justify-between gap-4 px-4 py-6 text-xs text-slate-400 md:flex-row sm:px-6 lg:px-10 xl:px-12">
+      <div className="mx-auto w-full max-w-[1600px] flex flex-col items-center justify-between gap-4 px-5 py-6 text-xs text-slate-400 md:flex-row sm:px-8 lg:px-12">
         <div className="flex flex-col items-center gap-1.5 text-center md:flex-row md:gap-2.5 md:text-left">
           <span className="inline-flex items-center gap-2">
             <BrandLogo size="sm" />

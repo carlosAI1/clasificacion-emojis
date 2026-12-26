@@ -413,7 +413,7 @@ export function SimulatorView() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
-      <main className="w-full px-3 py-6 sm:px-6 lg:px-10 xl:px-12 sm:py-8 space-y-6">
+      <main className="mx-auto w-full max-w-[1600px] px-5 py-6 sm:px-8 lg:px-12 sm:py-8 space-y-6">
         {/* Barra superior de modo y desplegable de obras */}
         <div className="relative z-30 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div>
