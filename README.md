@@ -45,7 +45,6 @@ Aplicación web desarrollada en **Next.js** que clasifica advertencias de conten
 - **📖 Glosario detallado de emojis (`/glosario`)**: sección independiente con **categorías generales en modo desplegable (acordeón)** (con contador de advertencias y botón global para desplegar/contraer todas), burbujas interactivas de prueba (niveles 1 a 4), ejemplos concretos por nivel, notas por formato y **pop-up simplificado de obras dentro del propio glosario** (lista compacta con filtro rápido por nivel de intensidad y acceso directo a la ficha sin spoilers).
 - **5 formatos culturales**: 🎬 Cine, 📺 Series, 📖 Novelas, ⛩️ Manga y 💥 Cómics.
 - **Cambio de tono por etapas / temporadas**: pensado para obras cuyo tono evoluciona drásticamente (por ejemplo, *Young Justice*: **Temp. 1–2** juvenil `7` frente a **Temp. 3–4** adulta `16`). Incluye marcador de edad en doble pastilla para rangos (`7 → 16`), actualización dinámica de edad por etapa en tarjetas y detalle, selector en simulador y comparativa lado a lado.
-- **📊 Analítica y rendimiento en Vercel**: integración nativa con `@vercel/analytics/next` y `@vercel/speed-insights/next` en el layout raíz.
 
 ---
 
@@ -95,7 +94,7 @@ src/
 │   │   └── page.tsx          # Ruta independiente /simulador con barra Liquid Glass
 │   ├── globals.css           # Estilos globales, modo claro/oscuro, animaciones GPU y utilidades Liquid Glass
 │   ├── icon.svg              # Favicon de la pestaña del navegador
-│   ├── layout.tsx            # Layout raíz, fuentes Inter/Quicksand, tema inicial, SEO, Vercel Analytics y Speed Insights
+│   ├── layout.tsx            # Layout raíz, fuentes Inter/Quicksand, tema inicial y metadatos SEO
 │   └── page.tsx              # Portada de inicio (/) con acceso a Catálogo, Simulador y Glosario
 ├── components/
 │   ├── AddWorkModal.tsx      # Modal animado para clasificar nuevas obras (simple o por etapas)
