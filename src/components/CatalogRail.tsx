@@ -33,6 +33,7 @@ export const CatalogRail = memo(function CatalogRail({
   onViewAll,
 }: CatalogRailProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const scrollRafRef = useRef<number | null>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
 
@@ -42,6 +43,22 @@ export const CatalogRail = memo(function CatalogRail({
     const maxScroll = el.scrollWidth - el.clientWidth;
     setCanScrollLeft(el.scrollLeft > 4);
     setCanScrollRight(maxScroll - el.scrollLeft > 4);
+  }, []);
+
+  const handleScroll = useCallback(() => {
+    if (scrollRafRef.current !== null) return;
+    scrollRafRef.current = window.requestAnimationFrame(() => {
+      scrollRafRef.current = null;
+      updateScrollState();
+    });
+  }, [updateScrollState]);
+
+  useEffect(() => {
+    return () => {
+      if (scrollRafRef.current !== null) {
+        window.cancelAnimationFrame(scrollRafRef.current);
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -127,8 +144,8 @@ export const CatalogRail = memo(function CatalogRail({
       {/* Carrusel horizontal con espacio suficiente para la escala y sombra al hacer hover */}
       <div
         ref={scrollerRef}
-        onScroll={updateScrollState}
-        className="no-scrollbar -mx-3 -mb-4 flex snap-x snap-proximity items-stretch gap-3.5 sm:gap-4 overflow-x-auto scroll-px-3 px-3 pb-7 pt-3"
+        onScroll={handleScroll}
+        className="no-scrollbar touch-scroll-x -mx-3 -mb-4 flex snap-x snap-proximity items-stretch gap-3.5 sm:gap-4 overflow-x-auto scroll-px-3 px-3 pb-7 pt-3"
       >
         {displayedWorks.map((work) => (
           <div

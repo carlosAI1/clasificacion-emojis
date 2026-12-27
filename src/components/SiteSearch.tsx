@@ -24,7 +24,9 @@ export function SiteSearch() {
 
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const mobileInputRef = useRef<HTMLInputElement>(null);
 
   // Lee ?q= al navegar hacia /catalogo y escucha limpiezas desde CatalogExplorer
   useEffect(() => {
@@ -47,19 +49,35 @@ export function SiteSearch() {
       window.removeEventListener(CATALOG_SEARCH_EVENT, handleExternalSync);
   }, [isCatalog]);
 
-  // Cierra el desplegable de sugerencias al hacer clic fuera o pulsar Escape
+  // Enfoca el campo al abrir el buscador móvil
   useEffect(() => {
-    if (!isOpen) return;
+    if (isMobileOpen) {
+      mobileInputRef.current?.focus();
+    }
+  }, [isMobileOpen]);
+
+  // Cierra el buscador móvil al cambiar de ruta
+  useEffect(() => {
+    setIsMobileOpen(false);
+  }, [pathname]);
+
+  // Cierra desplegables al hacer clic fuera o pulsar Escape
+  useEffect(() => {
+    if (!isOpen && !isMobileOpen) return;
     const handleClickOutside = (e: MouseEvent) => {
       if (
         containerRef.current &&
         !containerRef.current.contains(e.target as Node)
       ) {
         setIsOpen(false);
+        setIsMobileOpen(false);
       }
     };
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsOpen(false);
+      if (e.key === "Escape") {
+        setIsOpen(false);
+        setIsMobileOpen(false);
+      }
     };
     document.addEventListener("mousedown", handleClickOutside);
     window.addEventListener("keydown", handleEscape);
@@ -67,7 +85,7 @@ export function SiteSearch() {
       document.removeEventListener("mousedown", handleClickOutside);
       window.removeEventListener("keydown", handleEscape);
     };
-  }, [isOpen]);
+  }, [isOpen, isMobileOpen]);
 
   const emitCatalogSearch = (value: string) => {
     window.dispatchEvent(
@@ -98,6 +116,7 @@ export function SiteSearch() {
     e.preventDefault();
     const trimmed = query.trim();
     setIsOpen(false);
+    setIsMobileOpen(false);
     if (isCatalog) {
       emitCatalogSearch(trimmed);
     } else if (trimmed) {
@@ -118,9 +137,136 @@ export function SiteSearch() {
     ).slice(0, 6);
   }, [isCatalog, query]);
 
+  const renderQuickResults = () => {
+    if (quickResults.length > 0) {
+      return (
+        <div className="space-y-1">
+          {quickResults.map((w) => {
+            const media = MEDIA_TYPE_MAP[w.mediaType];
+            return (
+              <button
+                key={w.id}
+                type="button"
+                onClick={() => {
+                  setIsOpen(false);
+                  setIsMobileOpen(false);
+                  setQuery(w.title);
+                  router.push(`/catalogo?q=${encodeURIComponent(w.title)}`);
+                }}
+                className="flex w-full items-center gap-2.5 rounded-xl px-2 py-1.5 text-left transition hover:bg-white/8 cursor-pointer"
+              >
+                {w.posterUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={w.posterUrl}
+                    alt=""
+                    className="h-10 w-7 shrink-0 rounded-md object-cover ring-1 ring-white/15"
+                  />
+                ) : (
+                  <span className="flex h-10 w-7 shrink-0 items-center justify-center rounded-md bg-white/5 text-sm">
+                    {media.emoji}
+                  </span>
+                )}
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-xs font-semibold text-white">
+                    {w.title}
+                  </p>
+                  <p className="truncate text-[10.5px] text-slate-400">
+                    {media.singularLabel} · {w.year}
+                  </p>
+                </div>
+                <AgeBadge ageGuidance={w.ageGuidance} size="xs" />
+              </button>
+            );
+          })}
+
+          <button
+            type="button"
+            onClick={() => {
+              setIsOpen(false);
+              setIsMobileOpen(false);
+              router.push(`/catalogo?q=${encodeURIComponent(query.trim())}`);
+            }}
+            className="mt-1 flex w-full items-center justify-center rounded-xl border border-white/10 bg-white/5 py-1.5 text-[11px] font-semibold text-indigo-200 transition hover:bg-white/10 hover:text-white cursor-pointer"
+          >
+            Ver todos los resultados en Catálogo
+          </button>
+        </div>
+      );
+    }
+
+    return (
+      <p className="py-3 text-center text-xs text-slate-400">
+        Sin coincidencias para «{query.trim()}»
+      </p>
+    );
+  };
+
   return (
-    <div ref={containerRef} className="relative w-full lg:w-56 xl:w-64">
-      <form onSubmit={handleSubmit} role="search" className="relative">
+    <div ref={containerRef} className="lg:relative lg:w-56 xl:w-64">
+      {/* Botón de icono de búsqueda para móvil (< lg) */}
+      <button
+        type="button"
+        onClick={() => setIsMobileOpen((v) => !v)}
+        aria-label={isMobileOpen ? "Cerrar búsqueda" : "Abrir búsqueda"}
+        aria-expanded={isMobileOpen}
+        title="Buscar"
+        className={[
+          "relative inline-flex h-9 w-9 items-center justify-center rounded-full border transition active:scale-92 cursor-pointer lg:hidden",
+          isMobileOpen
+            ? "border-indigo-400/60 bg-indigo-500/20 text-white"
+            : "border-white/15 bg-white/5 text-slate-200 hover:border-white/30 hover:bg-white/10 hover:text-white",
+        ].join(" ")}
+      >
+        {isMobileOpen ? (
+          <X className="h-4 w-4 text-indigo-300" />
+        ) : (
+          <Search className="h-4 w-4 text-slate-300" />
+        )}
+        {!isMobileOpen && query.trim().length > 0 && (
+          <span
+            aria-label="Búsqueda activa"
+            className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-indigo-400 shadow-[0_0_8px_rgba(129,140,248,0.85)]"
+          />
+        )}
+      </button>
+
+      {/* Panel desplegable de búsqueda en móvil (< lg) */}
+      {isMobileOpen && (
+        <div className="animate-modal-pop absolute inset-x-0 top-full z-50 border-b border-white/10 bg-[#080a10]/96 px-3 py-3 shadow-2xl sm:px-6 lg:hidden">
+          <form onSubmit={handleSubmit} role="search" className="relative">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              ref={mobileInputRef}
+              type="text"
+              value={query}
+              onChange={(e) => handleChange(e.target.value)}
+              placeholder="Buscar obra, autor, estudio..."
+              aria-label="Buscar en el catálogo"
+              className="w-full rounded-xl border border-white/15 bg-white/5 py-2.5 pl-10 pr-9 text-sm text-white placeholder-slate-400 transition focus:border-indigo-400 focus:bg-slate-950/90 focus:outline-none"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={handleClear}
+                aria-label="Limpiar búsqueda"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 transition hover:bg-white/10 hover:text-white cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </form>
+
+          {!isCatalog && query.trim().length > 0 && (
+            <div className="mt-2.5 overflow-hidden rounded-2xl border border-white/15 bg-slate-950/98 p-2 shadow-xl">
+              {renderQuickResults()}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Buscador inline en escritorio (lg+) */}
+      <form onSubmit={handleSubmit} role="search" className="relative hidden lg:block">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
         <input
           type="text"
@@ -145,65 +291,10 @@ export function SiteSearch() {
         )}
       </form>
 
-      {/* Sugerencias rápidas cuando se busca desde fuera de /catalogo */}
+      {/* Sugerencias rápidas en escritorio cuando se busca desde fuera de /catalogo */}
       {!isCatalog && isOpen && query.trim().length > 0 && (
-        <div className="animate-modal-pop absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-white/15 bg-slate-950/98 p-2 shadow-2xl">
-          {quickResults.length > 0 ? (
-            <div className="space-y-1">
-              {quickResults.map((w) => {
-                const media = MEDIA_TYPE_MAP[w.mediaType];
-                return (
-                  <button
-                    key={w.id}
-                    type="button"
-                    onClick={() => {
-                      setIsOpen(false);
-                      setQuery(w.title);
-                      router.push(`/catalogo?q=${encodeURIComponent(w.title)}`);
-                    }}
-                    className="flex w-full items-center gap-2.5 rounded-xl px-2 py-1.5 text-left transition hover:bg-white/8 cursor-pointer"
-                  >
-                    {w.posterUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={w.posterUrl}
-                        alt=""
-                        className="h-10 w-7 shrink-0 rounded-md object-cover ring-1 ring-white/15"
-                      />
-                    ) : (
-                      <span className="flex h-10 w-7 shrink-0 items-center justify-center rounded-md bg-white/5 text-sm">
-                        {media.emoji}
-                      </span>
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-semibold text-white">
-                        {w.title}
-                      </p>
-                      <p className="truncate text-[10.5px] text-slate-400">
-                        {media.singularLabel} · {w.year}
-                      </p>
-                    </div>
-                    <AgeBadge ageGuidance={w.ageGuidance} size="xs" />
-                  </button>
-                );
-              })}
-
-              <button
-                type="button"
-                onClick={() => {
-                  setIsOpen(false);
-                  router.push(`/catalogo?q=${encodeURIComponent(query.trim())}`);
-                }}
-                className="mt-1 flex w-full items-center justify-center rounded-xl border border-white/10 bg-white/5 py-1.5 text-[11px] font-semibold text-indigo-200 transition hover:bg-white/10 hover:text-white cursor-pointer"
-              >
-                Ver todos los resultados en Catálogo
-              </button>
-            </div>
-          ) : (
-            <p className="py-3 text-center text-xs text-slate-400">
-              Sin coincidencias para «{query.trim()}»
-            </p>
-          )}
+        <div className="animate-modal-pop absolute left-0 right-0 top-full z-50 mt-2 hidden overflow-hidden rounded-2xl border border-white/15 bg-slate-950/98 p-2 shadow-2xl lg:block">
+          {renderQuickResults()}
         </div>
       )}
     </div>

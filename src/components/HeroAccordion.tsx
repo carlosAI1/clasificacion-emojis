@@ -13,7 +13,6 @@ import dynamic from "next/dynamic";
 import { INITIAL_CATALOG } from "@/data/catalog";
 import {
   INTENSITY_MAP,
-  MEDIA_TYPE_MAP,
   getMaxIntensity,
   isWorkAllowedInSafeMode,
 } from "@/data/warnings";
@@ -67,7 +66,15 @@ export function HeroAccordion({
     useState<MediaWork | null>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [dragOffsetX, setDragOffsetX] = useState(0);
-  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const touchStateRef = useRef<{
+    startX: number;
+    startY: number;
+    lastX: number;
+    lastTime: number;
+    velocity: number;
+    axis: "x" | "y" | null;
+  } | null>(null);
   const didSwipeRef = useRef(false);
   const remainingMsRef = useRef(HERO_AUTOPLAY_MS);
   const lastTickStartRef = useRef<number | null>(null);
@@ -170,46 +177,79 @@ export function HeroAccordion({
   );
 
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    if (e.touches.length !== 1) return;
     const touch = e.touches[0];
     if (!touch) return;
-    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+    // Deja libre el borde izquierdo (28px) para el gesto de apertura del menú lateral
+    if (touch.clientX <= 28) return;
+    touchStateRef.current = {
+      startX: touch.clientX,
+      startY: touch.clientY,
+      lastX: touch.clientX,
+      lastTime: performance.now(),
+      velocity: 0,
+      axis: null,
+    };
     didSwipeRef.current = false;
+    setIsDragging(false);
     setDragOffsetX(0);
   }, []);
 
   const handleTouchMove = useCallback((e: React.TouchEvent) => {
-    const start = touchStartRef.current;
+    const state = touchStateRef.current;
     const touch = e.touches[0];
-    if (!start || !touch) return;
-    const dx = touch.clientX - start.x;
-    const dy = touch.clientY - start.y;
-    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) {
-      didSwipeRef.current = true;
-      setDragOffsetX(Math.max(-48, Math.min(48, dx * 0.35)));
+    if (!state || !touch) return;
+    const dx = touch.clientX - state.startX;
+    const dy = touch.clientY - state.startY;
+
+    if (!state.axis) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dy) > Math.abs(dx)) {
+        state.axis = "y";
+        touchStateRef.current = null;
+        return;
+      }
+      state.axis = "x";
+      setIsDragging(true);
     }
+
+    if (state.axis !== "x") return;
+
+    const now = performance.now();
+    const dt = Math.max(1, now - state.lastTime);
+    state.velocity = (touch.clientX - state.lastX) / dt;
+    state.lastX = touch.clientX;
+    state.lastTime = now;
+    didSwipeRef.current = true;
+
+    // Seguimiento 1:1 con amortiguación suave progresiva en los extremos
+    const damped =
+      Math.abs(dx) <= 64
+        ? dx * 0.72
+        : Math.sign(dx) * (46 + (Math.abs(dx) - 64) * 0.25);
+    setDragOffsetX(Math.max(-96, Math.min(96, damped)));
   }, []);
 
-  const handleTouchEnd = useCallback(
-    (e: React.TouchEvent) => {
-      const start = touchStartRef.current;
-      touchStartRef.current = null;
-      setDragOffsetX(0);
-      if (!start || heroWorks.length <= 1) return;
-      const touch = e.changedTouches[0];
-      if (!touch) return;
-      const dx = touch.clientX - start.x;
-      const dy = touch.clientY - start.y;
-      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) >= 40) {
-        didSwipeRef.current = true;
-        setHeroIndex((prev) =>
-          dx < 0
-            ? (prev + 1) % heroWorks.length
-            : (prev - 1 + heroWorks.length) % heroWorks.length
-        );
-      }
-    },
-    [heroWorks.length]
-  );
+  const handleTouchEnd = useCallback(() => {
+    const state = touchStateRef.current;
+    touchStateRef.current = null;
+    setIsDragging(false);
+    setDragOffsetX(0);
+    if (!state || state.axis !== "x" || heroWorks.length <= 1) return;
+
+    const dx = state.lastX - state.startX;
+    const isFastFlick = Math.abs(state.velocity) > 0.32 && Math.abs(dx) >= 18;
+    const isLongDrag = Math.abs(dx) >= 44;
+
+    if (isFastFlick || isLongDrag) {
+      didSwipeRef.current = true;
+      setHeroIndex((prev) =>
+        dx < 0
+          ? (prev + 1) % heroWorks.length
+          : (prev - 1 + heroWorks.length) % heroWorks.length
+      );
+    }
+  }, [heroWorks.length]);
 
   if (heroWorks.length === 0) return null;
 
@@ -218,7 +258,6 @@ export function HeroAccordion({
   const featuredSortedWarnings = [...featuredWork.warnings].sort(
     (a, b) => b.intensity - a.intensity
   );
-  const featuredMedia = MEDIA_TYPE_MAP[featuredWork.mediaType];
 
   return (
     <>
@@ -230,12 +269,12 @@ export function HeroAccordion({
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
       >
         {/* Acordeón horizontal de pósteres en escritorio (lg+) */}
         <div className="hidden lg:flex h-107.5 w-full items-stretch gap-3">
           {heroWorks.map((work, idx) => {
             const isCurrent = idx === activeSlide;
-            const media = MEDIA_TYPE_MAP[work.mediaType];
             const sortedWarnings = [...work.warnings].sort(
               (a, b) => b.intensity - a.intensity
             );
@@ -307,15 +346,9 @@ export function HeroAccordion({
                   <>
                     {/* Contenido completo del panel expandido */}
                     <div className="animate-fade-in relative z-10 flex h-full flex-col justify-between p-7 xl:p-8">
-                      {/* Fila superior: formato, edad, cambio de tono y botón de nueva selección */}
+                      {/* Fila superior: edad, cambio de tono y botón de nueva selección */}
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span
-                            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold backdrop-blur-xs ${media.accentClass}`}
-                          >
-                            <span>{media.emoji}</span>
-                            <span>{media.singularLabel}</span>
-                          </span>
                           <AgeBadge ageGuidance={work.ageGuidance} size="sm" />
                           {work.segments && work.segments.length >= 2 && (
                             <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/45 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200">
@@ -463,12 +496,9 @@ export function HeroAccordion({
                     </div>
                   </>
                 ) : (
-                  /* Panel plegado: índice editorial, edad y título compacto */
+                  /* Panel plegado: edad y título compacto */
                   <div className="relative z-10 flex h-full flex-col items-center justify-between overflow-hidden p-3">
-                    <div className="flex flex-col items-center gap-1.5">
-                      <span className="text-[10px] font-bold tracking-widest text-white/65">
-                        0{idx + 1}
-                      </span>
+                    <div className="flex flex-col items-center">
                       <AgeBadge ageGuidance={work.ageGuidance} size="xs" />
                     </div>
 
@@ -527,8 +557,17 @@ export function HeroAccordion({
                 dragOffsetX !== 0
                   ? `translate3d(${dragOffsetX}px, 0, 0)`
                   : undefined,
+              opacity:
+                dragOffsetX !== 0
+                  ? Math.max(0.72, 1 - Math.abs(dragOffsetX) / 260)
+                  : undefined,
             }}
-            className="animate-fade-in relative z-10 p-5 space-y-4 transition-transform duration-150 ease-out"
+            className={[
+              "animate-fade-in relative z-10 p-5 space-y-4 will-change-transform",
+              isDragging
+                ? "transition-none"
+                : "transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            ].join(" ")}
           >
             <div className="flex items-end gap-4">
               {featuredWork.posterUrl && (
@@ -542,12 +581,6 @@ export function HeroAccordion({
 
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span
-                    className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold backdrop-blur-xs ${featuredMedia.accentClass}`}
-                  >
-                    <span>{featuredMedia.emoji}</span>
-                    <span>{featuredMedia.singularLabel}</span>
-                  </span>
                   <AgeBadge ageGuidance={featuredWork.ageGuidance} size="xs" />
                 </div>
 

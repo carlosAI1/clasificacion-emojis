@@ -12,7 +12,6 @@
 import React, {
   useCallback,
   useDeferredValue,
-  useEffect,
   useMemo,
   useState,
 } from "react";
@@ -32,7 +31,6 @@ import {
 } from "@/types/content";
 import { EmojiBubble } from "./EmojiBubble";
 import { SiteFooter } from "./SiteFooter";
-import { CUSTOM_WORKS_EVENT } from "./SiteSettingsMenu";
 import {
   ChevronDown,
   ChevronsDownUp,
@@ -50,9 +48,6 @@ const WorkDetailModal = dynamic(
   () => import("./WorkDetailModal").then((m) => m.WorkDetailModal),
   { ssr: false }
 );
-
-const STORAGE_KEY = "caremoji_custom_works_v1";
-const LEGACY_STORAGE_KEY = "selloemoji_custom_works_v1";
 
 const INITIAL_OPEN_GROUPS: Record<WarningGroupId, boolean> =
   WARNING_GROUPS.reduce(
@@ -94,57 +89,9 @@ export function GlossaryView() {
   );
   const [openGroups, setOpenGroups] =
     useState<Record<WarningGroupId, boolean>>(INITIAL_OPEN_GROUPS);
-  const [customWorks, setCustomWorks] = useState<MediaWork[]>([]);
   const [worksModalWarningId, setWorksModalWarningId] =
     useState<WarningId | null>(null);
   const [selectedWork, setSelectedWork] = useState<MediaWork | null>(null);
-
-  useEffect(() => {
-    try {
-      const raw =
-        window.localStorage.getItem(STORAGE_KEY) ??
-        window.localStorage.getItem(LEGACY_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as MediaWork[];
-        if (Array.isArray(parsed)) setCustomWorks(parsed);
-      }
-    } catch {
-      // Ignora errores de almacenamiento local
-    }
-
-    const handleCustomWorksEvent = (e: Event) => {
-      const updated = (e as CustomEvent<MediaWork[]>).detail;
-      if (Array.isArray(updated)) setCustomWorks(updated);
-    };
-    window.addEventListener(CUSTOM_WORKS_EVENT, handleCustomWorksEvent);
-    return () =>
-      window.removeEventListener(CUSTOM_WORKS_EVENT, handleCustomWorksEvent);
-  }, []);
-
-  const allWorks = useMemo(
-    () => [...customWorks, ...INITIAL_CATALOG],
-    [customWorks]
-  );
-
-  const workCountsByWarning = useMemo(() => {
-    if (customWorks.length === 0) return BASE_WARNING_COUNTS;
-    const counts: Partial<Record<WarningId, number>> = {
-      ...BASE_WARNING_COUNTS,
-    };
-    for (const work of customWorks) {
-      const seen = new Set<WarningId>();
-      for (const w of work.warnings) seen.add(w.warningId);
-      if (work.segments) {
-        for (const seg of work.segments) {
-          for (const w of seg.warnings) seen.add(w.warningId);
-        }
-      }
-      for (const id of seen) {
-        counts[id] = (counts[id] ?? 0) + 1;
-      }
-    }
-    return counts;
-  }, [customWorks]);
   const [previewLevels, setPreviewLevels] = useState<
     Partial<Record<WarningId, IntensityLevel>>
   >({
@@ -528,7 +475,7 @@ export function GlossaryView() {
                                 >
                                   <Film className="h-3.5 w-3.5 text-indigo-300" />
                                   <span>
-                                    Ver obras ({workCountsByWarning[cat.id] ?? 0})
+                                    Ver obras ({BASE_WARNING_COUNTS[cat.id] ?? 0})
                                   </span>
                                 </button>
                               </div>
@@ -550,7 +497,7 @@ export function GlossaryView() {
       {worksModalWarningId && (
         <GlossaryWorksModal
           warningId={worksModalWarningId}
-          works={allWorks}
+          works={INITIAL_CATALOG}
           disableEscape={Boolean(selectedWork)}
           onClose={() => setWorksModalWarningId(null)}
           onSelectWork={setSelectedWork}

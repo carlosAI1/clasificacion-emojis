@@ -11,7 +11,6 @@ import Link from "next/link";
 import { INITIAL_CATALOG } from "@/data/catalog";
 import {
   INTENSITY_LEVELS,
-  MEDIA_TYPES,
   WARNING_CATEGORIES,
 } from "@/data/warnings";
 import { IntensityLevel, WarningId } from "@/types/content";
@@ -22,26 +21,7 @@ import { HeroAccordion } from "./HeroAccordion";
 import { SiteFooter } from "./SiteFooter";
 import { ArrowRight, BookOpen, LayoutGrid, SlidersHorizontal } from "lucide-react";
 
-const FEATURED_SHORTCUTS = [
-  { label: "Walt Disney", href: "/catalogo?estudio=Walt+Disney" },
-  { label: "Warner Bros.", href: "/catalogo?estudio=Warner+Bros." },
-  { label: "C. S. Pacat", href: "/catalogo?autor=C.+S.+Pacat" },
-  { label: "Rebecca J. Caffery", href: "/catalogo?autor=Rebecca+J.+Caffery" },
-  { label: "Mingwa", href: "/catalogo?autor=Mingwa" },
-  { label: "Con cambio de tono", href: "/catalogo?cambioTono=true" },
-];
-
 export function HomeHub() {
-  const countMap: Record<string, number> = {};
-  for (const w of INITIAL_CATALOG) {
-    countMap[w.mediaType] = (countMap[w.mediaType] ?? 0) + 1;
-  }
-
-  const countsByMedia = MEDIA_TYPES.map((m) => ({
-    ...m,
-    count: countMap[m.id] ?? 0,
-  }));
-
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
       <main className="mx-auto w-full max-w-[1600px] px-5 py-6 sm:px-8 lg:px-12 xl:px-16 sm:py-8 space-y-7">
@@ -142,7 +122,7 @@ export function HomeHub() {
               <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
                 Explora por pósteres, carruseles y filtros avanzados por
                 formato, estudio, autoría, género, año, edad, emoji, intensidad
-                y cambio de tono. Incluye Modo seguro y fichas propias.
+                y cambio de tono. Incluye Modo seguro.
               </p>
             </div>
             <div className="mt-5 flex flex-wrap gap-1.5">
@@ -198,49 +178,6 @@ export function HomeHub() {
             </div>
             <GlossaryEmojiMarquee />
           </Link>
-        </section>
-
-        {/* Accesos rápidos por formato y estudio */}
-        <section className="rounded-2xl border border-white/10 bg-[#0f131d] p-6 space-y-5">
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
-              Por formato
-            </h3>
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
-              {countsByMedia.map((m) => (
-                <Link
-                  key={m.id}
-                  href={`/catalogo?formato=${m.id}`}
-                  className="flex flex-col items-center rounded-xl border border-white/10 bg-black/25 p-3.5 text-center transition hover:border-white/25 hover:bg-white/4"
-                >
-                  <span className="text-xl">{m.emoji}</span>
-                  <span className="mt-1.5 text-xs font-semibold text-white">
-                    {m.label}
-                  </span>
-                  <span className="text-[11px] text-slate-400">
-                    {m.count} obras
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className="border-t border-white/10 pt-4">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">
-              Accesos rápidos
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {FEATURED_SHORTCUTS.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="rounded-lg border border-white/10 bg-black/25 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-white/25 hover:text-white"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
         </section>
       </main>
 

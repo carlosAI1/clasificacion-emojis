@@ -8,7 +8,7 @@
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   INTENSITY_MAP,
   MEDIA_TYPE_MAP,
@@ -24,23 +24,53 @@ import {
   ArrowRightLeft,
   Check,
   Copy,
-  Trash2,
   X,
 } from "lucide-react";
 
 interface WorkDetailModalProps {
   work: MediaWork | null;
   onClose: () => void;
-  onDelete?: (id: string) => void;
 }
 
 export function WorkDetailModal({
   work,
   onClose,
-  onDelete,
 }: WorkDetailModalProps) {
   const [copied, setCopied] = useState(false);
   const [activeTab, setActiveTab] = useState<string>("compare");
+  const [dragY, setDragY] = useState(0);
+  const [isDraggingSheet, setIsDraggingSheet] = useState(false);
+  const [isDismissing, setIsDismissing] = useState(false);
+
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{
+    startY: number;
+    startX: number;
+    lastY: number;
+    lastTime: number;
+    velocity: number;
+    axis: "x" | "y" | null;
+    fromHandle: boolean;
+  } | null>(null);
+
+  const triggerSmoothClose = useCallback(() => {
+    if (isDismissing) return;
+    if (typeof window !== "undefined" && window.innerWidth < 640) {
+      setIsDismissing(true);
+      setIsDraggingSheet(false);
+      window.setTimeout(() => {
+        onClose();
+      }, 220);
+    } else {
+      onClose();
+    }
+  }, [isDismissing, onClose]);
+
+  useEffect(() => {
+    setDragY(0);
+    setIsDraggingSheet(false);
+    setIsDismissing(false);
+  }, [work]);
 
   useEffect(() => {
     if (!work) return;
@@ -153,21 +183,130 @@ export function WorkDetailModal({
     ? [...selectedSegment.warnings].sort((a, b) => b.intensity - a.intensity)
     : [...work.warnings].sort((a, b) => b.intensity - a.intensity);
 
+  const handleSheetTouchStart = (
+    e: React.TouchEvent<HTMLDivElement>,
+    fromHandle = false
+  ) => {
+    if (e.touches.length !== 1 || window.innerWidth >= 640 || isDismissing) {
+      return;
+    }
+    const scrollEl = sheetRef.current;
+    // Solo permite arrastrar hacia abajo si estamos arriba del todo o agarrando el tirador
+    if (!fromHandle && scrollEl && scrollEl.scrollTop > 2) return;
+
+    const touch = e.touches[0];
+    dragRef.current = {
+      startY: touch.clientY,
+      startX: touch.clientX,
+      lastY: touch.clientY,
+      lastTime: performance.now(),
+      velocity: 0,
+      axis: null,
+      fromHandle,
+    };
+  };
+
+  const handleSheetTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    const g = dragRef.current;
+    if (!g || e.touches.length !== 1) return;
+
+    const touch = e.touches[0];
+    const dy = touch.clientY - g.startY;
+    const dx = touch.clientX - g.startX;
+
+    if (!g.axis) {
+      if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return;
+      if (Math.abs(dx) > Math.abs(dy) || dy < 0) {
+        // Si el usuario hace scroll hacia abajo o gesto horizontal, cede el control
+        dragRef.current = null;
+        return;
+      }
+      g.axis = "y";
+      setIsDraggingSheet(true);
+    }
+
+    if (g.axis !== "y") return;
+
+    const now = performance.now();
+    const dt = Math.max(1, now - g.lastTime);
+    g.velocity = (touch.clientY - g.lastY) / dt;
+    g.lastY = touch.clientY;
+    g.lastTime = now;
+
+    const clamped = Math.max(0, dy);
+    setDragY(clamped);
+  };
+
+  const handleSheetTouchEnd = () => {
+    const g = dragRef.current;
+    dragRef.current = null;
+    if (!g || g.axis !== "y") {
+      setIsDraggingSheet(false);
+      setDragY(0);
+      return;
+    }
+
+    const dy = g.lastY - g.startY;
+    const isFastFlick = g.velocity > 0.45 && dy > 28;
+    const isPastThreshold = dy > 110;
+
+    if (isFastFlick || isPastThreshold) {
+      triggerSmoothClose();
+    } else {
+      setIsDraggingSheet(false);
+      setDragY(0);
+    }
+  };
+
+  const backdropOpacity = isDismissing
+    ? 0
+    : isDraggingSheet
+      ? Math.max(0.15, 1 - dragY / 360)
+      : 1;
+
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-0 sm:items-center sm:p-4 overscroll-contain"
-      onClick={onClose}
+      style={{ opacity: backdropOpacity }}
+      className={[
+        "animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-0 sm:items-center sm:p-4 overscroll-contain",
+        isDraggingSheet
+          ? "transition-none"
+          : "transition-opacity duration-220 ease-out",
+      ].join(" ")}
+      onClick={triggerSmoothClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-work-title"
     >
       <div
-        className="animate-modal-pop relative max-h-[92dvh] sm:max-h-[90vh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-t-3xl sm:rounded-3xl border-t sm:border border-white/15 bg-slate-950 shadow-2xl"
+        ref={sheetRef}
+        onTouchStart={(e) => handleSheetTouchStart(e, false)}
+        onTouchMove={handleSheetTouchMove}
+        onTouchEnd={handleSheetTouchEnd}
+        onTouchCancel={handleSheetTouchEnd}
+        style={{
+          transform: isDismissing
+            ? "translate3d(0, 100%, 0)"
+            : dragY > 0
+              ? `translate3d(0, ${dragY}px, 0)`
+              : undefined,
+          WebkitOverflowScrolling: "touch",
+        }}
+        className={[
+          "animate-modal-pop relative max-h-[92dvh] sm:max-h-[90vh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-t-3xl sm:rounded-3xl border-t sm:border border-white/15 bg-slate-950 shadow-2xl will-change-transform",
+          isDraggingSheet
+            ? "transition-none"
+            : "transition-transform duration-260 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        ].join(" ")}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header banner con fondo panorámico y póster */}
         <div
-          className={`keep-dark relative overflow-hidden bg-linear-to-br ${work.accentGradient} px-4 pt-3 pb-4 sm:p-6 sm:pb-5 border-b border-white/10`}
+          onTouchStart={(e) => {
+            e.stopPropagation();
+            handleSheetTouchStart(e, true);
+          }}
+          className={`keep-dark relative overflow-hidden bg-linear-to-br ${work.accentGradient} px-4 pt-2 pb-4 sm:p-6 sm:pb-5 border-b border-white/10`}
         >
           {(work.backdropUrl || work.posterUrl) && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -188,17 +327,19 @@ export function WorkDetailModal({
             className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/95 via-slate-950/65 to-slate-950/40"
           />
 
-          {/* Indicador visual de hoja inferior en móvil */}
+          {/* Tirador interactivo de hoja inferior en móvil (deslizar hacia abajo para cerrar) */}
           <div
             aria-hidden="true"
-            className="relative z-10 mx-auto mb-3 h-1 w-10 rounded-full bg-white/30 sm:hidden"
-          />
+            className="relative z-10 mx-auto mb-2.5 flex h-5 w-20 items-center justify-center touch-none sm:hidden"
+          >
+            <span className="h-1.5 w-11 rounded-full bg-white/40 transition-colors" />
+          </div>
 
           <button
             type="button"
-            onClick={onClose}
+            onClick={triggerSmoothClose}
             aria-label="Cerrar detalle"
-            className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 rounded-full border border-white/15 bg-black/55 p-2 text-slate-200 backdrop-blur-xs transition hover:bg-black/80 hover:text-white cursor-pointer"
+            className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-full border border-white/15 bg-black/55 text-slate-200 backdrop-blur-xs transition active:scale-90 hover:bg-black/80 hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -258,7 +399,7 @@ export function WorkDetailModal({
         </div>
 
         {/* Content */}
-        <div className="p-4 pb-8 sm:p-6 space-y-4 sm:space-y-6">
+        <div className="p-4 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:p-6 space-y-4 sm:space-y-6">
           <p className="text-xs sm:text-sm leading-relaxed text-slate-300">
             {work.synopsis}
           </p>
@@ -287,7 +428,7 @@ export function WorkDetailModal({
               <button
                 type="button"
                 onClick={handleCopySummary}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200 transition hover:bg-white/10 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 sm:px-3 sm:py-1 text-xs font-medium text-slate-200 transition active:scale-95 hover:bg-white/10 cursor-pointer"
               >
                 {copied ? (
                   <>
@@ -305,12 +446,12 @@ export function WorkDetailModal({
 
             {/* Stage Tabs when work has segments */}
             {hasSegments && work.segments && (
-              <div className="mb-4 flex flex-wrap gap-2 rounded-2xl border border-white/10 bg-slate-900/70 p-1.5">
+              <div className="no-scrollbar touch-scroll-x mb-4 flex gap-2 overflow-x-auto rounded-2xl border border-white/10 bg-slate-900/70 p-1.5 sm:flex-wrap">
                 <button
                   type="button"
                   onClick={() => setActiveTab("compare")}
                   className={[
-                    "flex-1 rounded-xl px-3 py-2 text-xs font-semibold transition cursor-pointer",
+                    "shrink-0 sm:flex-1 rounded-xl px-3.5 py-2.5 sm:px-3 sm:py-2 text-xs font-semibold transition active:scale-96 cursor-pointer",
                     activeTab === "compare"
                       ? "bg-indigo-500 text-white shadow"
                       : "text-slate-300 hover:bg-white/5 hover:text-white",
@@ -325,7 +466,7 @@ export function WorkDetailModal({
                     type="button"
                     onClick={() => setActiveTab(seg.id)}
                     className={[
-                      "rounded-xl px-3 py-2 text-xs font-semibold transition cursor-pointer",
+                      "shrink-0 rounded-xl px-3.5 py-2.5 sm:px-3 sm:py-2 text-xs font-semibold transition active:scale-96 cursor-pointer",
                       activeTab === seg.id
                         ? "bg-white/15 text-white"
                         : "text-slate-400 hover:bg-white/5 hover:text-white",
@@ -570,22 +711,6 @@ export function WorkDetailModal({
               </div>
             )}
           </div>
-
-          {work.isCustom && onDelete && (
-            <div className="flex justify-end border-t border-white/10 pt-4">
-              <button
-                type="button"
-                onClick={() => {
-                  onDelete(work.id);
-                  onClose();
-                }}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-500/15 px-3.5 py-2 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/25 cursor-pointer"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-                Eliminar obra propia
-              </button>
-            </div>
-          )}
         </div>
       </div>
     </div>

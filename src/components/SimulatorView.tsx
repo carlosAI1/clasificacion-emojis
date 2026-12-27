@@ -44,7 +44,6 @@ import { AtresmediaGraphicBar } from "./AtresmediaGraphicBar";
 import { LiquidGlassBar } from "./LiquidGlassBar";
 import { RtveGraphicBar } from "./RtveGraphicBar";
 import { SiteFooter } from "./SiteFooter";
-import { CUSTOM_WORKS_EVENT } from "./SiteSettingsMenu";
 import { playAgeSound } from "@/lib/ageSounds";
 import {
   ArrowRightLeft,
@@ -64,9 +63,6 @@ import {
   Wand2,
   X,
 } from "lucide-react";
-
-const STORAGE_KEY = "caremoji_custom_works_v1";
-const LEGACY_STORAGE_KEY = "selloemoji_custom_works_v1";
 
 type SimulatorMode = "obras" | "personalizado";
 
@@ -138,8 +134,7 @@ export function SimulatorView() {
     }
   };
 
-  // Catálogo (incluye obras propias guardadas en localStorage)
-  const [customWorks, setCustomWorks] = useState<MediaWork[]>([]);
+  // Catálogo de obras
   const [workSearch, setWorkSearch] = useState("");
   const deferredWorkSearch = useDeferredValue(workSearch);
   const [selectedWorkId, setSelectedWorkId] = useState<string>(
@@ -155,28 +150,6 @@ export function SimulatorView() {
     DEFAULT_CUSTOM_WARNINGS
   );
   const [lockNotice, setLockNotice] = useState<string | null>(null);
-
-  useEffect(() => {
-    try {
-      const raw =
-        window.localStorage.getItem(STORAGE_KEY) ??
-        window.localStorage.getItem(LEGACY_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as MediaWork[];
-        if (Array.isArray(parsed)) setCustomWorks(parsed);
-      }
-    } catch {
-      // Ignora errores de almacenamiento local
-    }
-
-    const handleCustomWorksEvent = (e: Event) => {
-      const updated = (e as CustomEvent<MediaWork[]>).detail;
-      if (Array.isArray(updated)) setCustomWorks(updated);
-    };
-    window.addEventListener(CUSTOM_WORKS_EVENT, handleCustomWorksEvent);
-    return () =>
-      window.removeEventListener(CUSTOM_WORKS_EVENT, handleCustomWorksEvent);
-  }, []);
 
   // Cierra el desplegable de obras al hacer clic fuera o pulsar Escape
   useEffect(() => {
@@ -200,30 +173,24 @@ export function SimulatorView() {
     };
   }, [isWorksDropdownOpen]);
 
-  const allWorks = useMemo(
-    () => [...customWorks, ...INITIAL_CATALOG],
-    [customWorks]
-  );
-
   // Precalcula texto de búsqueda y edad resuelta una sola vez por obra
   const indexedWorks = useMemo(
     () =>
-      allWorks.map((work) => ({
+      INITIAL_CATALOG.map((work) => ({
         work,
         searchText: `${work.title} ${work.creator} ${work.studio ?? ""} ${
           work.genre
         } ${work.ageGuidance} ${work.year}`.toLowerCase(),
         resolvedAgeId: resolveAgeRatingId(work.ageGuidance),
       })),
-    [allWorks]
+    []
   );
 
   const selectedWork = useMemo(
     () =>
-      allWorks.find((w) => w.id === selectedWorkId) ??
-      allWorks[0] ??
+      INITIAL_CATALOG.find((w) => w.id === selectedWorkId) ??
       INITIAL_CATALOG[0],
-    [allWorks, selectedWorkId]
+    [selectedWorkId]
   );
 
   const filteredWorks = useMemo(() => {

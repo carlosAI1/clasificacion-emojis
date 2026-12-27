@@ -17,10 +17,18 @@ interface EmojiBubbleProps {
   intensity: IntensityLevel;
   note?: string;
   size?: "xs" | "sm" | "md" | "lg";
+  variant?: "glossy" | "flat";
   showLevelBadge?: boolean;
   showTooltip?: boolean;
   onClick?: () => void;
 }
+
+const FLAT_DARK_FILL: Record<IntensityLevel, string> = {
+  1: "#0a261c",
+  2: "#291f07",
+  3: "#2c1608",
+  4: "#2c0d16",
+};
 
 const SIZE_CLASSES = {
   xs: {
@@ -50,12 +58,14 @@ export const EmojiBubble = memo(function EmojiBubble({
   intensity,
   note,
   size = "md",
+  variant = "glossy",
   showLevelBadge = true,
   onClick,
 }: EmojiBubbleProps) {
   const warning = WARNING_MAP[warningId];
   const config = INTENSITY_MAP[intensity];
   const dims = SIZE_CLASSES[size];
+  const isFlat = variant === "flat";
 
   const Tag = onClick ? "button" : "div";
 
@@ -67,25 +77,35 @@ export const EmojiBubble = memo(function EmojiBubble({
         aria-label={`${warning.label}: intensidad ${config.label} (${intensity} de 4)${
           note ? `. ${note}` : ""
         }`}
+        style={
+          isFlat
+            ? {
+                backgroundColor: FLAT_DARK_FILL[intensity],
+                borderColor: config.accentHex,
+              }
+            : undefined
+        }
         className={[
           "relative flex items-center justify-center rounded-full border-2 transition-transform duration-150 ease-out select-none",
           dims.bubble,
-          config.bubbleBg,
-          config.bubbleBorder,
-          config.bubbleGlow,
+          isFlat
+            ? ""
+            : [config.bubbleBg, config.bubbleBorder, config.bubbleGlow].join(" "),
           onClick
             ? "cursor-pointer hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white/60"
             : "hover:scale-110",
         ].join(" ")}
       >
-        {/* Brillo especular ligero sin filter:blur */}
-        <span
-          aria-hidden="true"
-          className={[
-            "pointer-events-none absolute rounded-full bg-white/35 -rotate-25",
-            dims.gloss,
-          ].join(" ")}
-        />
+        {/* Brillo especular ligero sin filter:blur (solo en variante glossy) */}
+        {!isFlat && (
+          <span
+            aria-hidden="true"
+            className={[
+              "pointer-events-none absolute rounded-full bg-white/35 -rotate-25",
+              dims.gloss,
+            ].join(" ")}
+          />
+        )}
 
         {/* Emoji */}
         <span
@@ -101,7 +121,8 @@ export const EmojiBubble = memo(function EmojiBubble({
           <span
             aria-hidden="true"
             className={[
-              "absolute z-20 flex items-center justify-center rounded-full border border-slate-950/80 font-bold text-slate-950 shadow-sm",
+              "absolute z-20 flex items-center justify-center rounded-full border border-slate-950/90 font-bold text-slate-950",
+              isFlat ? "" : "shadow-sm",
               dims.pip,
               config.barColor,
             ].join(" ")}

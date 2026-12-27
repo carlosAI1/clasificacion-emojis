@@ -44,28 +44,16 @@ export const AtresmediaGraphicBar = memo(function AtresmediaGraphicBar({
 
   return (
     <div className="relative inline-flex max-w-full items-center justify-center">
-      {/* Contenedor broadcast Atresmedia: bloque corporativo diagonal + cuerpo oscuro */}
-      <div
-        style={{
-          boxShadow:
-            "0 16px 36px -14px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.12)",
-        }}
-        className="animate-bar-atresmedia-in relative flex max-w-full flex-wrap sm:flex-nowrap items-stretch overflow-hidden rounded-xl bg-[#0b0e16]"
-      >
-        {/* Bloque izquierdo corporativo con corte diagonal hacia el cuerpo oscuro */}
+      {/* Contenedor broadcast Atresmedia en estética 2D plana: bloque corporativo diagonal + cuerpo oscuro */}
+      <div className="animate-bar-atresmedia-in relative flex max-w-full flex-wrap sm:flex-nowrap items-stretch overflow-hidden rounded-xl border border-white/15 bg-[#0b0e16]">
+        {/* Bloque izquierdo corporativo plano con corte diagonal hacia el cuerpo oscuro */}
         <div
           style={{
-            background: `linear-gradient(135deg, ${channel.primaryHex} 0%, ${channel.secondaryHex} 100%)`,
+            backgroundColor: channel.blockColor,
           }}
           className="relative flex shrink-0 items-center justify-center pl-4 pr-7 py-2.5 sm:pl-5 sm:pr-8 sm:py-3 select-none"
           title={`Línea gráfica Atresmedia · ${channel.name}`}
         >
-          {/* Reflejo diagonal sutil sobre el bloque de color */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-linear-to-b from-white/10 via-transparent to-black/20"
-          />
-
           {/* Corte diagonal limpio del lado derecho integrando el cuerpo oscuro */}
           <div
             aria-hidden="true"
@@ -82,40 +70,25 @@ export const AtresmediaGraphicBar = memo(function AtresmediaGraphicBar({
               src={channel.logoSrc}
               alt={channel.name}
               draggable={false}
-              className={`${channel.logoHeightClass} w-auto max-w-28 object-contain drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]`}
+              className={`${channel.logoHeightClass} w-auto max-w-28 object-contain`}
             />
           </div>
         </div>
 
-        {/* Cuerpo principal oscuro: círculo de edad + burbujas de advertencia */}
+        {/* Cuerpo principal oscuro: círculo de edad 2D + burbujas 2D */}
         <div className="relative flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 px-4 py-2.5 sm:px-5 sm:py-3">
-          {/* Halo ambiental sutil del color del canal desde la izquierda */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-25"
-            style={{
-              background: `linear-gradient(90deg, ${channel.primaryHex}40 0%, transparent 45%)`,
-            }}
-          />
-
-          {/* Círculo de edad normativa española en Quicksand */}
+          {/* Círculo de edad normativa española en 2D plano */}
           <div
             aria-label={`Clasificación por edad: ${ageConfig.label}, ${ageConfig.title}`}
-            style={{ animationDelay: "380ms" }}
-            className={[
-              "animate-bar-atresmedia-pop relative z-10 flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border-2 select-none",
-              ageConfig.circleBg,
-              ageConfig.circleBorder,
-              ageConfig.circleGlow,
-            ].join(" ")}
+            style={{
+              animationDelay: "380ms",
+              backgroundColor: ageConfig.accentHex,
+            }}
+            className="animate-bar-atresmedia-pop relative z-10 flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border-2 border-white/25 select-none"
           >
             <span
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1 left-1.5 h-3 w-4 -rotate-20 rounded-full bg-white/35"
-            />
-            <span
               className={[
-                "font-quicksand relative z-10 text-xl font-bold leading-none tracking-tight antialiased [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]",
+                "font-quicksand relative z-10 text-xl font-bold leading-none tracking-tight antialiased",
                 ageConfig.textColor,
               ].join(" ")}
             >
@@ -123,14 +96,14 @@ export const AtresmediaGraphicBar = memo(function AtresmediaGraphicBar({
             </span>
           </div>
 
-          {/* Separador inclinado y burbujas de advertencia */}
+          {/* Separador inclinado y burbujas de advertencia en 2D */}
           {sortedWarnings.length > 0 && (
             <>
               <div
                 aria-hidden="true"
                 style={{
                   animationDelay: "460ms",
-                  backgroundColor: `${channel.primaryHex}88`,
+                  backgroundColor: channel.blockColor,
                 }}
                 className="animate-bar-divider-in relative z-10 hidden h-6 w-0.5 -skew-x-18 shrink-0 rounded-full sm:block"
               />
@@ -147,6 +120,7 @@ export const AtresmediaGraphicBar = memo(function AtresmediaGraphicBar({
                       intensity={entry.intensity}
                       note={entry.note}
                       size="sm"
+                      variant="flat"
                       showLevelBadge={showLevelBadges}
                       showTooltip={false}
                     />
@@ -157,12 +131,12 @@ export const AtresmediaGraphicBar = memo(function AtresmediaGraphicBar({
           )}
         </div>
 
-        {/* Filete inferior corporativo en el color del canal */}
+        {/* Filete inferior corporativo sólido 2D en el color del canal */}
         <div
           aria-hidden="true"
           className="animate-bar-atresmedia-accent pointer-events-none absolute inset-x-0 bottom-0 h-0.75"
           style={{
-            background: `linear-gradient(90deg, ${channel.primaryHex} 0%, ${channel.secondaryHex} 55%, ${channel.primaryHex}33 100%)`,
+            backgroundColor: channel.blockColor,
           }}
         />
       </div>

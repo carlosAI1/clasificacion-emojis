@@ -14,7 +14,7 @@ import { INTENSITY_MAP, getMaxIntensity } from "@/data/warnings";
 import { MediaWork } from "@/types/content";
 import { AgeBadge } from "./AgeBadge";
 import { EmojiBubble } from "./EmojiBubble";
-import { ArrowRightLeft, Sparkles } from "lucide-react";
+import { ArrowRightLeft } from "lucide-react";
 
 interface WorkCardProps {
   work: MediaWork;
@@ -91,14 +91,6 @@ export const WorkCard = memo(function WorkCard({
             className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-amber-400/45 bg-black/60 text-amber-200 backdrop-blur-md shadow-sm"
           >
             <ArrowRightLeft className="h-3 w-3" />
-          </span>
-        )}
-        {work.isCustom && (
-          <span
-            title="Obra propia"
-            className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-fuchsia-400/45 bg-black/60 text-fuchsia-200 backdrop-blur-md shadow-sm"
-          >
-            <Sparkles className="h-3 w-3" />
           </span>
         )}
         <AgeBadge ageGuidance={work.ageGuidance} size="sm" />

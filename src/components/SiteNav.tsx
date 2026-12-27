@@ -16,19 +16,38 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, Home, LayoutGrid, SlidersHorizontal } from "lucide-react";
 
-const NAV_ITEMS = [
-  { id: "inicio", label: "Inicio", href: "/", icon: Home },
-  { id: "catalogo", label: "Catálogo", href: "/catalogo", icon: LayoutGrid },
+export const NAV_ITEMS = [
+  {
+    id: "inicio",
+    label: "Inicio",
+    description: "Resumen y accesos principales",
+    href: "/",
+    icon: Home,
+  },
+  {
+    id: "catalogo",
+    label: "Catálogo",
+    description: "Explora obras y advertencias",
+    href: "/catalogo",
+    icon: LayoutGrid,
+  },
   {
     id: "simulador",
     label: "Simulador",
+    description: "Prueba barras y avisos en vivo",
     href: "/simulador",
     icon: SlidersHorizontal,
   },
-  { id: "glosario", label: "Glosario", href: "/glosario", icon: BookOpen },
+  {
+    id: "glosario",
+    label: "Glosario",
+    description: "Guía de los 15 emojis y niveles",
+    href: "/glosario",
+    icon: BookOpen,
+  },
 ] as const;
 
-function resolveActiveIndex(pathname: string | null): number {
+export function resolveActiveIndex(pathname: string | null): number {
   if (!pathname || pathname === "/") return 0;
   const idx = NAV_ITEMS.findIndex(
     (item) => item.href !== "/" && pathname.startsWith(item.href)

@@ -28,6 +28,8 @@ export interface AtresmediaChannelConfig {
   selectorSizeClass: string;
   primaryHex: string;
   secondaryHex: string;
+  /** Color sólido 2D del bloque corporativo lateral. */
+  blockColor: string;
   /** Degradado luminoso principal de la barra. */
   barGradient: string;
   /** Borde y haz de luz del canal. */
@@ -46,6 +48,7 @@ export const ATRESMEDIA_CHANNELS: AtresmediaChannelConfig[] = [
     selectorSizeClass: "h-5 w-5.5",
     primaryHex: "#FF6600",
     secondaryHex: "#FB923C",
+    blockColor: "#E85D04",
     barGradient:
       "linear-gradient(115deg, rgba(255,102,0,0.92) 0%, rgba(34,16,8,0.93) 42%, rgba(16,10,8,0.95) 100%)",
     borderClass: "border-orange-400/55",
@@ -62,6 +65,7 @@ export const ATRESMEDIA_CHANNELS: AtresmediaChannelConfig[] = [
     selectorSizeClass: "h-5 w-4.5",
     primaryHex: "#0AD27D",
     secondaryHex: "#34D399",
+    blockColor: "#00A859",
     barGradient:
       "linear-gradient(115deg, rgba(10,210,125,0.9) 0%, rgba(8,32,24,0.93) 42%, rgba(6,18,16,0.95) 100%)",
     borderClass: "border-emerald-400/55",
@@ -78,6 +82,7 @@ export const ATRESMEDIA_CHANNELS: AtresmediaChannelConfig[] = [
     selectorSizeClass: "h-4.5 w-4.5",
     primaryHex: "#EED044",
     secondaryHex: "#FDE047",
+    blockColor: "#C9A212",
     barGradient:
       "linear-gradient(115deg, rgba(238,208,68,0.88) 0%, rgba(32,28,10,0.93) 42%, rgba(16,15,9,0.95) 100%)",
     borderClass: "border-yellow-300/55",
@@ -94,6 +99,7 @@ export const ATRESMEDIA_CHANNELS: AtresmediaChannelConfig[] = [
     selectorSizeClass: "h-3.5 w-11",
     primaryHex: "#FF374A",
     secondaryHex: "#FB7185",
+    blockColor: "#E11D48",
     barGradient:
       "linear-gradient(115deg, rgba(255,55,74,0.92) 0%, rgba(34,10,18,0.93) 42%, rgba(16,8,14,0.95) 100%)",
     borderClass: "border-rose-400/55",
@@ -110,6 +116,7 @@ export const ATRESMEDIA_CHANNELS: AtresmediaChannelConfig[] = [
     selectorSizeClass: "h-3.5 w-10.5",
     primaryHex: "#DC000C",
     secondaryHex: "#F87171",
+    blockColor: "#C8000A",
     barGradient:
       "linear-gradient(115deg, rgba(220,0,12,0.92) 0%, rgba(30,10,12,0.94) 42%, rgba(14,8,10,0.96) 100%)",
     borderClass: "border-red-400/55",
@@ -126,6 +133,7 @@ export const ATRESMEDIA_CHANNELS: AtresmediaChannelConfig[] = [
     selectorSizeClass: "h-4.5 w-6.5",
     primaryHex: "#F64C1E",
     secondaryHex: "#38BDF8",
+    blockColor: "#E04416",
     barGradient:
       "linear-gradient(115deg, rgba(246,76,30,0.9) 0%, rgba(0,36,58,0.94) 44%, rgba(8,16,28,0.96) 100%)",
     borderClass: "border-orange-400/55",
@@ -140,14 +148,15 @@ export const ATRESMEDIA_CHANNELS: AtresmediaChannelConfig[] = [
     logoSrc: "/logos/atresmedia/atresplayer.svg",
     logoHeightClass: "h-6.5 sm:h-7.5",
     selectorSizeClass: "h-5 w-5",
-    primaryHex: "#FF104F",
-    secondaryHex: "#F472B6",
+    primaryHex: "#E50914",
+    secondaryHex: "#EF4444",
+    blockColor: "#D90416",
     barGradient:
-      "linear-gradient(115deg, rgba(255,16,79,0.92) 0%, rgba(28,10,24,0.94) 42%, rgba(14,8,18,0.96) 100%)",
-    borderClass: "border-pink-400/55",
-    dotClass: "bg-[#FF104F]",
+      "linear-gradient(115deg, rgba(229,9,20,0.92) 0%, rgba(30,10,12,0.94) 42%, rgba(14,8,10,0.96) 100%)",
+    borderClass: "border-red-500/55",
+    dotClass: "bg-[#E50914]",
     activeButtonClass:
-      "border-pink-400/70 bg-[#FF104F]/25 text-white ring-1 ring-pink-400/40",
+      "border-red-500/70 bg-[#E50914]/25 text-white ring-1 ring-red-500/40",
   },
 ];
 

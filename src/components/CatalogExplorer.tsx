@@ -4,8 +4,8 @@
  * @file CatalogExplorer.tsx
  * @description Sección dedicada del catálogo (`/catalogo`): Hero Acordeón de obras
  * destacadas, barra minimalista de formatos/filtros/vista, integración en tiempo real con
- * el buscador global del header (`?q=`), carruseles horizontales de pósteres, Modo seguro,
- * chips de filtros activos y persistencia local de obras propias.
+ * el buscador global del header (`?q=`), carruseles horizontales de pósteres, Modo seguro
+ * y chips de filtros activos.
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -31,16 +31,9 @@ import { CatalogRail } from "./CatalogRail";
 import { HeroAccordion } from "./HeroAccordion";
 import { SiteFooter } from "./SiteFooter";
 import { CATALOG_SEARCH_EVENT } from "./SiteSearch";
-import {
-  CUSTOM_WORKS_EVENT,
-  SAFE_MODE_EVENT,
-} from "./SiteSettingsMenu";
+import { SAFE_MODE_EVENT } from "./SiteSettingsMenu";
 import { WorkCard } from "./WorkCard";
 
-const AddWorkModal = dynamic(
-  () => import("./AddWorkModal").then((m) => m.AddWorkModal),
-  { ssr: false }
-);
 const FilterModal = dynamic(
   () => import("./FilterModal").then((m) => m.FilterModal),
   { ssr: false }
@@ -68,7 +61,6 @@ const PAGE_SIZE = 12;
 import {
   ChevronDown,
   LayoutGrid,
-  Plus,
   Rows3,
   ShieldCheck,
   SlidersHorizontal,
@@ -92,33 +84,22 @@ function indexWork(work: MediaWork) {
 
 const INITIAL_INDEXED_CATALOG = INITIAL_CATALOG.map(indexWork);
 
-const STORAGE_KEY = "caremoji_custom_works_v1";
-const LEGACY_STORAGE_KEY = "selloemoji_custom_works_v1";
 const SAFE_MODE_STORAGE_KEY = "caremoji_safe_mode_v1";
 const LEGACY_SAFE_MODE_STORAGE_KEY = "selloemoji_safe_mode_v1";
 
 export function CatalogExplorer() {
-  const [customWorks, setCustomWorks] = useState<MediaWork[]>([]);
   const [safeMode, setSafeMode] = useState(false);
   const [filters, setFilters] = useState<CatalogFilters>(INITIAL_FILTERS);
   const [searchQuery, setSearchQuery] = useState("");
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [activeWork, setActiveWork] = useState<MediaWork | null>(null);
-  const [isAddOpen, setIsAddOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [viewMode, setViewMode] = useState<"rails" | "grid">("rails");
 
-  // Carga obras personalizadas, Modo seguro y parámetros URL (?formato=, ?emoji=, ?estudio=, ?autor=, ?cambioTono=)
+  // Carga Modo seguro y parámetros URL (?formato=, ?emoji=, ?estudio=, ?autor=, ?cambioTono=)
   useEffect(() => {
     try {
-      const raw =
-        window.localStorage.getItem(STORAGE_KEY) ??
-        window.localStorage.getItem(LEGACY_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as MediaWork[];
-        if (Array.isArray(parsed)) setCustomWorks(parsed);
-      }
       const savedSafe =
         window.localStorage.getItem(SAFE_MODE_STORAGE_KEY) ??
         window.localStorage.getItem(LEGACY_SAFE_MODE_STORAGE_KEY);
@@ -171,18 +152,11 @@ export function CatalogExplorer() {
       }
     };
 
-    const handleCustomWorksEvent = (e: Event) => {
-      const updated = (e as CustomEvent<MediaWork[]>).detail;
-      if (Array.isArray(updated)) setCustomWorks(updated);
-    };
-
     window.addEventListener(CATALOG_SEARCH_EVENT, handleHeaderSearch);
     window.addEventListener(SAFE_MODE_EVENT, handleSafeModeEvent);
-    window.addEventListener(CUSTOM_WORKS_EVENT, handleCustomWorksEvent);
     return () => {
       window.removeEventListener(CATALOG_SEARCH_EVENT, handleHeaderSearch);
       window.removeEventListener(SAFE_MODE_EVENT, handleSafeModeEvent);
-      window.removeEventListener(CUSTOM_WORKS_EVENT, handleCustomWorksEvent);
     };
   }, []);
 
@@ -204,26 +178,13 @@ export function CatalogExplorer() {
     });
   };
 
-  const allWorks = useMemo(
-    () => [...customWorks, ...INITIAL_CATALOG],
-    [customWorks]
-  );
-
-  // Índice precalculado: reutiliza INITIAL_INDEXED_CATALOG y solo indexa obras propias nuevas
-  const indexedWorks = useMemo(
-    () =>
-      customWorks.length === 0
-        ? INITIAL_INDEXED_CATALOG
-        : [...customWorks.map(indexWork), ...INITIAL_INDEXED_CATALOG],
-    [customWorks]
-  );
-
   const safeFilteredPool = useMemo(() => {
-    if (!safeMode) return indexedWorks;
-    return indexedWorks.filter((item) => item.allowedInSafeMode);
-  }, [indexedWorks, safeMode]);
+    if (!safeMode) return INITIAL_INDEXED_CATALOG;
+    return INITIAL_INDEXED_CATALOG.filter((item) => item.allowedInSafeMode);
+  }, [safeMode]);
 
-  const hiddenBySafeModeCount = indexedWorks.length - safeFilteredPool.length;
+  const hiddenBySafeModeCount =
+    INITIAL_INDEXED_CATALOG.length - safeFilteredPool.length;
 
   // Opciones dinámicas para el desplegable de filtros (extraídas de todas las obras)
   const filterOptions = useMemo(() => {
@@ -232,7 +193,7 @@ export function CatalogExplorer() {
     const genreSet = new Set<string>();
     const ageSet = new Set<string>();
 
-    for (const w of allWorks) {
+    for (const w of INITIAL_CATALOG) {
       if (w.studio) studioSet.add(w.studio);
       if (w.creator) creatorSet.add(w.creator);
       if (w.ageGuidance) ageSet.add(w.ageGuidance);
@@ -248,30 +209,6 @@ export function CatalogExplorer() {
       genres: Array.from(genreSet).sort((a, b) => a.localeCompare(b, "es")),
       ages: Array.from(ageSet).sort((a, b) => a.localeCompare(b, "es")),
     };
-  }, [allWorks]);
-
-  const handleAddWork = useCallback((work: MediaWork) => {
-    setCustomWorks((prev) => {
-      const updated = [work, ...prev];
-      try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      } catch {
-        // Ignora errores de almacenamiento local
-      }
-      return updated;
-    });
-  }, []);
-
-  const handleDeleteWork = useCallback((id: string) => {
-    setCustomWorks((prev) => {
-      const updated = prev.filter((item) => item.id !== id);
-      try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      } catch {
-        // Ignora errores de almacenamiento local
-      }
-      return updated;
-    });
   }, []);
 
   const countsByMedia = useMemo(() => {
@@ -413,16 +350,6 @@ export function CatalogExplorer() {
       works: MediaWork[];
       onViewAll?: () => void;
     }[] = [];
-
-    const customPool = pool.filter((w) => w.isCustom);
-    if (customPool.length > 0) {
-      rails.push({
-        id: "custom",
-        title: "Tus obras clasificadas",
-        emoji: "✨",
-        works: customPool,
-      });
-    }
 
     const toneShiftPool = pool.filter(
       (w) => w.segments && w.segments.length >= 2
@@ -598,7 +525,7 @@ export function CatalogExplorer() {
         {isBrowseMode && (
           <HeroAccordion
             works={heroPool}
-            paused={Boolean(activeWork || isAddOpen)}
+            paused={Boolean(activeWork)}
             onSelectWork={setActiveWork}
           />
         )}
@@ -607,7 +534,7 @@ export function CatalogExplorer() {
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             {/* Pestañas minimalistas de formato */}
-            <div className="no-scrollbar flex max-w-full items-center gap-1.5 overflow-x-auto py-0.5">
+            <div className="no-scrollbar touch-scroll-x flex max-w-full items-center gap-1.5 overflow-x-auto py-0.5">
               <button
                 type="button"
                 onClick={() =>
@@ -793,7 +720,7 @@ export function CatalogExplorer() {
                 <p className="mt-1 max-w-md text-xs text-slate-400">
                   {safeMode
                     ? "El Modo seguro está activo y puede estar ocultando resultados. Prueba ajustar los filtros o desactivar el Modo seguro."
-                    : "Prueba abriendo los filtros avanzados para relajar algún criterio o clasifica tú mismo una nueva obra."}
+                    : "Prueba abriendo los filtros avanzados para relajar algún criterio."}
                 </p>
                 <div className="mt-5 flex flex-wrap justify-center gap-2.5">
                   <button
@@ -812,14 +739,6 @@ export function CatalogExplorer() {
                       Desactivar Modo seguro
                     </button>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => setIsAddOpen(true)}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-400 cursor-pointer"
-                  >
-                    <Plus className="h-4 w-4" />
-                    Clasificar obra
-                  </button>
                 </div>
               </div>
             ) : (
@@ -855,20 +774,11 @@ export function CatalogExplorer() {
 
       <SiteFooter sectionLabel="Catálogo de advertencias de contenido" />
 
-      {/* Modales de detalle y creación (carga diferida y montaje condicional) */}
+      {/* Modal de detalle (carga diferida y montaje condicional) */}
       {activeWork && (
         <WorkDetailModal
           work={activeWork}
           onClose={() => setActiveWork(null)}
-          onDelete={handleDeleteWork}
-        />
-      )}
-
-      {isAddOpen && (
-        <AddWorkModal
-          open={isAddOpen}
-          onClose={() => setIsAddOpen(false)}
-          onAdd={handleAddWork}
         />
       )}
     </div>

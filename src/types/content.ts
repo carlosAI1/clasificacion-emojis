@@ -119,5 +119,4 @@ export interface MediaWork {
   warnings: WarningEntry[];
   toneShiftNote?: string;
   segments?: ContentSegment[];
-  isCustom?: boolean;
 }

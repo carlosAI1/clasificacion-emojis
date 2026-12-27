@@ -3,43 +3,28 @@
 /**
  * @file SiteSettingsMenu.tsx
  * @description Botón y pop-up global de Ajustes presente en todas las páginas de CareMoji.
- * Agrupa tarjetas interactivas para el Modo seguro, el selector de apariencia Claro / Oscuro
- * y la gestión rápida de obras propias clasificadas en `localStorage`.
+ * Agrupa tarjetas interactivas para el Modo seguro y el selector de apariencia Claro / Oscuro.
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import React, { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
-import { MediaWork } from "@/types/content";
 import { ThemeToggle } from "./ThemeToggle";
 import {
   Palette,
-  Plus,
   Settings,
   ShieldCheck,
   ShieldOff,
-  Sparkles,
   X,
 } from "lucide-react";
 
-const AddWorkModal = dynamic(
-  () => import("./AddWorkModal").then((m) => m.AddWorkModal),
-  { ssr: false }
-);
-
-const STORAGE_KEY = "caremoji_custom_works_v1";
-const LEGACY_STORAGE_KEY = "selloemoji_custom_works_v1";
 const SAFE_MODE_STORAGE_KEY = "caremoji_safe_mode_v1";
 const LEGACY_SAFE_MODE_STORAGE_KEY = "selloemoji_safe_mode_v1";
 
 export const SAFE_MODE_EVENT = "caremoji:safe-mode-change";
-export const CUSTOM_WORKS_EVENT = "caremoji:custom-works-change";
 
 export function SiteSettingsMenu() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isAddOpen, setIsAddOpen] = useState(false);
   const [safeMode, setSafeMode] = useState(false);
-  const [customWorksCount, setCustomWorksCount] = useState(0);
   const [themeLabel, setThemeLabel] = useState<"dark" | "light">("dark");
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -53,14 +38,6 @@ export function SiteSettingsMenu() {
         window.localStorage.getItem(SAFE_MODE_STORAGE_KEY) ??
         window.localStorage.getItem(LEGACY_SAFE_MODE_STORAGE_KEY);
       if (savedSafe === "true") setSafeMode(true);
-
-      const rawWorks =
-        window.localStorage.getItem(STORAGE_KEY) ??
-        window.localStorage.getItem(LEGACY_STORAGE_KEY);
-      if (rawWorks) {
-        const parsed = JSON.parse(rawWorks) as MediaWork[];
-        if (Array.isArray(parsed)) setCustomWorksCount(parsed.length);
-      }
     } catch {
       // Ignora errores de almacenamiento local
     }
@@ -70,21 +47,14 @@ export function SiteSettingsMenu() {
       if (typeof detail === "boolean") setSafeMode(detail);
     };
 
-    const handleCustomWorksEvent = (e: Event) => {
-      const detail = (e as CustomEvent<MediaWork[]>).detail;
-      if (Array.isArray(detail)) setCustomWorksCount(detail.length);
-    };
-
     window.addEventListener(SAFE_MODE_EVENT, handleSafeEvent);
-    window.addEventListener(CUSTOM_WORKS_EVENT, handleCustomWorksEvent);
     return () => {
       window.removeEventListener(SAFE_MODE_EVENT, handleSafeEvent);
-      window.removeEventListener(CUSTOM_WORKS_EVENT, handleCustomWorksEvent);
     };
   }, []);
 
   useEffect(() => {
-    if (!isOpen || isAddOpen) return;
+    if (!isOpen) return;
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsOpen(false);
     };
@@ -102,7 +72,7 @@ export function SiteSettingsMenu() {
       window.removeEventListener("keydown", handleKey);
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [isOpen, isAddOpen]);
+  }, [isOpen]);
 
   const toggleSafeMode = () => {
     const next = !safeMode;
@@ -117,23 +87,6 @@ export function SiteSettingsMenu() {
     );
   };
 
-  const handleAddWork = (work: MediaWork) => {
-    try {
-      const raw =
-        window.localStorage.getItem(STORAGE_KEY) ??
-        window.localStorage.getItem(LEGACY_STORAGE_KEY);
-      const prev = raw ? (JSON.parse(raw) as MediaWork[]) : [];
-      const updated = [work, ...(Array.isArray(prev) ? prev : [])];
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      setCustomWorksCount(updated.length);
-      window.dispatchEvent(
-        new CustomEvent<MediaWork[]>(CUSTOM_WORKS_EVENT, { detail: updated })
-      );
-    } catch {
-      // Ignora errores de almacenamiento local
-    }
-  };
-
   return (
     <div ref={containerRef} className="relative">
       <button
@@ -142,9 +95,9 @@ export function SiteSettingsMenu() {
         aria-label="Abrir ajustes"
         aria-haspopup="dialog"
         aria-expanded={isOpen}
-        title="Ajustes (Modo seguro, tema y clasificar obra)"
+        title="Ajustes (Modo seguro y tema)"
         className={[
-          "relative inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition cursor-pointer",
+          "relative inline-flex h-9 w-9 items-center justify-center rounded-full border text-xs font-semibold transition active:scale-92 cursor-pointer lg:h-auto lg:w-auto lg:gap-1.5 lg:px-3 lg:py-1.5 lg:active:scale-100",
           isOpen
             ? "border-indigo-400/60 bg-indigo-500/20 text-white"
             : "border-white/15 bg-white/5 text-slate-200 hover:border-white/30 hover:bg-white/10 hover:text-white",
@@ -152,15 +105,15 @@ export function SiteSettingsMenu() {
       >
         <Settings
           className={[
-            "h-3.5 w-3.5 transition-transform duration-300",
+            "h-4 w-4 lg:h-3.5 lg:w-3.5 transition-transform duration-300",
             isOpen ? "rotate-90 text-indigo-300" : "text-slate-300",
           ].join(" ")}
         />
-        <span className="hidden sm:inline">Ajustes</span>
+        <span className="hidden lg:inline">Ajustes</span>
         {safeMode && (
           <span
             aria-label="Modo seguro activo"
-            className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]"
+            className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)] lg:static"
           />
         )}
       </button>
@@ -294,44 +247,8 @@ export function SiteSettingsMenu() {
 
               <ThemeToggle onThemeChange={setThemeLabel} />
             </div>
-
-            {/* 3. Obras propias + CTA */}
-            <div className="rounded-2xl border border-white/10 bg-white/3 p-3.5 space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="h-3.5 w-3.5 text-fuchsia-300" />
-                  <span className="text-xs font-bold text-white">
-                    Tus fichas
-                  </span>
-                </div>
-                <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-semibold text-slate-300">
-                  {customWorksCount}{" "}
-                  {customWorksCount === 1 ? "guardada" : "guardadas"}
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setIsOpen(false);
-                  setIsAddOpen(true);
-                }}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-slate-950 shadow-md transition hover:bg-slate-200 cursor-pointer"
-              >
-                <Plus className="h-4 w-4" />
-                <span>Clasificar nueva obra</span>
-              </button>
-            </div>
           </div>
         </div>
-      )}
-
-      {isAddOpen && (
-        <AddWorkModal
-          open={isAddOpen}
-          onClose={() => setIsAddOpen(false)}
-          onAdd={handleAddWork}
-        />
       )}
     </div>
   );
