@@ -11,7 +11,9 @@ import type { Metadata, Viewport } from "next";
 import { Fredoka, Nunito, Quicksand } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { BrowserNoticeMonitor } from "@/components/BrowserNoticeMonitor";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const quicksand = Quicksand({
@@ -39,16 +41,91 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#080a10" },
+    { media: "(prefers-color-scheme: light)", color: "#eaf0f7" },
+  ],
 };
 
 export const metadata: Metadata = {
-  title: "CareMoji · Clasificador Visual de Advertencias de Contenido",
-  description:
-    "Clasifica advertencias de contenido mediante emojis envueltos en burbujas de colores según su intensidad para cine, series, novelas, manga y cómics.",
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  title: {
+    default: "CareMoji · Clasificador Visual de Advertencias de Contenido",
+    template: "%s · CareMoji",
+  },
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "CareMoji",
+    "advertencias de contenido",
+    "trigger warnings",
+    "content warnings",
+    "clasificación por edades",
+    "normativa española ICAA CNMC",
+    "emojis de advertencia",
+    "cine sin spoilers",
+    "series",
+    "novelas",
+    "manga",
+    "cómics",
+    "simulador RTVE",
+    "simulador Atresmedia",
+  ],
+  authors: [{ name: "carlosAI1" }],
+  creator: "carlosAI1",
+  publisher: SITE_NAME,
+  category: "entertainment",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "es_ES",
+    url: "/",
+    siteName: SITE_NAME,
+    title: "CareMoji · Clasificador Visual de Advertencias de Contenido",
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CareMoji · Clasificador Visual de Advertencias de Contenido",
+    description: SITE_DESCRIPTION,
+  },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
   icons: {
     icon: [{ url: "/logo.svg", type: "image/svg+xml" }],
     shortcut: "/logo.svg",
     apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
+  },
+};
+
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  url: SITE_URL,
+  inLanguage: "es-ES",
+  description: SITE_DESCRIPTION,
+  potentialAction: {
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: `${SITE_URL}/catalogo?q={search_term_string}`,
+    },
+    "query-input": "required name=search_term_string",
   },
 };
 
@@ -69,10 +146,15 @@ export default function RootLayout({
             __html: `(function(){try{var t=localStorage.getItem('caremoji_theme_v1');if(t==='light'){document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');}}catch(e){}})();`,
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+        />
       </head>
       <body className="antialiased selection:bg-amber-400/30 selection:text-white">
         <SiteHeader />
         {children}
+        <BrowserNoticeMonitor />
         <Analytics />
         <SpeedInsights />
       </body>

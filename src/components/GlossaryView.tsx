@@ -2,10 +2,10 @@
 
 /**
  * @file GlossaryView.tsx
- * @description Sección independiente de glosario detallado de emojis y burbujas de intensidad.
- * Organiza las 15 advertencias por categorías generales en modo desplegable (acordeón), permite
- * probar interactivamente los 4 colores de intensidad sobre cada advertencia, consultar ejemplos
- * por nivel y abrir un pop-up simplificado con las obras filtradas dentro del propio glosario.
+ * @description Sección independiente de glosario detallado de emojis y niveles de intensidad.
+ * Organiza las 15 advertencias por categorías generales en modo desplegable (acordeón),
+ * muestra permanentemente las 4 cajas de ejemplos coloreadas según su nivel de intensidad
+ * y permite abrir un pop-up simplificado con las obras filtradas dentro del propio glosario.
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 

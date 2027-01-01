@@ -2,11 +2,10 @@
 
 /**
  * @file AtresmediaGraphicBar.tsx
- * @description Línea gráfica broadcast propia de Atresmedia: pastilla arquitectónica
- * en dos bloques con bloque lateral de color sólido corporativo y corte diagonal
- * (inspirado en las formas geométricas del grupo), cuerpo oscuro de alto contraste,
- * filete inferior luminoso en el color del canal, círculo de edad español y burbujas
- * de advertencia.
+ * @description Línea gráfica broadcast 2D plana de Atresmedia: pastilla arquitectónica
+ * en dos bloques con bloque lateral de color sólido corporativo y corte diagonal mediante
+ * `clip-path` (adaptable a móviles, plegables e iPad Mini), cuerpo oscuro de alto contraste,
+ * filete inferior sólido, círculo de edad español en 2D y burbujas `flat`.
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 

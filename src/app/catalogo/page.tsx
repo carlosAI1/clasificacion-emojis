@@ -7,21 +7,22 @@
 
 import type { Metadata } from "next";
 import { CatalogExplorer } from "@/components/CatalogExplorer";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/react";
 
 export const metadata: Metadata = {
-  title: "Catálogo · CareMoji",
+  title: "Catálogo",
   description:
     "Explora y filtra obras de cine, series, novelas, manga y cómics por emojis de advertencia, intensidad, estudio, autoría y año.",
+  alternates: {
+    canonical: "/catalogo",
+  },
+  openGraph: {
+    title: "Catálogo · CareMoji",
+    description:
+      "Explora y filtra obras de cine, series, novelas, manga y cómics por emojis de advertencia, intensidad, estudio, autoría y año.",
+    url: "/catalogo",
+  },
 };
 
 export default function CatalogPage() {
-  return (
-    <>
-      <CatalogExplorer />
-      <Analytics />
-      <SpeedInsights />
-    </>
-  );
+  return <CatalogExplorer />;
 }

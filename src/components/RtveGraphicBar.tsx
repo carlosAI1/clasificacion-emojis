@@ -2,10 +2,11 @@
 
 /**
  * @file RtveGraphicBar.tsx
- * @description Línea gráfica alternativa basada en la renovación visual de RTVE 2026:
- * cápsula broadcast uniforme de bordes redondeados, degradado en el color oficial de
- * cada canal (La 1, La 2, 24h, Teledeporte, Clan, RTVE Play, TVE Internacional y Star TVE),
- * logotipo oficial blanco en formato SVG, círculo de edad español y burbujas de advertencia.
+ * @description Línea gráfica 2D plana basada en la renovación visual de RTVE 2026:
+ * cápsula broadcast con 5 zonas semicirculares escalonadas (izquierda más clara y amplia
+ * oscureciéndose y estrechándose hacia la derecha) con animación melódica, 9 canales
+ * oficiales (La 1, La 2, La 2 Cat, 24h, Teledeporte, Clan, RTVE Play, TVE Internacional
+ * y Star TVE), logotipo blanco SVG, círculo de edad 2D y burbujas `flat`.
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 

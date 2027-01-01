@@ -2,9 +2,9 @@
 
 /**
  * @file HeroAccordion.tsx
- * @description Hero cinematográfico en formato acordeón horizontal con pósteres
- * verticales en escritorio (rotación cada 15 s con pausa al hacer hover o abrir
- * un modal) y diseño compacto y sutil para móvil y tablet.
+ * @description Hero cinematográfico estilo plataforma de streaming en formato acordeón
+ * horizontal minimalista (título y año al desplegar, rotación cada 15 s con pausa al hover
+ * o modal) y escaparate táctil con swipe 1:1 en móvil y tablet.
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 

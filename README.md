@@ -1,12 +1,12 @@
 # 🛡️ CareMoji v1.7.0 — Clasificador Visual de Advertencias de Contenido
 
-Aplicación web desarrollada en **Next.js 16** que clasifica advertencias de contenido mediante **emojis envueltos en burbujas de colores** según su nivel de intensidad. La clasificación cubre **cine, series, novelas, manga y cómics**, e incluye **Hero Acordeón de pósteres sincronizado entre Inicio y Catálogo**, **tarjetas cinematográficas centradas en el póster**, **buscador global en la cabecera**, **tema Claro y Oscuro**, **Modo seguro**, un **simulador con desplegable de estilos (`Liquid Glass`, `Línea RTVE` y `Línea Atresmedia`) con sonidos por edad (`/simulador`)**, un **glosario desplegable con pop-up simplificado de obras (`/glosario`)** y soporte para obras con **cambio de tono entre temporadas o arcos**.
+Aplicación web desarrollada en **Next.js 16**, **React 19** y **TypeScript** que clasifica advertencias de contenido sin spoilers mediante **emojis envueltos en burbujas de colores** según su intensidad. Cubre **cine, series, novelas, manga y cómics**, siguiendo las guías de layout de **Apple Human Interface Guidelines (HIG)**, con estética de plataforma de streaming, navegación táctil fluida, **tema Claro y Oscuro**, **Modo seguro**, un **simulador con 3 líneas gráficas (`Liquid Glass`, `Línea RTVE 2026` y `Línea Atresmedia`) y sonidos sintetizados por edad**, un **glosario de 15 emojis con cajas coloreadas por nivel**, SEO completo listo para indexación y sistema global de errores con avisos del navegador.
 
 ---
 
 ## ✨ Características principales
 
-- **Burbujas de intensidad sobre emojis**: cada advertencia se representa con un emoji dentro de una burbuja coloreada con brillo especular, borde, animación táctil y nivel numérico visible (disponible en tamaños `xs`, `sm`, `md` y `lg`):
+- **Burbujas de intensidad sobre emojis (`EmojiBubble`)**: cada advertencia se representa con un emoji dentro de una burbuja coloreada disponible en variante **`glossy`** (3D traslúcida) y **`flat`** (2D plana con interior oscurecido y contorno vivo para las barras broadcast), en tamaños `xs`, `sm`, `md` y `lg`:
   | Nivel | Intensidad | Color | Descripción |
   | :---: | :--- | :---: | :--- |
   | **1** | **Leve** | 🟢 Verde esmeralda | Presencia sutil, estilizada o menciones puntuales. |
@@ -15,45 +15,28 @@ Aplicación web desarrollada en **Next.js 16** que clasifica advertencias de con
   | **4** | **Extrema** | 🔴 Rojo carmesí | Explícita, gráfica o sostenida; máxima precaución. |
 
 - **15 categorías de advertencias por emoji**:
-  - 🩸 Violencia y sangre
-  - 😱 Terror y tensión
-  - 🔞 **Contenido sexual** *(escenas sexuales y actividad íntima explícita, separado de la desnudez)*
-  - 🫣 **Desnudez** *(desnudez parcial o integral — artística, cotidiana, médica o íntima)*
-  - 🌶️ **Picante y tensión sensual** *(tensión romántica subida de tono, sensualidad, fanservice y romance spicy)*
-  - 🤬 Lenguaje explícito
-  - 💊 Drogas y alcohol
-  - 🧠 Salud mental y trauma
-  - 💔 Abuso y acoso
-  - ⚡ Luces y estímulos
-  - ⚔️ Guerra y conflicto
-  - 💀 Muerte y duelo
-  - ⛓️ **Secuestro y esclavitud** *(rapto, cautiverio prolongado, privación de libertad o servidumbre forzada)*
-  - 🔪 **Tortura** *(sufrimiento físico o psicológico deliberado, interrogatorios brutales o castigos crueles)*
-  - 🪢 **BDSM** *(dinámicas de dominación y sumisión, bondage, juegos de poder eróticos o prácticas fetichistas)*
-
-- **🎬 Hero Acordeón sincronizado (`HeroAccordion`)**:
-  - Presente tanto en **Inicio (`/`)** como en **Catálogo (`/catalogo`)** con selección de 6 obras destacadas sincronizada entre páginas vía `sessionStorage` y eventos personalizados.
-  - En escritorio muestra un acordeón horizontal interactivo con el **póster vertical**, fondo panorámico, burbujas de advertencia, rotación pausada cada **15 segundos** (con pausa automática al pasar el cursor o abrir un modal) y botón **Otra selección**.
-  - En móvil y tablet adapta la vista a tarjeta destacada con póster + fila inferior de 6 miniaturas clicables.
-- **🖼️ Tarjetas cinematográficas de póster (`WorkCard`)**:
-  - Diseño limpio centrado en el póster vertical (`aspect-2/3`) con los 38 pósteres oficiales y 14 fondos panorámicos alojados localmente en `public/works/`.
-  - Muestra sobre el póster solo lo esencial: formato, indicador de cambio de tono, `AgeBadge`, año + intensidad máxima, título y una bandeja translúcida con **todas las burbujas de advertencia en tamaño compacto (`xs`)**.
-- **🔎 Buscador global en cabecera (`SiteSearch`) y pop-up de Ajustes (`SiteSettingsMenu`)**:
-  - El buscador vive en el header global: filtra en tiempo real en `/catalogo` y ofrece sugerencias instantáneas con póster desde cualquier otra sección.
-  - Pop-up modular de **Ajustes** con tarjetas interactivas para **Modo seguro**, **Apariencia (Claro / Oscuro)** y contador en vivo de **Tus fichas** con acceso directo a «Clasificar nueva obra».
-- **✨ Simulador (`/simulador`) con desplegable de líneas gráficas y sonido por edad**:
-  - **Desplegable de estilos**: cambia entre **Liquid Glass**, **Línea RTVE** y **Línea Atresmedia** desde un selector compacto.
-  - **Liquid Glass**: barra de cristal translúcido en tamaño compacto (`S`) con entrada secuencial natural en GPU, **círculo de color con la clasificación de edad según la normativa española vigente (ICAA / CNMC, sin `ERI`, sin `13` y sin signo `+`)** en tipografía Quicksand — **🟢 `TP` (Verde)**, **🔵 `7` (Azul)**, **🟡 `12` (Amarillo)**, **🟠 `16` (Naranja)** y **🔴 `18` (Rojo)** — junto a las **burbujas de advertencia coloreadas según intensidad**.
-  - **Línea Gráfica RTVE**: estilo *broadcast* basado en la renovación visual de RTVE 2026 con logotipos oficiales en SVG blanco y colores corporativos de sus 8 canales (**La 1**, **La 2**, **24h**, **Teledeporte**, **Clan**, **RTVE Play**, **TVE Internacional** y **Star TVE**).
-  - **Línea Gráfica Atresmedia**: estilo *broadcast* propio en dos bloques con corte diagonal corporativo, filete inferior luminoso, animación diagonal pausada y logotipos oficiales en SVG blanco de sus 7 canales (**Antena 3**, **laSexta**, **Neox**, **Nova**, **Mega**, **Atreseries** y **atresplayer**).
-  - **🔊 Sonidos vinculados a la edad (Web Audio API)**: motor de síntesis multicapa con filtro paso bajo, armónicos, compresión dinámica y reverberación estéreo generada en cliente (sin archivos de audio externos), con una identidad sonora propia para cada edad (`TP`, `7`, `12`, `16` y `18`) e interruptor **Sonido ON / OFF**.
-  - **Modo Obras** y **Modo Personalizado con bloqueo automático por edad**.
-- **📚 Catálogo (`/catalogo`)**:
-  - Carruseles horizontales (`CatalogRail`) con `ResizeObserver` y barra minimalista de pestañas de formato, desplegable de filtros avanzados y conmutador de vista **Filas / Cuadrícula**.
-  - Pop-up de detalle sin spoilers (`WorkDetailModal`) con bloqueo de scroll del fondo (`overscroll-contain`), fondo panorámico, póster vertical, barras de intensidad animadas y comparativa lado a lado para obras con cambio de tono.
-- **📖 Glosario detallado de emojis (`/glosario`)**: categorías generales en acordeón, marquesina animada de emojis, burbujas interactivas (niveles 1 a 4), ejemplos por formato y pop-up de obras filtradas por intensidad.
-- **5 formatos culturales**: 🎬 Cine, 📺 Series, 📖 Novelas, ⛩️ Manga y 💥 Cómics.
-- **📊 Analítica y rendimiento en Vercel**: integración nativa con `@vercel/analytics/next` y `@vercel/speed-insights/next` en el layout raíz.
+  - 🩸 Violencia y sangre · 😱 Terror y tensión · 🔞 Contenido sexual · 🫣 Desnudez · 🌶️ Picante y tensión sensual · 🤬 Lenguaje explícito · 💊 Drogas y alcohol · 🧠 Salud mental y trauma · 💔 Abuso y acoso · ⚡ Luces y estímulos · ⚔️ Guerra y conflicto · 💀 Muerte y duelo · ⛓️ Secuestro y esclavitud · 🔪 Tortura · 🪢 BDSM.
+- **🎨 Identidad multicolor, tipografía redondeada y Phosphor Icons**:
+  - Nuevo icono general multicolor (`BrandLogo`, `icon.svg`, `logo.svg`, `apple-icon`, `opengraph-image` y `manifest.ts`) y acentos multicolor CareMoji en lugar de violeta genérico.
+  - Tipografía armonizada vía `next/font/google`: **Quicksand** (títulos), **Nunito** (párrafos y texto base) y **Fredoka** (énfasis).
+  - Iconografía unificada con **Phosphor Icons** (`@phosphor-icons/react/dist/ssr`, pesos `duotone` y `bold`).
+- **📱 Cabecera estilo streaming, Apple HIG y navegación táctil**:
+  - Cabecera translúcida en 3 zonas en escritorio (marca, navegación centrada y buscador expansible + ajustes) y fila compacta en móvil con **desplegable lateral** (`MobileNavDrawer`) + iconos de búsqueda y ajustes.
+  - Gestos táctiles 1:1 en toda la app: deslizar desde el borde izquierdo para abrir/cerrar el menú lateral, swipe horizontal en `HeroAccordion`, *bottom sheet* con cierre arrastrando hacia abajo en `WorkDetailModal` y carriles fluidos `.touch-scroll-x`.
+  - Contenedor unificado `.hig-container` con *safe areas* (`viewportFit: "cover"`) y áreas táctiles mínimas de `44×44 pt`.
+- **🎬 Hero Acordeón cinematográfico (`HeroAccordion`)**:
+  - Escaparate minimalista con arte a sangre completa, título y año en el panel desplegado (clicable completo para abrir la ficha sin spoilers), rotación automática cada **15 s** con pausa al hover/modal y botón **Otra selección**.
+- **✨ Simulador (`/simulador`) con 3 líneas gráficas y sonido por edad**:
+  - **Liquid Glass**: cápsula traslúcida con normativa española por edades (`TP`, `7`, `12`, `16`, `18`).
+  - **Línea RTVE 2026 (2D plana)**: 5 zonas semicirculares escalonadas (más clara y amplia a la izquierda → más oscura y estrecha a la derecha), animación melódica en arpegio y **9 canales con gamas oficiales 2026** (**La 1**, **La 2**, **La 2 Cat**, **24h**, **Teledeporte**, **Clan**, **RTVE Play**, **TVE Internacional** y **Star TVE**).
+  - **Línea Atresmedia (2D plana)**: bloque corporativo con corte diagonal mediante `clip-path`, adaptable a iPad Mini y dispositivos plegables, con sus **7 canales** (**Antena 3**, **laSexta**, **Neox**, **Nova**, **Mega**, **Atreseries** y **atresplayer** en rojo).
+  - **🔊 Sonidos vinculados a la edad (Web Audio API)** con interruptor **Sonido ON / OFF**.
+- **📚 Catálogo (`/catalogo`) y 📖 Glosario (`/glosario`)**:
+  - Carruseles horizontales (`CatalogRail`), filtros avanzados (`FilterModal`), Modo seguro, vista Filas/Cuadrícula y ficha sin spoilers (`WorkDetailModal`).
+  - Glosario en acordeón por categorías generales con las 4 cajas de intensidad coloreadas permanentemente y pop-up de obras por emoji.
+- **🔎 SEO listo para indexación y sistema de errores**:
+  - `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`, `/opengraph-image`, `/apple-icon`, `metadataBase`, URLs canónicas y JSON-LD (`WebSite` + `SearchAction`).
+  - Límites de error (`error.tsx`, `global-error.tsx`), página **404** (`not-found.tsx`) y **monitor global de avisos del navegador** (`BrowserNoticeMonitor`) para red `offline`/`online`, errores JS no capturados y bloqueo de almacenamiento local.
 
 ---
 
@@ -70,10 +53,15 @@ npm run dev
 ```
 
 Abre:
-- [http://localhost:3000](http://localhost:3000) — Portada de inicio con Hero Acordeón sincronizado
+- [http://localhost:3000](http://localhost:3000) — Portada de inicio con Hero Acordeón cinematográfico
 - [http://localhost:3000/catalogo](http://localhost:3000/catalogo) — Catálogo de pósteres, carruseles, filtros avanzados y Modo seguro
-- [http://localhost:3000/simulador](http://localhost:3000/simulador) — Simulador de barras (`Liquid Glass`, `Línea RTVE` y `Línea Atresmedia`)
+- [http://localhost:3000/simulador](http://localhost:3000/simulador) — Simulador (`Liquid Glass`, `Línea RTVE` y `Línea Atresmedia`)
 - [http://localhost:3000/glosario](http://localhost:3000/glosario) — Glosario detallado de los 15 emojis
+
+### Variables de entorno opcionales (SEO / Producción)
+
+- `NEXT_PUBLIC_SITE_URL`: URL canónica del dominio definitivo (ej. `https://caremoji.es`). Si no se define, se resuelve automáticamente con `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL`.
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`: código de verificación para Google Search Console.
 
 ### Otros comandos
 
@@ -85,75 +73,86 @@ npm run build
 npm run start
 ```
 
-> **Nota sobre rendimiento en Windows (`Slow filesystem`)**: `next.config.ts` desactiva `turbopackFileSystemCacheForDev` y fija `turbopack.root` para evitar cuellos de botella de E/S en desarrollo. Si el proyecto está en una unidad secundaria o bajo análisis en tiempo real de Windows Defender, añadir la carpeta del proyecto a las exclusiones de Seguridad de Windows acelera aún más `next dev`.
+> **Nota sobre rendimiento en Windows (`Slow filesystem`)**: `next.config.ts` desactiva `turbopackFileSystemCacheForDev` y fija `turbopack.root` para evitar cuellos de botella de E/S en desarrollo.
 
 ---
 
 ## 🗂️ Estructura del proyecto
 
 ```text
+DESIGN.md                     # Guía del sistema de diseño, color, tipografía, HIG y líneas broadcast
 SECURITY.md                   # Política de seguridad y divulgación responsable
-next.config.ts                # Configuración Next.js 16 y optimizaciones de Turbopack
+next.config.ts                # Configuración Next.js 16, AVIF/WebP y optimizePackageImports (Phosphor)
 public/
-├── logo.svg                  # Logotipo oficial SVG de CareMoji
+├── logo.svg                  # Logotipo oficial SVG multicolor de CareMoji
 ├── logos/
 │   ├── atresmedia/           # Logotipos SVG blancos oficiales de Atresmedia (7 canales)
-│   └── rtve/                 # Logotipos SVG blancos oficiales de RTVE 2026 (8 canales)
+│   └── rtve/                 # Logotipos SVG blancos oficiales de RTVE 2026 (9 canales, incl. La 2 Cat)
 └── works/                    # Pósteres oficiales (38) y fondos panorámicos (14) del catálogo
 src/
 ├── app/
-│   ├── catalogo/
-│   │   └── page.tsx          # Ruta independiente /catalogo con filtros avanzados
-│   ├── glosario/
-│   │   └── page.tsx          # Ruta independiente /glosario con el glosario detallado
-│   ├── simulador/
-│   │   └── page.tsx          # Ruta independiente /simulador con desplegable de líneas gráficas
-│   ├── globals.css           # Estilos globales, modo claro/oscuro, animaciones GPU y barras broadcast
-│   ├── icon.svg              # Favicon de la pestaña del navegador
-│   ├── layout.tsx            # Layout raíz, fuentes Inter/Quicksand, tema inicial, SEO, Vercel Analytics y Speed Insights
-│   └── page.tsx              # Portada de inicio (/) con Hero Acordeón sincronizado
+│   ├── catalogo/page.tsx     # Ruta /catalogo con metadatos SEO y canónica
+│   ├── glosario/page.tsx     # Ruta /glosario con metadatos SEO y canónica
+│   ├── simulador/page.tsx    # Ruta /simulador con metadatos SEO y canónica
+│   ├── apple-icon.tsx        # Icono PNG 180×180 para iOS / Safari
+│   ├── error.tsx             # Límite de errores de segmento con aviso del navegador
+│   ├── global-error.tsx      # Límite de errores global de respaldo
+│   ├── globals.css           # Estilos globales, .hig-container, acentos multicolor, modo claro/oscuro y animaciones
+│   ├── icon.svg              # Favicon oficial de CareMoji
+│   ├── layout.tsx            # Layout raíz, fuentes Quicksand/Nunito/Fredoka, SEO, JSON-LD, Monitor y Analytics
+│   ├── manifest.ts           # Manifiesto Web (/manifest.webmanifest)
+│   ├── not-found.tsx         # Página 404 personalizada
+│   ├── opengraph-image.tsx   # Imagen Open Graph 1200×630 con el nuevo icono
+│   ├── page.tsx              # Portada de inicio (/)
+│   ├── robots.ts             # Generador de /robots.txt
+│   └── sitemap.ts            # Generador de /sitemap.xml
 ├── components/
-│   ├── AddWorkModal.tsx      # Modal animado para clasificar nuevas obras (simple o por etapas)
 │   ├── AgeBadge.tsx          # Marcador circular oficial de edad en Quicksand y rangos con cambio de tono
-│   ├── AtresmediaGraphicBar.tsx # Barra broadcast de Atresmedia con bloque diagonal, logos SVG y animación propia
-│   ├── BrandLogo.tsx         # Componente SVG reutilizable del logotipo general
-│   ├── CatalogExplorer.tsx   # Explorador del catálogo, barra minimalista, Modo seguro y vista filas/cuadrícula
-│   ├── CatalogRail.tsx       # Carrusel horizontal de pósteres con botones reactivos (`ResizeObserver`)
-│   ├── EmojiBubble.tsx       # Burbuja coloreada sobre el emoji en tamaños xs, sm, md y lg
-│   ├── FilterModal.tsx       # Panel desplegable de filtros avanzados (año, estudio, autoría, género, edad, emoji)
-│   ├── GlossaryEmojiMarquee.tsx # Marquesina animada de los 15 emojis en el glosario
-│   ├── GlossaryView.tsx      # Vista interactiva del glosario con categorías generales desplegables
-│   ├── GlossaryWorksModal.tsx # Pop-up simplificado de obras filtradas por emoji dentro del propio glosario
-│   ├── HeroAccordion.tsx     # Hero Acordeón sincronizado entre Inicio y Catálogo con rotación cada 15 s
-│   ├── HomeHub.tsx           # Portada principal con Hero Acordeón, escala visual y accesos rápidos
-│   ├── LiquidGlassBar.tsx    # Barra Liquid Glass con aparición secuencial natural
-│   ├── RtveGraphicBar.tsx    # Barra broadcast RTVE 2026 con logos SVG y colores oficiales por canal
-│   ├── SimulatorView.tsx     # Simulador interactivo (desplegable de estilos, canales, Obras, Personalizado y sonido)
-│   ├── SiteFooter.tsx        # Pie de página unificado y responsive para todas las secciones
-│   ├── SiteHeader.tsx        # Cabecera unificada con buscador global, navegación deslizante y ajustes
-│   ├── SiteNav.tsx           # Navegación superior con indicador deslizante
-│   ├── SiteSearch.tsx        # Buscador global del header con filtrado en vivo y sugerencias con póster
-│   ├── SiteSettingsMenu.tsx  # Pop-up modular de Ajustes (Modo seguro, apariencia y contador de fichas propias)
+│   ├── AtresmediaGraphicBar.tsx # Barra broadcast 2D de Atresmedia con clip-path diagonal adaptable a plegables
+│   ├── BrandLogo.tsx         # Componente SVG reutilizable del nuevo icono multicolor
+│   ├── BrowserNoticeMonitor.tsx # Monitor global de avisos del navegador (red, errores JS, almacenamiento)
+│   ├── CatalogExplorer.tsx   # Explorador del catálogo, Modo seguro, filtros y vista filas/cuadrícula
+│   ├── CatalogRail.tsx       # Carrusel horizontal táctil de pósteres sincronizado con ResizeObserver
+│   ├── EmojiBubble.tsx       # Burbuja de advertencia en variantes glossy y flat (2D)
+│   ├── FilterModal.tsx       # Panel desplegable de filtros avanzados
+│   ├── GlossaryEmojiMarquee.tsx # Marquesina animada de los 15 emojis
+│   ├── GlossaryView.tsx      # Glosario en acordeón con cajas de intensidad coloreadas
+│   ├── GlossaryWorksModal.tsx # Pop-up simplificado de obras filtradas por emoji
+│   ├── HeroAccordion.tsx     # Hero Acordeón cinematográfico minimalista con swipe 1:1 en móvil
+│   ├── HomeHub.tsx           # Portada principal con Hero Acordeón, escala visual y accesos a zonas
+│   ├── Icons.tsx             # Módulo unificado de Phosphor Icons (duotone / bold, SSR-safe)
+│   ├── LiquidGlassBar.tsx    # Barra Liquid Glass con aparición secuencial
+│   ├── MobileNavDrawer.tsx   # Menú desplegable lateral móvil con gestos táctiles 1:1 desde el borde
+│   ├── RtveGraphicBar.tsx    # Barra broadcast 2D RTVE 2026 con 5 zonas semicirculares y animación melódica
+│   ├── SimulatorView.tsx     # Simulador interactivo (estilos, canales, Obras, Personalizado y sonido)
+│   ├── SiteFooter.tsx        # Pie de página unificado alineado a .hig-container y safe areas
+│   ├── SiteHeader.tsx        # Cabecera estilo streaming con línea multicolor inferior
+│   ├── SiteNav.tsx           # Navegación principal centrada con indicador deslizante
+│   ├── SiteSearch.tsx        # Buscador global (píldora expansible en escritorio, icono desplegable en móvil)
+│   ├── SiteSettingsMenu.tsx  # Pop-up de Ajustes (Modo seguro y tema Claro / Oscuro)
 │   ├── ThemeToggle.tsx       # Selector de tema Claro / Oscuro persistido en localStorage
-│   ├── WorkCard.tsx          # Tarjeta cinematográfica de póster con bandeja translúcida de burbujas xs
-│   └── WorkDetailModal.tsx   # Ficha detallada sin spoilers con bloqueo de scroll, póster, fondo y comparativa
+│   ├── WorkCard.tsx          # Tarjeta cinematográfica de póster con bandeja de burbujas xs
+│   └── WorkDetailModal.tsx   # Ficha detallada sin spoilers con cierre deslizando hacia abajo en móvil
 ├── data/
-│   ├── ageRules.ts           # Normativa española de edades (TP, 7, 12, 16, 18) y matriz de bloqueo de advertencias
-│   ├── atresmediaChannels.ts # Paleta oficial de canales de Atresmedia (Antena 3, laSexta, Neox, Nova, Mega, A3S, atresplayer)
-│   ├── catalog.ts            # Catálogo de 38 obras con pósteres y fondos (cine, series, novelas, manga y cómics)
-│   ├── rtveChannels.ts       # Paleta oficial de canales de RTVE (La 1, La 2, 24h, tdp, Clan, Play, Internacional, Star)
+│   ├── ageRules.ts           # Normativa española de edades (TP, 7, 12, 16, 18) y matriz de bloqueo
+│   ├── atresmediaChannels.ts # Paleta 2D oficial de Atresmedia (7 canales, atresplayer en rojo)
+│   ├── catalog.ts            # Catálogo de 38 obras con pósteres y fondos locales
+│   ├── rtveChannels.ts       # Paleta 2026 oficial de RTVE (9 canales, incl. La 2 Cat) con 5 zonas por canal
 │   └── warnings.ts           # Formatos, 15 categorías con ejemplos, escala y regla de Modo seguro
 ├── lib/
-│   └── ageSounds.ts          # Motor Web Audio API de sonidos sintetizados vinculados a cada edad
+│   ├── ageSounds.ts          # Motor Web Audio API de sonidos sintetizados por edad
+│   ├── browserNotices.ts     # Canal de eventos caremoji:browser-notice para avisos del navegador
+│   └── site.ts               # Resolución centralizada de URL canónica y metadatos base
 └── types/
     └── content.ts            # Tipos TypeScript del dominio
 ```
 
 ---
 
-## 🔒 Seguridad
+## 🎨 Diseño y 🔒 Seguridad
 
-Consulta [SECURITY.md](./SECURITY.md) para información sobre versiones soportadas y cómo notificar vulnerabilidades de forma responsable.
+- Consulta [DESIGN.md](./DESIGN.md) para la guía completa del sistema de diseño, tipografía, color, HIG y líneas gráficas.
+- Consulta [SECURITY.md](./SECURITY.md) para información sobre versiones soportadas y divulgación responsable de vulnerabilidades.
 
 ---
 

@@ -3,8 +3,9 @@
 /**
  * @file WorkDetailModal.tsx
  * @description Modal de detalle sin spoilers con bloqueo de scroll del fondo, aislamiento
- * de desplazamiento (`overscroll-contain`), barras de intensidad animadas, copia de ficha
- * en emojis y comparativa lado a lado para obras con cambio de tono entre temporadas o arcos.
+ * de desplazamiento (`overscroll-contain`), cierre deslizando hacia abajo en móvil
+ * (*bottom sheet* táctil 1:1), barras de intensidad animadas, copia de ficha en emojis y
+ * comparativa lado a lado para obras con cambio de tono entre temporadas o arcos.
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 

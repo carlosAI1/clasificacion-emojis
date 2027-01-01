@@ -33,14 +33,17 @@ Si descubres una vulnerabilidad de seguridad en este proyecto, te agradecemos qu
 
 ## Alcance y modelo de seguridad
 
-CareMoji es una aplicación web construida con **Next.js**, **React** y **TypeScript** con arquitectura orientada al cliente:
+CareMoji es una aplicación web estática construida con **Next.js 16**, **React 19** y **TypeScript** con arquitectura orientada al cliente:
 
-- **Sin base de datos ni autenticación de usuarios:** no se recopilan contraseñas, datos personales ni información financiera.
-- **Almacenamiento local (`localStorage`):** las obras personalizadas, la preferencia de *Modo seguro* y la selección de tema (*Claro / Oscuro*) se guardan únicamente en el navegador del usuario y nunca se envían a servidores externos.
-- **Telemetría agregada y sin cookies:** `@vercel/analytics/next` y `@vercel/speed-insights/next` (en `src/app/layout.tsx`) recogen métricas agregadas de tráfico y rendimiento (*Core Web Vitals*) sin seguimiento personal ni cookies de terceros.
+- **Sin base de datos ni autenticación de usuarios:** no se recopilan contraseñas, datos personales, contenido generado por usuarios ni información financiera.
+- **Almacenamiento local mínimo (`localStorage`):** únicamente se guardan las preferencias de interfaz (**Modo seguro** en `caremoji_safe_mode_v1` y tema **Claro / Oscuro** en `caremoji_theme_v1`) de forma local en el navegador; nunca se envían a servidores externos. Si el navegador bloquea el almacenamiento local, `BrowserNoticeMonitor` lo informa de forma transparente sin interrumpir la navegación.
+- **Monitorización local de errores y conectividad (`BrowserNoticeMonitor`):** los eventos del navegador (`offline`, `online`, `error`, `unhandledrejection`) se gestionan exclusivamente en el cliente para mostrar avisos al usuario y permitir la recuperación, sin exfiltrar trazas ni datos de sesión a servicios externos.
+- **Telemetría agregada y sin cookies:** `@vercel/analytics/next` y `@vercel/speed-insights/next` (montados una sola vez en `src/app/layout.tsx`) recogen métricas agregadas de tráfico y rendimiento (*Core Web Vitals*) sin seguimiento personal ni cookies de terceros.
 - **Síntesis de audio en cliente:** los avisos sonoros del simulador (`src/lib/ageSounds.ts`) se generan localmente con Web Audio API, sin descargar recursos multimedia externos ni solicitar permisos de micrófono.
-- **Renderizado seguro:** todo el contenido dinámico se renderiza mediante JSX de React. El único uso de `dangerouslySetInnerHTML` es un script estático en `src/app/layout.tsx` sin entrada de usuario para aplicar el tema guardado (`caremoji_theme_v1`) antes del primer pintado.
-- **Dependencias:** se revisan periódicamente con `npm audit` para mitigar vulnerabilidades en paquetes de terceros.
+- **Cabeceras y renderizado seguro:** `next.config.ts` desactiva `poweredByHeader`. Todo el contenido dinámico se renderiza mediante JSX de React. Los únicos usos de `dangerouslySetInnerHTML` se encuentran en `src/app/layout.tsx` para:
+  1. Un script estático sin entrada de usuario que aplica el tema guardado (`caremoji_theme_v1`) antes del primer pintado.
+  2. La inyección estática de datos estructurados JSON-LD (`WebSite` / `SearchAction`) serializados desde constantes del proyecto (`src/lib/site.ts`).
+- **Dependencias:** el árbol de dependencias es reducido (`next`, `react`, `@phosphor-icons/react`, `@vercel/analytics`, `@vercel/speed-insights`) y se audita periódicamente con `npm audit`.
 
 ### Fuera de alcance
 
@@ -53,8 +56,8 @@ CareMoji es una aplicación web construida con **Next.js**, **React** y **TypeSc
 ## Buenas prácticas para colaboradores
 
 - Mantén actualizadas las dependencias (`npm audit`) antes de enviar cambios.
-- Evita introducir APIs inseguras (`eval`, `dangerouslySetInnerHTML`, ejecución dinámica de scripts).
-- Valida y sanea cualquier entrada proveniente de parámetros URL o almacenamiento local (`localStorage`) antes de procesarla.
+- Evita introducir APIs inseguras (`eval`, `dangerouslySetInnerHTML` con datos no confiables, ejecución dinámica de scripts).
+- Valida y sanea cualquier entrada proveniente de parámetros URL (`?q=`, `?formato=`, `?emoji=`, etc.) o almacenamiento local antes de procesarla.
 
 ---
 

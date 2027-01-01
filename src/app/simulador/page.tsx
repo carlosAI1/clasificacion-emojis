@@ -7,21 +7,22 @@
 
 import type { Metadata } from "next";
 import { SimulatorView } from "@/components/SimulatorView";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/react";
 
 export const metadata: Metadata = {
-  title: "Simulador Liquid Glass · CareMoji",
+  title: "Simulador",
   description:
-    "Simula la barra Liquid Glass de CareMoji con círculo de edad en Quicksand y burbujas de advertencia por intensidad, en modo Obras o Personalizado con bloqueo por edad.",
+    "Simula barras de advertencias de contenido en estilo Liquid Glass, Línea RTVE y Línea Atresmedia con clasificación española por edades y burbujas por intensidad.",
+  alternates: {
+    canonical: "/simulador",
+  },
+  openGraph: {
+    title: "Simulador · CareMoji",
+    description:
+      "Simula barras de advertencias de contenido en estilo Liquid Glass, Línea RTVE y Línea Atresmedia con clasificación española por edades y burbujas por intensidad.",
+    url: "/simulador",
+  },
 };
 
 export default function SimulatorPage() {
-  return (
-    <>
-      <SimulatorView />
-      <Analytics />
-      <SpeedInsights />
-    </>
-  );
+  return <SimulatorView />;
 }
