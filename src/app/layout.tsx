@@ -12,6 +12,7 @@ import { Fredoka, Nunito, Quicksand } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { BrowserNoticeMonitor } from "@/components/BrowserNoticeMonitor";
+import { CapacitorBridge } from "@/components/CapacitorBridge";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -154,6 +155,7 @@ export default function RootLayout({
       <body className="antialiased selection:bg-amber-400/30 selection:text-white">
         <SiteHeader />
         {children}
+        <CapacitorBridge />
         <BrowserNoticeMonitor />
         <Analytics />
         <SpeedInsights />

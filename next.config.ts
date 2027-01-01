@@ -8,12 +8,21 @@
 
 import type { NextConfig } from "next";
 
+const isCapacitorBuild = process.env.CAPACITOR_BUILD === "true";
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   compress: true,
   poweredByHeader: false,
+  ...(isCapacitorBuild
+    ? {
+        output: "export",
+        trailingSlash: true,
+      }
+    : {}),
   images: {
     formats: ["image/avif", "image/webp"],
+    unoptimized: isCapacitorBuild,
   },
   turbopack: {
     root: process.cwd(),

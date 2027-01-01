@@ -7,6 +7,8 @@
 
 import { ImageResponse } from "next/og";
 
+export const dynamic = "force-static";
+
 export const alt = "CareMoji · Clasificador Visual de Advertencias de Contenido";
 
 export const size = {

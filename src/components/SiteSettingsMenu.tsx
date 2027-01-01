@@ -9,6 +9,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
+import { triggerHaptic } from "@/lib/capacitor";
 import {
   Palette,
   Settings,
@@ -77,6 +78,7 @@ export function SiteSettingsMenu() {
   const toggleSafeMode = () => {
     const next = !safeMode;
     setSafeMode(next);
+    void triggerHaptic("selection");
     try {
       window.localStorage.setItem(SAFE_MODE_STORAGE_KEY, String(next));
     } catch {

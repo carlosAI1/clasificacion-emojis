@@ -14,6 +14,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "./Icons";
+import { triggerHaptic } from "@/lib/capacitor";
 import { BrandLogo } from "./BrandLogo";
 import { NAV_ITEMS, resolveActiveIndex } from "./SiteNav";
 
@@ -172,10 +173,12 @@ export function MobileNavDrawer() {
       if (g.mode === "open") {
         const shouldOpen =
           g.velocity > VELOCITY_THRESHOLD || progress > 0.32;
+        if (shouldOpen) void triggerHaptic("light");
         setIsOpen(shouldOpen);
       } else {
         const shouldClose =
           g.velocity < -VELOCITY_THRESHOLD || progress < 0.68;
+        if (shouldClose) void triggerHaptic("light");
         setIsOpen(!shouldClose);
       }
       setDragProgress(null);
