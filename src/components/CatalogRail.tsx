@@ -11,7 +11,7 @@
 import React, { memo, useCallback, useEffect, useRef, useState } from "react";
 import { MediaWork } from "@/types/content";
 import { WorkCard } from "./WorkCard";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "./Icons";
 
 interface CatalogRailProps {
   title: string;
@@ -114,7 +114,7 @@ export const CatalogRail = memo(function CatalogRail({
             <button
               type="button"
               onClick={onViewAll}
-              className="mr-1 inline-flex items-center gap-0.5 text-xs font-semibold text-indigo-300 transition hover:text-white cursor-pointer"
+              className="mr-1 inline-flex items-center gap-0.5 text-xs font-semibold text-amber-200/90 transition hover:text-white cursor-pointer"
             >
               <span>Ver todo</span>
               <ChevronRight className="h-3.5 w-3.5" />

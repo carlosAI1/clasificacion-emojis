@@ -15,7 +15,7 @@ import {
   ShieldCheck,
   ShieldOff,
   X,
-} from "lucide-react";
+} from "./Icons";
 
 const SAFE_MODE_STORAGE_KEY = "caremoji_safe_mode_v1";
 const LEGACY_SAFE_MODE_STORAGE_KEY = "selloemoji_safe_mode_v1";
@@ -97,16 +97,16 @@ export function SiteSettingsMenu() {
         aria-expanded={isOpen}
         title="Ajustes (Modo seguro y tema)"
         className={[
-          "relative inline-flex h-9 w-9 items-center justify-center rounded-full border text-xs font-semibold transition active:scale-92 cursor-pointer lg:h-auto lg:w-auto lg:gap-1.5 lg:px-3 lg:py-1.5 lg:active:scale-100",
+          "relative inline-flex h-11 w-11 items-center justify-center rounded-full border text-xs font-semibold backdrop-blur-md transition active:scale-92 cursor-pointer lg:h-auto lg:w-auto lg:gap-1.5 lg:px-3.5 lg:py-1.5 lg:active:scale-100",
           isOpen
-            ? "border-indigo-400/60 bg-indigo-500/20 text-white"
-            : "border-white/15 bg-white/5 text-slate-200 hover:border-white/30 hover:bg-white/10 hover:text-white",
+            ? "border-white/30 bg-white/15 text-white"
+            : "border-white/10 bg-white/6 text-slate-200 hover:border-white/25 hover:bg-white/12 hover:text-white",
         ].join(" ")}
       >
         <Settings
           className={[
             "h-4 w-4 lg:h-3.5 lg:w-3.5 transition-transform duration-300",
-            isOpen ? "rotate-90 text-indigo-300" : "text-slate-300",
+            isOpen ? "rotate-90 text-white" : "text-slate-300",
           ].join(" ")}
         />
         <span className="hidden lg:inline">Ajustes</span>
@@ -124,16 +124,16 @@ export function SiteSettingsMenu() {
           aria-labelledby="site-settings-title"
           className="animate-modal-pop absolute right-0 top-full z-50 mt-2.5 w-80 sm:w-88 overflow-hidden rounded-3xl border border-white/15 bg-slate-950/98 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.85)] backdrop-blur-xl"
         >
-          {/* Filete luminoso superior */}
+          {/* Filete luminoso multicolor superior */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-6 top-0 h-px bg-linear-to-r from-transparent via-indigo-400/50 to-transparent"
+            className="caremoji-accent-line pointer-events-none absolute inset-x-4 top-0 h-0.5"
           />
 
           {/* Cabecera */}
           <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3.5">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-indigo-400/30 bg-indigo-500/15 text-indigo-300">
+              <span className="caremoji-accent-surface flex h-8 w-8 items-center justify-center rounded-xl border border-white/20 text-white">
                 <Settings className="h-4 w-4" />
               </span>
               <div>
@@ -209,7 +209,7 @@ export function SiteSettingsMenu() {
                 <span
                   aria-hidden="true"
                   className={[
-                    "relative flex h-9 w-9 items-center justify-center rounded-full p-0.5 shadow-md transition-colors duration-300 peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-400",
+                    "relative flex h-9 w-9 items-center justify-center rounded-full p-0.5 shadow-md transition-colors duration-300 peer-focus-visible:ring-2 peer-focus-visible:ring-amber-400",
                     safeMode ? "bg-emerald-500" : "bg-rose-500/80",
                   ].join(" ")}
                 >

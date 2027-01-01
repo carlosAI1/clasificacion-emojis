@@ -14,7 +14,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Home, LayoutGrid, SlidersHorizontal } from "lucide-react";
+import { BookOpen, Home, LayoutGrid, SlidersHorizontal } from "./Icons";
 
 export const NAV_ITEMS = [
   {

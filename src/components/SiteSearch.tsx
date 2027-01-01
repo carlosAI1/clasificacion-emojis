@@ -13,7 +13,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { INITIAL_CATALOG } from "@/data/catalog";
 import { MEDIA_TYPE_MAP } from "@/data/warnings";
 import { AgeBadge } from "./AgeBadge";
-import { Search, X } from "lucide-react";
+import { Search, X } from "./Icons";
 
 export const CATALOG_SEARCH_EVENT = "caremoji:catalog-search";
 
@@ -187,7 +187,7 @@ export function SiteSearch() {
               setIsMobileOpen(false);
               router.push(`/catalogo?q=${encodeURIComponent(query.trim())}`);
             }}
-            className="mt-1 flex w-full items-center justify-center rounded-xl border border-white/10 bg-white/5 py-1.5 text-[11px] font-semibold text-indigo-200 transition hover:bg-white/10 hover:text-white cursor-pointer"
+            className="caremoji-accent-surface mt-1 flex w-full items-center justify-center rounded-xl border border-white/15 py-1.5 text-[11px] font-semibold text-white transition hover:border-white/30 cursor-pointer"
           >
             Ver todos los resultados en Catálogo
           </button>
@@ -203,7 +203,10 @@ export function SiteSearch() {
   };
 
   return (
-    <div ref={containerRef} className="lg:relative lg:w-56 xl:w-64">
+    <div
+      ref={containerRef}
+      className="lg:relative lg:w-52 lg:focus-within:w-64 xl:w-60 xl:focus-within:w-72 lg:transition-[width] lg:duration-300 lg:ease-[cubic-bezier(0.22,1,0.36,1)]"
+    >
       {/* Botón de icono de búsqueda para móvil (< lg) */}
       <button
         type="button"
@@ -212,62 +215,64 @@ export function SiteSearch() {
         aria-expanded={isMobileOpen}
         title="Buscar"
         className={[
-          "relative inline-flex h-9 w-9 items-center justify-center rounded-full border transition active:scale-92 cursor-pointer lg:hidden",
+          "relative inline-flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md transition active:scale-92 cursor-pointer lg:hidden",
           isMobileOpen
-            ? "border-indigo-400/60 bg-indigo-500/20 text-white"
-            : "border-white/15 bg-white/5 text-slate-200 hover:border-white/30 hover:bg-white/10 hover:text-white",
+            ? "border-white/30 bg-white/15 text-white"
+            : "border-white/10 bg-white/6 text-slate-200 hover:border-white/25 hover:bg-white/12 hover:text-white",
         ].join(" ")}
       >
         {isMobileOpen ? (
-          <X className="h-4 w-4 text-indigo-300" />
+          <X className="h-4 w-4 text-white" />
         ) : (
-          <Search className="h-4 w-4 text-slate-300" />
+          <Search className="h-4 w-4 text-slate-200" />
         )}
         {!isMobileOpen && query.trim().length > 0 && (
           <span
             aria-label="Búsqueda activa"
-            className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-indigo-400 shadow-[0_0_8px_rgba(129,140,248,0.85)]"
+            className="caremoji-accent-dot absolute right-1.5 top-1.5 h-2 w-2 rounded-full shadow-[0_0_8px_rgba(249,115,22,0.8)]"
           />
         )}
       </button>
 
       {/* Panel desplegable de búsqueda en móvil (< lg) */}
       {isMobileOpen && (
-        <div className="animate-modal-pop absolute inset-x-0 top-full z-50 border-b border-white/10 bg-[#080a10]/96 px-3 py-3 shadow-2xl sm:px-6 lg:hidden">
-          <form onSubmit={handleSubmit} role="search" className="relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              ref={mobileInputRef}
-              type="text"
-              value={query}
-              onChange={(e) => handleChange(e.target.value)}
-              placeholder="Buscar obra, autor, estudio..."
-              aria-label="Buscar en el catálogo"
-              className="w-full rounded-xl border border-white/15 bg-white/5 py-2.5 pl-10 pr-9 text-sm text-white placeholder-slate-400 transition focus:border-indigo-400 focus:bg-slate-950/90 focus:outline-none"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={handleClear}
-                aria-label="Limpiar búsqueda"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 transition hover:bg-white/10 hover:text-white cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
-          </form>
+        <div className="animate-modal-pop absolute inset-x-0 top-full z-50 border-b border-white/10 bg-[#080a10]/94 py-3 shadow-2xl backdrop-blur-xl lg:hidden">
+          <div className="hig-container">
+            <form onSubmit={handleSubmit} role="search" className="relative">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <input
+                ref={mobileInputRef}
+                type="text"
+                value={query}
+                onChange={(e) => handleChange(e.target.value)}
+                placeholder="Buscar obra, autor, estudio..."
+                aria-label="Buscar en el catálogo"
+                className="min-h-11 w-full rounded-full border border-white/15 bg-white/6 py-2.5 pl-10 pr-10 text-sm text-white placeholder-slate-400 transition focus:border-white/30 focus:bg-slate-950/90 focus:outline-none"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={handleClear}
+                  aria-label="Limpiar búsqueda"
+                  className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition hover:bg-white/10 hover:text-white cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </form>
 
-          {!isCatalog && query.trim().length > 0 && (
-            <div className="mt-2.5 overflow-hidden rounded-2xl border border-white/15 bg-slate-950/98 p-2 shadow-xl">
-              {renderQuickResults()}
-            </div>
-          )}
+            {!isCatalog && query.trim().length > 0 && (
+              <div className="mt-2.5 overflow-hidden rounded-2xl border border-white/12 bg-slate-950/96 p-2 shadow-2xl backdrop-blur-xl">
+                {renderQuickResults()}
+              </div>
+            )}
+          </div>
         </div>
       )}
 
-      {/* Buscador inline en escritorio (lg+) */}
+      {/* Buscador inline en escritorio (lg+) estilo píldora de cristal */}
       <form onSubmit={handleSubmit} role="search" className="relative hidden lg:block">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
         <input
           type="text"
           value={query}
@@ -275,9 +280,9 @@ export function SiteSearch() {
             if (!isCatalog && query.trim()) setIsOpen(true);
           }}
           onChange={(e) => handleChange(e.target.value)}
-          placeholder="Buscar obra, autor, estudio..."
+          placeholder="Buscar obras..."
           aria-label="Buscar en el catálogo"
-          className="w-full rounded-xl border border-white/15 bg-white/4 py-1.5 pl-8.5 pr-7 text-xs text-white placeholder-slate-400 transition focus:border-indigo-400 focus:bg-slate-950/90 focus:outline-none"
+          className="w-full rounded-full border border-white/10 bg-white/5 py-1.5 pl-9 pr-8 text-xs text-white placeholder-slate-400 transition hover:border-white/20 hover:bg-white/8 focus:border-white/30 focus:bg-slate-950/90 focus:outline-none"
         />
         {query && (
           <button

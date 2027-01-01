@@ -38,54 +38,68 @@ export const RtveGraphicBar = memo(function RtveGraphicBar({
     [warnings]
   );
 
+  // 5 zonas semicirculares escalonadas (1 color sólido por zona):
+  // izquierda más clara y amplia (38%) → oscurece y se estrecha hacia la derecha (24% → 17% → 12% → 9%)
+  const [z1, z2, z3, z4, z5] = channel.zoneColors;
+
   return (
     <div className="relative inline-flex max-w-full items-center justify-center">
-      {/* Cápsula principal estilo broadcast RTVE con contorno continuo y limpio */}
+      {/* Cápsula principal estilo broadcast RTVE 2026 en estética 2D plana con zonas semicirculares */}
       <div
         style={{
-          background: channel.barGradient,
-          boxShadow:
-            "0 16px 36px -14px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.45)",
+          backgroundColor: z5,
         }}
         className={[
-          "animate-bar-rtve-in relative flex max-w-full flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 rounded-2xl border px-4 py-2 sm:px-5 sm:py-2.5 ring-1 ring-inset ring-white/10",
+          "animate-bar-rtve-in relative flex max-w-full flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 overflow-hidden rounded-2xl border px-4 py-2 sm:px-5 sm:py-2.5",
           channel.borderClass,
         ].join(" ")}
       >
-        {/* Capas ópticas internas continuas (sin franja lateral rígida que rompa el borde) */}
+        {/* Capas de zonas semicirculares 2D planas con despliegue orgánico y melódico de izquierda a derecha */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
         >
-          {/* Difusión luminosa suave integrada en el degradado del canal */}
+          {/* Zona 4 (derecha-media oscura, 12% visible) */}
           <div
-            className="absolute inset-0 opacity-30"
+            className="animate-bar-rtve-circle-normal absolute inset-y-[-22%] left-0 rounded-r-full"
             style={{
-              background: `radial-gradient(ellipse 55% 130% at 8% 50%, ${channel.secondaryHex}50 0%, ${channel.primaryHex}22 48%, transparent 100%)`,
+              width: "91%",
+              backgroundColor: z4,
+              animationDelay: "40ms",
             }}
           />
-
-          {/* Brillo cristalino sutil en la mitad superior */}
+          {/* Zona 3 (centro-derecha, 17% visible) */}
           <div
-            className="absolute inset-x-0 top-0 h-1/2"
+            className="animate-bar-rtve-circle-normal absolute inset-y-[-22%] left-0 rounded-r-full"
             style={{
-              background:
-                "linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%)",
+              width: "79%",
+              backgroundColor: z3,
+              animationDelay: "130ms",
             }}
           />
-
-          {/* Filete de luz superior continuo dentro del radio */}
+          {/* Zona 2 (centro-izquierda, 24% visible) */}
           <div
-            className="absolute inset-x-3 top-0 h-px opacity-45"
+            className="animate-bar-rtve-circle-normal absolute inset-y-[-22%] left-0 rounded-r-full"
             style={{
-              background: `linear-gradient(90deg, transparent 0%, ${channel.secondaryHex} 22%, ${channel.primaryHex} 55%, rgba(255,255,255,0.2) 85%, transparent 100%)`,
+              width: "62%",
+              backgroundColor: z2,
+              animationDelay: "220ms",
+            }}
+          />
+          {/* Zona 1 (izquierda más clara y amplia, 38% visible) */}
+          <div
+            className="animate-bar-rtve-circle-normal absolute inset-y-[-22%] left-0 rounded-r-full"
+            style={{
+              width: "38%",
+              backgroundColor: z1,
+              animationDelay: "310ms",
             }}
           />
         </div>
 
         {/* Logotipo oficial 2026 en blanco (SVG) */}
         <div
-          style={{ animationDelay: "140ms" }}
+          style={{ animationDelay: "200ms" }}
           className="animate-bar-rtve-item-in relative z-10 flex items-center justify-center pr-1 select-none"
           title={`Línea gráfica RTVE 2026 · ${channel.name}`}
         >
@@ -98,31 +112,25 @@ export const RtveGraphicBar = memo(function RtveGraphicBar({
           />
         </div>
 
-        {/* Separador vertical luminoso con desvanecido suave */}
+        {/* Separador vertical plano de alto contraste */}
         <div
           aria-hidden="true"
-          style={{ animationDelay: "240ms" }}
-          className="animate-bar-divider-in relative z-10 h-7 w-px shrink-0 bg-linear-to-b from-transparent via-white/35 to-transparent"
+          style={{ animationDelay: "320ms" }}
+          className="animate-bar-divider-in relative z-10 h-7 w-0.5 shrink-0 rounded-full bg-white/75"
         />
 
-        {/* Círculo de edad normativa española en Quicksand */}
+        {/* Círculo de edad normativa española en 2D plano */}
         <div
           aria-label={`Clasificación por edad: ${ageConfig.label}, ${ageConfig.title}`}
-          style={{ animationDelay: "280ms" }}
-          className={[
-            "animate-bar-rtve-item-in relative z-10 flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border-2 select-none",
-            ageConfig.circleBg,
-            ageConfig.circleBorder,
-            ageConfig.circleGlow,
-          ].join(" ")}
+          style={{
+            animationDelay: "370ms",
+            backgroundColor: ageConfig.accentHex,
+          }}
+          className="animate-bar-rtve-item-in relative z-10 flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border-2 border-white/25 select-none"
         >
           <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1 left-1.5 h-3 w-4 -rotate-20 rounded-full bg-white/35"
-          />
-          <span
             className={[
-              "font-quicksand relative z-10 text-xl font-bold leading-none tracking-tight antialiased [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]",
+              "font-quicksand relative z-10 text-xl font-bold leading-none tracking-tight antialiased",
               ageConfig.textColor,
             ].join(" ")}
           >
@@ -130,13 +138,13 @@ export const RtveGraphicBar = memo(function RtveGraphicBar({
           </span>
         </div>
 
-        {/* Separador y burbujas de advertencia (solo visibles si hay advertencias) */}
+        {/* Separador y burbujas de advertencia en 2D (solo visibles si hay advertencias) */}
         {sortedWarnings.length > 0 && (
           <>
             <div
               aria-hidden="true"
-              style={{ animationDelay: "380ms" }}
-              className="animate-bar-divider-in relative z-10 hidden h-7 w-px shrink-0 bg-linear-to-b from-transparent via-white/25 to-transparent sm:block"
+              style={{ animationDelay: "470ms" }}
+              className="animate-bar-divider-in relative z-10 hidden h-7 w-0.5 shrink-0 rounded-full bg-white/75 sm:block"
             />
 
             <div className="relative z-10 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
@@ -144,13 +152,14 @@ export const RtveGraphicBar = memo(function RtveGraphicBar({
                 <div
                   key={entry.warningId}
                   className="animate-bar-rtve-bubble-in"
-                  style={{ animationDelay: `${430 + idx * 100}ms` }}
+                  style={{ animationDelay: `${520 + idx * 95}ms` }}
                 >
                   <EmojiBubble
                     warningId={entry.warningId}
                     intensity={entry.intensity}
                     note={entry.note}
                     size="sm"
+                    variant="flat"
                     showLevelBadge={showLevelBadges}
                     showTooltip={false}
                   />

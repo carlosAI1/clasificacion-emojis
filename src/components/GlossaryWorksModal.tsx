@@ -18,7 +18,7 @@ import {
 } from "@/data/warnings";
 import { IntensityLevel, MediaWork, WarningId } from "@/types/content";
 import { AgeBadge } from "./AgeBadge";
-import { ArrowUpRight, ChevronRight, X } from "lucide-react";
+import { ArrowUpRight, ChevronRight, X } from "./Icons";
 
 interface GlossaryWorksModalProps {
   warningId: WarningId;
@@ -212,7 +212,7 @@ export const GlossaryWorksModal = memo(function GlossaryWorksModal({
                       {media.emoji}
                     </span>
                     <div className="min-w-0">
-                      <span className="block truncate text-sm font-semibold text-white group-hover:text-indigo-300 transition-colors">
+                      <span className="block truncate text-sm font-semibold text-white group-hover:text-amber-200 transition-colors">
                         {work.title}
                       </span>
                       <span className="block truncate text-[11px] text-slate-400">

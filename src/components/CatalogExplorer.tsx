@@ -65,7 +65,7 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   X,
-} from "lucide-react";
+} from "./Icons";
 
 function indexWork(work: MediaWork) {
   return {
@@ -494,7 +494,7 @@ export function CatalogExplorer() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
-      <main className="mx-auto w-full max-w-[1600px] px-5 py-6 sm:px-8 lg:px-12 xl:px-16 sm:py-8 space-y-7">
+      <main className="hig-container py-6 sm:py-8 lg:py-10 space-y-8 sm:space-y-10">
         {/* Banner visible cuando el Modo seguro está activado */}
         {safeMode && (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-400/35 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-100">
@@ -583,14 +583,14 @@ export function CatalogExplorer() {
                 className={[
                   "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition cursor-pointer",
                   activeModalFilterCount > 0 || isFilterOpen
-                    ? "border-indigo-400/70 bg-indigo-500/20 text-white"
+                    ? "caremoji-accent-surface border-white/30 text-white"
                     : "border-white/12 bg-white/5 text-slate-200 hover:border-white/25 hover:text-white",
                 ].join(" ")}
               >
-                <SlidersHorizontal className="h-3.5 w-3.5 text-indigo-300" />
+                <SlidersHorizontal className="h-3.5 w-3.5 text-amber-300" />
                 <span>Filtros</span>
                 {activeModalFilterCount > 0 && (
-                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-indigo-400 px-1 text-[10px] font-bold text-slate-950">
+                  <span className="caremoji-accent-bg flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold">
                     {activeModalFilterCount}
                   </span>
                 )}
@@ -666,7 +666,7 @@ export function CatalogExplorer() {
                   key={chip.key}
                   type="button"
                   onClick={chip.onRemove}
-                  className="inline-flex items-center gap-1 rounded-full border border-indigo-400/40 bg-indigo-500/15 px-2.5 py-1 text-[11px] font-medium text-indigo-100 transition hover:bg-indigo-500/30 cursor-pointer"
+                  className="caremoji-accent-surface inline-flex items-center gap-1 rounded-full border border-white/20 px-2.5 py-1 text-[11px] font-medium text-white transition hover:border-white/35 cursor-pointer"
                 >
                   <span>{chip.label}</span>
                   <X className="h-3 w-3" />
@@ -758,7 +758,7 @@ export function CatalogExplorer() {
                     <button
                       type="button"
                       onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                      className="inline-flex items-center gap-2 rounded-2xl border border-indigo-400/40 bg-indigo-500/15 px-6 py-2.5 text-xs font-semibold text-indigo-100 shadow-lg transition hover:border-indigo-400/70 hover:bg-indigo-500/25 hover:text-white cursor-pointer"
+                      className="caremoji-accent-surface inline-flex items-center gap-2 rounded-2xl border border-white/25 px-6 py-2.5 text-xs font-semibold text-white shadow-lg transition hover:border-white/45 cursor-pointer"
                     >
                       <span>
                         Mostrar más obras (quedan {remainingCount})

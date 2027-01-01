@@ -3,8 +3,9 @@
 /**
  * @file BrandLogo.tsx
  * @description Logotipo oficial de CareMoji en formato SVG escalable.
- * Representa una burbuja luminosa rodeada por los 4 colores de intensidad
- * (verde, ámbar, naranja y carmesí) con un sello emoji minimalista en su interior.
+ * Squircle oscuro estilo app con anillo multicolor segmentado en los 4 niveles
+ * de intensidad (esmeralda, ámbar, naranja y carmesí) rodeando una burbuja de
+ * cristal con expresión CareMoji minimalista.
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -24,9 +25,9 @@ const SIZE_MAP = {
 
 export function BrandLogo({ size = "md", className = "" }: BrandLogoProps) {
   const uid = useId();
-  const bgId = `se-bg-${uid}`;
-  const ringId = `se-ring-${uid}`;
-  const bubbleId = `se-bubble-${uid}`;
+  const bgId = `cm-bg-${uid}`;
+  const glassId = `cm-glass-${uid}`;
+  const borderId = `cm-border-${uid}`;
 
   return (
     <svg
@@ -36,89 +37,122 @@ export function BrandLogo({ size = "md", className = "" }: BrandLogoProps) {
       role="img"
       aria-label="Logo de CareMoji"
       className={[
-        "shrink-0 drop-shadow-[0_0_12px_rgba(99,102,241,0.35)]",
+        "shrink-0 drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)]",
         SIZE_MAP[size],
         className,
       ].join(" ")}
     >
       <defs>
-        <radialGradient id={bgId} cx="35%" cy="25%" r="75%">
-          <stop offset="0%" stopColor="#1e1b4b" />
-          <stop offset="60%" stopColor="#0f172a" />
-          <stop offset="100%" stopColor="#060812" />
+        <radialGradient id={bgId} cx="32%" cy="22%" r="82%">
+          <stop offset="0%" stopColor="#1c2233" />
+          <stop offset="55%" stopColor="#0e121c" />
+          <stop offset="100%" stopColor="#07090f" />
         </radialGradient>
 
         <linearGradient
-          id={ringId}
+          id={borderId}
           x1="8"
-          y1="8"
+          y1="6"
           x2="56"
-          y2="56"
+          y2="58"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#34d399" />
-          <stop offset="35%" stopColor="#fbbf24" />
-          <stop offset="70%" stopColor="#f97316" />
-          <stop offset="100%" stopColor="#f43f5e" />
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.22" />
+          <stop offset="50%" stopColor="#ffffff" stopOpacity="0.06" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="0.14" />
         </linearGradient>
 
-        <radialGradient id={bubbleId} cx="32%" cy="28%" r="68%">
-          <stop offset="0%" stopColor="#818cf8" stopOpacity="0.72" />
-          <stop offset="55%" stopColor="#4f46e5" stopOpacity="0.38" />
-          <stop offset="100%" stopColor="#e11d48" stopOpacity="0.48" />
+        <radialGradient id={glassId} cx="32%" cy="26%" r="72%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.22" />
+          <stop offset="55%" stopColor="#ffffff" stopOpacity="0.08" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="0.03" />
         </radialGradient>
       </defs>
 
-      <rect x="2" y="2" width="60" height="60" rx="16" fill={`url(#${bgId})`} />
+      {/* Base squircle oscura estilo app */}
+      <rect x="2" y="2" width="60" height="60" rx="18" fill={`url(#${bgId})`} />
       <rect
-        x="3.5"
-        y="3.5"
-        width="57"
-        height="57"
-        rx="14.5"
-        stroke={`url(#${ringId})`}
-        strokeWidth="3.5"
+        x="2.75"
+        y="2.75"
+        width="58.5"
+        height="58.5"
+        rx="17.25"
+        stroke={`url(#${borderId})`}
+        strokeWidth="1.5"
+      />
+
+      {/* Anillo multicolor segmentado en 4 arcos (Nivel 1 a 4) */}
+      <circle
+        cx="32"
+        cy="32"
+        r="21.5"
+        stroke="#34d399"
+        strokeWidth="3.6"
+        strokeLinecap="round"
+        strokeDasharray="24.5 120"
+        transform="rotate(-128 32 32)"
       />
       <circle
         cx="32"
-        cy="33"
-        r="19"
-        fill={`url(#${bubbleId})`}
-        stroke={`url(#${ringId})`}
-        strokeWidth="2.5"
-      />
-      <ellipse
-        cx="24.5"
-        cy="23.5"
-        rx="6.5"
-        ry="3.5"
-        transform="rotate(-28 24.5 23.5)"
-        fill="#ffffff"
-        fillOpacity="0.52"
-      />
-      <circle cx="26" cy="32" r="2.4" fill="#ffffff" />
-      <circle cx="38" cy="32" r="2.4" fill="#ffffff" />
-      <path
-        d="M25.5 38.5C27.4 41.2 30 42.3 32 42.3C34 42.3 36.6 41.2 38.5 38.5"
-        stroke="#ffffff"
-        strokeWidth="2.6"
+        cy="32"
+        r="21.5"
+        stroke="#fbbf24"
+        strokeWidth="3.6"
         strokeLinecap="round"
+        strokeDasharray="24.5 120"
+        transform="rotate(-38 32 32)"
       />
       <circle
-        cx="49"
-        cy="14"
-        r="3"
-        fill="#f43f5e"
-        stroke="#060812"
-        strokeWidth="1.5"
+        cx="32"
+        cy="32"
+        r="21.5"
+        stroke="#f97316"
+        strokeWidth="3.6"
+        strokeLinecap="round"
+        strokeDasharray="24.5 120"
+        transform="rotate(52 32 32)"
       />
       <circle
-        cx="15"
-        cy="14"
-        r="2.5"
-        fill="#10b981"
-        stroke="#060812"
-        strokeWidth="1.3"
+        cx="32"
+        cy="32"
+        r="21.5"
+        stroke="#f43f5e"
+        strokeWidth="3.6"
+        strokeLinecap="round"
+        strokeDasharray="24.5 120"
+        transform="rotate(142 32 32)"
+      />
+
+      {/* Burbuja central de cristal */}
+      <circle
+        cx="32"
+        cy="32"
+        r="15"
+        fill={`url(#${glassId})`}
+        stroke="#ffffff"
+        strokeOpacity="0.2"
+        strokeWidth="1.25"
+      />
+
+      {/* Reflejo especular sutil */}
+      <ellipse
+        cx="26"
+        cy="23.5"
+        rx="5"
+        ry="2.4"
+        transform="rotate(-24 26 23.5)"
+        fill="#ffffff"
+        fillOpacity="0.32"
+      />
+
+      {/* Expresión minimalista CareMoji */}
+      <rect x="24.6" y="27.2" width="4" height="5.2" rx="2" fill="#ffffff" />
+      <rect x="35.4" y="27.2" width="4" height="5.2" rx="2" fill="#ffffff" />
+      <path
+        d="M25.8 36.2C27.6 38.7 29.8 39.8 32 39.8C34.2 39.8 36.4 38.7 38.2 36.2"
+        stroke="#ffffff"
+        strokeWidth="2.8"
+        strokeLinecap="round"
       />
     </svg>
   );

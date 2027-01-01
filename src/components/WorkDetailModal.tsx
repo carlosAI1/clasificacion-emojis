@@ -25,7 +25,7 @@ import {
   Check,
   Copy,
   X,
-} from "lucide-react";
+} from "./Icons";
 
 interface WorkDetailModalProps {
   work: MediaWork | null;
@@ -339,7 +339,7 @@ export function WorkDetailModal({
             type="button"
             onClick={triggerSmoothClose}
             aria-label="Cerrar detalle"
-            className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-full border border-white/15 bg-black/55 text-slate-200 backdrop-blur-xs transition active:scale-90 hover:bg-black/80 hover:text-white cursor-pointer"
+            className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-white/15 bg-black/55 text-slate-200 backdrop-blur-xs transition active:scale-90 hover:bg-black/80 hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -453,7 +453,7 @@ export function WorkDetailModal({
                   className={[
                     "shrink-0 sm:flex-1 rounded-xl px-3.5 py-2.5 sm:px-3 sm:py-2 text-xs font-semibold transition active:scale-96 cursor-pointer",
                     activeTab === "compare"
-                      ? "bg-indigo-500 text-white shadow"
+                      ? "caremoji-accent-bg font-bold shadow"
                       : "text-slate-300 hover:bg-white/5 hover:text-white",
                   ].join(" ")}
                 >
@@ -656,7 +656,7 @@ export function WorkDetailModal({
             ) : (
               <div className="space-y-3">
                 {selectedSegment?.subtitle && (
-                  <p className="text-xs font-medium text-indigo-200">
+                  <p className="text-xs font-medium text-amber-200">
                     {selectedSegment.label}: {selectedSegment.subtitle}
                   </p>
                 )}

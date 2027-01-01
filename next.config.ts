@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
     root: process.cwd(),
   },
   experimental: {
-    optimizePackageImports: ["lucide-react"],
+    optimizePackageImports: ["@phosphor-icons/react"],
     // Desactiva la caché persistente en disco de Turbopack en dev para evitar
     // cuellos de botella de E/S y avisos de "Slow filesystem" en Windows.
     turbopackFileSystemCacheForDev: false,

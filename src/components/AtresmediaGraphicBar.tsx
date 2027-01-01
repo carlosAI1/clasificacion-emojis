@@ -43,23 +43,17 @@ export const AtresmediaGraphicBar = memo(function AtresmediaGraphicBar({
   );
 
   return (
-    <div className="relative inline-flex max-w-full items-center justify-center">
+    <div className="relative flex w-full max-w-full items-center justify-center">
       {/* Contenedor broadcast Atresmedia en estética 2D plana: bloque corporativo diagonal + cuerpo oscuro */}
-      <div className="animate-bar-atresmedia-in relative flex max-w-full flex-wrap sm:flex-nowrap items-stretch overflow-hidden rounded-xl border border-white/15 bg-[#0b0e16]">
-        {/* Bloque izquierdo corporativo plano con corte diagonal hacia el cuerpo oscuro */}
+      <div className="animate-bar-atresmedia-in relative inline-flex max-w-full flex-col sm:flex-row items-stretch overflow-hidden rounded-xl border border-white/15 bg-[#0b0e16]">
+        {/* Bloque corporativo plano: cabecera completa en móviles/plegados, corte diagonal limpio (clip-path) en sm+ (plegables abiertos, iPad Mini y escritorio) */}
         <div
           style={{
             backgroundColor: channel.blockColor,
           }}
-          className="relative flex shrink-0 items-center justify-center pl-4 pr-7 py-2.5 sm:pl-5 sm:pr-8 sm:py-3 select-none"
+          className="atresmedia-brand-cut relative flex shrink-0 items-center justify-center px-5 py-2.5 sm:pl-5 sm:pr-8 sm:py-3 select-none"
           title={`Línea gráfica Atresmedia · ${channel.name}`}
         >
-          {/* Corte diagonal limpio del lado derecho integrando el cuerpo oscuro */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-3 top-0 bottom-0 w-6 -skew-x-18 bg-[#0b0e16]"
-          />
-
           {/* Logotipo oficial del canal en blanco (SVG) */}
           <div
             style={{ animationDelay: "240ms" }}
@@ -75,8 +69,8 @@ export const AtresmediaGraphicBar = memo(function AtresmediaGraphicBar({
           </div>
         </div>
 
-        {/* Cuerpo principal oscuro: círculo de edad 2D + burbujas 2D */}
-        <div className="relative flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 px-4 py-2.5 sm:px-5 sm:py-3">
+        {/* Cuerpo principal oscuro: min-w-0 + flex-1 para envolver burbujas sin romper el corte en iPad Mini y plegables */}
+        <div className="relative flex min-w-0 flex-1 flex-wrap items-center justify-center gap-2.5 sm:gap-3 px-4 py-2.5 sm:pl-3.5 sm:pr-5 sm:py-3">
           {/* Círculo de edad normativa española en 2D plano */}
           <div
             aria-label={`Clasificación por edad: ${ageConfig.label}, ${ageConfig.title}`}
@@ -105,10 +99,10 @@ export const AtresmediaGraphicBar = memo(function AtresmediaGraphicBar({
                   animationDelay: "460ms",
                   backgroundColor: channel.blockColor,
                 }}
-                className="animate-bar-divider-in relative z-10 hidden h-6 w-0.5 -skew-x-18 shrink-0 rounded-full sm:block"
+                className="animate-bar-divider-in relative z-10 hidden h-6 w-0.5 -skew-x-18 shrink-0 rounded-full md:block"
               />
 
-              <div className="relative z-10 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+              <div className="relative z-10 flex min-w-0 flex-wrap items-center justify-center gap-1.5 sm:gap-2">
                 {sortedWarnings.map((entry, idx) => (
                   <div
                     key={entry.warningId}

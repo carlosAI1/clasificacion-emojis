@@ -19,33 +19,33 @@ import { EmojiBubble } from "./EmojiBubble";
 import { GlossaryEmojiMarquee } from "./GlossaryEmojiMarquee";
 import { HeroAccordion } from "./HeroAccordion";
 import { SiteFooter } from "./SiteFooter";
-import { ArrowRight, BookOpen, LayoutGrid, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, BookOpen, LayoutGrid, SlidersHorizontal } from "./Icons";
 
 export function HomeHub() {
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
-      <main className="mx-auto w-full max-w-[1600px] px-5 py-6 sm:px-8 lg:px-12 xl:px-16 sm:py-8 space-y-7">
+      <main className="hig-container py-6 sm:py-8 lg:py-10 space-y-8 sm:space-y-10">
         {/* Hero Acordeón de obras destacadas */}
         <HeroAccordion />
 
         {/* Presentación compacta del sistema y escala de 4 intensidades */}
-        <section className="rounded-3xl border border-white/10 bg-[#0f131d] p-6 sm:p-8">
-          <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-center">
+        <section className="rounded-3xl border border-white/10 bg-[#0f131d] p-6 sm:p-8 lg:p-10">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6 space-y-4">
               <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-4xl leading-[1.12]">
                 Advertencias de contenido en burbujas de intensidad
               </h1>
-              <p className="max-w-xl text-xs sm:text-sm leading-relaxed text-slate-400">
+              <p className="max-w-[58ch] text-xs sm:text-sm leading-relaxed text-slate-400">
                 Consulta sin spoilers la carga temática de cine, series,
                 novelas, manga y cómics. Cada emoji identifica un tema y su
                 burbuja indica la intensidad de 1 a 4 junto a la clasificación
                 oficial española por edad.
               </p>
 
-              <div className="flex flex-wrap gap-2.5 pt-1">
+              <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   href="/catalogo"
-                  className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-950 transition hover:bg-slate-200"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-950 transition active:scale-[0.98] hover:bg-slate-200"
                 >
                   <LayoutGrid className="h-4 w-4" />
                   <span>Explorar catálogo ({INITIAL_CATALOG.length})</span>
@@ -53,14 +53,14 @@ export function HomeHub() {
                 </Link>
                 <Link
                   href="/simulador"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/4 px-4 py-2.5 text-xs sm:text-sm font-medium text-slate-100 transition hover:border-white/30 hover:bg-white/8"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/15 bg-white/4 px-4.5 py-2.5 text-xs sm:text-sm font-medium text-slate-100 transition active:scale-[0.98] hover:border-white/30 hover:bg-white/8"
                 >
                   <SlidersHorizontal className="h-4 w-4 text-slate-300" />
                   <span>Abrir simulador</span>
                 </Link>
                 <Link
                   href="/glosario"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/4 px-4 py-2.5 text-xs sm:text-sm font-medium text-slate-100 transition hover:border-white/30 hover:bg-white/8"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/15 bg-white/4 px-4.5 py-2.5 text-xs sm:text-sm font-medium text-slate-100 transition active:scale-[0.98] hover:border-white/30 hover:bg-white/8"
                 >
                   <BookOpen className="h-4 w-4 text-slate-300" />
                   <span>Glosario ({WARNING_CATEGORIES.length})</span>
@@ -106,7 +106,7 @@ export function HomeHub() {
         </section>
 
         {/* Secciones principales */}
-        <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <section className="grid grid-cols-1 gap-5 md:grid-cols-3">
           <Link
             href="/catalogo"
             className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0f131d] p-6 transition hover:border-white/25"

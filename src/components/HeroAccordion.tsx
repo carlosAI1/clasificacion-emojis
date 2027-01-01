@@ -18,15 +18,13 @@ import {
 } from "@/data/warnings";
 import { MediaWork } from "@/types/content";
 import { AgeBadge } from "./AgeBadge";
-import { EmojiBubble } from "./EmojiBubble";
 import { SAFE_MODE_EVENT } from "./SiteSettingsMenu";
 import {
   ArrowRightLeft,
   ChevronLeft,
   ChevronRight,
-  Info,
   Shuffle,
-} from "lucide-react";
+} from "./Icons";
 
 const WorkDetailModal = dynamic(
   () => import("./WorkDetailModal").then((m) => m.WorkDetailModal),
@@ -255,9 +253,6 @@ export function HeroAccordion({
 
   const activeSlide = heroIndex % heroWorks.length;
   const featuredWork = heroWorks[activeSlide];
-  const featuredSortedWarnings = [...featuredWork.warnings].sort(
-    (a, b) => b.intensity - a.intensity
-  );
 
   return (
     <>
@@ -271,45 +266,44 @@ export function HeroAccordion({
         onTouchEnd={handleTouchEnd}
         onTouchCancel={handleTouchEnd}
       >
-        {/* Acordeón horizontal de pósteres en escritorio (lg+) */}
-        <div className="hidden lg:flex h-107.5 w-full items-stretch gap-3">
+        {/* Acordeón horizontal cinematográfico en escritorio (lg+) */}
+        <div className="hidden lg:flex h-116 xl:h-124 w-full items-stretch gap-2.5">
           {heroWorks.map((work, idx) => {
             const isCurrent = idx === activeSlide;
-            const sortedWarnings = [...work.warnings].sort(
-              (a, b) => b.intensity - a.intensity
-            );
             const maxInt = getMaxIntensity(work.warnings);
             const maxCfg = maxInt ? INTENSITY_MAP[maxInt] : null;
 
             return (
               <div
                 key={work.id}
-                role={isCurrent ? undefined : "button"}
-                tabIndex={isCurrent ? undefined : 0}
+                role="button"
+                tabIndex={0}
                 aria-expanded={isCurrent}
                 aria-label={
                   isCurrent
-                    ? undefined
+                    ? `Abrir ficha de ${work.title}`
                     : `Expandir obra destacada: ${work.title}`
                 }
                 onClick={() => {
-                  if (!isCurrent) setHeroIndex(idx);
+                  if (isCurrent) handleOpenDetail(work);
+                  else setHeroIndex(idx);
                 }}
                 onKeyDown={(e) => {
-                  if (!isCurrent && (e.key === "Enter" || e.key === " ")) {
+                  if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    setHeroIndex(idx);
+                    if (isCurrent) handleOpenDetail(work);
+                    else setHeroIndex(idx);
                   }
                 }}
                 className={[
-                  "keep-dark group/acc relative flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border bg-linear-to-br shadow-xl transition-[flex-grow,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  "keep-dark group/acc relative flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border bg-linear-to-br transition-[flex-grow,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer",
                   work.accentGradient,
                   isCurrent
-                    ? "flex-[5.8] border-white/20"
-                    : "flex-[0.88] hover:flex-[1.2] border-white/10 hover:border-white/25 cursor-pointer",
+                    ? "flex-[6.2] border-white/15 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.92)] ring-1 ring-inset ring-white/10"
+                    : "flex-[0.82] hover:flex-[1.15] border-white/8 hover:border-white/25 shadow-lg",
                 ].join(" ")}
               >
-                {/* Fondo: backdrop panorámico cuando está expandido, póster vertical cuando está plegado */}
+                {/* Fondo: backdrop panorámico nítido cuando está expandido, póster vertical cuando está plegado */}
                 {(work.backdropUrl || work.posterUrl) && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -321,44 +315,50 @@ export function HeroAccordion({
                     alt=""
                     aria-hidden="true"
                     className={[
-                      "pointer-events-none absolute inset-0 h-full w-full object-cover transition-all duration-700",
+                      "pointer-events-none absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out",
                       isCurrent
                         ? work.backdropUrl
-                          ? "object-center opacity-50"
-                          : "object-center scale-110 blur-xs opacity-35"
-                        : "object-top brightness-[0.8] group-hover/acc:brightness-95 group-hover/acc:scale-105",
+                          ? "object-center opacity-78 group-hover/acc:scale-[1.02]"
+                          : "object-center scale-110 blur-xs opacity-45"
+                        : "object-top brightness-[0.72] saturate-[0.9] group-hover/acc:brightness-100 group-hover/acc:saturate-100 group-hover/acc:scale-[1.04]",
                     ].join(" ")}
                   />
                 )}
 
-                {/* Capas cinematográficas */}
+                {/* Capas cinematográficas: viñeta inferior + velo lateral suave estilo Apple TV+ / Max */}
                 <div
                   aria-hidden="true"
                   className={[
                     "pointer-events-none absolute inset-0 transition-opacity duration-500",
                     isCurrent
-                      ? "bg-linear-to-r from-slate-950/95 via-slate-950/75 to-slate-950/35"
-                      : "bg-linear-to-t from-slate-950/95 via-slate-950/35 to-black/45",
+                      ? "bg-linear-to-t from-[#06080e]/95 via-[#06080e]/35 to-black/25"
+                      : "bg-linear-to-t from-[#06080e]/95 via-[#06080e]/30 to-black/40",
                   ].join(" ")}
                 />
+                {isCurrent && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-linear-to-r from-[#06080e]/82 via-[#06080e]/20 to-transparent"
+                  />
+                )}
 
                 {isCurrent ? (
                   <>
-                    {/* Contenido completo del panel expandido */}
-                    <div className="animate-fade-in relative z-10 flex h-full flex-col justify-between p-7 xl:p-8">
-                      {/* Fila superior: edad, cambio de tono y botón de nueva selección */}
+                    {/* Contenido cinematográfico del panel expandido */}
+                    <div className="animate-fade-in relative z-10 flex h-full flex-col justify-between p-7 xl:p-9">
+                      {/* Fila superior: distintivos discretos y controles de cristal */}
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex flex-wrap items-center gap-2">
                           <AgeBadge ageGuidance={work.ageGuidance} size="sm" />
                           {work.segments && work.segments.length >= 2 && (
-                            <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/45 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200">
+                            <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/35 bg-black/45 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200 backdrop-blur-md">
                               <ArrowRightLeft className="h-3 w-3" />
                               <span>Cambio de tono</span>
                             </span>
                           )}
                           {maxCfg && (
                             <span
-                              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${maxCfg.badgeBg} ${maxCfg.badgeText}`}
+                              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold backdrop-blur-md ${maxCfg.badgeBg} ${maxCfg.badgeText}`}
                             >
                               Pico: {maxCfg.label}
                             </span>
@@ -377,7 +377,7 @@ export function HeroAccordion({
                               );
                             }}
                             aria-label="Destacado anterior"
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/40 text-slate-200 backdrop-blur-xs transition hover:bg-black/65 hover:text-white cursor-pointer"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/35 text-white/80 backdrop-blur-md transition hover:border-white/30 hover:bg-black/60 hover:text-white cursor-pointer"
                           >
                             <ChevronLeft className="h-4 w-4" />
                           </button>
@@ -390,7 +390,7 @@ export function HeroAccordion({
                               );
                             }}
                             aria-label="Siguiente destacado"
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/40 text-slate-200 backdrop-blur-xs transition hover:bg-black/65 hover:text-white cursor-pointer"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/35 text-white/80 backdrop-blur-md transition hover:border-white/30 hover:bg-black/60 hover:text-white cursor-pointer"
                           >
                             <ChevronRight className="h-4 w-4" />
                           </button>
@@ -401,7 +401,7 @@ export function HeroAccordion({
                               reshuffleHeroWorks();
                             }}
                             title="Generar otra selección aleatoria de 6 obras"
-                            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-xs transition hover:bg-black/65 cursor-pointer"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/35 px-3 py-1.5 text-[11px] font-semibold text-white/90 backdrop-blur-md transition hover:border-white/30 hover:bg-black/60 hover:text-white cursor-pointer"
                           >
                             <Shuffle className="h-3.5 w-3.5" />
                             <span>Otra selección</span>
@@ -409,104 +409,53 @@ export function HeroAccordion({
                         </div>
                       </div>
 
-                      {/* Bloque central: póster vertical clicable + info + burbujas + CTA */}
-                      <div className="flex items-end gap-6">
+                      {/* Bloque editorial inferior: póster enmarcado + título y año */}
+                      <div className="flex items-end gap-6 pb-2">
                         {work.posterUrl && (
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleOpenDetail(work);
-                            }}
-                            aria-label={`Abrir ficha de ${work.title}`}
-                            className="shrink-0 overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/25 transition-transform duration-300 hover:scale-[1.03] cursor-pointer"
-                          >
+                          <div className="shrink-0 overflow-hidden rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.85)] ring-1 ring-white/20 transition-transform duration-500 ease-out group-hover/acc:-translate-y-0.5 group-hover/acc:scale-[1.02]">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src={work.posterUrl}
                               alt={`Póster de ${work.title}`}
-                              className="h-60 w-40 xl:h-64 xl:w-44 object-cover"
+                              className="h-52 w-35 xl:h-56 xl:w-38 object-cover"
                             />
-                          </button>
+                          </div>
                         )}
 
-                        <div className="min-w-0 flex-1 space-y-3.5">
-                          <div>
-                            <h2 className="line-clamp-2 text-3xl xl:text-4xl font-extrabold tracking-tight text-white leading-[1.08] [text-shadow:0_2px_10px_rgba(0,0,0,0.75)]">
-                              {work.title}
-                            </h2>
-                            <p className="mt-1.5 truncate text-xs xl:text-sm font-medium text-slate-300">
-                              {work.year} · {work.creator}
-                              {work.studio ? ` · ${work.studio}` : ""} ·{" "}
-                              {work.genre}
-                            </p>
-                          </div>
-
-                          <p className="line-clamp-2 max-w-2xl text-xs xl:text-sm leading-relaxed text-slate-200/90">
-                            {work.synopsis}
+                        <div className="min-w-0 flex-1 space-y-1.5">
+                          <h2 className="line-clamp-2 text-3xl xl:text-5xl font-bold tracking-tight text-white leading-[1.04] [text-shadow:0_4px_24px_rgba(0,0,0,0.85)]">
+                            {work.title}
+                          </h2>
+                          <p className="text-sm xl:text-base font-medium tracking-[0.16em] text-white/75 [text-shadow:0_2px_10px_rgba(0,0,0,0.8)]">
+                            {work.year}
                           </p>
-
-                          {/* Burbujas de advertencia */}
-                          <div className="flex flex-wrap items-center gap-2">
-                            {sortedWarnings.length > 0 ? (
-                              sortedWarnings.map((w) => (
-                                <EmojiBubble
-                                  key={w.warningId}
-                                  warningId={w.warningId}
-                                  intensity={w.intensity}
-                                  note={w.note}
-                                  size="sm"
-                                />
-                              ))
-                            ) : (
-                              <span className="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 text-xs font-medium text-emerald-200">
-                                🌿 Apta sin alertas destacadas
-                              </span>
-                            )}
-                          </div>
-
-                          <div className="pt-1">
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleOpenDetail(work);
-                              }}
-                              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-xs xl:text-sm font-bold text-slate-950 shadow-lg transition hover:bg-slate-200 cursor-pointer"
-                            >
-                              <Info className="h-4 w-4" />
-                              <span>Ver ficha sin spoilers</span>
-                            </button>
-                          </div>
                         </div>
                       </div>
                     </div>
 
-                    {/* Barra de progreso natural (15 s) que se pausa sin reiniciarse al hacer hover */}
-                    <div className="relative z-10 px-7 pb-3 xl:px-8">
-                      <div className="h-0.5 w-full overflow-hidden rounded-full bg-white/12">
-                        <span
-                          key={`progress-${work.id}-${heroIndex}`}
-                          style={{
-                            animationPlayState: isPaused ? "paused" : "running",
-                          }}
-                          className="animate-hero-progress block h-full rounded-full bg-linear-to-r from-white/40 via-white/80 to-white shadow-[0_0_8px_rgba(255,255,255,0.45)]"
-                        />
-                      </div>
+                    {/* Barra de progreso ultra fina integrada en el borde inferior */}
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-0.5 bg-white/10">
+                      <span
+                        key={`progress-${work.id}-${heroIndex}`}
+                        style={{
+                          animationPlayState: isPaused ? "paused" : "running",
+                        }}
+                        className="animate-hero-progress block h-full bg-linear-to-r from-white/50 via-white/90 to-white"
+                      />
                     </div>
                   </>
                 ) : (
                   /* Panel plegado: edad y título compacto */
-                  <div className="relative z-10 flex h-full flex-col items-center justify-between overflow-hidden p-3">
+                  <div className="relative z-10 flex h-full flex-col items-center justify-between overflow-hidden p-3.5">
                     <div className="flex flex-col items-center">
                       <AgeBadge ageGuidance={work.ageGuidance} size="xs" />
                     </div>
 
                     <div className="space-y-0.5 text-center">
-                      <p className="line-clamp-2 text-xs font-bold leading-tight text-white [text-shadow:0_2px_6px_rgba(0,0,0,0.9)]">
+                      <p className="line-clamp-2 text-xs font-bold leading-tight text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.95)]">
                         {work.title}
                       </p>
-                      <p className="text-[10px] font-medium text-white/70">
+                      <p className="text-[10px] font-medium tracking-wider text-white/70">
                         {work.year}
                       </p>
                     </div>
@@ -517,7 +466,7 @@ export function HeroAccordion({
           })}
         </div>
 
-        {/* Versión móvil y tablet (< lg): presencia cinematográfica equilibrada y limpia */}
+        {/* Versión móvil y tablet (< lg): escaparate cinematográfico estilo streaming */}
         <div
           onClick={() => handleOpenDetail(featuredWork)}
           onKeyDown={(e) => {
@@ -528,7 +477,7 @@ export function HeroAccordion({
           }}
           role="button"
           tabIndex={0}
-          className={`keep-dark relative overflow-hidden rounded-3xl border border-white/15 bg-linear-to-br ${featuredWork.accentGradient} shadow-xl cursor-pointer lg:hidden`}
+          className={`keep-dark relative flex min-h-76 sm:min-h-86 flex-col justify-end overflow-hidden rounded-3xl border border-white/12 bg-linear-to-br ${featuredWork.accentGradient} shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] ring-1 ring-inset ring-white/10 cursor-pointer lg:hidden`}
         >
           {(featuredWork.backdropUrl || featuredWork.posterUrl) && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -540,14 +489,14 @@ export function HeroAccordion({
               className={[
                 "animate-fade-in pointer-events-none absolute inset-0 h-full w-full object-cover object-center",
                 featuredWork.backdropUrl
-                  ? "opacity-50"
-                  : "scale-110 blur-xs opacity-35",
+                  ? "opacity-72"
+                  : "scale-110 blur-xs opacity-45",
               ].join(" ")}
             />
           )}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/95 via-slate-950/65 to-black/35"
+            className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#06080e]/96 via-[#06080e]/45 to-black/20"
           />
 
           <div
@@ -575,7 +524,7 @@ export function HeroAccordion({
                 <img
                   src={featuredWork.posterUrl}
                   alt={`Póster de ${featuredWork.title}`}
-                  className="h-36 w-24 sm:h-42 sm:w-28 shrink-0 rounded-2xl object-cover shadow-2xl ring-1 ring-white/25"
+                  className="h-32 w-22 sm:h-40 sm:w-27 shrink-0 rounded-xl object-cover shadow-[0_14px_36px_rgba(0,0,0,0.85)] ring-1 ring-white/20"
                 />
               )}
 
@@ -584,49 +533,19 @@ export function HeroAccordion({
                   <AgeBadge ageGuidance={featuredWork.ageGuidance} size="xs" />
                 </div>
 
-                <h2 className="line-clamp-2 text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-tight [text-shadow:0_2px_8px_rgba(0,0,0,0.75)]">
+                <h2 className="line-clamp-2 text-2xl sm:text-3xl font-bold tracking-tight text-white leading-[1.08] [text-shadow:0_3px_16px_rgba(0,0,0,0.9)]">
                   {featuredWork.title}
                 </h2>
 
-                <p className="truncate text-[11px] font-medium text-slate-300">
-                  {featuredWork.year} · {featuredWork.genre}
-                </p>
-
-                <p className="line-clamp-2 text-xs leading-relaxed text-slate-200/85">
-                  {featuredWork.synopsis}
+                <p className="text-xs sm:text-sm font-medium tracking-[0.16em] text-white/75">
+                  {featuredWork.year}
                 </p>
               </div>
-            </div>
-
-            {/* Burbujas compactas + botón de ficha */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5">
-              <div className="flex flex-wrap items-center gap-1.5">
-                {featuredSortedWarnings.length > 0 ? (
-                  featuredSortedWarnings.map((w) => (
-                    <EmojiBubble
-                      key={w.warningId}
-                      warningId={w.warningId}
-                      intensity={w.intensity}
-                      note={w.note}
-                      size="xs"
-                    />
-                  ))
-                ) : (
-                  <span className="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-0.5 text-[10.5px] font-medium text-emerald-200">
-                    🌿 Sin alertas
-                  </span>
-                )}
-              </div>
-
-              <span className="inline-flex items-center gap-1 rounded-xl bg-white px-3.5 py-1.5 text-[11px] font-bold text-slate-950 shadow-md">
-                <Info className="h-3.5 w-3.5" />
-                <span>Ver ficha</span>
-              </span>
             </div>
 
             {/* Indicadores discretos + botón aleatorio */}
             <div
-              className="flex items-center justify-between gap-2 border-t border-white/10 pt-2.5"
+              className="flex items-center justify-between gap-2 pt-1"
               onClick={(e) => e.stopPropagation()}
             >
               <div
@@ -645,9 +564,9 @@ export function HeroAccordion({
                       aria-label={`Ver ${w.title}`}
                       onClick={() => setHeroIndex(idx)}
                       className={[
-                        "relative h-1.5 overflow-hidden rounded-full transition-all duration-300 cursor-pointer",
+                        "relative h-1 overflow-hidden rounded-full transition-all duration-300 cursor-pointer",
                         isCurrent
-                          ? "w-8 bg-white/30"
+                          ? "w-9 bg-white/30"
                           : "w-1.5 bg-white/35 hover:bg-white/65",
                       ].join(" ")}
                     >
@@ -657,7 +576,7 @@ export function HeroAccordion({
                           style={{
                             animationPlayState: isPaused ? "paused" : "running",
                           }}
-                          className="animate-hero-progress absolute inset-0 rounded-full bg-linear-to-r from-white/60 to-white"
+                          className="animate-hero-progress absolute inset-0 rounded-full bg-white"
                         />
                       )}
                     </button>
@@ -670,9 +589,9 @@ export function HeroAccordion({
                 onClick={reshuffleHeroWorks}
                 aria-label="Otra selección"
                 title="Otra selección"
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-black/40 text-slate-200 transition hover:bg-white/15 hover:text-white cursor-pointer"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/35 text-white/85 backdrop-blur-md transition active:scale-90 hover:bg-white/15 hover:text-white cursor-pointer"
               >
-                <Shuffle className="h-3 w-3" />
+                <Shuffle className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>

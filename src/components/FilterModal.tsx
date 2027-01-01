@@ -16,7 +16,7 @@ import {
   Calendar,
   ChevronUp,
   RotateCcw,
-} from "lucide-react";
+} from "./Icons";
 
 export type IntensityFilterMode =
   | "all"
@@ -128,7 +128,7 @@ export const FilterModal = memo(function FilterModal({
             id="filter-studio"
             value={filters.studio}
             onChange={(e) => setField("studio", e.target.value)}
-            className="w-full rounded-xl border border-white/15 bg-slate-950/90 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none cursor-pointer"
+            className="w-full rounded-xl border border-white/15 bg-slate-950/90 px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none cursor-pointer"
           >
             <option value="all">Todos los estudios</option>
             {studios.map((s) => (
@@ -150,7 +150,7 @@ export const FilterModal = memo(function FilterModal({
             id="filter-creator"
             value={filters.creator}
             onChange={(e) => setField("creator", e.target.value)}
-            className="w-full rounded-xl border border-white/15 bg-slate-950/90 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none cursor-pointer"
+            className="w-full rounded-xl border border-white/15 bg-slate-950/90 px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none cursor-pointer"
           >
             <option value="all">Todos los autores</option>
             {creators.map((c) => (
@@ -172,7 +172,7 @@ export const FilterModal = memo(function FilterModal({
             id="filter-genre"
             value={filters.genre}
             onChange={(e) => setField("genre", e.target.value)}
-            className="w-full rounded-xl border border-white/15 bg-slate-950/90 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none cursor-pointer"
+            className="w-full rounded-xl border border-white/15 bg-slate-950/90 px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none cursor-pointer"
           >
             <option value="all">Todos los géneros</option>
             {genres.map((g) => (
@@ -194,7 +194,7 @@ export const FilterModal = memo(function FilterModal({
             id="filter-age"
             value={filters.ageGuidance}
             onChange={(e) => setField("ageGuidance", e.target.value)}
-            className="w-full rounded-xl border border-white/15 bg-slate-950/90 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none cursor-pointer"
+            className="w-full rounded-xl border border-white/15 bg-slate-950/90 px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none cursor-pointer"
           >
             <option value="all">Todas las edades</option>
             {ageOptions.map((age) => (
@@ -210,7 +210,7 @@ export const FilterModal = memo(function FilterModal({
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="rounded-2xl border border-white/10 bg-slate-950/55 p-4 space-y-3">
           <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-300">
-            <Calendar className="h-3.5 w-3.5 text-indigo-300" />
+            <Calendar className="h-3.5 w-3.5 text-amber-300" />
             <span>Año de estreno o publicación</span>
           </div>
 
@@ -233,7 +233,7 @@ export const FilterModal = memo(function FilterModal({
                   className={[
                     "rounded-full border px-2.5 py-1 text-[11px] font-medium transition cursor-pointer",
                     active
-                      ? "border-indigo-400 bg-indigo-500/25 text-white"
+                      ? "caremoji-accent-surface border-white/30 text-white"
                       : "border-white/10 bg-slate-900/70 text-slate-300 hover:border-white/25",
                   ].join(" ")}
                 >
@@ -259,7 +259,7 @@ export const FilterModal = memo(function FilterModal({
                 placeholder="Ej. 1990"
                 value={filters.yearFrom}
                 onChange={(e) => setField("yearFrom", e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-indigo-400 focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
               />
             </div>
             <div>
@@ -277,7 +277,7 @@ export const FilterModal = memo(function FilterModal({
                 placeholder="Ej. 2026"
                 value={filters.yearTo}
                 onChange={(e) => setField("yearTo", e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-indigo-400 focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
               />
             </div>
           </div>
@@ -298,7 +298,7 @@ export const FilterModal = memo(function FilterModal({
                 onChange={(e) =>
                   setField("intensity", e.target.value as IntensityFilterMode)
                 }
-                className="w-full rounded-xl border border-white/15 bg-slate-950/90 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none cursor-pointer"
+                className="w-full rounded-xl border border-white/15 bg-slate-950/90 px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none cursor-pointer"
               >
                 <option value="all">Cualquier intensidad</option>
                 <option value="max-1">🟢 Máx. Leve (1)</option>
@@ -321,7 +321,7 @@ export const FilterModal = memo(function FilterModal({
                 id="filter-sort"
                 value={filters.sortBy}
                 onChange={(e) => setField("sortBy", e.target.value as SortMode)}
-                className="w-full rounded-xl border border-white/15 bg-slate-950/90 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none cursor-pointer"
+                className="w-full rounded-xl border border-white/15 bg-slate-950/90 px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none cursor-pointer"
               >
                 <option value="default">Orden del catálogo</option>
                 <option value="year-desc">Año (más recientes primero)</option>
@@ -423,7 +423,7 @@ export const FilterModal = memo(function FilterModal({
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-400 cursor-pointer"
+          className="caremoji-accent-bg inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold shadow-lg transition hover:brightness-110 cursor-pointer"
         >
           <span>
             Ocultar filtros ({resultCount}{" "}

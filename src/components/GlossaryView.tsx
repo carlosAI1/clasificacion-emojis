@@ -10,7 +10,6 @@
  */
 
 import React, {
-  useCallback,
   useDeferredValue,
   useMemo,
   useState,
@@ -24,12 +23,10 @@ import {
   WARNING_GROUPS,
 } from "@/data/warnings";
 import {
-  IntensityLevel,
   MediaWork,
   WarningGroupId,
   WarningId,
 } from "@/types/content";
-import { EmojiBubble } from "./EmojiBubble";
 import { SiteFooter } from "./SiteFooter";
 import {
   ChevronDown,
@@ -38,7 +35,7 @@ import {
   Film,
   Search,
   ShieldCheck,
-} from "lucide-react";
+} from "./Icons";
 
 const GlossaryWorksModal = dynamic(
   () => import("./GlossaryWorksModal").then((m) => m.GlossaryWorksModal),
@@ -92,25 +89,6 @@ export function GlossaryView() {
   const [worksModalWarningId, setWorksModalWarningId] =
     useState<WarningId | null>(null);
   const [selectedWork, setSelectedWork] = useState<MediaWork | null>(null);
-  const [previewLevels, setPreviewLevels] = useState<
-    Partial<Record<WarningId, IntensityLevel>>
-  >({
-    violencia: 3,
-    terror: 2,
-    sexual: 3,
-    desnudez: 2,
-    picante: 2,
-    lenguaje: 2,
-    sustancias: 2,
-    salud_mental: 3,
-    abuso: 3,
-    estimulos: 2,
-    guerra: 3,
-    muerte: 3,
-    secuestro_esclavitud: 3,
-    tortura: 3,
-    bdsm: 2,
-  });
 
   const filteredCategories = useMemo(() => {
     const q = deferredQuery.trim().toLowerCase();
@@ -158,21 +136,9 @@ export function GlossaryView() {
     }
   };
 
-  const setLevel = useCallback((id: WarningId, level: IntensityLevel) => {
-    setPreviewLevels((prev) => ({ ...prev, [id]: level }));
-  }, []);
-
-  const cycleLevel = useCallback((id: WarningId) => {
-    setPreviewLevels((prev) => {
-      const current = prev[id] ?? 2;
-      const next = (current < 4 ? current + 1 : 1) as IntensityLevel;
-      return { ...prev, [id]: next };
-    });
-  }, []);
-
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
-      <main className="w-full px-4 py-8 sm:px-6 lg:px-10 xl:px-12 space-y-6">
+      <main className="hig-container py-6 sm:py-8 lg:py-10 space-y-8">
         {/* Cabecera explicativa */}
         <section className="rounded-2xl border border-white/10 bg-[#0f131d] p-6 sm:p-8 space-y-6">
           <div className="max-w-3xl space-y-2">
@@ -192,7 +158,7 @@ export function GlossaryView() {
             {INTENSITY_LEVELS.map((lvl) => (
               <div
                 key={lvl.level}
-                className="flex items-start gap-3 rounded-2xl border border-white/10 bg-slate-950/70 p-4"
+                className={`flex items-start gap-3 rounded-2xl border p-4 ${lvl.badgeBg}`}
               >
                 <span
                   className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 text-xs font-extrabold text-slate-950 ${lvl.barColor} ${lvl.bubbleBorder}`}
@@ -203,7 +169,7 @@ export function GlossaryView() {
                   <span className={`block text-sm font-bold ${lvl.badgeText}`}>
                     {lvl.dotEmoji} {lvl.label} (Nivel {lvl.level})
                   </span>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                  <p className="mt-1 text-xs leading-relaxed text-slate-200/90">
                     {lvl.description}
                   </p>
                 </div>
@@ -367,121 +333,75 @@ export function GlossaryView() {
                       className="border-t border-white/10 p-4 sm:p-5"
                     >
                       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 2xl:grid-cols-3">
-                        {items.map((cat) => {
-                          const currentLevel = previewLevels[cat.id] ?? 2;
-                          return (
-                            <article
-                              key={cat.id}
-                              className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0f131d] p-5 sm:p-6"
-                            >
-                              <div>
-                                {/* Cabecera de la categoría con burbuja interactiva */}
-                                <div className="flex flex-wrap items-start justify-between gap-4">
-                                  <div className="flex items-center gap-4">
-                                    <EmojiBubble
-                                      warningId={cat.id}
-                                      intensity={currentLevel}
-                                      size="lg"
-                                      showTooltip={false}
-                                      onClick={() => cycleLevel(cat.id)}
-                                    />
-                                    <div>
-                                      <h3 className="text-base font-bold text-white">
-                                        {cat.label}
-                                      </h3>
-                                      <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
-                                        {cat.description}
-                                      </p>
-                                    </div>
-                                  </div>
-
-                                  {/* Selector de nivel de prueba */}
-                                  <div className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-black/30 p-1">
-                                    {INTENSITY_LEVELS.map((lvl) => {
-                                      const active = currentLevel === lvl.level;
-                                      return (
-                                        <button
-                                          key={lvl.level}
-                                          type="button"
-                                          onClick={() =>
-                                            setLevel(cat.id, lvl.level)
-                                          }
-                                          title={`Probar nivel ${lvl.label}`}
-                                          className={[
-                                            "flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold transition cursor-pointer",
-                                            active
-                                              ? "bg-white/15 text-white"
-                                              : "text-slate-400 hover:bg-white/5 hover:text-slate-200",
-                                          ].join(" ")}
-                                        >
-                                          <span
-                                            className={`h-2 w-2 rounded-full ${lvl.barColor}`}
-                                          />
-                                          <span>{lvl.level}</span>
-                                        </button>
-                                      );
-                                    })}
-                                  </div>
-                                </div>
-
-                                {/* Desglose detallado de los 4 niveles */}
-                                <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                                  {INTENSITY_LEVELS.map((lvl) => {
-                                    const highlighted =
-                                      currentLevel === lvl.level;
-                                    return (
-                                      <button
-                                        key={lvl.level}
-                                        type="button"
-                                        onClick={() =>
-                                          setLevel(cat.id, lvl.level)
-                                        }
-                                        className={[
-                                          "rounded-xl border p-3 text-left transition cursor-pointer",
-                                          highlighted
-                                            ? `${lvl.badgeBg} ring-1 ${lvl.ringColor}`
-                                            : "border-white/5 bg-black/25 hover:border-white/15",
-                                        ].join(" ")}
-                                      >
-                                        <div className="flex items-center justify-between gap-2">
-                                          <span
-                                            className={`text-[11px] font-bold ${lvl.badgeText}`}
-                                          >
-                                            {lvl.dotEmoji} {lvl.label} (
-                                            {lvl.level}/4)
-                                          </span>
-                                        </div>
-                                        <p className="mt-1 text-[11px] leading-relaxed text-slate-300">
-                                          {cat.levelExamples[lvl.level]}
-                                        </p>
-                                      </button>
-                                    );
-                                  })}
-                                </div>
-                              </div>
-
-                              {/* Nota por formatos y enlace directo al catálogo */}
-                              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3.5">
-                                <p className="flex-1 text-[11px] leading-snug text-slate-400">
-                                  <strong className="text-slate-300">
-                                    En formatos:
-                                  </strong>{" "}
-                                  {cat.formatNotes}
-                                </p>
-                                <button
-                                  type="button"
-                                  onClick={() => setWorksModalWarningId(cat.id)}
-                                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-white/4 px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-white/30 hover:bg-white/8 hover:text-white cursor-pointer"
+                        {items.map((cat) => (
+                          <article
+                            key={cat.id}
+                            className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0f131d] p-5 sm:p-6"
+                          >
+                            <div>
+                              {/* Cabecera de la categoría */}
+                              <div className="flex items-center gap-3.5">
+                                <span
+                                  role="img"
+                                  aria-hidden="true"
+                                  className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl border border-white/12 bg-white/5 text-3xl select-none"
                                 >
-                                  <Film className="h-3.5 w-3.5 text-indigo-300" />
-                                  <span>
-                                    Ver obras ({BASE_WARNING_COUNTS[cat.id] ?? 0})
-                                  </span>
-                                </button>
+                                  {cat.emoji}
+                                </span>
+                                <div className="min-w-0">
+                                  <h3 className="text-base font-bold text-white">
+                                    {cat.label}
+                                  </h3>
+                                  <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
+                                    {cat.description}
+                                  </p>
+                                </div>
                               </div>
-                            </article>
-                          );
-                        })}
+
+                              {/* Desglose detallado de los 4 niveles con el color de cada intensidad en su caja */}
+                              <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                                {INTENSITY_LEVELS.map((lvl) => (
+                                  <div
+                                    key={lvl.level}
+                                    className={`rounded-xl border p-3 text-left ${lvl.badgeBg}`}
+                                  >
+                                    <div className="flex items-center justify-between gap-2">
+                                      <span
+                                        className={`text-[11px] font-bold ${lvl.badgeText}`}
+                                      >
+                                        {lvl.dotEmoji} {lvl.label} (
+                                        {lvl.level}/4)
+                                      </span>
+                                    </div>
+                                    <p className="mt-1 text-[11px] leading-relaxed text-slate-200/90">
+                                      {cat.levelExamples[lvl.level]}
+                                    </p>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+
+                            {/* Nota por formatos y enlace directo al catálogo */}
+                            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3.5">
+                              <p className="flex-1 text-[11px] leading-snug text-slate-400">
+                                <strong className="text-slate-300">
+                                  En formatos:
+                                </strong>{" "}
+                                {cat.formatNotes}
+                              </p>
+                              <button
+                                type="button"
+                                onClick={() => setWorksModalWarningId(cat.id)}
+                                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-white/4 px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-white/30 hover:bg-white/8 hover:text-white cursor-pointer"
+                              >
+                                <Film className="h-3.5 w-3.5 text-amber-300" />
+                                <span>
+                                  Ver obras ({BASE_WARNING_COUNTS[cat.id] ?? 0})
+                                </span>
+                              </button>
+                            </div>
+                          </article>
+                        ))}
                       </div>
                     </div>
                   )}

@@ -14,7 +14,7 @@ import { INTENSITY_MAP, getMaxIntensity } from "@/data/warnings";
 import { MediaWork } from "@/types/content";
 import { AgeBadge } from "./AgeBadge";
 import { EmojiBubble } from "./EmojiBubble";
-import { ArrowRightLeft } from "lucide-react";
+import { ArrowRightLeft } from "./Icons";
 
 interface WorkCardProps {
   work: MediaWork;
@@ -53,7 +53,7 @@ export const WorkCard = memo(function WorkCard({
       }}
       role="button"
       tabIndex={0}
-      className={`keep-dark group relative z-0 hover:z-20 focus-within:z-20 flex aspect-2/3 w-full flex-col justify-between overflow-hidden rounded-2xl bg-linear-to-br ${work.accentGradient} ring-1 ring-white/10 shadow-[0_8px_22px_-8px_rgba(0,0,0,0.5)] transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:ring-white/20 hover:shadow-[0_18px_34px_-12px_rgba(0,0,0,0.72)] focus:outline-none focus:ring-2 focus:ring-indigo-400/70 cursor-pointer contain-[layout_style]`}
+      className={`keep-dark group relative z-0 hover:z-20 focus-within:z-20 flex aspect-2/3 w-full flex-col justify-between overflow-hidden rounded-2xl bg-linear-to-br ${work.accentGradient} ring-1 ring-white/10 shadow-[0_8px_22px_-8px_rgba(0,0,0,0.5)] transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:ring-white/20 hover:shadow-[0_18px_34px_-12px_rgba(0,0,0,0.72)] focus:outline-none focus:ring-2 focus:ring-amber-400/70 cursor-pointer contain-[layout_style]`}
     >
       {/* Póster a sangre completa */}
       {coverSrc && (
@@ -114,7 +114,7 @@ export const WorkCard = memo(function WorkCard({
             </span>
           </div>
 
-          <h3 className="line-clamp-2 text-[15px] sm:text-base font-extrabold leading-snug tracking-tight text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.85)] transition-colors group-hover:text-indigo-200">
+          <h3 className="line-clamp-2 text-[15px] sm:text-base font-extrabold leading-snug tracking-tight text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.85)] transition-colors group-hover:text-amber-200">
             {work.title}
           </h3>
         </div>

@@ -1,0 +1,32 @@
+/**
+ * @file manifest.ts
+ * @description Manifiesto web (PWA / accesos directos) con el icono oficial de CareMoji.
+ * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
+ */
+
+import type { MetadataRoute } from "next";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: "CareMoji · Clasificador Visual de Advertencias de Contenido",
+    short_name: "CareMoji",
+    description:
+      "Clasifica advertencias de contenido mediante emojis envueltos en burbujas de colores según su intensidad.",
+    start_url: "/",
+    display: "standalone",
+    background_color: "#080a10",
+    theme_color: "#080a10",
+    icons: [
+      {
+        src: "/logo.svg",
+        sizes: "any",
+        type: "image/svg+xml",
+      },
+      {
+        src: "/apple-icon",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  };
+}

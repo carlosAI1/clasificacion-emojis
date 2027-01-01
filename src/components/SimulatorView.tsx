@@ -62,7 +62,7 @@ import {
   VolumeX,
   Wand2,
   X,
-} from "lucide-react";
+} from "./Icons";
 
 type SimulatorMode = "obras" | "personalizado";
 
@@ -390,12 +390,12 @@ export function SimulatorView() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
-      <main className="w-full px-3 py-6 sm:px-6 lg:px-10 xl:px-12 sm:py-8 space-y-6">
+      <main className="hig-container py-6 sm:py-8 lg:py-10 space-y-8">
         {/* Aviso en móvil vertical recomendando girar el dispositivo a horizontal */}
         {!hideRotateNotice && (
-          <div className="hidden portrait:flex sm:hidden items-center justify-between gap-3 rounded-2xl border border-indigo-400/30 bg-indigo-500/12 px-3.5 py-2.5 text-xs text-indigo-100">
+          <div className="caremoji-accent-surface hidden portrait:flex sm:hidden items-center justify-between gap-3 rounded-2xl border border-white/20 px-3.5 py-2.5 text-xs text-white">
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-indigo-400/30 bg-indigo-500/20 text-indigo-300">
+              <span className="caremoji-accent-bg flex h-8 w-8 shrink-0 items-center justify-center rounded-xl">
                 <RotateCw className="h-4 w-4" />
               </span>
               <p className="leading-snug">
@@ -409,7 +409,7 @@ export function SimulatorView() {
               type="button"
               onClick={() => setHideRotateNotice(true)}
               aria-label="Ocultar aviso de rotación"
-              className="shrink-0 rounded-full p-1 text-indigo-200/80 transition hover:bg-white/10 hover:text-white cursor-pointer"
+              className="shrink-0 rounded-full p-1 text-white/80 transition hover:bg-white/10 hover:text-white cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -691,7 +691,7 @@ export function SimulatorView() {
                         setGraphicLine(e.target.value as GraphicLine);
                         triggerAgeSound(activeAgeId);
                       }}
-                      className="appearance-none rounded-lg border border-white/20 bg-slate-950/90 py-1.5 pl-3 pr-8 text-[11px] font-semibold text-white transition hover:border-white/35 focus:border-indigo-400 focus:outline-none cursor-pointer"
+                      className="appearance-none rounded-lg border border-white/20 bg-slate-950/90 py-1.5 pl-3 pr-8 text-[11px] font-semibold text-white transition hover:border-white/35 focus:border-amber-400 focus:outline-none cursor-pointer"
                     >
                       <option value="liquid-glass" className="bg-slate-950 text-white">
                         Liquid Glass
@@ -891,7 +891,7 @@ export function SimulatorView() {
                     className={[
                       "rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer",
                       showLevelBadges
-                        ? "border-indigo-400/50 bg-indigo-500/25 text-white"
+                        ? "caremoji-accent-surface border-white/30 text-white"
                         : "border-white/15 bg-white/5 text-slate-300",
                     ].join(" ")}
                   >
@@ -1013,7 +1013,7 @@ export function SimulatorView() {
                   <button
                     type="button"
                     onClick={handleFillMaxForAge}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/35 bg-indigo-500/15 px-3 py-1.5 text-xs font-semibold text-indigo-200 transition hover:bg-indigo-500/25 hover:text-white cursor-pointer"
+                    className="caremoji-accent-surface inline-flex items-center gap-1.5 rounded-xl border border-white/25 px-3 py-1.5 text-xs font-semibold text-white transition hover:border-white/45 cursor-pointer"
                   >
                     <Sparkles className="h-3.5 w-3.5" />
                     <span>Tope máximo ({customAge})</span>

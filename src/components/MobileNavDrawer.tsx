@@ -13,7 +13,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, X } from "./Icons";
 import { BrandLogo } from "./BrandLogo";
 import { NAV_ITEMS, resolveActiveIndex } from "./SiteNav";
 
@@ -207,7 +207,7 @@ export function MobileNavDrawer() {
         aria-label="Abrir menú de navegación"
         aria-expanded={isOpen}
         aria-controls="mobile-nav-drawer"
-        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200 transition active:scale-92 hover:border-white/30 hover:bg-white/10 hover:text-white cursor-pointer lg:hidden"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/6 text-slate-200 backdrop-blur-md transition active:scale-92 hover:border-white/25 hover:bg-white/12 hover:text-white cursor-pointer lg:hidden"
       >
         <Menu className="h-4.5 w-4.5" />
       </button>
@@ -248,21 +248,21 @@ export function MobileNavDrawer() {
                 transform: `translate3d(${translatePercent}%, 0, 0)`,
               }}
               className={[
-                "relative flex h-full w-72 max-w-[82vw] flex-col border-r border-white/10 bg-[#080a10] shadow-2xl will-change-transform",
+                "relative flex h-full w-76 max-w-[84vw] flex-col border-r border-white/10 bg-[#080a10] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] shadow-2xl will-change-transform",
                 isDragging
                   ? "transition-none"
                   : "transition-transform duration-320 ease-[cubic-bezier(0.22,1,0.36,1)]",
               ].join(" ")}
             >
               {/* Cabecera del panel */}
-              <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3.5">
+              <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
                 <Link
                   href="/"
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center gap-2.5 min-w-0 active:opacity-80 transition"
+                  className="flex min-h-11 items-center gap-2.5 min-w-0 active:opacity-80 transition"
                 >
                   <BrandLogo size="md" className="shrink-0" />
-                  <span className="truncate text-base font-bold tracking-tight text-white">
+                  <span className="font-heading truncate text-base font-bold tracking-tight text-white">
                     CareMoji
                   </span>
                 </Link>
@@ -271,9 +271,9 @@ export function MobileNavDrawer() {
                   type="button"
                   onClick={() => setIsOpen(false)}
                   aria-label="Cerrar menú de navegación"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-400 transition active:scale-90 hover:border-white/25 hover:bg-white/10 hover:text-white cursor-pointer"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-400 transition active:scale-90 hover:border-white/25 hover:bg-white/10 hover:text-white cursor-pointer"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-4.5 w-4.5" />
                 </button>
               </div>
 
@@ -297,7 +297,7 @@ export function MobileNavDrawer() {
                         className={[
                           "flex items-center gap-3 rounded-2xl border px-3 py-2.5 transition active:scale-[0.98]",
                           isActive
-                            ? "border-indigo-400/40 bg-indigo-500/15 text-white shadow-sm"
+                            ? "caremoji-accent-surface border-white/25 text-white shadow-sm"
                             : "border-transparent bg-transparent text-slate-300 hover:border-white/10 hover:bg-white/5 hover:text-white",
                         ].join(" ")}
                       >
@@ -305,7 +305,7 @@ export function MobileNavDrawer() {
                           className={[
                             "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border",
                             isActive
-                              ? "border-indigo-400/40 bg-indigo-500/20 text-indigo-300"
+                              ? "caremoji-accent-bg border-transparent shadow-sm"
                               : "border-white/10 bg-white/5 text-slate-400",
                           ].join(" ")}
                         >

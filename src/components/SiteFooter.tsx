@@ -17,8 +17,8 @@ export function SiteFooter({
   sectionLabel = "Clasificación visual de advertencias de contenido",
 }: SiteFooterProps) {
   return (
-    <footer className="mt-14 border-t border-white/10 bg-slate-950/90">
-      <div className="w-full flex flex-col items-center justify-between gap-4 px-4 py-6 text-xs text-slate-400 md:flex-row sm:px-6 lg:px-10 xl:px-12">
+    <footer className="mt-16 border-t border-white/10 bg-slate-950/90 pb-[env(safe-area-inset-bottom)]">
+      <div className="hig-container flex flex-col items-center justify-between gap-4 py-7 text-xs text-slate-400 md:flex-row">
         <div className="flex flex-col items-center gap-1.5 text-center md:flex-row md:gap-2.5 md:text-left">
           <span className="inline-flex items-center gap-2">
             <BrandLogo size="sm" />

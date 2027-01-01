@@ -1,9 +1,13 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), "Inter", "Segoe UI", system-ui, -apple-system,
+  --font-sans: var(--font-nunito), "Nunito", "Segoe UI", system-ui, -apple-system,
     BlinkMacSystemFont, sans-serif;
+  --font-heading: var(--font-quicksand), "Quicksand", system-ui, sans-serif;
   --font-quicksand: var(--font-quicksand), "Quicksand", system-ui, sans-serif;
+  --font-nunito: var(--font-nunito), "Nunito", system-ui, sans-serif;
+  --font-emphasis: var(--font-fredoka), "Fredoka", system-ui, sans-serif;
+  --font-fredoka: var(--font-fredoka), "Fredoka", system-ui, sans-serif;
 }
 
 :root {
@@ -43,8 +47,157 @@ a,
   touch-action: pan-x pan-y;
 }
 
-.font-quicksand {
-  font-family: var(--font-quicksand);
+/* Acentos multicolor CareMoji (4 niveles de intensidad: esmeralda → ámbar → naranja → carmesí) */
+.caremoji-accent-bg {
+  background: linear-gradient(
+    135deg,
+    #10b981 0%,
+    #facc15 35%,
+    #f97316 68%,
+    #f43f5e 100%
+  );
+  color: #0b0e16;
+  box-shadow: 0 6px 20px -6px rgba(249, 115, 22, 0.45);
+}
+
+.caremoji-accent-surface {
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.3) 0%,
+    rgba(250, 204, 21, 0.26) 35%,
+    rgba(249, 115, 22, 0.3) 68%,
+    rgba(244, 63, 94, 0.34) 100%
+  );
+}
+
+.caremoji-accent-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #10b981 14%,
+    #facc15 40%,
+    #f97316 66%,
+    #f43f5e 86%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.42);
+}
+
+.caremoji-accent-dot {
+  background: linear-gradient(
+    135deg,
+    #10b981 0%,
+    #facc15 36%,
+    #f97316 68%,
+    #f43f5e 100%
+  );
+}
+
+.caremoji-accent-text {
+  background: linear-gradient(
+    90deg,
+    #34d399 0%,
+    #fde047 36%,
+    #fb923c 68%,
+    #fb7185 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.light .caremoji-accent-text {
+  background: linear-gradient(
+    90deg,
+    #059669 0%,
+    #d97706 38%,
+    #ea580c 70%,
+    #e11d48 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.light .caremoji-accent-surface {
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.24) 0%,
+    rgba(245, 158, 11, 0.24) 35%,
+    rgba(249, 115, 22, 0.24) 68%,
+    rgba(244, 63, 94, 0.26) 100%
+  );
+}
+
+html.light .caremoji-accent-line {
+  box-shadow: 0 1px 10px rgba(249, 115, 22, 0.28);
+}
+
+/* Contenedor unificado según Apple Human Interface Guidelines (Layout Margins + Safe Areas) */
+.hig-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+@media (min-width: 640px) {
+  .hig-container {
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+    padding-right: max(1.5rem, env(safe-area-inset-right));
+  }
+}
+
+@media (min-width: 1024px) {
+  .hig-container {
+    padding-left: max(2.5rem, env(safe-area-inset-left));
+    padding-right: max(2.5rem, env(safe-area-inset-right));
+  }
+}
+
+@media (min-width: 1280px) {
+  .hig-container {
+    padding-left: max(3rem, env(safe-area-inset-left));
+    padding-right: max(3rem, env(safe-area-inset-right));
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  p {
+    font-family: var(--font-nunito);
+  }
+
+  strong,
+  b,
+  em,
+  mark,
+  blockquote {
+    font-family: var(--font-emphasis);
+  }
+}
+
+.font-quicksand,
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-nunito {
+  font-family: var(--font-nunito);
+}
+
+.font-fredoka,
+.font-emphasis {
+  font-family: var(--font-emphasis);
 }
 
 .no-scrollbar {
@@ -122,27 +275,27 @@ a,
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding: 4px;
+  padding: 3px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    0 10px 28px -10px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .caremoji-nav-slider {
   position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 4px;
-  width: calc((100% - 8px) / 4);
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 4);
   border-radius: 9999px;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.96);
   box-shadow:
-    0 3px 12px rgba(0, 0, 0, 0.22),
-    0 1px 4px rgba(0, 0, 0, 0.12);
-  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    0 4px 14px rgba(0, 0, 0, 0.28),
+    0 1px 3px rgba(0, 0, 0, 0.15);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 0;
   pointer-events: none;
 }
@@ -174,7 +327,7 @@ a,
   }
   50% {
     box-shadow:
-      0 5px 20px rgba(99, 102, 241, 0.38),
+      0 5px 20px rgba(249, 115, 22, 0.28),
       0 2px 8px rgba(0, 0, 0, 0.18);
   }
   100% {
@@ -193,7 +346,7 @@ a,
 }
 
 .caremoji-nav-item-active {
-  color: #4f46e5;
+  color: #0b0e16;
 }
 
 html.light .caremoji-nav-group {
@@ -517,7 +670,7 @@ html.light .caremoji-marquee-tile:hover {
   0% {
     opacity: 0;
     clip-path: inset(0 100% 0 0 round 16px);
-    transform: translate3d(-20px, 0, 0);
+    transform: translate3d(-14px, 0, 0);
   }
   100% {
     opacity: 1;
@@ -529,22 +682,36 @@ html.light .caremoji-marquee-tile:hover {
 @keyframes barRtveItemIn {
   0% {
     opacity: 0;
-    transform: translate3d(-14px, 0, 0);
+    transform: translate3d(-10px, 0, 0) scale(0.94);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 @keyframes barRtveBubbleIn {
   0% {
     opacity: 0;
-    transform: translate3d(-14px, 0, 0) scale(0.84);
+    transform: translate3d(-10px, 4px, 0) scale(0.88);
   }
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes barRtveCircleNormal {
+  0% {
+    opacity: 0;
+    transform: translate3d(-28%, 0, 0) scaleX(0.45);
+  }
+  28% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleX(1);
   }
 }
 
@@ -570,17 +737,23 @@ html.light .caremoji-marquee-tile:hover {
 }
 
 .animate-bar-rtve-in {
-  animation: barRtveIn 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: barRtveIn 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
   will-change: transform, opacity, clip-path;
 }
 
 .animate-bar-rtve-item-in {
-  animation: barRtveItemIn 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: barRtveItemIn 580ms cubic-bezier(0.16, 1, 0.3, 1) both;
   will-change: transform, opacity;
 }
 
 .animate-bar-rtve-bubble-in {
-  animation: barRtveBubbleIn 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: barRtveBubbleIn 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-bar-rtve-circle-normal {
+  transform-origin: left center;
+  animation: barRtveCircleNormal 960ms cubic-bezier(0.16, 1, 0.3, 1) both;
   will-change: transform, opacity;
 }
 
@@ -595,8 +768,14 @@ html.light .caremoji-marquee-tile:hover {
   }
   100% {
     opacity: 1;
-    clip-path: polygon(0 0, 114% 0, 100% 100%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
     transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (min-width: 640px) {
+  .atresmedia-brand-cut {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
   }
 }
 
@@ -693,11 +872,21 @@ html.light .bg-\[\#080a10\] {
   background-color: #eaf0f7;
 }
 
+html.light .bg-\[\#080a10\]\/80,
 html.light .bg-\[\#080a10\]\/90,
+html.light .bg-\[\#080a10\]\/94,
 html.light .bg-\[\#080a10\]\/95,
 html.light .bg-\[\#080a10\]\/96 {
-  background-color: rgba(248, 250, 252, 0.94);
-  backdrop-filter: blur(12px);
+  background-color: rgba(248, 250, 252, 0.86);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+html.light .caremoji-marquee-content::before {
+  background-image: linear-gradient(90deg, #f8fafc, transparent);
+}
+
+html.light .caremoji-marquee-content::after {
+  background-image: linear-gradient(-90deg, #f8fafc, transparent);
 }
 
 /* Tarjetas y contenedores principales (blanco roto suave sin deslumbrar) */
@@ -705,6 +894,7 @@ html.light .bg-\[\#0f131d\],
 html.light .bg-\[\#0f131d\]\/60,
 html.light .bg-\[\#0f131d\]\/70,
 html.light .bg-slate-950:not(.keep-dark):not(.keep-dark *),
+html.light .bg-slate-950\/96:not(.keep-dark):not(.keep-dark *),
 html.light .bg-slate-950\/98:not(.keep-dark):not(.keep-dark *),
 html.light .bg-slate-900\/80:not(.keep-dark):not(.keep-dark *),
 html.light .bg-slate-900\/75:not(.keep-dark):not(.keep-dark *),
@@ -733,12 +923,15 @@ html.light .bg-black\/25:not(.keep-dark):not(.keep-dark *) {
   background-color: #e9eff6;
 }
 
+html.light .bg-white\/2:not(.keep-dark):not(.keep-dark *),
 html.light .bg-white\/3:not(.keep-dark):not(.keep-dark *),
 html.light .bg-white\/4:not(.keep-dark):not(.keep-dark *),
 html.light .bg-white\/\[0\.03\]:not(.keep-dark):not(.keep-dark *),
 html.light .bg-white\/\[0\.04\]:not(.keep-dark):not(.keep-dark *),
 html.light .bg-white\/5:not(.keep-dark):not(.keep-dark *),
+html.light .bg-white\/6:not(.keep-dark):not(.keep-dark *),
 html.light .bg-white\/\[0\.06\]:not(.keep-dark):not(.keep-dark *),
+html.light .bg-white\/8:not(.keep-dark):not(.keep-dark *),
 html.light .bg-white\/\[0\.08\]:not(.keep-dark):not(.keep-dark *),
 html.light .bg-white\/10:not(.keep-dark):not(.keep-dark *),
 html.light .bg-white\/12:not(.keep-dark):not(.keep-dark *),
@@ -747,6 +940,7 @@ html.light .bg-white\/15:not(.keep-dark):not(.keep-dark *) {
 }
 
 /* Bordes adicionales */
+html.light .border-white\/8:not(.keep-dark):not(.keep-dark *),
 html.light .border-white\/12:not(.keep-dark):not(.keep-dark *) {
   border-color: rgba(15, 23, 42, 0.13);
 }
@@ -806,8 +1000,20 @@ html.light .hover\:border-white\/30:hover:not(.keep-dark):not(.keep-dark *) {
 }
 
 /* Textos neutros */
-html.light .text-white:not(.keep-dark):not(.keep-dark *):not(.bg-indigo-500):not(.bg-emerald-500):not(.bg-rose-500):not(.bg-amber-500) {
+html.light .text-white:not(.keep-dark):not(.keep-dark *):not(.bg-indigo-500):not(.bg-emerald-500):not(.bg-rose-500):not(.bg-amber-500),
+html.light .text-white\/90:not(.keep-dark):not(.keep-dark *),
+html.light .text-white\/85:not(.keep-dark):not(.keep-dark *),
+html.light .text-white\/80:not(.keep-dark):not(.keep-dark *) {
   color: #0f172a;
+}
+
+html.light .text-white\/75:not(.keep-dark):not(.keep-dark *),
+html.light .text-white\/70:not(.keep-dark):not(.keep-dark *) {
+  color: #334155;
+}
+
+html.light .caremoji-accent-bg {
+  color: #0b0e16;
 }
 
 html.light .hover\:text-white:hover:not(.keep-dark):not(.keep-dark *):not(.bg-indigo-500):not(.bg-emerald-500):not(.bg-rose-500) {
@@ -815,7 +1021,8 @@ html.light .hover\:text-white:hover:not(.keep-dark):not(.keep-dark *):not(.bg-in
 }
 
 html.light .text-slate-100:not(.keep-dark):not(.keep-dark *),
-html.light .text-slate-200:not(.keep-dark):not(.keep-dark *) {
+html.light .text-slate-200:not(.keep-dark):not(.keep-dark *),
+html.light .text-slate-200\/90:not(.keep-dark):not(.keep-dark *) {
   color: #1e293b;
 }
 
@@ -836,28 +1043,30 @@ html.light .placeholder-slate-500::placeholder {
   color: #64748b;
 }
 
-/* Textos de acento adaptados a contraste claro */
+/* Textos de acento adaptados a contraste claro (WCAG AA/AAA sobre cajas tintadas) */
 html.light .text-emerald-100:not(.keep-dark):not(.keep-dark *),
 html.light .text-emerald-200:not(.keep-dark):not(.keep-dark *),
 html.light .text-emerald-300:not(.keep-dark):not(.keep-dark *) {
-  color: #047857;
+  color: #065f46;
 }
 
 html.light .text-amber-100:not(.keep-dark):not(.keep-dark *),
+html.light .text-amber-100\/90:not(.keep-dark):not(.keep-dark *),
 html.light .text-amber-200:not(.keep-dark):not(.keep-dark *),
+html.light .text-amber-200\/90:not(.keep-dark):not(.keep-dark *),
 html.light .text-amber-300:not(.keep-dark):not(.keep-dark *) {
-  color: #b45309;
+  color: #92400e;
 }
 
 html.light .text-orange-200:not(.keep-dark):not(.keep-dark *),
 html.light .text-orange-300:not(.keep-dark):not(.keep-dark *) {
-  color: #c2410c;
+  color: #9a3412;
 }
 
 html.light .text-rose-100:not(.keep-dark):not(.keep-dark *),
 html.light .text-rose-200:not(.keep-dark):not(.keep-dark *),
 html.light .text-rose-300:not(.keep-dark):not(.keep-dark *) {
-  color: #be123c;
+  color: #9f1239;
 }
 
 html.light .text-indigo-100:not(.keep-dark):not(.keep-dark *),

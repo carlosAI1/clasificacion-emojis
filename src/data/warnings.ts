@@ -24,7 +24,7 @@ export const MEDIA_TYPES: MediaTypeConfig[] = [
     singularLabel: "Película",
     emoji: "🎬",
     creatorLabel: "Dirección",
-    accentClass: "bg-indigo-500/15 text-indigo-300 border-indigo-400/30",
+    accentClass: "bg-emerald-500/15 text-emerald-300 border-emerald-400/30",
   },
   {
     id: "series",
@@ -56,7 +56,7 @@ export const MEDIA_TYPES: MediaTypeConfig[] = [
     singularLabel: "Cómic",
     emoji: "💥",
     creatorLabel: "Guion / Arte",
-    accentClass: "bg-violet-500/15 text-violet-300 border-violet-400/30",
+    accentClass: "bg-orange-500/15 text-orange-300 border-orange-400/30",
   },
 ];
 
