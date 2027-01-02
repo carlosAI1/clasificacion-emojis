@@ -45,7 +45,7 @@ export default function OpenGraphImage() {
             right: 0,
             height: 8,
             background:
-              "linear-gradient(90deg, #34d399 0%, #fbbf24 35%, #f97316 68%, #f43f5e 100%)",
+              "linear-gradient(90deg, #34d399 0%, #fbbf24 22%, #f97316 44%, #f43f5e 64%, #a855f7 82%, #3b82f6 100%)",
           }}
         />
 

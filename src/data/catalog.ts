@@ -391,6 +391,88 @@ export const INITIAL_CATALOG: MediaWork[] = [
       },
     ],
   },
+  {
+    id: "cine-spiderman-nuevo-universo",
+    title: "Spider-Man: Un nuevo universo",
+    mediaType: "cine",
+    year: 2018,
+    creator: "Bob Persichetti, Peter Ramsey & Rodney Rothman",
+    studio: "Sony Pictures Animation",
+    genre: "Animación / Superhéroes",
+    ageGuidance: "7",
+    synopsis:
+      "Tras ser mordido por una araña radiactiva en Brooklyn, Miles Morales descubre la existencia del multiverso y une fuerzas con versiones alternativas de Spider-Man para detener un colisionador dimensional.",
+    accentGradient: "from-red-950 via-amber-950/75 to-indigo-950",
+    posterUrl: "/works/cine-spiderman-nuevo-universo-poster.png",
+    warnings: [
+      {
+        warningId: "estimulos",
+        intensity: 3,
+        note: "Efectos glitch frecuentes, destellos de neón, cambios de fotogramas y ritmo visual muy intenso.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 1,
+        note: "Combates estilizados de acción superheroica con estética de cómic sin sangre gráfica.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 2,
+        note: "Pérdidas trágicas relevantes para el protagonista y duelo familiar.",
+      },
+      {
+        warningId: "terror",
+        intensity: 1,
+        note: "Persecuciones tensas y villanos imponentes en escenas nocturnas.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 1,
+        note: "Presión adolescente, sensación de no encajar y dudas sobre la propia identidad.",
+      },
+    ],
+  },
+  {
+    id: "cine-avatar-aang-2026",
+    title: "Avatar Aang: La leyenda de Aang",
+    mediaType: "cine",
+    year: 2026,
+    creator: "Lauren Montgomery, Steve Ahn & William Mata",
+    studio: "Avatar Studios / Paramount",
+    genre: "Animación / Fantasía / Aventura",
+    ageGuidance: "12",
+    synopsis:
+      "Años después del final de la Guerra de los Cien Años, un Aang joven adulto y el Equipo Avatar emprenden una nueva misión global tras descubrir una antigua pista ligada al destino de los Nómadas Aire.",
+    accentGradient: "from-cyan-950 via-amber-950/70 to-slate-950",
+    posterUrl: "/works/cine-avatar-aang-2026-poster.jpg",
+    warnings: [
+      {
+        warningId: "violencia",
+        intensity: 2,
+        note: "Combates dinámicos de artes marciales y control elemental con alto riesgo físico.",
+      },
+      {
+        warningId: "guerra",
+        intensity: 2,
+        note: "Tensiones geopolíticas de posguerra, insurgencia y consecuencias del genocidio de los Nómadas Aire.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 2,
+        note: "Peso emocional del legado del Avatar, pérdida cultural y carga de responsabilidad.",
+      },
+      {
+        warningId: "estimulos",
+        intensity: 2,
+        note: "Destellos luminosos intensos en el Estado Avatar y batallas elementales.",
+      },
+      {
+        warningId: "terror",
+        intensity: 1,
+        note: "Momentos de amenaza sobrenatural y suspense dramático.",
+      },
+    ],
+  },
 
   // ==================== SERIES ====================
   {
@@ -914,6 +996,202 @@ export const INITIAL_CATALOG: MediaWork[] = [
       },
     ],
   },
+  {
+    id: "series-avatar-aang",
+    title: "Avatar: La leyenda de Aang",
+    mediaType: "series",
+    year: 2005,
+    creator: "Michael Dante DiMartino & Bryan Konietzko",
+    studio: "Nickelodeon Animation",
+    genre: "Animación / Fantasía / Aventura",
+    ageGuidance: "7",
+    synopsis:
+      "Tras permanecer cien años congelado en un iceberg, el joven maestro aire Aang debe dominar los cuatro elementos junto a Katara y Sokka para restaurar el equilibrio en un mundo devastado por la Nación del Fuego.",
+    accentGradient: "from-amber-950 via-sky-950/75 to-orange-950",
+    posterUrl: "/works/series-avatar-aang-poster.jpg",
+    backdropUrl: "/works/series-avatar-aang-backdrop.jpg",
+    warnings: [
+      {
+        warningId: "guerra",
+        intensity: 2,
+        note: "Conflicto bélico global, ocupación militar, refugiados y secuelas del exterminio de los Nómadas Aire.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 2,
+        note: "Combates frecuentes de artes marciales y control elemental con acción intensa sin gore.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 2,
+        note: "Maltrato paterno, manipulación familiar y cicatrices emocionales graves en personajes clave.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 2,
+        note: "Culpa del superviviente, duelo, crisis de identidad y colapso emocional en la recta final.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 2,
+        note: "Pérdidas familiares, menciones de genocidio y muertes dramáticas fuera de plano.",
+      },
+      {
+        warningId: "terror",
+        intensity: 1,
+        note: "Criaturas espirituales inquietantes y episodios puntuales de atmósfera sombría.",
+      },
+    ],
+  },
+  {
+    id: "series-leyenda-korra",
+    title: "La leyenda de Korra",
+    mediaType: "series",
+    year: 2012,
+    creator: "Michael Dante DiMartino & Bryan Konietzko",
+    studio: "Nickelodeon Animation",
+    genre: "Animación / Fantasía / Acción",
+    ageGuidance: "7 → 12",
+    synopsis:
+      "Setenta años después de Aang, la impulsiva Avatar Korra llega a Ciudad República para dominar el aire control mientras afronta revoluciones políticas, crisis espirituales y rivales ideológicos cada vez más peligrosos.",
+    accentGradient: "from-sky-950 via-amber-950/70 to-indigo-950",
+    posterUrl: "/works/series-leyenda-korra-poster.jpg",
+    backdropUrl: "/works/series-leyenda-korra-backdrop.jpg",
+    toneShiftNote:
+      "Empieza como aventura juvenil urbana y evoluciona en los Libros 3 y 4 hacia conflictos políticos graves, secuelas psicológicas postraumáticas y amenazas letales.",
+    warnings: [
+      {
+        warningId: "violencia",
+        intensity: 2,
+        note: "Combates elementales de alto impacto, asaltos urbanos y enfrentamientos cuerpo a cuerpo más duros.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 3,
+        note: "Trastorno de estrés postraumático, depresión, alucinaciones y larga recuperación física y emocional.",
+      },
+      {
+        warningId: "guerra",
+        intensity: 2,
+        note: "Terrorismo ideológico, guerra civil, golpes de estado y armas espirituales de destrucción masiva.",
+      },
+      {
+        warningId: "tortura",
+        intensity: 2,
+        note: "Envenenamiento deliberado y sometimiento físico severo en el clímax del Libro 3.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 2,
+        note: "Muertes explícitas para una serie animada juvenil, asesinatos políticos y sacrificios.",
+      },
+      {
+        warningId: "terror",
+        intensity: 2,
+        note: "Escenas opresivas, amenazas de asfixia y pesadillas derivadas del trauma.",
+      },
+      {
+        warningId: "picante",
+        intensity: 1,
+        note: "Romances adolescentes, triángulos amorosos y besos.",
+      },
+    ],
+    segments: [
+      {
+        id: "korra-l1-l2",
+        label: "Libros 1–2",
+        subtitle: "Aire y Espíritus (Aventura juvenil y conflicto urbano)",
+        ageGuidance: "7",
+        warnings: [
+          {
+            warningId: "violencia",
+            intensity: 2,
+            note: "Combates deportivos y enfrentamientos contra los Igualitarios y espíritus oscuros.",
+          },
+          {
+            warningId: "guerra",
+            intensity: 2,
+            note: "Revuelta política en Ciudad República y tensión entre las Tribus Agua.",
+          },
+          {
+            warningId: "terror",
+            intensity: 1,
+            note: "Amenaza de perder el control elemental y espíritus inquietantes.",
+          },
+          {
+            warningId: "picante",
+            intensity: 1,
+            note: "Romances juveniles y tensiones sentimentales en el equipo.",
+          },
+        ],
+      },
+      {
+        id: "korra-l3-l4",
+        label: "Libros 3–4",
+        subtitle: "Cambio y Equilibrio (Tono dramático y postraumático)",
+        ageGuidance: "12",
+        warnings: [
+          {
+            warningId: "salud_mental",
+            intensity: 3,
+            note: "Retrato profundo del TEPT, miedo paralizante, aislamiento y rehabilitación.",
+          },
+          {
+            warningId: "violencia",
+            intensity: 2,
+            note: "Combates letales contra el Loto Rojo y batallas militares con mechas.",
+          },
+          {
+            warningId: "tortura",
+            intensity: 2,
+            note: "Envenenamiento forzado y sufrimiento físico prolongado.",
+          },
+          {
+            warningId: "muerte",
+            intensity: 2,
+            note: "Asesinatos en pantalla insinuados con dureza y bajas durante la guerra.",
+          },
+          {
+            warningId: "guerra",
+            intensity: 2,
+            note: "Dictadura expansionista, campos de reeducación y superarma espiritual.",
+          },
+          {
+            warningId: "terror",
+            intensity: 2,
+            note: "Secuencias angustiosas de asfixia y visiones traumáticas.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "series-bob-esponja",
+    title: "Bob Esponja",
+    mediaType: "series",
+    year: 1999,
+    creator: "Stephen Hillenburg",
+    studio: "Nickelodeon Animation",
+    genre: "Animación / Comedia / Familiar",
+    ageGuidance: "TP",
+    synopsis:
+      "Las disparatadas aventuras submarinas de una optimista esponja marina que vive en una piña en Fondo de Bikini, trabaja en el Crustáceo Crujiente y mete en líos a su mejor amigo Patricio y a su vecino Calamardo.",
+    accentGradient: "from-yellow-950 via-cyan-950/80 to-sky-950",
+    posterUrl: "/works/series-bob-esponja-poster.jpg",
+    backdropUrl: "/works/series-bob-esponja-backdrop.jpg",
+    warnings: [
+      {
+        warningId: "estimulos",
+        intensity: 1,
+        note: "Ritmo cómico frenético, cambios bruscos de expresión y colores muy saturados.",
+      },
+      {
+        warningId: "terror",
+        intensity: 1,
+        note: "Primeros planos grotescos humorísticos y sustos cómicos muy suaves (como el Holandés Errante).",
+      },
+    ],
+  },
 
   // ==================== NOVELAS ====================
   {
@@ -1177,63 +1455,43 @@ export const INITIAL_CATALOG: MediaWork[] = [
     ],
   },
   {
-    id: "novelas-1984",
-    title: "1984",
+    id: "novelas-guerra-mundos",
+    title: "La guerra de los mundos",
     mediaType: "novelas",
-    year: 1949,
-    creator: "George Orwell",
-    studio: "Secker & Warburg",
-    genre: "Distopía política",
-    ageGuidance: "16",
+    year: 1898,
+    creator: "H. G. Wells",
+    studio: "William Heinemann / Austral",
+    genre: "Ciencia ficción / Invasión alienígena",
+    ageGuidance: "12",
     synopsis:
-      "Bajo la vigilancia total del Gran Hermano, Winston Smith intenta preservar su pensamiento libre y un amor prohibido en Oceanía.",
-    accentGradient: "from-red-950/90 via-zinc-900 to-stone-950",
-    posterUrl: "/works/novelas-1984-poster.jpg",
+      "Un narrador anónimo relata el pánico, la destrucción y la lucha por sobrevivir en la Inglaterra victoriana cuando gigantescos trípodes marcianos descienden del cielo para conquistar la Tierra.",
+    accentGradient: "from-orange-950 via-red-950/75 to-stone-950",
+    posterUrl: "/works/novelas-guerra-mundos-poster.jpg",
     warnings: [
       {
         warningId: "guerra",
         intensity: 3,
-        note: "Estado totalitario, propaganda bélica permanente y vigilancia extrema.",
+        note: "Invasión a gran escala, bombardeos con humo negro, destrucción de ciudades y colapso militar.",
       },
       {
-        warningId: "abuso",
-        intensity: 4,
-        note: "Lavado de cerebro psicológico y opresión total en la recta final.",
-      },
-      {
-        warningId: "tortura",
-        intensity: 4,
-        note: "Tortura física y psicológica sistemática en el Ministerio del Amor (Habitación 101).",
-      },
-      {
-        warningId: "secuestro_esclavitud",
+        warningId: "muerte",
         intensity: 3,
-        note: "Detención arbitraria y cautiverio prolongado bajo vigilancia estatal.",
+        note: "Pérdidas masivas de población, escenas de devastación y cadáveres descritos con sobriedad.",
+      },
+      {
+        warningId: "terror",
+        intensity: 2,
+        note: "Tensión constante por los trípodes marcianos, encierro claustrofóbico y amenaza extraterrestre.",
       },
       {
         warningId: "violencia",
-        intensity: 3,
-        note: "Interrogatorios brutales y descripciones de castigos corporales.",
+        intensity: 2,
+        note: "Rayos calóricos incineradores, estampidas humanas y enfrentamientos desesperados.",
       },
       {
         warningId: "salud_mental",
-        intensity: 3,
-        note: "Paranoia constante, quiebre de la identidad y desesperanza.",
-      },
-      {
-        warningId: "sexual",
         intensity: 2,
-        note: "Encuentros íntimos descritos como acto de rebelión.",
-      },
-      {
-        warningId: "desnudez",
-        intensity: 1,
-        note: "Desnudez breve descrita en encuentros privados.",
-      },
-      {
-        warningId: "picante",
-        intensity: 2,
-        note: "Deseo prohibido y encuentros pasionales cargados de tensión.",
+        note: "Pánico colectivo, crisis nerviosa de supervivientes y sensación de vulnerabilidad absoluta.",
       },
     ],
   },

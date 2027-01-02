@@ -47,7 +47,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
               borderRadius: "999px",
               marginBottom: "24px",
               background:
-                "linear-gradient(90deg, #10b981 0%, #facc15 35%, #f97316 68%, #f43f5e 100%)",
+                "linear-gradient(90deg, #10b981 0%, #facc15 22%, #f97316 44%, #f43f5e 64%, #a855f7 82%, #3b82f6 100%)",
             }}
           />
           <h1 style={{ margin: 0, fontSize: "24px", fontWeight: 700 }}>
@@ -92,13 +92,13 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
                 minHeight: "44px",
                 padding: "10px 20px",
                 borderRadius: "12px",
-                border: "none",
+                border: "1.5px solid transparent",
                 fontWeight: 700,
                 fontSize: "14px",
-                color: "#0b0e16",
+                color: "#f8fafc",
                 cursor: "pointer",
                 background:
-                  "linear-gradient(135deg, #10b981 0%, #facc15 35%, #f97316 68%, #f43f5e 100%)",
+                  "linear-gradient(#0f131d, #0f131d) padding-box, linear-gradient(135deg, #10b981 0%, #facc15 22%, #f97316 44%, #f43f5e 64%, #a855f7 82%, #3b82f6 100%) border-box",
               }}
             >
               Reintentar

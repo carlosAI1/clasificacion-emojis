@@ -33,6 +33,58 @@ interface WorkDetailModalProps {
   onClose: () => void;
 }
 
+interface ToneToken {
+  hex: string;
+  rgb: string;
+  neutral?: boolean;
+}
+
+const WORK_TONE_TOKENS: Record<string, ToneToken> = {
+  amber: { hex: "#f59e0b", rgb: "245, 158, 11" },
+  orange: { hex: "#f97316", rgb: "249, 115, 22" },
+  yellow: { hex: "#facc15", rgb: "250, 204, 21" },
+  red: { hex: "#ef4444", rgb: "239, 68, 68" },
+  rose: { hex: "#f43f5e", rgb: "244, 63, 94" },
+  fuchsia: { hex: "#d946ef", rgb: "217, 70, 239" },
+  purple: { hex: "#a855f7", rgb: "168, 85, 247" },
+  violet: { hex: "#8b5cf6", rgb: "139, 92, 246" },
+  indigo: { hex: "#6366f1", rgb: "99, 102, 241" },
+  blue: { hex: "#3b82f6", rgb: "59, 130, 246" },
+  sky: { hex: "#38bdf8", rgb: "56, 189, 248" },
+  cyan: { hex: "#06b6d4", rgb: "6, 182, 212" },
+  teal: { hex: "#14b8a6", rgb: "20, 184, 166" },
+  emerald: { hex: "#10b981", rgb: "16, 185, 129" },
+  slate: { hex: "#94a3b8", rgb: "148, 163, 184", neutral: true },
+  zinc: { hex: "#a1a1aa", rgb: "161, 161, 170", neutral: true },
+  stone: { hex: "#a8a29e", rgb: "168, 162, 158", neutral: true },
+  neutral: { hex: "#a3a3a3", rgb: "163, 163, 163", neutral: true },
+};
+
+function getWorkToneStyle(accentGradient: string): React.CSSProperties {
+  const matches = Array.from(
+    accentGradient.matchAll(/(?:from|via|to)-([a-z]+)-/g),
+    (m) => WORK_TONE_TOKENS[m[1]]
+  ).filter((t): t is ToneToken => Boolean(t));
+
+  const chromatic = matches.filter((t) => !t.neutral);
+  const primary = chromatic[0] ?? matches[0] ?? WORK_TONE_TOKENS.slate;
+  const stops = matches.length >= 2 ? matches : [primary, primary];
+
+  const outlineGradient =
+    stops.length === 3
+      ? `linear-gradient(135deg, ${stops[0].hex} 0%, ${stops[1].hex} 50%, ${stops[2].hex} 100%)`
+      : `linear-gradient(135deg, ${stops[0].hex} 0%, ${stops[1].hex} 100%)`;
+
+  return {
+    "--work-outline": outlineGradient,
+    "--work-glow": `rgba(${primary.rgb}, 0.34)`,
+    "--work-tint": `rgba(${primary.rgb}, 0.14)`,
+    "--work-tint-hover": `rgba(${primary.rgb}, 0.22)`,
+    "--work-tint-light": `rgba(${primary.rgb}, 0.08)`,
+    "--work-tint-light-hover": `rgba(${primary.rgb}, 0.15)`,
+  } as React.CSSProperties;
+}
+
 export function WorkDetailModal({
   work,
   onClose,
@@ -144,6 +196,7 @@ export function WorkDetailModal({
   const media = MEDIA_TYPE_MAP[work.mediaType];
   const maxIntensity = getMaxIntensity(work.warnings);
   const maxConfig = maxIntensity ? INTENSITY_MAP[maxIntensity] : null;
+  const workToneStyle = getWorkToneStyle(work.accentGradient);
 
   const formatEmojiLine = (entries: WarningEntry[]) =>
     [...entries]
@@ -280,27 +333,31 @@ export function WorkDetailModal({
       aria-labelledby="modal-work-title"
     >
       <div
-        ref={sheetRef}
         onTouchStart={(e) => handleSheetTouchStart(e, false)}
         onTouchMove={handleSheetTouchMove}
         onTouchEnd={handleSheetTouchEnd}
         onTouchCancel={handleSheetTouchEnd}
         style={{
+          ...workToneStyle,
           transform: isDismissing
             ? "translate3d(0, 100%, 0)"
             : dragY > 0
               ? `translate3d(0, ${dragY}px, 0)`
               : undefined,
-          WebkitOverflowScrolling: "touch",
         }}
         className={[
-          "animate-modal-pop relative max-h-[92dvh] sm:max-h-[90vh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-t-3xl sm:rounded-3xl border-t sm:border border-white/15 bg-slate-950 shadow-2xl will-change-transform",
+          "animate-modal-pop caremoji-work-modal relative w-full max-w-2xl overflow-hidden rounded-t-3xl sm:rounded-3xl will-change-transform",
           isDraggingSheet
             ? "transition-none"
             : "transition-transform duration-260 ease-[cubic-bezier(0.22,1,0.36,1)]",
         ].join(" ")}
         onClick={(e) => e.stopPropagation()}
       >
+        <div
+          ref={sheetRef}
+          style={{ WebkitOverflowScrolling: "touch" }}
+          className="max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto overscroll-contain"
+        >
         {/* Header banner con fondo panorámico y póster */}
         <div
           onTouchStart={(e) => {
@@ -340,7 +397,8 @@ export function WorkDetailModal({
             type="button"
             onClick={triggerSmoothClose}
             aria-label="Cerrar detalle"
-            className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-white/15 bg-black/55 text-slate-200 backdrop-blur-xs transition active:scale-90 hover:bg-black/80 hover:text-white cursor-pointer"
+            style={{ backgroundColor: "rgba(0, 0, 0, 0.58)" }}
+            className="caremoji-work-outline absolute right-3 top-3 sm:right-4 sm:top-4 z-20 flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full text-slate-100 backdrop-blur-xs transition active:scale-90 hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -429,7 +487,7 @@ export function WorkDetailModal({
               <button
                 type="button"
                 onClick={handleCopySummary}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 sm:px-3 sm:py-1 text-xs font-medium text-slate-200 transition active:scale-95 hover:bg-white/10 cursor-pointer"
+                className="caremoji-work-outline inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 sm:px-3 sm:py-1 text-xs font-semibold transition active:scale-95 cursor-pointer"
               >
                 {copied ? (
                   <>
@@ -454,7 +512,7 @@ export function WorkDetailModal({
                   className={[
                     "shrink-0 sm:flex-1 rounded-xl px-3.5 py-2.5 sm:px-3 sm:py-2 text-xs font-semibold transition active:scale-96 cursor-pointer",
                     activeTab === "compare"
-                      ? "caremoji-accent-bg font-bold shadow"
+                      ? "caremoji-work-outline font-bold shadow"
                       : "text-slate-300 hover:bg-white/5 hover:text-white",
                   ].join(" ")}
                 >
@@ -469,7 +527,7 @@ export function WorkDetailModal({
                     className={[
                       "shrink-0 rounded-xl px-3.5 py-2.5 sm:px-3 sm:py-2 text-xs font-semibold transition active:scale-96 cursor-pointer",
                       activeTab === seg.id
-                        ? "bg-white/15 text-white"
+                        ? "caremoji-work-outline font-bold shadow"
                         : "text-slate-400 hover:bg-white/5 hover:text-white",
                     ].join(" ")}
                   >
@@ -712,6 +770,7 @@ export function WorkDetailModal({
               </div>
             )}
           </div>
+        </div>
         </div>
       </div>
     </div>

@@ -12,6 +12,15 @@
 
 :root {
   color-scheme: dark;
+  --caremoji-spectrum: linear-gradient(
+    135deg,
+    #10b981 0%,
+    #facc15 22%,
+    #f97316 44%,
+    #f43f5e 64%,
+    #a855f7 82%,
+    #3b82f6 100%
+  );
 }
 
 html {
@@ -47,50 +56,167 @@ a,
   touch-action: pan-x pan-y;
 }
 
-/* Acentos multicolor CareMoji (4 niveles de intensidad: esmeralda → ámbar → naranja → carmesí) */
+/* Acentos multicolor CareMoji (esmeralda → ámbar → naranja → carmesí → morado → azul) */
+:where(
+  .caremoji-accent-bg,
+  .caremoji-accent-surface,
+  .caremoji-work-modal,
+  .caremoji-work-outline
+) {
+  position: relative;
+}
+
 .caremoji-accent-bg {
-  background: linear-gradient(
-    135deg,
-    #10b981 0%,
-    #facc15 35%,
-    #f97316 68%,
-    #f43f5e 100%
-  );
-  color: #0b0e16;
-  box-shadow: 0 6px 20px -6px rgba(249, 115, 22, 0.45);
+  isolation: isolate;
+  background: rgba(15, 19, 29, 0.78);
+  border-color: transparent !important;
+  color: #f8fafc;
+  box-shadow:
+    0 6px 20px -8px rgba(168, 85, 247, 0.36),
+    0 4px 14px -6px rgba(249, 115, 22, 0.28);
+}
+
+.caremoji-accent-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: var(--caremoji-spectrum);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.caremoji-accent-bg:hover {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 8px 24px -8px rgba(168, 85, 247, 0.46),
+    0 6px 18px -6px rgba(59, 130, 246, 0.34);
 }
 
 .caremoji-accent-surface {
+  isolation: isolate;
+  background: rgba(255, 255, 255, 0.04);
+  border-color: transparent !important;
+  color: #f8fafc;
+  box-shadow: 0 4px 16px -8px rgba(168, 85, 247, 0.26);
+}
+
+.caremoji-accent-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: var(--caremoji-spectrum);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.caremoji-accent-surface:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: transparent !important;
+}
+
+/* Outline y tono dinámico por obra en el pop-up de detalle */
+.caremoji-work-modal {
+  isolation: isolate;
+  border-color: transparent !important;
   background: linear-gradient(
-    135deg,
-    rgba(16, 185, 129, 0.3) 0%,
-    rgba(250, 204, 21, 0.26) 35%,
-    rgba(249, 115, 22, 0.3) 68%,
-    rgba(244, 63, 94, 0.34) 100%
+    180deg,
+    var(--work-tint, rgba(255, 255, 255, 0.06)) 0%,
+    #020617 38%,
+    #020617 100%
   );
+  box-shadow:
+    0 24px 60px -16px rgba(0, 0, 0, 0.85),
+    0 0 38px -10px var(--work-glow, rgba(255, 255, 255, 0.16));
+}
+
+.caremoji-work-modal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: var(--work-outline, var(--caremoji-spectrum));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.caremoji-work-outline {
+  isolation: isolate;
+  background: var(--work-tint, rgba(255, 255, 255, 0.06));
+  border-color: transparent !important;
+  color: #f8fafc;
+  box-shadow: 0 6px 18px -8px var(--work-glow, rgba(255, 255, 255, 0.18));
+}
+
+.caremoji-work-outline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: var(--work-outline, var(--caremoji-spectrum));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.caremoji-work-outline:hover {
+  background: var(--work-tint-hover, rgba(255, 255, 255, 0.14));
+  border-color: transparent !important;
 }
 
 .caremoji-accent-line {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    #10b981 14%,
-    #facc15 40%,
-    #f97316 66%,
-    #f43f5e 86%,
+    #10b981 12%,
+    #facc15 28%,
+    #f97316 44%,
+    #f43f5e 60%,
+    #a855f7 76%,
+    #3b82f6 90%,
     transparent 100%
   );
-  box-shadow: 0 0 12px rgba(249, 115, 22, 0.42);
+  box-shadow:
+    0 0 12px rgba(249, 115, 22, 0.34),
+    0 0 14px rgba(168, 85, 247, 0.3),
+    0 0 14px rgba(59, 130, 246, 0.26);
 }
 
 .caremoji-accent-dot {
-  background: linear-gradient(
-    135deg,
-    #10b981 0%,
-    #facc15 36%,
-    #f97316 68%,
-    #f43f5e 100%
-  );
+  background: var(--caremoji-spectrum);
 }
 
 .caremoji-accent-text {
@@ -120,17 +246,41 @@ html.light .caremoji-accent-text {
 }
 
 html.light .caremoji-accent-surface {
+  background: rgba(255, 255, 255, 0.8);
+  color: #0f172a;
+  box-shadow: 0 4px 14px -8px rgba(15, 23, 42, 0.14);
+}
+
+html.light .caremoji-accent-surface:hover {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+html.light .caremoji-work-modal {
   background: linear-gradient(
-    135deg,
-    rgba(16, 185, 129, 0.24) 0%,
-    rgba(245, 158, 11, 0.24) 35%,
-    rgba(249, 115, 22, 0.24) 68%,
-    rgba(244, 63, 94, 0.26) 100%
+    180deg,
+    var(--work-tint-light, rgba(15, 23, 42, 0.04)) 0%,
+    #f8fafc 38%,
+    #f8fafc 100%
   );
+  box-shadow:
+    0 24px 60px -16px rgba(15, 23, 42, 0.22),
+    0 0 34px -12px var(--work-glow, rgba(15, 23, 42, 0.14));
+}
+
+html.light .caremoji-work-outline:not(.keep-dark):not(.keep-dark *) {
+  background: var(--work-tint-light, rgba(255, 255, 255, 0.86));
+  color: #0f172a;
+}
+
+html.light .caremoji-work-outline:not(.keep-dark):not(.keep-dark *):hover {
+  background: var(--work-tint-light-hover, #ffffff);
 }
 
 html.light .caremoji-accent-line {
-  box-shadow: 0 1px 10px rgba(249, 115, 22, 0.28);
+  box-shadow:
+    0 1px 10px rgba(249, 115, 22, 0.22),
+    0 1px 10px rgba(168, 85, 247, 0.2),
+    0 1px 10px rgba(59, 130, 246, 0.18);
 }
 
 /* Contenedor unificado según Apple Human Interface Guidelines (Layout Margins + Safe Areas) */
@@ -1013,7 +1163,15 @@ html.light .text-white\/70:not(.keep-dark):not(.keep-dark *) {
 }
 
 html.light .caremoji-accent-bg {
-  color: #0b0e16;
+  background: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
+  box-shadow:
+    0 6px 18px -8px rgba(168, 85, 247, 0.24),
+    0 4px 12px -6px rgba(249, 115, 22, 0.2);
+}
+
+html.light .caremoji-accent-bg:hover {
+  background: #ffffff;
 }
 
 html.light .hover\:text-white:hover:not(.keep-dark):not(.keep-dark *):not(.bg-indigo-500):not(.bg-emerald-500):not(.bg-rose-500) {
