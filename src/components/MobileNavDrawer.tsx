@@ -257,6 +257,12 @@ export function MobileNavDrawer() {
                   : "transition-transform duration-320 ease-[cubic-bezier(0.22,1,0.36,1)]",
               ].join(" ")}
             >
+              {/* Filete multicolor superior */}
+              <div
+                aria-hidden="true"
+                className="caremoji-accent-line pointer-events-none absolute inset-x-0 top-0 h-0.5"
+              />
+
               {/* Cabecera del panel */}
               <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
                 <Link
@@ -300,7 +306,7 @@ export function MobileNavDrawer() {
                         className={[
                           "flex items-center gap-3 rounded-2xl border px-3 py-2.5 transition active:scale-[0.98]",
                           isActive
-                            ? "caremoji-accent-surface border-white/25 text-white shadow-sm"
+                            ? "border-white/15 bg-white/10 text-white shadow-sm"
                             : "border-transparent bg-transparent text-slate-300 hover:border-white/10 hover:bg-white/5 hover:text-white",
                         ].join(" ")}
                       >
@@ -308,7 +314,7 @@ export function MobileNavDrawer() {
                           className={[
                             "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border",
                             isActive
-                              ? "caremoji-accent-bg border-transparent shadow-sm"
+                              ? "border-transparent bg-white text-slate-950 shadow-sm"
                               : "border-white/10 bg-white/5 text-slate-400",
                           ].join(" ")}
                         >

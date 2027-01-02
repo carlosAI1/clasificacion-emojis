@@ -20,7 +20,7 @@ import {
   getMaxIntensity,
 } from "@/data/warnings";
 import { triggerHaptic } from "@/lib/capacitor";
-import { MediaWork, WarningEntry } from "@/types/content";
+import { IntensityLevel, MediaWork, WarningEntry, WarningId } from "@/types/content";
 import { AgeBadge } from "./AgeBadge";
 import { EmojiBubble } from "./EmojiBubble";
 import {
@@ -30,6 +30,90 @@ import {
   Copy,
   X,
 } from "./Icons";
+
+interface CircularIntensityBubbleProps {
+  warningId: WarningId;
+  intensity: IntensityLevel;
+  size?: "sm" | "md";
+  delayMs?: number;
+}
+
+const RING_ANGLES = [-82, 8, 98, 188] as const;
+
+function CircularIntensityBubble({
+  warningId,
+  intensity,
+  size = "md",
+  delayMs = 0,
+}: CircularIntensityBubbleProps) {
+  const lvl = INTENSITY_MAP[intensity];
+  const outerClass = size === "md" ? "h-16 w-16" : "h-13.5 w-13.5";
+  // Retardo base para que el barrido horario comience justo tras abrirse el pop-up
+  const startDelay = 240 + delayMs;
+
+  return (
+    <div
+      className={`relative ${outerClass} shrink-0 flex items-center justify-center transition-transform duration-300 ease-out group-hover/warn:scale-108`}
+      aria-label={`Intensidad ${lvl.label} (${intensity} de 4)`}
+    >
+      <svg
+        viewBox="0 0 68 68"
+        fill="none"
+        aria-hidden="true"
+        className="animate-ring-container pointer-events-none absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover/warn:rotate-12"
+        style={{ animationDelay: `${Math.max(0, startDelay - 120)}ms` }}
+      >
+        {RING_ANGLES.map((angle, idx) => {
+          const isFilled = idx < intensity;
+          const segDelay = startDelay + idx * 140;
+          return (
+            <g key={angle} transform={`rotate(${angle} 34 34)`}>
+              {/* Pista base del segmento */}
+              <circle
+                cx="34"
+                cy="34"
+                r="30"
+                stroke="rgba(148, 163, 184, 0.22)"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                strokeDasharray="36 153"
+              />
+              {/* Arco iluminado en barrido horario secuencial según nivel (1..4) */}
+              {isFilled && (
+                <circle
+                  cx="34"
+                  cy="34"
+                  r="30"
+                  stroke={lvl.accentHex}
+                  strokeWidth="3.85"
+                  strokeLinecap="round"
+                  strokeDasharray="36 153"
+                  className="animate-ring-segment"
+                  style={{
+                    animationDelay: `${segDelay}ms, ${segDelay + 600}ms`,
+                    filter: `drop-shadow(0 0 5px ${lvl.accentHex}88)`,
+                  }}
+                />
+              )}
+            </g>
+          );
+        })}
+      </svg>
+
+      <div
+        className="animate-ring-bubble"
+        style={{ animationDelay: `${startDelay - 60}ms` }}
+      >
+        <EmojiBubble
+          warningId={warningId}
+          intensity={intensity}
+          size={size}
+          showTooltip={false}
+        />
+      </div>
+    </div>
+  );
+}
 
 interface WorkDetailModalProps {
   work: MediaWork | null;
@@ -557,14 +641,55 @@ export function WorkDetailModal({
         </div>
 
         {/* Content */}
-        <div className="p-4 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:p-6 space-y-4 sm:space-y-6">
+        <div className="p-4 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:p-6 space-y-5">
+          {/* Resumen rápido + acción copiar */}
+          <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-white/10 bg-slate-900/55 px-3.5 py-2.5">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="font-semibold text-white">
+                {listToDisplay.length}{" "}
+                {listToDisplay.length === 1 ? "advertencia" : "advertencias"}
+              </span>
+              {maxConfig && (
+                <>
+                  <span aria-hidden="true" className="text-slate-600">
+                    ·
+                  </span>
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${maxConfig.badgeBg} ${maxConfig.badgeText}`}
+                  >
+                    <span>{maxConfig.dotEmoji}</span>
+                    <span>Pico {maxConfig.label}</span>
+                  </span>
+                </>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleCopySummary}
+              className="caremoji-work-outline inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 sm:px-3 sm:py-1 text-xs font-semibold transition active:scale-95 touch-manipulation cursor-pointer"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>¡Copiado!</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" />
+                  <span>Copiar ficha</span>
+                </>
+              )}
+            </button>
+          </div>
+
           <p className="text-xs sm:text-sm leading-relaxed text-slate-300">
             {work.synopsis}
           </p>
 
           {/* Tone shift callout */}
           {work.toneShiftNote && (
-            <div className="rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4">
+            <div className="rounded-2xl border border-amber-400/30 border-l-4 border-l-amber-400 bg-amber-500/10 p-3.5 sm:p-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-200">
                 <ArrowRightLeft className="h-4 w-4" />
                 <span>Cambio de tono detectado</span>
@@ -575,31 +700,17 @@ export function WorkDetailModal({
             </div>
           )}
 
-          {/* Header + Copy button */}
+          {/* Sección de burbujas con barra de intensidad circular */}
           <div>
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                 {hasSegments
                   ? "Evolución de burbujas por etapa"
-                  : "Mapa de burbujas de advertencia"}
+                  : "Desglose de advertencias"}
               </h3>
-              <button
-                type="button"
-                onClick={handleCopySummary}
-                className="caremoji-work-outline inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 sm:px-3 sm:py-1 text-xs font-semibold transition active:scale-95 cursor-pointer"
-              >
-                {copied ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-emerald-400" />
-                    <span>¡Copiado!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" />
-                    <span>Copiar ficha emoji</span>
-                  </>
-                )}
-              </button>
+              <span className="text-[10.5px] text-slate-500">
+                Anillo de 4 niveles
+              </span>
             </div>
 
             {/* Stage Tabs when work has segments */}
@@ -642,176 +753,152 @@ export function WorkDetailModal({
               </div>
             )}
 
-            {/* Comparison View */}
+            {/* Comparison View — rediseño compacto en tarjetas de 2 columnas */}
             {hasSegments && activeTab === "compare" && work.segments ? (
-              <div className="space-y-3">
-                {/* Column Headers */}
-                <div className="grid grid-cols-12 items-center gap-2 rounded-xl border border-white/10 bg-slate-900/50 px-4 py-2.5 text-xs">
-                  <div className="col-span-5">
-                    <span className="font-bold text-white">
-                      {work.segments[0].label}
-                    </span>
-                    {work.segments[0].ageGuidance && (
-                      <AgeBadge
-                        ageGuidance={work.segments[0].ageGuidance}
-                        size="xs"
-                        className="ml-1.5"
-                      />
-                    )}
+              <div className="space-y-3.5">
+                {/* Tarjetas de cabecera de etapas */}
+                <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-2xl border border-white/10 bg-slate-900/55 p-3">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-xs font-bold text-white">
+                        {work.segments[0].label}
+                      </span>
+                      {work.segments[0].ageGuidance && (
+                        <AgeBadge
+                          ageGuidance={work.segments[0].ageGuidance}
+                          size="xs"
+                        />
+                      )}
+                    </div>
                     {work.segments[0].subtitle && (
-                      <span className="block text-[10px] text-slate-400 mt-0.5">
+                      <span className="mt-0.5 block line-clamp-2 text-[10.5px] leading-snug text-slate-400">
                         {work.segments[0].subtitle}
                       </span>
                     )}
                   </div>
-                  <div className="col-span-2 text-center text-slate-500">→</div>
-                  <div className="col-span-5 text-right">
-                    <span className="font-bold text-white">
-                      {work.segments[1].label}
-                    </span>
-                    {work.segments[1].ageGuidance && (
-                      <AgeBadge
-                        ageGuidance={work.segments[1].ageGuidance}
-                        size="xs"
-                        className="ml-1.5"
-                      />
-                    )}
+
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300">
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+
+                  <div className="min-w-0 text-right">
+                    <div className="flex flex-wrap items-center justify-end gap-1.5">
+                      {work.segments[1].ageGuidance && (
+                        <AgeBadge
+                          ageGuidance={work.segments[1].ageGuidance}
+                          size="xs"
+                        />
+                      )}
+                      <span className="text-xs font-bold text-white">
+                        {work.segments[1].label}
+                      </span>
+                    </div>
                     {work.segments[1].subtitle && (
-                      <span className="block text-[10px] text-slate-400 mt-0.5">
+                      <span className="mt-0.5 block line-clamp-2 text-[10.5px] leading-snug text-slate-400">
                         {work.segments[1].subtitle}
                       </span>
                     )}
                   </div>
                 </div>
 
-                {/* Comparison rows */}
-                {comparisonRows.map(({ category, first, second, delta }, rowIdx) => (
-                  <div
-                    key={`${activeTab}-${category.id}`}
-                    className="animate-fade-in-up rounded-2xl border border-white/10 bg-slate-900/75 p-4"
-                    style={{ animationDelay: `${Math.min(rowIdx * 45, 280)}ms` }}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <span className="text-sm font-semibold text-white">
-                        {category.emoji} {category.label}
-                      </span>
-                      {delta > 0 ? (
-                        <span className="inline-flex items-center rounded-full border border-rose-400/40 bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-rose-200">
-                          {first
-                            ? `↑ Sube +${delta} ${delta === 1 ? "nivel" : "niveles"}`
-                            : `✨ Aparece en ${work.segments![1].label}`}
+                {/* Cuadrícula de tarjetas comparativas con anillos circulares animados */}
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {comparisonRows.map(({ category, first, second, delta }, rowIdx) => (
+                    <div
+                      key={`${activeTab}-${category.id}`}
+                      className="group/warn animate-fade-in-up flex flex-col justify-between gap-3 rounded-2xl border border-white/10 bg-slate-900/65 p-3.5 transition-colors hover:border-white/18"
+                      style={{
+                        animationDelay: `${Math.min(rowIdx * 45, 280)}ms`,
+                      }}
+                    >
+                      {/* Cabecera de categoría + variación */}
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="text-sm font-bold leading-snug text-white">
+                          {category.label}
                         </span>
-                      ) : delta < 0 ? (
-                        <span className="inline-flex items-center rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200">
-                          ↓ Baja {Math.abs(delta)}
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
-                          = Mismo nivel
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-11 items-center gap-3 sm:gap-2">
-                      {/* Stage 1 bubble */}
-                      <div className="sm:col-span-5 flex items-center gap-3">
-                        {first ? (
-                          <>
-                            <EmojiBubble
-                              warningId={category.id}
-                              intensity={first.intensity}
-                              size="sm"
-                              showTooltip={false}
-                            />
-                            <div className="min-w-0 flex-1">
-                              <span
-                                className={`block text-xs font-bold ${INTENSITY_MAP[first.intensity].badgeText}`}
-                              >
-                                {INTENSITY_MAP[first.intensity].label} (
-                                {first.intensity}/4)
-                              </span>
-                              {/* Barra continua de intensidad con 4 segmentos etapa 1 */}
-                              <div className="relative mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                                <span
-                                  className={`animate-intensity-rise-${first.intensity} block h-full rounded-full`}
-                                  style={{
-                                    animationDelay: `${rowIdx * 90}ms`,
-                                  }}
-                                />
-                                <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/4 w-0.5 -translate-x-1/2 bg-slate-900" />
-                                <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-2/4 w-0.5 -translate-x-1/2 bg-slate-900" />
-                                <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-3/4 w-0.5 -translate-x-1/2 bg-slate-900" />
-                              </div>
-                              <p className="mt-1 text-[11px] leading-snug text-slate-400">
-                                {first.note || category.description}
-                              </p>
-                            </div>
-                          </>
+                        {delta > 0 ? (
+                          <span className="shrink-0 inline-flex items-center rounded-full border border-rose-400/40 bg-rose-500/15 px-2 py-0.5 text-[10.5px] font-bold text-rose-200">
+                            {first ? `↑ +${delta}` : "✨ Nueva"}
+                          </span>
+                        ) : delta < 0 ? (
+                          <span className="shrink-0 inline-flex items-center rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10.5px] font-bold text-emerald-200">
+                            ↓ -{Math.abs(delta)}
+                          </span>
                         ) : (
-                          <>
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-white/15 bg-white/5 text-base opacity-40">
-                              {category.emoji}
-                            </div>
-                            <span className="text-xs text-slate-500">
-                              Sin advertencia
-                            </span>
-                          </>
+                          <span className="shrink-0 inline-flex items-center rounded-full border border-white/15 bg-white/5 px-2 py-0.5 text-[10.5px] font-medium text-slate-300">
+                            = Igual
+                          </span>
                         )}
                       </div>
 
-                      {/* Arrow */}
-                      <div className="sm:col-span-1 flex justify-center text-slate-500">
-                        <ArrowRight className="h-4 w-4 rotate-90 sm:rotate-0" />
+                      {/* Comparativa visual de anillos circulares (Etapa 1 -> Etapa 2) */}
+                      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-xl border border-white/8 bg-black/25 px-2.5 py-2.5">
+                        {/* Etapa 1 */}
+                        <div className="flex flex-col items-center gap-1.5 text-center">
+                          {first ? (
+                            <>
+                              <CircularIntensityBubble
+                                warningId={category.id}
+                                intensity={first.intensity}
+                                size="sm"
+                                delayMs={rowIdx * 75}
+                              />
+                              <span
+                                className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold ${INTENSITY_MAP[first.intensity].badgeBg} ${INTENSITY_MAP[first.intensity].badgeText}`}
+                              >
+                                {first.intensity}/4
+                              </span>
+                            </>
+                          ) : (
+                            <>
+                              <div className="flex h-13.5 w-13.5 items-center justify-center rounded-full border-2 border-dashed border-white/15 bg-white/5 text-base opacity-35">
+                                {category.emoji}
+                              </div>
+                              <span className="text-[10px] font-medium text-slate-500">
+                                Sin alerta
+                              </span>
+                            </>
+                          )}
+                        </div>
+
+                        <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 transition-transform duration-300 group-hover/warn:translate-x-0.5" />
+
+                        {/* Etapa 2 */}
+                        <div className="flex flex-col items-center gap-1.5 text-center">
+                          {second ? (
+                            <>
+                              <CircularIntensityBubble
+                                warningId={category.id}
+                                intensity={second.intensity}
+                                size="sm"
+                                delayMs={rowIdx * 75 + 180}
+                              />
+                              <span
+                                className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold ${INTENSITY_MAP[second.intensity].badgeBg} ${INTENSITY_MAP[second.intensity].badgeText}`}
+                              >
+                                {second.intensity}/4
+                              </span>
+                            </>
+                          ) : (
+                            <>
+                              <div className="flex h-13.5 w-13.5 items-center justify-center rounded-full border-2 border-dashed border-white/15 bg-white/5 text-base opacity-35">
+                                {category.emoji}
+                              </div>
+                              <span className="text-[10px] font-medium text-slate-500">
+                                Sin alerta
+                              </span>
+                            </>
+                          )}
+                        </div>
                       </div>
 
-                      {/* Stage 2 bubble */}
-                      <div className="sm:col-span-5 flex items-center gap-3">
-                        {second ? (
-                          <>
-                            <EmojiBubble
-                              warningId={category.id}
-                              intensity={second.intensity}
-                              size="sm"
-                              showTooltip={false}
-                            />
-                            <div className="min-w-0 flex-1">
-                              <span
-                                className={`block text-xs font-bold ${INTENSITY_MAP[second.intensity].badgeText}`}
-                              >
-                                {INTENSITY_MAP[second.intensity].label} (
-                                {second.intensity}/4)
-                              </span>
-                              {/* Barra continua de intensidad con 4 segmentos etapa 2 */}
-                              <div className="relative mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                                <span
-                                  className={`animate-intensity-rise-${second.intensity} block h-full rounded-full`}
-                                  style={{
-                                    animationDelay: `${rowIdx * 90 + 220}ms`,
-                                  }}
-                                />
-                                <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/4 w-0.5 -translate-x-1/2 bg-slate-900" />
-                                <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-2/4 w-0.5 -translate-x-1/2 bg-slate-900" />
-                                <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-3/4 w-0.5 -translate-x-1/2 bg-slate-900" />
-                              </div>
-                              <p className="mt-1 text-[11px] leading-snug text-slate-300">
-                                {second.note || category.description}
-                              </p>
-                            </div>
-                          </>
-                        ) : (
-                          <>
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-white/15 bg-white/5 text-base opacity-40">
-                              {category.emoji}
-                            </div>
-                            <span className="text-xs text-slate-500">
-                              Sin advertencia
-                            </span>
-                          </>
-                        )}
-                      </div>
+                      {/* Nota evolutiva concisa */}
+                      <p className="text-xs leading-relaxed text-slate-300">
+                        {second?.note || first?.note || category.description}
+                      </p>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             ) : listToDisplay.length === 0 ? (
               <div className="rounded-2xl border border-emerald-400/25 bg-emerald-500/10 p-4 text-sm text-emerald-200">
@@ -820,58 +907,50 @@ export function WorkDetailModal({
             ) : (
               <div className="space-y-3">
                 {selectedSegment?.subtitle && (
-                  <p className="text-xs font-medium text-amber-200">
-                    {selectedSegment.label}: {selectedSegment.subtitle}
-                  </p>
+                  <div className="rounded-xl border border-amber-400/25 bg-amber-500/10 px-3 py-2 text-xs font-medium text-amber-200">
+                    <span className="font-bold">{selectedSegment.label}:</span>{" "}
+                    {selectedSegment.subtitle}
+                  </div>
                 )}
-                {listToDisplay.map((entry, rowIdx) => {
-                  const cat = WARNING_MAP[entry.warningId];
-                  const lvl = INTENSITY_MAP[entry.intensity];
-                  return (
-                    <div
-                      key={`${activeTab}-${entry.warningId}-${entry.intensity}`}
-                      className="animate-fade-in-up flex items-center gap-4 rounded-2xl border border-white/10 bg-slate-900/70 p-3.5"
-                      style={{ animationDelay: `${Math.min(rowIdx * 50, 300)}ms` }}
-                    >
-                      <EmojiBubble
-                        warningId={entry.warningId}
-                        intensity={entry.intensity}
-                        size="md"
-                        showTooltip={false}
-                      />
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {listToDisplay.map((entry, rowIdx) => {
+                    const cat = WARNING_MAP[entry.warningId];
+                    const lvl = INTENSITY_MAP[entry.intensity];
+                    return (
+                      <div
+                        key={`${activeTab}-${entry.warningId}-${entry.intensity}`}
+                        className="group/warn animate-fade-in-up flex items-start gap-3.5 rounded-2xl border border-white/10 bg-slate-900/65 p-3.5 transition-colors hover:border-white/18"
+                        style={{
+                          animationDelay: `${Math.min(rowIdx * 45, 280)}ms`,
+                        }}
+                      >
+                        <CircularIntensityBubble
+                          warningId={entry.warningId}
+                          intensity={entry.intensity}
+                          size="md"
+                          delayMs={rowIdx * 80}
+                        />
 
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-sm font-semibold text-white">
-                            {cat.label}
-                          </span>
-                          <span
-                            className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${lvl.badgeBg} ${lvl.badgeText}`}
-                          >
-                            {lvl.label} ({entry.intensity}/4)
-                          </span>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center justify-between gap-1.5">
+                            <span className="text-sm font-bold leading-snug text-white">
+                              {cat.label}
+                            </span>
+                            <span
+                              className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10.5px] font-bold ${lvl.badgeBg} ${lvl.badgeText}`}
+                            >
+                              {lvl.label} · {entry.intensity}/4
+                            </span>
+                          </div>
+
+                          <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                            {entry.note || cat.description}
+                          </p>
                         </div>
-
-                        {/* Barra continua de intensidad con 4 segmentos que sube desde Leve hasta su nivel cambiando de color gradualmente */}
-                        <div className="relative mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10">
-                          <span
-                            className={`animate-intensity-rise-${entry.intensity} block h-full rounded-full`}
-                            style={{
-                              animationDelay: `${rowIdx * 100}ms`,
-                            }}
-                          />
-                          <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/4 w-1 -translate-x-1/2 bg-slate-900" />
-                          <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-2/4 w-1 -translate-x-1/2 bg-slate-900" />
-                          <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-3/4 w-1 -translate-x-1/2 bg-slate-900" />
-                        </div>
-
-                        <p className="mt-2 text-xs leading-relaxed text-slate-300">
-                          {entry.note || cat.description}
-                        </p>
                       </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
             )}
           </div>

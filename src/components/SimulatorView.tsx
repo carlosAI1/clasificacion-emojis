@@ -401,7 +401,7 @@ export function SimulatorView({
         {!hideRotateNotice && (
           <div className="caremoji-accent-surface hidden portrait:flex sm:hidden items-center justify-between gap-3 rounded-2xl border border-white/20 px-3.5 py-2.5 text-xs text-white">
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="caremoji-accent-bg flex h-8 w-8 shrink-0 items-center justify-center rounded-xl">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white">
                 <RotateCw className="h-4 w-4" />
               </span>
               <p className="leading-snug">

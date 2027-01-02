@@ -24,6 +24,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Simba, un joven cachorro de león destinado a heredar la sabana, huye tras una tragedia orquestada por su tío Scar hasta que debe afrontar su pasado.",
     accentGradient: "from-amber-950 via-orange-950/75 to-stone-950",
     posterUrl: "/works/cine-rey-leon-poster.jpg",
+    backdropUrl: "/works/cine-rey-leon-backdrop.jpg",
     warnings: [
       {
         warningId: "muerte",
@@ -60,6 +61,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Mirabel, la única integrante sin un don mágico de la extraordinaria familia Madrigal, descubre que la magia que protege su hogar corre peligro.",
     accentGradient: "from-fuchsia-950 via-amber-950/60 to-emerald-950",
     posterUrl: "/works/cine-encanto-poster.jpg",
+    backdropUrl: "/works/cine-encanto-backdrop.jpg",
     warnings: [
       {
         warningId: "salud_mental",
@@ -91,6 +93,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Batman, el teniente Gordon y el fiscal Harvey Dent unen fuerzas contra el crimen organizado de Gotham hasta que el Joker desata el caos moral en la ciudad.",
     accentGradient: "from-slate-950 via-zinc-900 to-indigo-950",
     posterUrl: "/works/cine-caballero-oscuro-poster.jpg",
+    backdropUrl: "/works/cine-caballero-oscuro-backdrop.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -132,6 +135,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "En la posguerra española, una niña descubre un laberinto antiguo y debe superar tres pruebas mientras convive con la brutalidad de su padrastro.",
     accentGradient: "from-emerald-950 via-teal-900/70 to-slate-900",
     posterUrl: "/works/cine-laberinto-fauno-poster.jpg",
+    backdropUrl: "/works/cine-laberinto-fauno-backdrop.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -178,6 +182,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Una familia sin recursos se infiltra poco a poco en la vida cotidiana de una familia adinerada hasta que un secreto desata el caos.",
     accentGradient: "from-slate-900 via-zinc-800 to-emerald-950",
     posterUrl: "/works/cine-parasitos-poster.jpg",
+    backdropUrl: "/works/cine-parasitos-backdrop.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -229,6 +234,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Miles Morales atraviesa el Multiverso y se enfrenta a una sociedad de Spider-People sobre cómo proteger a las personas que ama.",
     accentGradient: "from-fuchsia-950 via-indigo-950 to-slate-900",
     posterUrl: "/works/cine-spiderverse-poster.jpg",
+    backdropUrl: "/works/cine-spiderverse-backdrop.jpg",
     warnings: [
       {
         warningId: "estimulos",
@@ -270,6 +276,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Chihiro queda atrapada en un mundo de espíritus tras la transformación de sus padres y debe trabajar en una casa de baños para rescatarlos.",
     accentGradient: "from-cyan-950 via-teal-950 to-amber-950/60",
     posterUrl: "/works/cine-viaje-chihiro-poster.jpg",
+    backdropUrl: "/works/cine-viaje-chihiro-backdrop.jpg",
     warnings: [
       {
         warningId: "terror",
@@ -306,6 +313,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Tras el secuestro de Papá Noel en vísperas de Navidad, el jefe de seguridad del Polo Norte debe aliarse con un cazarrecompensas cínico para rescatarlo antes de Nochebuena.",
     accentGradient: "from-red-950 via-slate-900 to-sky-950",
     posterUrl: "/works/cine-red-one-poster.jpg",
+    backdropUrl: "/works/cine-red-one-backdrop.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -342,6 +350,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Kevin McCallister, un niño de ocho años olvidado accidentalmente en casa durante las vacaciones de Navidad, debe defender su hogar de dos ladrones torpes con trampas ingeniosas.",
     accentGradient: "from-red-950 via-emerald-950/75 to-amber-950/70",
     posterUrl: "/works/cine-solo-en-casa-poster.jpg",
+    backdropUrl: "/works/cine-solo-en-casa-backdrop.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -373,6 +382,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Al equivocarse de avión en el aeropuerto, Kevin acaba solo en Nueva York con la tarjeta de su padre y vuelve a cruzarse con los mismos ladrones recién fugados de prisión.",
     accentGradient: "from-emerald-950 via-red-950/70 to-amber-950/70",
     posterUrl: "/works/cine-solo-en-casa-2-poster.jpg",
+    backdropUrl: "/works/cine-solo-en-casa-2-backdrop.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -404,6 +414,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Tras ser mordido por una araña radiactiva en Brooklyn, Miles Morales descubre la existencia del multiverso y une fuerzas con versiones alternativas de Spider-Man para detener un colisionador dimensional.",
     accentGradient: "from-red-950 via-amber-950/75 to-indigo-950",
     posterUrl: "/works/cine-spiderman-nuevo-universo-poster.png",
+    backdropUrl: "/works/cine-spiderman-nuevo-universo-backdrop.jpg",
     warnings: [
       {
         warningId: "estimulos",
@@ -445,6 +456,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Años después del final de la Guerra de los Cien Años, un Aang joven adulto y el Equipo Avatar emprenden una nueva misión global tras descubrir una antigua pista ligada al destino de los Nómadas Aire.",
     accentGradient: "from-cyan-950 via-amber-950/70 to-slate-950",
     posterUrl: "/works/cine-avatar-aang-2026-poster.jpg",
+    backdropUrl: "/works/cine-avatar-aang-2026-backdrop.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -486,6 +498,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Cuando un calentamiento del núcleo terrestre desata terremotos, erupciones y megatsunamis a escala planetaria, un escritor lucha por llevar a su familia hasta unas arcas secretas construidas en el Himalaya.",
     accentGradient: "from-sky-950 via-slate-900 to-amber-950/75",
     posterUrl: "/works/cine-2012-poster.jpg",
+    backdropUrl: "/works/cine-2012-backdrop.jpg",
     warnings: [
       {
         warningId: "catastrofes",
@@ -1238,6 +1251,48 @@ export const INITIAL_CATALOG: MediaWork[] = [
       },
     ],
   },
+  {
+    id: "series-solo-leveling",
+    title: "Solo Leveling",
+    mediaType: "series",
+    year: 2024,
+    creator: "Chugong & Shunsuke Nakashige",
+    studio: "A-1 Pictures",
+    genre: "Anime / Acción / Fantasía oscura",
+    ageGuidance: "16",
+    synopsis:
+      "En un mundo asediado por portales llenos de monstruos, Sung Jinwoo —el cazador de rango E más débil de la humanidad— sobrevive a una mazmorra doble mortal y despierta un misterioso Sistema que le permite subir de nivel sin límite.",
+    accentGradient: "from-indigo-950 via-blue-950/80 to-slate-950",
+    posterUrl: "/works/series-solo-leveling-poster.jpg",
+    backdropUrl: "/works/series-solo-leveling-backdrop.jpg",
+    warnings: [
+      {
+        warningId: "violencia",
+        intensity: 3,
+        note: "Combates muy sangrientos contra monstruos y cazadores, desmembramientos frecuentes y acción brutal.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 3,
+        note: "Masacres en mazmorras, bajas explícitas de cazadores y sacrificios en situaciones límite.",
+      },
+      {
+        warningId: "terror",
+        intensity: 2,
+        note: "Escenas opresivas en la mazmorra doble, estatuas colosales inquietantes y tensión constante de supervivencia.",
+      },
+      {
+        warningId: "estimulos",
+        intensity: 2,
+        note: "Animación de combates muy rápida con destellos intensos de energía, auras y cortes luminosos.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 2,
+        note: "Trauma de supervivencia, presión económica extrema por la enfermedad de su madre y endurecimiento emocional progresivo.",
+      },
+    ],
+  },
 
   // ==================== NOVELAS ====================
   {
@@ -1253,6 +1308,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Traicionado por su propio hermano, Damen —heredero legítimo de Akielos— es despojado de su identidad y enviado como esclavo a la corte enemiga de Vere, al servicio del calculador príncipe Laurent.",
     accentGradient: "from-amber-950 via-rose-950/80 to-slate-950",
     posterUrl: "/works/novelas-principe-cautivo-1-poster.jpg",
+    backdropUrl: "/works/novelas-principe-cautivo-1-backdrop.jpg",
     warnings: [
       {
         warningId: "abuso",
@@ -1314,6 +1370,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Con ambos reinos al borde de la guerra, Damen y Laurent marchan hacia la frontera y deben formar una alianza frágil entre conspiraciones, batallas y una atracción cada vez más peligrosa.",
     accentGradient: "from-orange-950 via-amber-950/75 to-zinc-950",
     posterUrl: "/works/novelas-principe-cautivo-2-poster.jpg",
+    backdropUrl: "/works/novelas-principe-cautivo-2-backdrop.jpg",
     warnings: [
       {
         warningId: "picante",
@@ -1365,6 +1422,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Revelada la verdadera identidad de Damen y con el conflicto abierto en ambos reinos, Damen y Laurent libran la batalla definitiva por el trono, la confianza y su futuro juntos.",
     accentGradient: "from-red-950 via-amber-900/60 to-slate-950",
     posterUrl: "/works/novelas-principe-cautivo-3-poster.jpg",
+    backdropUrl: "/works/novelas-principe-cautivo-3-backdrop.jpg",
     warnings: [
       {
         warningId: "picante",
@@ -1421,6 +1479,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Kian Walker, tetracampeón de Fórmula 1 marcado por el legado de su padre, choca con su nuevo e impulsivo compañero de escudería, Harper James, en una temporada de rivalidad y química explosiva.",
     accentGradient: "from-red-950 via-rose-950/75 to-slate-900",
     posterUrl: "/works/novelas-pole-position-poster.jpg",
+    backdropUrl: "/works/novelas-pole-position-backdrop.jpg",
     warnings: [
       {
         warningId: "picante",
@@ -1467,6 +1526,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Tras una ruptura secreta que hunde su rendimiento en la Fórmula 1, el piloto Johannes Muller trabaja codo con codo con su ingeniero de carrera, Caleb Hughes, desatando una atracción inevitable.",
     accentGradient: "from-orange-950 via-red-950/70 to-zinc-900",
     posterUrl: "/works/novelas-first-to-finish-poster.jpg",
+    backdropUrl: "/works/novelas-first-to-finish-backdrop.jpg",
     warnings: [
       {
         warningId: "picante",
@@ -1513,6 +1573,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Un narrador anónimo relata el pánico, la destrucción y la lucha por sobrevivir en la Inglaterra victoriana cuando gigantescos trípodes marcianos descienden del cielo para conquistar la Tierra.",
     accentGradient: "from-orange-950 via-red-950/75 to-stone-950",
     posterUrl: "/works/novelas-guerra-mundos-poster.jpg",
+    backdropUrl: "/works/novelas-guerra-mundos-backdrop.jpg",
     warnings: [
       {
         warningId: "guerra",
@@ -1559,6 +1620,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Cuando un virus hace letal la carne animal, la sociedad legaliza la cría y consumo de seres humanos bajo un lenguaje industrial frío.",
     accentGradient: "from-rose-950 via-neutral-900 to-red-950",
     posterUrl: "/works/novelas-cadaver-exquisito-poster.jpg",
+    backdropUrl: "/works/novelas-cadaver-exquisito-backdrop.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -1620,6 +1682,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Juan Preciado viaja al pueblo fantasmal de Comala para reclamar a su padre lo que le corresponde, encontrando solo ecos y murmullos.",
     accentGradient: "from-amber-950 via-stone-900 to-zinc-900",
     posterUrl: "/works/novelas-pedro-paramo-poster.jpg",
+    backdropUrl: "/works/novelas-pedro-paramo-backdrop.jpg",
     warnings: [
       {
         warningId: "muerte",
@@ -1661,6 +1724,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Kvothe, músico, mago y leyenda viva retirado en una posada, narra su infancia marcada por la tragedia y su paso por la Universidad.",
     accentGradient: "from-emerald-950 via-amber-950/60 to-slate-900",
     posterUrl: "/works/novelas-nombre-viento-poster.jpg",
+    backdropUrl: "/works/novelas-nombre-viento-backdrop.jpg",
     warnings: [
       {
         warningId: "muerte",
@@ -1691,6 +1755,48 @@ export const INITIAL_CATALOG: MediaWork[] = [
   },
 
   // ==================== MANGA ====================
+  {
+    id: "manga-solo-leveling",
+    title: "Solo Leveling",
+    mediaType: "manga",
+    year: 2018,
+    creator: "Chugong & DUBU (REDICE Studio)",
+    studio: "D&C Media / REDICE Studio",
+    genre: "Manhwa / Acción / Fantasía oscura",
+    ageGuidance: "16",
+    synopsis:
+      "Sung Jinwoo, el cazador más débil de Corea, adquiere tras rozar la muerte la habilidad única de subir de nivel como en un videojuego, transformándose en el Monarca de las Sombras frente a una guerra oculta entre dimensiones.",
+    accentGradient: "from-slate-950 via-indigo-950 to-sky-950/75",
+    posterUrl: "/works/manga-solo-leveling-poster.jpg",
+    backdropUrl: "/works/manga-solo-leveling-backdrop.jpg",
+    warnings: [
+      {
+        warningId: "violencia",
+        intensity: 3,
+        note: "Batallas a todo color con sangre explícita, heridas graves, amputaciones y enfrentamientos letales contra monstruos y humanos.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 3,
+        note: "Fallecimientos frecuentes de cazadores en incursiones fallidas y pérdidas de gran peso dramático.",
+      },
+      {
+        warningId: "terror",
+        intensity: 2,
+        note: "Criaturas grotescas, mazmorras claustrofóbicas y la inquietante presencia del Templo de Cartenon.",
+      },
+      {
+        warningId: "guerra",
+        intensity: 2,
+        note: "Invasiones masivas de monstruos, asedios a ciudades enteras y conflicto a gran escala entre Monarcas y Gobernantes.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 2,
+        note: "Aislamiento progresivo, peso del poder absoluto y deshumanización gradual al inicio del Sistema.",
+      },
+    ],
+  },
   {
     id: "manga-bj-alex",
     title: "BJ Alex",
@@ -2028,6 +2134,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Nicholas Cox, hijo ilegítimo de un legendario campeón de esgrima, consigue una beca en la prestigiosa escuela Kings Row, donde se enfrenta a su prodigioso y frío rival Seiji Katayama.",
     accentGradient: "from-sky-950 via-indigo-950 to-amber-950/70",
     posterUrl: "/works/comics-fence-poster.jpg",
+    backdropUrl: "/works/comics-fence-backdrop.jpg",
     warnings: [
       {
         warningId: "salud_mental",
@@ -2064,6 +2171,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "En una Guerra Fría alternativa de 1985, el asesinato de un antiguo vigilante destapa una conspiración que cuestiona el papel de los héroes.",
     accentGradient: "from-amber-950 via-yellow-900/40 to-zinc-950",
     posterUrl: "/works/comics-watchmen-poster.jpg",
+    backdropUrl: "/works/comics-watchmen-backdrop.jpg",
     warnings: [
       {
         warningId: "violencia",
@@ -2115,6 +2223,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Art Spiegelman entrevista a su padre, superviviente del Holocausto, representando a los distintos grupos como animales antropomorfos.",
     accentGradient: "from-stone-900 via-neutral-800 to-zinc-950",
     posterUrl: "/works/comics-maus-poster.jpg",
+    backdropUrl: "/works/comics-maus-backdrop.jpg",
     warnings: [
       {
         warningId: "guerra",
@@ -2161,6 +2270,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Tras décadas de cautiverio, Morfeo, el Señor de los Sueños, reconstruye su reino mientras interactúa con mortales, dioses y pesadillas.",
     accentGradient: "from-indigo-950 via-purple-950 to-slate-950",
     posterUrl: "/works/comics-sandman-poster.jpg",
+    backdropUrl: "/works/comics-sandman-backdrop.jpg",
     warnings: [
       {
         warningId: "terror",
@@ -2212,6 +2322,7 @@ export const INITIAL_CATALOG: MediaWork[] = [
       "Alana y Marko, dos soldados de especies enemigas, huyen por la galaxia para proteger a su hija recién nacida de ambos bandos.",
     accentGradient: "from-fuchsia-950 via-violet-950 to-sky-950",
     posterUrl: "/works/comics-saga-poster.jpg",
+    backdropUrl: "/works/comics-saga-backdrop.jpg",
     warnings: [
       {
         warningId: "sexual",

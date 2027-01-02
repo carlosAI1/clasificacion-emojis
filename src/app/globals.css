@@ -358,6 +358,53 @@ html.light .caremoji-accent-line {
   }
 }
 
+@keyframes ringSegmentIn {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 38;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ringContainerIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) rotate(-28deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes ringGlowPulse {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes ringBubblePop {
+  0% {
+    transform: scale(0.82);
+  }
+  65% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
 @keyframes heroProgress {
   from {
     transform: scaleX(0);
@@ -697,6 +744,29 @@ html.light .caremoji-marquee-tile:hover {
 
 .animate-sheet-up {
   animation: sheetSlideUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ring-container {
+  animation: ringContainerIn 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-ring-segment {
+  animation:
+    ringSegmentIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    ringGlowPulse 2.8s ease-in-out 1.4s infinite;
+}
+
+.animate-ring-bubble {
+  animation: ringBubblePop 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ring-container,
+  .animate-ring-segment,
+  .animate-ring-bubble {
+    animation: none;
+  }
 }
 
 .animate-intensity-rise-1,
