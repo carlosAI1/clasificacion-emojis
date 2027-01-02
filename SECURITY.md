@@ -6,8 +6,8 @@ Las siguientes versiones de **CareMoji** reciben actualmente actualizaciones de 
 
 | Versión | Soportada |
 | :---: | :---: |
-| `1.x` | ✅ Sí |
-| `< 1.0` | ❌ No |
+| `2.x` (`>= 2.0`) | ✅ Sí |
+| `< 2.0` | ❌ No |
 
 ---
 
@@ -33,17 +33,18 @@ Si descubres una vulnerabilidad de seguridad en este proyecto, te agradecemos qu
 
 ## Alcance y modelo de seguridad
 
-CareMoji es una aplicación web estática construida con **Next.js 16**, **React 19** y **TypeScript** con arquitectura orientada al cliente:
+CareMoji v2.0 es una aplicación web construida con **Next.js 16**, **React 19**, **TypeScript** y **Neon Postgres (Drizzle ORM)** aprovisionado mediante **Vercel Storage / Marketplace**:
 
-- **Sin base de datos ni autenticación de usuarios:** no se recopilan contraseñas, datos personales, contenido generado por usuarios ni información financiera.
+- **Base de datos Neon Postgres solo en servidor (`src/db/`):** todas las consultas a PostgreSQL se ejecutan exclusivamente en Server Components / entorno servidor usando `@neondatabase/serverless` sobre TLS (`sslmode=require`) y consultas parametrizadas de **Drizzle ORM** (prevención nativa contra inyección SQL). Las credenciales (`DATABASE_URL`) residen únicamente en variables de entorno del servidor (`.env.local` excluido de Git y secretos de Vercel) y nunca se exponen al cliente.
+- **Sin autenticación ni datos personales:** no se recopilan contraseñas, perfiles de usuario, contenido generado por terceros ni información financiera.
 - **Almacenamiento local mínimo (`localStorage`):** únicamente se guardan las preferencias de interfaz (**Modo seguro** en `caremoji_safe_mode_v1` y tema **Claro / Oscuro** en `caremoji_theme_v1`) de forma local en el navegador; nunca se envían a servidores externos. Si el navegador bloquea el almacenamiento local, `BrowserNoticeMonitor` lo informa de forma transparente sin interrumpir la navegación.
 - **Monitorización local de errores y conectividad (`BrowserNoticeMonitor`):** los eventos del navegador (`offline`, `online`, `error`, `unhandledrejection`) se gestionan exclusivamente en el cliente para mostrar avisos al usuario y permitir la recuperación, sin exfiltrar trazas ni datos de sesión a servicios externos.
 - **Telemetría agregada y sin cookies:** `@vercel/analytics/next` y `@vercel/speed-insights/next` (montados una sola vez en `src/app/layout.tsx`) recogen métricas agregadas de tráfico y rendimiento (*Core Web Vitals*) sin seguimiento personal ni cookies de terceros.
-- **Síntesis de audio en cliente:** los avisos sonoros del simulador (`src/lib/ageSounds.ts`) se generan localmente con Web Audio API, sin descargar recursos multimedia externos ni solicitar permisos de micrófono.
+- **Síntesis de audio cinematográfico en cliente:** los avisos sonoros del simulador (`src/lib/ageSounds.ts`) se generan localmente con Web Audio API, sin descargar recursos multimedia externos ni solicitar permisos de micrófono.
 - **Cabeceras y renderizado seguro:** `next.config.ts` desactiva `poweredByHeader`. Todo el contenido dinámico se renderiza mediante JSX de React. Los únicos usos de `dangerouslySetInnerHTML` se encuentran en `src/app/layout.tsx` para:
   1. Un script estático sin entrada de usuario que aplica el tema guardado (`caremoji_theme_v1`) antes del primer pintado.
   2. La inyección estática de datos estructurados JSON-LD (`WebSite` / `SearchAction`) serializados desde constantes del proyecto (`src/lib/site.ts`).
-- **Dependencias:** el árbol de dependencias es reducido (`next`, `react`, `@phosphor-icons/react`, `@vercel/analytics`, `@vercel/speed-insights`) y se audita periódicamente con `npm audit`.
+- **Dependencias:** el árbol de dependencias se mantiene acotado (`next`, `react`, `@neondatabase/serverless`, `drizzle-orm`, `@phosphor-icons/react`, `@capacitor/*`, `@vercel/analytics`, `@vercel/speed-insights`) y se audita periódicamente con `npm audit`.
 
 ### Fuera de alcance
 

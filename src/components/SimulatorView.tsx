@@ -115,7 +115,13 @@ const GROUPED_WARNING_CATEGORIES = WARNING_GROUPS.map((group) => ({
   items: WARNING_CATEGORIES.filter((c) => c.group === group.id),
 }));
 
-export function SimulatorView() {
+interface SimulatorViewProps {
+  initialCatalog?: MediaWork[];
+}
+
+export function SimulatorView({
+  initialCatalog = INITIAL_CATALOG,
+}: SimulatorViewProps) {
   const [mode, setMode] = useState<SimulatorMode>("obras");
   const [graphicLine, setGraphicLine] = useState<GraphicLine>("liquid-glass");
   const [rtveChannel, setRtveChannel] = useState<RtveChannelId>("la1");
@@ -176,21 +182,21 @@ export function SimulatorView() {
   // Precalcula texto de búsqueda y edad resuelta una sola vez por obra
   const indexedWorks = useMemo(
     () =>
-      INITIAL_CATALOG.map((work) => ({
+      initialCatalog.map((work) => ({
         work,
         searchText: `${work.title} ${work.creator} ${work.studio ?? ""} ${
           work.genre
         } ${work.ageGuidance} ${work.year}`.toLowerCase(),
         resolvedAgeId: resolveAgeRatingId(work.ageGuidance),
       })),
-    []
+    [initialCatalog]
   );
 
   const selectedWork = useMemo(
     () =>
-      INITIAL_CATALOG.find((w) => w.id === selectedWorkId) ??
-      INITIAL_CATALOG[0],
-    [selectedWorkId]
+      initialCatalog.find((w) => w.id === selectedWorkId) ??
+      initialCatalog[0],
+    [initialCatalog, selectedWorkId]
   );
 
   const filteredWorks = useMemo(() => {

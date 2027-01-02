@@ -61,9 +61,11 @@ const INDEXED_WARNINGS = WARNING_CATEGORIES.map((cat) => ({
     `${cat.emoji} ${cat.label} ${cat.shortLabel} ${cat.description} ${cat.formatNotes} ${Object.values(cat.levelExamples).join(" ")}`.toLowerCase(),
 }));
 
-const BASE_WARNING_COUNTS: Partial<Record<WarningId, number>> = (() => {
+function computeWarningCounts(
+  catalog: MediaWork[]
+): Partial<Record<WarningId, number>> {
   const counts: Partial<Record<WarningId, number>> = {};
-  for (const work of INITIAL_CATALOG) {
+  for (const work of catalog) {
     const seen = new Set<WarningId>();
     for (const w of work.warnings) seen.add(w.warningId);
     if (work.segments) {
@@ -76,9 +78,19 @@ const BASE_WARNING_COUNTS: Partial<Record<WarningId, number>> = (() => {
     }
   }
   return counts;
-})();
+}
 
-export function GlossaryView() {
+interface GlossaryViewProps {
+  initialCatalog?: MediaWork[];
+}
+
+export function GlossaryView({
+  initialCatalog = INITIAL_CATALOG,
+}: GlossaryViewProps) {
+  const baseWarningCounts = useMemo(
+    () => computeWarningCounts(initialCatalog),
+    [initialCatalog]
+  );
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
   const [selectedGroup, setSelectedGroup] = useState<WarningGroupId | "all">(
@@ -396,7 +408,7 @@ export function GlossaryView() {
                               >
                                 <Film className="h-3.5 w-3.5 text-amber-300" />
                                 <span>
-                                  Ver obras ({BASE_WARNING_COUNTS[cat.id] ?? 0})
+                                  Ver obras ({baseWarningCounts[cat.id] ?? 0})
                                 </span>
                               </button>
                             </div>
@@ -417,7 +429,7 @@ export function GlossaryView() {
       {worksModalWarningId && (
         <GlossaryWorksModal
           warningId={worksModalWarningId}
-          works={INITIAL_CATALOG}
+          works={initialCatalog}
           disableEscape={Boolean(selectedWork)}
           onClose={() => setWorksModalWarningId(null)}
           onSelectWork={setSelectedWork}

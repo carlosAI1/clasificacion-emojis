@@ -1,12 +1,15 @@
 /**
  * @file page.tsx
- * @description Ruta independiente `/glosario` con el glosario detallado de emojis
- * y niveles de intensidad en burbujas de colores.
+ * @description Ruta independiente `/glosario` con el glosario detallado de los 16 emojis,
+ * niveles de intensidad y conteo de obras cargado en vivo desde Neon Postgres.
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import type { Metadata } from "next";
 import { GlossaryView } from "@/components/GlossaryView";
+import { getCatalogWorks } from "@/db/catalog";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Glosario de Emojis",
@@ -23,6 +26,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function GlossaryPage() {
-  return <GlossaryView />;
+export default async function GlossaryPage() {
+  const works = await getCatalogWorks();
+  return <GlossaryView initialCatalog={works} />;
 }

@@ -1,6 +1,6 @@
-# 🛡️ CareMoji v1.7.0 — Clasificador Visual de Advertencias de Contenido
+# 🛡️ CareMoji v2.0.0 — Clasificador Visual de Advertencias de Contenido
 
-Aplicación web desarrollada en **Next.js 16**, **React 19** y **TypeScript** que clasifica advertencias de contenido sin spoilers mediante **emojis envueltos en burbujas de colores** según su intensidad. Cubre **cine, series, novelas, manga y cómics**, siguiendo las guías de layout de **Apple Human Interface Guidelines (HIG)**, con estética de plataforma de streaming, navegación táctil fluida, **tema Claro y Oscuro**, **Modo seguro**, un **simulador con 3 líneas gráficas (`Liquid Glass`, `Línea RTVE 2026` y `Línea Atresmedia`) y motor de sonidos cinematográficos por edad**, un **glosario de 16 emojis con cajas coloreadas por nivel**, iconos nativos para **iOS y Android**, SEO completo listo para indexación y sistema global de errores con avisos del navegador.
+Aplicación web desarrollada en **Next.js 16**, **React 19**, **TypeScript** y **Neon Postgres (Drizzle ORM)** que clasifica advertencias de contenido sin spoilers mediante **emojis envueltos en burbujas de colores** según su intensidad. Cubre **cine, series, novelas, manga y cómics**, siguiendo las guías de layout de **Apple Human Interface Guidelines (HIG)**, con estética de plataforma de streaming, navegación táctil fluida, **tema Claro y Oscuro**, **Modo seguro**, un **simulador con 3 líneas gráficas (`Liquid Glass`, `Línea RTVE 2026` y `Línea Atresmedia`) y motor de sonidos cinematográficos por edad**, un **glosario de 16 emojis con cajas coloreadas por nivel**, iconos nativos para **iOS y Android**, SEO completo listo para indexación y sistema global de errores con avisos del navegador.
 
 ---
 
@@ -42,7 +42,7 @@ Aplicación web desarrollada en **Next.js 16**, **React 19** y **TypeScript** qu
 
 ## 🚀 Instalación y uso
 
-Requisitos previos: **Node.js 18+** y **npm**.
+Requisitos previos: **Node.js 20+** (requerido por `@neondatabase/serverless`) y **npm**.
 
 ```bash
 # 1. Instalar dependencias
@@ -58,8 +58,27 @@ Abre:
 - [http://localhost:3000/simulador](http://localhost:3000/simulador) — Simulador (`Liquid Glass`, `Línea RTVE` y `Línea Atresmedia`)
 - [http://localhost:3000/glosario](http://localhost:3000/glosario) — Glosario detallado de los 16 emojis
 
-### Variables de entorno opcionales (SEO / Producción)
+### Variables de entorno y Base de datos (Neon Postgres vía Vercel Storage)
 
+CareMoji v2.0 consulta el catálogo en vivo desde **Neon Postgres** (`@neondatabase/serverless` + **Drizzle ORM**) aprovisionado mediante **Vercel Marketplace**, con renderizado dinámico (`force-dynamic`) y registro de latencia real en consola del servidor:
+
+```bash
+# 1. Aprovisionar Neon Postgres desde Vercel Marketplace y vincular al proyecto
+vercel install neon
+
+# 2. Descargar variables de entorno (.env.local)
+vercel env pull .env.local --yes
+
+# 3. Aplicar esquema relacional y poblar las 44 obras iniciales
+npm run db:push
+npm run db:seed
+
+# Opcional: generar migraciones o abrir Drizzle Studio
+npm run db:generate
+npm run db:studio
+```
+
+- `DATABASE_URL`: cadena de conexión de Neon Postgres (inyectada automáticamente por Vercel Marketplace; ver `.env.example`).
 - `NEXT_PUBLIC_SITE_URL`: URL canónica del dominio definitivo (ej. `https://caremoji.es`). Si no se define, se resuelve automáticamente con `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL`.
 - `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`: código de verificación para Google Search Console.
 
@@ -80,9 +99,14 @@ npm run start
 ## 🗂️ Estructura del proyecto
 
 ```text
+.env.example                  # Plantilla de variables de entorno (DATABASE_URL de Neon y SEO)
 DESIGN.md                     # Guía del sistema de diseño, color, tipografía, HIG y líneas broadcast
-SECURITY.md                   # Política de seguridad y divulgación responsable
+SECURITY.md                   # Política de seguridad (v2.x), Neon Postgres y divulgación responsable
+drizzle.config.ts             # Configuración de Drizzle Kit para migraciones en Neon Postgres
 next.config.ts                # Configuración Next.js 16, AVIF/WebP y optimizePackageImports (Phosphor)
+scripts/
+├── build-mobile.mjs          # Build estático para empaquetado móvil con Capacitor
+└── seed.ts                   # Script idempotente para sincronizar las 44 obras en Neon Postgres
 public/
 ├── android-chrome-192x192.png          # Icono PNG 192×192 estándar para Android / PWA
 ├── android-chrome-512x512.png          # Icono PNG 512×512 estándar para Android / PWA
@@ -140,9 +164,13 @@ src/
 ├── data/
 │   ├── ageRules.ts           # Normativa española de edades (TP, 7, 12, 16, 18) y matriz de bloqueo
 │   ├── atresmediaChannels.ts # Paleta 2D oficial de Atresmedia (7 canales, atresplayer en rojo)
-│   ├── catalog.ts            # Catálogo de 44 obras con pósteres y fondos locales
+│   ├── catalog.ts            # Dataset semilla de 44 obras con pósteres y fondos locales
 │   ├── rtveChannels.ts       # Paleta 2026 oficial de RTVE (9 canales, incl. La 2 Cat) con 5 zonas por canal
 │   └── warnings.ts           # Formatos, 16 categorías con ejemplos, escala y regla de Modo seguro
+├── db/
+│   ├── catalog.ts            # Consultas en vivo a Neon Postgres (getCatalogWorks / getWorkById) y medición de latencia
+│   ├── index.ts              # Cliente Neon + Drizzle ORM con inicialización diferida segura para build
+│   └── schema.ts             # Esquema relacional PostgreSQL (works, work_warnings, work_segments, segment_warnings)
 ├── lib/
 │   ├── ageSounds.ts          # Motor Web Audio API de sonidos cinematográficos multicapa por edad
 │   ├── browserNotices.ts     # Canal de eventos caremoji:browser-notice para avisos del navegador

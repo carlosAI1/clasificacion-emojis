@@ -13,7 +13,7 @@ import {
   INTENSITY_LEVELS,
   WARNING_CATEGORIES,
 } from "@/data/warnings";
-import { IntensityLevel, WarningId } from "@/types/content";
+import { IntensityLevel, MediaWork, WarningId } from "@/types/content";
 import { AgeBadge } from "./AgeBadge";
 import { EmojiBubble } from "./EmojiBubble";
 import { GlossaryEmojiMarquee } from "./GlossaryEmojiMarquee";
@@ -21,12 +21,16 @@ import { HeroAccordion } from "./HeroAccordion";
 import { SiteFooter } from "./SiteFooter";
 import { ArrowRight, BookOpen, LayoutGrid, SlidersHorizontal } from "./Icons";
 
-export function HomeHub() {
+interface HomeHubProps {
+  initialCatalog?: MediaWork[];
+}
+
+export function HomeHub({ initialCatalog = INITIAL_CATALOG }: HomeHubProps) {
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#080a10]">
       <main className="hig-container py-6 sm:py-8 lg:py-10 space-y-8 sm:space-y-10">
         {/* Hero Acordeón de obras destacadas */}
-        <HeroAccordion />
+        <HeroAccordion works={initialCatalog} />
 
         {/* Presentación compacta del sistema y escala de 4 intensidades */}
         <section className="rounded-3xl border border-white/10 bg-[#0f131d] p-6 sm:p-8 lg:p-10">
@@ -48,7 +52,7 @@ export function HomeHub() {
                   className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-950 transition active:scale-[0.98] hover:bg-slate-200"
                 >
                   <LayoutGrid className="h-4 w-4" />
-                  <span>Explorar catálogo ({INITIAL_CATALOG.length})</span>
+                  <span>Explorar catálogo ({initialCatalog.length})</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link

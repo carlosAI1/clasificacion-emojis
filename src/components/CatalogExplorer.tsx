@@ -82,12 +82,20 @@ function indexWork(work: MediaWork) {
   };
 }
 
-const INITIAL_INDEXED_CATALOG = INITIAL_CATALOG.map(indexWork);
-
 const SAFE_MODE_STORAGE_KEY = "caremoji_safe_mode_v1";
 const LEGACY_SAFE_MODE_STORAGE_KEY = "selloemoji_safe_mode_v1";
 
-export function CatalogExplorer() {
+interface CatalogExplorerProps {
+  initialCatalog?: MediaWork[];
+}
+
+export function CatalogExplorer({
+  initialCatalog = INITIAL_CATALOG,
+}: CatalogExplorerProps) {
+  const indexedCatalog = useMemo(
+    () => initialCatalog.map(indexWork),
+    [initialCatalog]
+  );
   const [safeMode, setSafeMode] = useState(false);
   const [filters, setFilters] = useState<CatalogFilters>(INITIAL_FILTERS);
   const [searchQuery, setSearchQuery] = useState("");
@@ -179,12 +187,12 @@ export function CatalogExplorer() {
   };
 
   const safeFilteredPool = useMemo(() => {
-    if (!safeMode) return INITIAL_INDEXED_CATALOG;
-    return INITIAL_INDEXED_CATALOG.filter((item) => item.allowedInSafeMode);
-  }, [safeMode]);
+    if (!safeMode) return indexedCatalog;
+    return indexedCatalog.filter((item) => item.allowedInSafeMode);
+  }, [indexedCatalog, safeMode]);
 
   const hiddenBySafeModeCount =
-    INITIAL_INDEXED_CATALOG.length - safeFilteredPool.length;
+    indexedCatalog.length - safeFilteredPool.length;
 
   // Opciones dinámicas para el desplegable de filtros (extraídas de todas las obras)
   const filterOptions = useMemo(() => {
@@ -193,7 +201,7 @@ export function CatalogExplorer() {
     const genreSet = new Set<string>();
     const ageSet = new Set<string>();
 
-    for (const w of INITIAL_CATALOG) {
+    for (const w of initialCatalog) {
       if (w.studio) studioSet.add(w.studio);
       if (w.creator) creatorSet.add(w.creator);
       if (w.ageGuidance) ageSet.add(w.ageGuidance);
@@ -209,7 +217,7 @@ export function CatalogExplorer() {
       genres: Array.from(genreSet).sort((a, b) => a.localeCompare(b, "es")),
       ages: Array.from(ageSet).sort((a, b) => a.localeCompare(b, "es")),
     };
-  }, []);
+  }, [initialCatalog]);
 
   const countsByMedia = useMemo(() => {
     const counts: Record<MediaType | "all", number> = {
