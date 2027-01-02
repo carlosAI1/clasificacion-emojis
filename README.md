@@ -1,6 +1,6 @@
 # 🛡️ CareMoji v1.7.0 — Clasificador Visual de Advertencias de Contenido
 
-Aplicación web desarrollada en **Next.js 16**, **React 19** y **TypeScript** que clasifica advertencias de contenido sin spoilers mediante **emojis envueltos en burbujas de colores** según su intensidad. Cubre **cine, series, novelas, manga y cómics**, siguiendo las guías de layout de **Apple Human Interface Guidelines (HIG)**, con estética de plataforma de streaming, navegación táctil fluida, **tema Claro y Oscuro**, **Modo seguro**, un **simulador con 3 líneas gráficas (`Liquid Glass`, `Línea RTVE 2026` y `Línea Atresmedia`) y sonidos sintetizados por edad**, un **glosario de 15 emojis con cajas coloreadas por nivel**, SEO completo listo para indexación y sistema global de errores con avisos del navegador.
+Aplicación web desarrollada en **Next.js 16**, **React 19** y **TypeScript** que clasifica advertencias de contenido sin spoilers mediante **emojis envueltos en burbujas de colores** según su intensidad. Cubre **cine, series, novelas, manga y cómics**, siguiendo las guías de layout de **Apple Human Interface Guidelines (HIG)**, con estética de plataforma de streaming, navegación táctil fluida, **tema Claro y Oscuro**, **Modo seguro**, un **simulador con 3 líneas gráficas (`Liquid Glass`, `Línea RTVE 2026` y `Línea Atresmedia`) y motor de sonidos cinematográficos por edad**, un **glosario de 16 emojis con cajas coloreadas por nivel**, iconos nativos para **iOS y Android**, SEO completo listo para indexación y sistema global de errores con avisos del navegador.
 
 ---
 
@@ -14,10 +14,10 @@ Aplicación web desarrollada en **Next.js 16**, **React 19** y **TypeScript** qu
   | **3** | **Intensa** | 🟠 Naranja | Frecuente, cruda o de alto impacto emocional y visual. |
   | **4** | **Extrema** | 🔴 Rojo carmesí | Explícita, gráfica o sostenida; máxima precaución. |
 
-- **15 categorías de advertencias por emoji**:
-  - 🩸 Violencia y sangre · 😱 Terror y tensión · 🔞 Contenido sexual · 🫣 Desnudez · 🌶️ Picante y tensión sensual · 🤬 Lenguaje explícito · 💊 Drogas y alcohol · 🧠 Salud mental y trauma · 💔 Abuso y acoso · ⚡ Luces y estímulos · ⚔️ Guerra y conflicto · 💀 Muerte y duelo · ⛓️ Secuestro y esclavitud · 🔪 Tortura · 🪢 BDSM.
+- **16 categorías de advertencias por emoji**:
+  - 🩸 Violencia y sangre · 😱 Terror y tensión · 🔞 Contenido sexual · 🫣 Desnudez · 🌶️ Picante y tensión sensual · 🤬 Lenguaje explícito · 💊 Drogas y alcohol · 🧠 Salud mental y trauma · 💔 Abuso y acoso · ⚡ Luces y estímulos · ⚔️ Guerra y conflicto · 💀 Muerte y duelo · ⛓️ Secuestro y esclavitud · 🔪 Tortura · 🪢 BDSM · 🌋 Catástrofes y desastres.
 - **🎨 Identidad multicolor, tipografía redondeada y Phosphor Icons**:
-  - Nuevo icono general multicolor (`BrandLogo`, `icon.svg`, `logo.svg`, `apple-icon`, `opengraph-image` y `manifest.ts`) y acentos multicolor CareMoji en lugar de violeta genérico.
+  - Icono oficial multicolor (`BrandLogo`, `icon.svg`, `logo.svg`, `apple-icon`, `android-chrome-192x192.png`, `android-chrome-512x512.png`, variantes `maskable` para Android, `opengraph-image` y `manifest.ts`), línea multicolor ampliada con **morado y azul** y botones con estilo **outlined multicolor** (o con el tono propio de cada obra en los pop-ups de detalle).
   - Tipografía armonizada vía `next/font/google`: **Quicksand** (títulos), **Nunito** (párrafos y texto base) y **Fredoka** (énfasis).
   - Iconografía unificada con **Phosphor Icons** (`@phosphor-icons/react/dist/ssr`, pesos `duotone` y `bold`).
 - **📱 Cabecera estilo streaming, Apple HIG y navegación táctil**:
@@ -30,7 +30,7 @@ Aplicación web desarrollada en **Next.js 16**, **React 19** y **TypeScript** qu
   - **Liquid Glass**: cápsula traslúcida con normativa española por edades (`TP`, `7`, `12`, `16`, `18`).
   - **Línea RTVE 2026 (2D plana)**: 5 zonas semicirculares escalonadas (más clara y amplia a la izquierda → más oscura y estrecha a la derecha), animación melódica en arpegio y **9 canales con gamas oficiales 2026** (**La 1**, **La 2**, **La 2 Cat**, **24h**, **Teledeporte**, **Clan**, **RTVE Play**, **TVE Internacional** y **Star TVE**).
   - **Línea Atresmedia (2D plana)**: bloque corporativo con corte diagonal mediante `clip-path`, adaptable a iPad Mini y dispositivos plegables, con sus **7 canales** (**Antena 3**, **laSexta**, **Neox**, **Nova**, **Mega**, **Atreseries** y **atresplayer** en rojo).
-  - **🔊 Sonidos vinculados a la edad (Web Audio API)** con interruptor **Sonido ON / OFF**.
+  - **🔊 Motor de sonidos cinematográficos vinculados a la edad (Web Audio API)** con impactos subgraves, barridos de aire, capas orquestales en unísono estéreo, reverberación de sala de cine e interruptor **Sonido ON / OFF**.
 - **📚 Catálogo (`/catalogo`) y 📖 Glosario (`/glosario`)**:
   - Carruseles horizontales (`CatalogRail`), filtros avanzados (`FilterModal`), Modo seguro, vista Filas/Cuadrícula y ficha sin spoilers (`WorkDetailModal`).
   - Glosario en acordeón por categorías generales con las 4 cajas de intensidad coloreadas permanentemente y pop-up de obras por emoji.
@@ -56,7 +56,7 @@ Abre:
 - [http://localhost:3000](http://localhost:3000) — Portada de inicio con Hero Acordeón cinematográfico
 - [http://localhost:3000/catalogo](http://localhost:3000/catalogo) — Catálogo de pósteres, carruseles, filtros avanzados y Modo seguro
 - [http://localhost:3000/simulador](http://localhost:3000/simulador) — Simulador (`Liquid Glass`, `Línea RTVE` y `Línea Atresmedia`)
-- [http://localhost:3000/glosario](http://localhost:3000/glosario) — Glosario detallado de los 15 emojis
+- [http://localhost:3000/glosario](http://localhost:3000/glosario) — Glosario detallado de los 16 emojis
 
 ### Variables de entorno opcionales (SEO / Producción)
 
@@ -84,11 +84,15 @@ DESIGN.md                     # Guía del sistema de diseño, color, tipografía
 SECURITY.md                   # Política de seguridad y divulgación responsable
 next.config.ts                # Configuración Next.js 16, AVIF/WebP y optimizePackageImports (Phosphor)
 public/
+├── android-chrome-192x192.png          # Icono PNG 192×192 estándar para Android / PWA
+├── android-chrome-512x512.png          # Icono PNG 512×512 estándar para Android / PWA
+├── android-chrome-maskable-192x192.png # Icono adaptativo (maskable) 192×192 para Android
+├── android-chrome-maskable-512x512.png # Icono adaptativo (maskable) 512×512 para Android
 ├── logo.svg                  # Logotipo oficial SVG multicolor de CareMoji
 ├── logos/
 │   ├── atresmedia/           # Logotipos SVG blancos oficiales de Atresmedia (7 canales)
 │   └── rtve/                 # Logotipos SVG blancos oficiales de RTVE 2026 (9 canales, incl. La 2 Cat)
-└── works/                    # Pósteres oficiales (38) y fondos panorámicos (14) del catálogo
+└── works/                    # Pósteres oficiales (44) y fondos panorámicos (17) del catálogo
 src/
 ├── app/
 │   ├── catalogo/page.tsx     # Ruta /catalogo con metadatos SEO y canónica
@@ -115,7 +119,7 @@ src/
 │   ├── CatalogRail.tsx       # Carrusel horizontal táctil de pósteres sincronizado con ResizeObserver
 │   ├── EmojiBubble.tsx       # Burbuja de advertencia en variantes glossy y flat (2D)
 │   ├── FilterModal.tsx       # Panel desplegable de filtros avanzados
-│   ├── GlossaryEmojiMarquee.tsx # Marquesina animada de los 15 emojis
+│   ├── GlossaryEmojiMarquee.tsx # Marquesina animada de los 16 emojis
 │   ├── GlossaryView.tsx      # Glosario en acordeón con cajas de intensidad coloreadas
 │   ├── GlossaryWorksModal.tsx # Pop-up simplificado de obras filtradas por emoji
 │   ├── HeroAccordion.tsx     # Hero Acordeón cinematográfico minimalista con swipe 1:1 en móvil
@@ -131,16 +135,16 @@ src/
 │   ├── SiteSearch.tsx        # Buscador global (píldora expansible en escritorio, icono desplegable en móvil)
 │   ├── SiteSettingsMenu.tsx  # Pop-up de Ajustes (Modo seguro y tema Claro / Oscuro)
 │   ├── ThemeToggle.tsx       # Selector de tema Claro / Oscuro persistido en localStorage
-│   ├── WorkCard.tsx          # Tarjeta cinematográfica de póster con bandeja de burbujas xs
-│   └── WorkDetailModal.tsx   # Ficha detallada sin spoilers con cierre deslizando hacia abajo en móvil
+│   ├── WorkCard.tsx          # Tarjeta cinematográfica limpia centrada en el póster (sin bandeja por defecto)
+│   └── WorkDetailModal.tsx   # Ficha sin spoilers con tono y outline de la obra, backdrop panorámico y cierre deslizando en móvil
 ├── data/
 │   ├── ageRules.ts           # Normativa española de edades (TP, 7, 12, 16, 18) y matriz de bloqueo
 │   ├── atresmediaChannels.ts # Paleta 2D oficial de Atresmedia (7 canales, atresplayer en rojo)
-│   ├── catalog.ts            # Catálogo de 38 obras con pósteres y fondos locales
+│   ├── catalog.ts            # Catálogo de 44 obras con pósteres y fondos locales
 │   ├── rtveChannels.ts       # Paleta 2026 oficial de RTVE (9 canales, incl. La 2 Cat) con 5 zonas por canal
-│   └── warnings.ts           # Formatos, 15 categorías con ejemplos, escala y regla de Modo seguro
+│   └── warnings.ts           # Formatos, 16 categorías con ejemplos, escala y regla de Modo seguro
 ├── lib/
-│   ├── ageSounds.ts          # Motor Web Audio API de sonidos sintetizados por edad
+│   ├── ageSounds.ts          # Motor Web Audio API de sonidos cinematográficos multicapa por edad
 │   ├── browserNotices.ts     # Canal de eventos caremoji:browser-notice para avisos del navegador
 │   └── site.ts               # Resolución centralizada de URL canónica y metadatos base
 └── types/

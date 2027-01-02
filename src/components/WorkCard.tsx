@@ -2,10 +2,9 @@
 
 /**
  * @file WorkCard.tsx
- * @description Tarjeta cinematográfica centrada en el póster vertical de la obra,
- * con marco especular, degradado limpio para respetar el arte del póster, cabecera
- * flotante (formato, cambio de tono y marcador de edad) y bandeja translúcida inferior
- * con todas las burbujas de advertencia en tamaño compacto.
+ * @description Tarjeta cinematográfica limpia centrada en el póster vertical de la obra,
+ * con degradado discreto para respetar el arte del póster, cabecera flotante (cambio de tono
+ * y marcador de edad) y bandeja opcional de burbujas (`showWarnings`, desactivada por defecto).
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -25,7 +24,7 @@ interface WorkCardProps {
 export const WorkCard = memo(function WorkCard({
   work,
   onSelect,
-  showWarnings = true,
+  showWarnings = false,
 }: WorkCardProps) {
   const hasSegments = Boolean(work.segments && work.segments.length > 0);
   const [posterFailed, setPosterFailed] = useState(false);

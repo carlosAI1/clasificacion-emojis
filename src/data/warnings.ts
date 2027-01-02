@@ -1,8 +1,9 @@
 /**
  * @file warnings.ts
- * @description Configuración de formatos, catálogo detallado de 15 advertencias por emoji
+ * @description Configuración de formatos, catálogo detallado de 16 advertencias por emoji
  * (separando 🔞 Contenido sexual, 🫣 Desnudez, 🌶️ Picante y 🪢 BDSM, e incluyendo ⛓️ Secuestro y
- * esclavitud y 🔪 Tortura), escala visual de 4 niveles de intensidad y reglas de Modo seguro.
+ * esclavitud, 🔪 Tortura y 🌋 Catástrofes y desastres), escala visual de 4 niveles de intensidad
+ * y reglas de Modo seguro.
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -69,12 +70,12 @@ export const MEDIA_TYPE_MAP: Record<MediaType, MediaTypeConfig> =
     {} as Record<MediaType, MediaTypeConfig>
   );
 
-/** Grupos generales para organizar las 15 advertencias en glosario, filtros y simulador. */
+/** Grupos generales para organizar las 16 advertencias en glosario, filtros y simulador. */
 export const WARNING_GROUPS: WarningGroup[] = [
   {
     id: "violencia_conflicto",
     label: "Violencia y conflicto",
-    description: "Combates, guerra, tortura y privación de libertad.",
+    description: "Combates, guerra, catástrofes, tortura y privación de libertad.",
   },
   {
     id: "sexualidad_erotismo",
@@ -343,6 +344,23 @@ export const WARNING_CATEGORIES: WarningCategory[] = [
     },
     formatNotes:
       "Complementa a 🔞 Sexual y 🌶️ Picante para señalar específicamente dinámicas de poder, bondage o fetichismo.",
+  },
+  {
+    id: "catastrofes",
+    group: "violencia_conflicto",
+    emoji: "🌋",
+    label: "Catástrofes y desastres",
+    shortLabel: "Catástrofes",
+    description:
+      "Desastres naturales, terremotos, tsunamis, erupciones, accidentes masivos o escenarios apocalípticos.",
+    levelExamples: {
+      1: "Tormentas intensas, temblores breves o alertas climáticas de aventura sin víctimas.",
+      2: "Desastres naturales notables, evacuaciones urgentes o destrucción material moderada.",
+      3: "Cataclismos a gran escala (tsunamis, terremotos, erupciones) con peligro extremo y víctimas.",
+      4: "Destrucción apocalíptica masiva, colapso global o desastres con fuerte crudeza emocional.",
+    },
+    formatNotes:
+      "Frecuente en cine de desastres, ciencia ficción apocalíptica, manga de supervivencia y novelas catastrofistas.",
   },
 ];
 

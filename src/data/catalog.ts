@@ -1,9 +1,9 @@
 /**
  * @file catalog.ts
  * @description Catálogo inicial de obras clasificadas por burbujas de emojis
- * en cine, series (incluyendo cambios de tono como Young Justice), novelas, manga y cómics.
- * Todos los registros están auditados con las 15 categorías (incluyendo ⛓️ Secuestro y esclavitud,
- * 🔪 Tortura y 🪢 BDSM).
+ * en cine, series (incluyendo cambios de tono como Young Justice o La leyenda de Korra),
+ * novelas, manga y cómics. Todos los registros están auditados con las 16 categorías
+ * (incluyendo ⛓️ Secuestro y esclavitud, 🔪 Tortura, 🪢 BDSM y 🌋 Catástrofes y desastres).
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -470,6 +470,52 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "terror",
         intensity: 1,
         note: "Momentos de amenaza sobrenatural y suspense dramático.",
+      },
+    ],
+  },
+  {
+    id: "cine-2012",
+    title: "2012",
+    mediaType: "cine",
+    year: 2009,
+    creator: "Roland Emmerich",
+    studio: "Columbia Pictures / Sony Pictures",
+    genre: "Cine de catástrofes / Ciencia ficción",
+    ageGuidance: "12",
+    synopsis:
+      "Cuando un calentamiento del núcleo terrestre desata terremotos, erupciones y megatsunamis a escala planetaria, un escritor lucha por llevar a su familia hasta unas arcas secretas construidas en el Himalaya.",
+    accentGradient: "from-sky-950 via-slate-900 to-amber-950/75",
+    posterUrl: "/works/cine-2012-poster.jpg",
+    warnings: [
+      {
+        warningId: "catastrofes",
+        intensity: 3,
+        note: "Terremotos masivos, hundimiento de ciudades, erupción de Yellowstone y megatsunamis globales.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 3,
+        note: "Pérdidas humanas masivas a escala global y fallecimientos dramáticos de personajes secundarios.",
+      },
+      {
+        warningId: "terror",
+        intensity: 2,
+        note: "Tensión constante por derrumbes, huidas al límite y situaciones de encierro bajo el agua.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 2,
+        note: "Impactos físicos, explosiones y destrucción intensa sin gore explícito.",
+      },
+      {
+        warningId: "estimulos",
+        intensity: 2,
+        note: "Secuencias continuas de explosiones, sacudidas de cámara y destellos luminosos.",
+      },
+      {
+        warningId: "lenguaje",
+        intensity: 1,
+        note: "Expresiones malsonantes puntuales en momentos de pánico.",
       },
     ],
   },
@@ -1472,6 +1518,11 @@ export const INITIAL_CATALOG: MediaWork[] = [
         warningId: "guerra",
         intensity: 3,
         note: "Invasión a gran escala, bombardeos con humo negro, destrucción de ciudades y colapso militar.",
+      },
+      {
+        warningId: "catastrofes",
+        intensity: 3,
+        note: "Evacuaciones masivas, incendios urbanos y colapso total de infraestructuras durante la invasión.",
       },
       {
         warningId: "muerte",

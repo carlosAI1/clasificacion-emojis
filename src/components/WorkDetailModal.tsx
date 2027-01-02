@@ -2,10 +2,10 @@
 
 /**
  * @file WorkDetailModal.tsx
- * @description Modal de detalle sin spoilers con bloqueo de scroll del fondo, aislamiento
- * de desplazamiento (`overscroll-contain`), cierre deslizando hacia abajo en móvil
- * (*bottom sheet* táctil 1:1), barras de intensidad animadas, copia de ficha en emojis y
- * comparativa lado a lado para obras con cambio de tono entre temporadas o arcos.
+ * @description Modal de detalle sin spoilers con marco y botones outlined en el tono
+ * dinámico de la obra, cabecera panorámica optimizada para backdrops, bloqueo de scroll
+ * del fondo, cierre deslizando hacia abajo en móvil (*bottom sheet* táctil 1:1), barras
+ * de intensidad animadas, copia de ficha en emojis y comparativa lado a lado por etapas.
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -346,17 +346,18 @@ export function WorkDetailModal({
               : undefined,
         }}
         className={[
-          "animate-modal-pop caremoji-work-modal relative w-full max-w-2xl overflow-hidden rounded-t-3xl sm:rounded-3xl will-change-transform",
+          "animate-modal-pop caremoji-work-modal relative w-full max-w-2xl rounded-t-3xl sm:rounded-3xl p-[1.5px] pb-0 sm:p-[1.5px]",
           isDraggingSheet
-            ? "transition-none"
+            ? "will-change-transform transition-none"
             : "transition-transform duration-260 ease-[cubic-bezier(0.22,1,0.36,1)]",
         ].join(" ")}
         onClick={(e) => e.stopPropagation()}
       >
+        <div className="caremoji-work-modal-inner flex max-h-[92dvh] sm:max-h-[90vh] flex-col overflow-hidden rounded-t-[calc(1.5rem-1.5px)] sm:rounded-[calc(1.5rem-1.5px)]">
         <div
           ref={sheetRef}
           style={{ WebkitOverflowScrolling: "touch" }}
-          className="max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto overscroll-contain"
+          className="flex-1 overflow-y-auto overscroll-contain"
         >
         {/* Header banner con fondo panorámico y póster */}
         <div
@@ -364,7 +365,13 @@ export function WorkDetailModal({
             e.stopPropagation();
             handleSheetTouchStart(e, true);
           }}
-          className={`keep-dark relative overflow-hidden bg-linear-to-br ${work.accentGradient} px-4 pt-2 pb-4 sm:p-6 sm:pb-5 border-b border-white/10`}
+          className={[
+            "keep-dark relative overflow-hidden bg-linear-to-br border-b border-white/10",
+            work.accentGradient,
+            work.backdropUrl
+              ? "px-4 pt-24 pb-4 sm:px-6 sm:pt-36 sm:pb-5"
+              : "px-4 pt-7 pb-4 sm:p-6 sm:pb-5",
+          ].join(" ")}
         >
           {(work.backdropUrl || work.posterUrl) && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -373,37 +380,41 @@ export function WorkDetailModal({
               alt=""
               aria-hidden="true"
               className={[
-                "pointer-events-none absolute inset-0 h-full w-full object-cover object-center",
+                "pointer-events-none absolute inset-0 h-full w-full object-cover",
                 work.backdropUrl
-                  ? "opacity-45"
-                  : "scale-110 blur-xs opacity-30",
+                  ? "object-[center_20%] opacity-90"
+                  : "object-center scale-115 blur-md opacity-40",
               ].join(" ")}
             />
           )}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/95 via-slate-950/65 to-slate-950/40"
+            className={[
+              "pointer-events-none absolute inset-0 bg-linear-to-t",
+              work.backdropUrl
+                ? "from-[#080c16] via-[#080c16]/55 via-45% to-black/15"
+                : "from-[#080c16]/95 via-[#080c16]/60 to-[#080c16]/30",
+            ].join(" ")}
           />
 
           {/* Tirador interactivo de hoja inferior en móvil (deslizar hacia abajo para cerrar) */}
           <div
             aria-hidden="true"
-            className="relative z-10 mx-auto mb-2.5 flex h-5 w-20 items-center justify-center touch-none sm:hidden"
+            className="pointer-events-none absolute inset-x-0 top-2 z-20 flex justify-center sm:hidden"
           >
-            <span className="h-1.5 w-11 rounded-full bg-white/40 transition-colors" />
+            <span className="h-1.5 w-11 rounded-full bg-white/60 shadow-[0_1px_4px_rgba(0,0,0,0.65)]" />
           </div>
 
           <button
             type="button"
             onClick={triggerSmoothClose}
             aria-label="Cerrar detalle"
-            style={{ backgroundColor: "rgba(0, 0, 0, 0.58)" }}
-            className="caremoji-work-outline absolute right-3 top-3 sm:right-4 sm:top-4 z-20 flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full text-slate-100 backdrop-blur-xs transition active:scale-90 hover:text-white cursor-pointer"
+            className="caremoji-work-outline absolute right-3 top-3 sm:right-4 sm:top-4 z-20 flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full text-slate-100 transition active:scale-90 hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
 
-          <div className="relative z-10 flex items-end gap-3.5 sm:gap-5 pr-8 sm:pr-10">
+          <div className="relative z-10 flex items-end gap-3.5 sm:gap-5 pr-12 sm:pr-12">
             {work.posterUrl && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -770,6 +781,7 @@ export function WorkDetailModal({
               </div>
             )}
           </div>
+        </div>
         </div>
         </div>
       </div>

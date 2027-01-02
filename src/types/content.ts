@@ -24,7 +24,8 @@ export type WarningId =
   | "muerte"
   | "secuestro_esclavitud"
   | "tortura"
-  | "bdsm";
+  | "bdsm"
+  | "catastrofes";
 
 /** Grupos generales para organizar las categorías de advertencia. */
 export type WarningGroupId =

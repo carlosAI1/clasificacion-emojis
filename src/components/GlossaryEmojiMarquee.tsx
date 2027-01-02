@@ -1,6 +1,6 @@
 /**
  * @file GlossaryEmojiMarquee.tsx
- * @description Marquesina infinita de dos filas con los 15 emojis de advertencia de CareMoji
+ * @description Marquesina infinita de dos filas con los 16 emojis de advertencia de CareMoji
  * para la tarjeta de la sección Glosario, adaptada respetando la línea gráfica de la app.
  *
  * From Uiverse.io by barisdogansutcu - https://uiverse.io/barisdogansutcu/blue-badger-94

@@ -27,7 +27,7 @@ export interface AgeRatingConfig {
   circleGlow: string;
   textColor: string;
   accentHex: string;
-  /** Nivel máximo permitido (0 = bloqueado) para cada una de las 15 advertencias. */
+  /** Nivel máximo permitido (0 = bloqueado) para cada una de las 16 advertencias. */
   maxByWarning: Record<WarningId, AllowedIntensity>;
 }
 
@@ -62,6 +62,7 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
       secuestro_esclavitud: 0,
       tortura: 0,
       bdsm: 0,
+      catastrofes: 1,
     },
   },
   {
@@ -94,6 +95,7 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
       secuestro_esclavitud: 1,
       tortura: 0,
       bdsm: 0,
+      catastrofes: 2,
     },
   },
   {
@@ -126,6 +128,7 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
       secuestro_esclavitud: 2,
       tortura: 0,
       bdsm: 0,
+      catastrofes: 3,
     },
   },
   {
@@ -158,6 +161,7 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
       secuestro_esclavitud: 3,
       tortura: 2,
       bdsm: 1,
+      catastrofes: 4,
     },
   },
   {
@@ -190,6 +194,7 @@ export const AGE_RATINGS: AgeRatingConfig[] = [
       secuestro_esclavitud: 4,
       tortura: 4,
       bdsm: 4,
+      catastrofes: 4,
     },
   },
 ];

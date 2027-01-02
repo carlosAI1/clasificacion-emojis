@@ -11,6 +11,7 @@ El emblema oficial de CareMoji combina un contenedor *squircle* oscuro (`rx="18"
 - **Componente React**: `src/components/BrandLogo.tsx` (`sm: 24px`, `md: 40px`, `lg: 52px`)
 - **Favicon y assets**: `src/app/icon.svg`, `public/logo.svg`
 - **Icono iOS / Safari**: `src/app/apple-icon.tsx` (`180×180` PNG)
+- **Iconos Android / PWA**: `public/android-chrome-192x192.png`, `public/android-chrome-512x512.png` y variantes adaptativas `maskable` (`192×192` y `512×512`)
 - **Open Graph**: `src/app/opengraph-image.tsx` (`1200×630` PNG)
 - **Manifiesto Web (PWA)**: `src/app/manifest.ts`
 
@@ -42,9 +43,9 @@ CareMoji sustituye el violeta genérico por su propio **espectro multicolor de 4
 | **4** | Extrema | `#f43f5e` (Carmesí) | `#9f1239` |
 
 Utilidades CSS globales en `src/app/globals.css`:
-- `.caremoji-accent-line`: filete multicolor de 4 tonos con halo suave (borde inferior de la cabecera y superior de menús/avisos).
-- `.caremoji-accent-bg`: botón/insignia multicolor sólida con texto oscuro `#0b0e16`.
-- `.caremoji-accent-surface`: superficie translúcida multicolor para chips, filtros activos y estados seleccionados.
+- `.caremoji-accent-line`: filete multicolor ampliado de 6 tonos (esmeralda → ámbar → naranja → carmesí → **morado `#a855f7` → azul `#3b82f6`**) con halo suave (borde inferior de la cabecera y superior de menús/avisos).
+- `.caremoji-accent-bg` y `.caremoji-accent-surface`: botones, chips y estados activos con **outline degradado multicolor de `1.5px`** (`padding-box` / `border-box`) sobre interior limpio adaptado a modo oscuro y claro.
+- `.caremoji-work-modal`, `.caremoji-work-modal-inner` y `.caremoji-work-outline`: marco degradado de `1.5px`, halo ambiental y botones outlined en el **tono dinámico de cada obra** dentro del pop-up de detalle (`WorkDetailModal.tsx`).
 - `.caremoji-accent-dot`: punto indicador multicolor (ej. búsqueda activa en móvil).
 - `.caremoji-accent-text`: texto con degradado multicolor adaptado a ambos temas.
 
@@ -91,7 +92,7 @@ La estructura sigue las guías **Apple Human Interface Guidelines — Layout**:
   - **Móvil (`< lg`)**: fila compacta con disparador del menú lateral + marca a la izquierda y únicamente iconos de búsqueda y ajustes a la derecha.
 - **Desplegable lateral (`MobileNavDrawer.tsx`)**: gestos táctiles 1:1 con aceleración GPU (`translate3d`) — deslizar desde el borde izquierdo (`≤ 28px`) para abrir y hacia la izquierda para cerrar con detección de velocidad e inercia.
 - **Hero Acordeón (`HeroAccordion.tsx`)**: escaparate cinematográfico minimalista (solo título y año al desplegar, sin botón de ficha ni sinopsis ni burbujas), clicable completo, y swipe horizontal 1:1 en móvil con bloqueo de eje.
-- **Pop-up de obra (`WorkDetailModal.tsx`)**: *bottom sheet* nativo en móvil con cierre arrastrando hacia abajo (seguimiento 1:1 del dedo, atenuación del fondo y cierre por distancia o *flick*).
+- **Pop-up de obra (`WorkDetailModal.tsx`)**: *bottom sheet* nativo en móvil con cierre arrastrando hacia abajo (seguimiento 1:1 del dedo, atenuación del fondo y cierre por distancia o *flick*), cabecera panorámica con encuadre superior del backdrop (`object-[center_20%]`) y marco/botones outlined con el tono de la obra.
 
 ---
 

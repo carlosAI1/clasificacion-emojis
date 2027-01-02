@@ -41,7 +41,7 @@ export const NAV_ITEMS = [
   {
     id: "glosario",
     label: "Glosario",
-    description: "Guía de los 15 emojis y niveles",
+    description: "Guía de los 16 emojis y niveles",
     href: "/glosario",
     icon: BookOpen,
   },
