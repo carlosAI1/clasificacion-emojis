@@ -91,7 +91,7 @@ function CircularIntensityBubble({
                   className="animate-ring-segment"
                   style={{
                     animationDelay: `${segDelay}ms, ${segDelay + 600}ms`,
-                    filter: `drop-shadow(0 0 5px ${lvl.accentHex}88)`,
+                    filter: `drop-shadow(0 0 3px ${lvl.accentHex}55)`,
                   }}
                 />
               )}
@@ -164,11 +164,11 @@ function getWorkToneStyle(accentGradient: string): React.CSSProperties {
 
   return {
     "--work-outline": outlineGradient,
-    "--work-glow": `rgba(${primary.rgb}, 0.34)`,
-    "--work-tint": `rgba(${primary.rgb}, 0.14)`,
-    "--work-tint-hover": `rgba(${primary.rgb}, 0.22)`,
-    "--work-tint-light": `rgba(${primary.rgb}, 0.08)`,
-    "--work-tint-light-hover": `rgba(${primary.rgb}, 0.15)`,
+    "--work-glow": `rgba(${primary.rgb}, 0.18)`,
+    "--work-tint": `rgba(${primary.rgb}, 0.07)`,
+    "--work-tint-hover": `rgba(${primary.rgb}, 0.12)`,
+    "--work-tint-light": `rgba(${primary.rgb}, 0.04)`,
+    "--work-tint-light-hover": `rgba(${primary.rgb}, 0.09)`,
   } as React.CSSProperties;
 }
 
@@ -546,8 +546,8 @@ export function WorkDetailModal({
               className={[
                 "pointer-events-none absolute inset-0 h-full w-full object-cover",
                 work.backdropUrl
-                  ? "object-[center_20%] opacity-90"
-                  : "object-center scale-115 blur-md opacity-40",
+                  ? "object-[center_20%] opacity-80 brightness-[0.74] contrast-[1.04]"
+                  : "object-center scale-115 blur-md opacity-35 brightness-[0.75]",
               ].join(" ")}
             />
           )}
@@ -556,10 +556,16 @@ export function WorkDetailModal({
             className={[
               "pointer-events-none absolute inset-0 bg-linear-to-t",
               work.backdropUrl
-                ? "from-[#080c16] via-[#080c16]/55 via-45% to-black/15"
-                : "from-[#080c16]/95 via-[#080c16]/60 to-[#080c16]/30",
+                ? "from-[#080c16] via-[#080c16]/75 via-50% to-[#080c16]/35"
+                : "from-[#080c16]/95 via-[#080c16]/65 to-[#080c16]/35",
             ].join(" ")}
           />
+          {work.backdropUrl && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-linear-to-r from-[#080c16]/60 via-[#080c16]/25 to-transparent"
+            />
+          )}
 
           {/* Zona táctil dedicada del tirador superior en móvil (deslizar hacia abajo para cerrar) */}
           <div
@@ -581,7 +587,7 @@ export function WorkDetailModal({
             onTouchStart={(e) => e.stopPropagation()}
             onClick={triggerSmoothClose}
             aria-label="Cerrar detalle"
-            className="caremoji-work-outline absolute right-3 top-3 sm:right-4 sm:top-4 z-30 flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full text-slate-100 touch-manipulation transition active:scale-90 hover:text-white cursor-pointer"
+            className="caremoji-work-outline absolute right-3 top-3 sm:right-4 sm:top-4 z-30 flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full text-slate-100 backdrop-blur-md touch-manipulation transition active:scale-90 hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -626,11 +632,11 @@ export function WorkDetailModal({
 
               <h2
                 id="modal-work-title"
-                className="mt-2 sm:mt-3 text-lg sm:text-2xl font-extrabold leading-tight tracking-tight text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]"
+                className="mt-2 sm:mt-3 text-lg sm:text-2xl font-extrabold leading-tight tracking-tight text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.85)]"
               >
                 {work.title}
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-slate-200/90 leading-snug">
+              <p className="mt-1 text-xs sm:text-sm text-slate-200/95 leading-snug [text-shadow:0_1px_6px_rgba(0,0,0,0.8)]">
                 <span className="hidden sm:inline text-slate-300">
                   {media.creatorLabel}:{" "}
                 </span>
