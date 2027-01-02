@@ -10,7 +10,7 @@
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
-import { eq } from "drizzle-orm";
+import { eq, notInArray } from "drizzle-orm";
 import { INITIAL_CATALOG } from "../src/data/catalog";
 import {
   getDb,
@@ -32,9 +32,23 @@ async function seed() {
   }
 
   const db = getDb();
+  const catalogIds = INITIAL_CATALOG.map((w) => w.id);
   console.log(
     `Sincronizando ${INITIAL_CATALOG.length} obras en Neon Postgres...`
   );
+
+  // Elimina obras que ya no están en INITIAL_CATALOG (cascade borra warnings y segments)
+  if (catalogIds.length > 0) {
+    const deleted = await db
+      .delete(works)
+      .where(notInArray(works.id, catalogIds))
+      .returning({ id: works.id });
+    if (deleted.length > 0) {
+      console.log(
+        `Eliminadas ${deleted.length} obras obsoletas: ${deleted.map((d) => d.id).join(", ")}`
+      );
+    }
+  }
 
   for (let idx = 0; idx < INITIAL_CATALOG.length; idx++) {
     const work = INITIAL_CATALOG[idx];

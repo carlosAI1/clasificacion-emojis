@@ -1293,6 +1293,58 @@ export const INITIAL_CATALOG: MediaWork[] = [
       },
     ],
   },
+  {
+    id: "series-dan-da-dan",
+    title: "DAN DA DAN",
+    mediaType: "series",
+    year: 2024,
+    creator: "Yukinobu Tatsu & Fuga Yamashiro",
+    studio: "Science SARU",
+    genre: "Anime / Ciencia ficción / Sobrenatural / Comedia",
+    ageGuidance: "16",
+    synopsis:
+      "Momo Ayase cree en los fantasmas pero no en los extraterrestres, mientras que su compañero Okarun cree exactamente lo contrario. Al retarse a demostrar quién tiene razón, ambos acaban inmersos en una frenética batalla paranormal llena de yokais, alienígenas y poderes sobrenaturales.",
+    accentGradient: "from-rose-950 via-amber-950/70 to-indigo-950",
+    posterUrl: "/works/series/dan-da-dan/poster.jpg",
+    backdropUrl: "/works/series/dan-da-dan/backdrop.jpg",
+    warnings: [
+      {
+        warningId: "violencia",
+        intensity: 3,
+        note: "Combates sobrenaturales intensos, golpes contundentes, sangre estilizada y monstruos agresivos.",
+      },
+      {
+        warningId: "estimulos",
+        intensity: 3,
+        note: "Animación psicodélica de altísima velocidad, cambios bruscos de paleta neón y destellos intensos.",
+      },
+      {
+        warningId: "picante",
+        intensity: 2,
+        note: "Humor sexual recurrente, situaciones subidas de tono, desnudez parcial cómica e insinuaciones constantes.",
+      },
+      {
+        warningId: "terror",
+        intensity: 2,
+        note: "Espíritus grotescos, abducciones alienígenas inquietantes y pasados trágicos de yokais con carga macabra.",
+      },
+      {
+        warningId: "lenguaje",
+        intensity: 2,
+        note: "Expresiones malsonantes y humor vulgar frecuente entre adolescentes.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 2,
+        note: "Episodios de acoso escolar, explotación emocional y amenazas inquietantes en secuencias de abducción.",
+      },
+      {
+        warningId: "muerte",
+        intensity: 2,
+        note: "Historias de origen muy emotivas y trágicas vinculadas a muertes violentas y duelos pasados.",
+      },
+    ],
+  },
 
   // ==================== NOVELAS ====================
   {
@@ -2121,6 +2173,48 @@ export const INITIAL_CATALOG: MediaWork[] = [
   },
 
   // ==================== CÓMICS ====================
+  {
+    id: "comics-love-bites",
+    title: "Love Bites",
+    mediaType: "comics",
+    year: 2025,
+    creator: "Alicia Wallace, WmW, Alicia Warner & Anzaitea",
+    studio: "WEBTOON",
+    genre: "Webtoon / Romance sobrenatural / BL",
+    ageGuidance: "16",
+    synopsis:
+      "Kieran Callisto, heredero de un aquelarre de vampiros, choca desde el primer día con Mason Kane, el carismático hijo del Alfa de una manada de hombres lobo. Tras un beso inesperado, dos enemigos mortales se ven arrastrados a un romance prohibido que amenaza la tregua entre sus clanes.",
+    accentGradient: "from-red-950 via-rose-950/75 to-sky-950",
+    posterUrl: "/works/comics/love-bites/poster.jpg",
+    backdropUrl: "/works/comics/love-bites/backdrop.jpg",
+    warnings: [
+      {
+        warningId: "picante",
+        intensity: 3,
+        note: "Alta tensión romántica, besos apasionados, atracción física intensa y escenas sensuales entre protagonistas.",
+      },
+      {
+        warningId: "violencia",
+        intensity: 2,
+        note: "Peleas entre vampiros y hombres lobo, mordiscos con sangre y tensiones territoriales entre clanes.",
+      },
+      {
+        warningId: "salud_mental",
+        intensity: 2,
+        note: "Presión familiar extrema, miedo al rechazo, secretismo y conflictos de identidad.",
+      },
+      {
+        warningId: "lenguaje",
+        intensity: 2,
+        note: "Lenguaje juvenil directo, insultos y discusiones acaloradas.",
+      },
+      {
+        warningId: "abuso",
+        intensity: 1,
+        note: "Prejuicios arraigados entre facciones, intimidación escolar y dinámicas familiares autoritarias.",
+      },
+    ],
+  },
   {
     id: "comics-fence",
     title: "Fence (Escuela de esgrima)",
