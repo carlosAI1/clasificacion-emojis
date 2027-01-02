@@ -1,8 +1,8 @@
 /**
  * @file capacitor.ts
  * @description Utilidades seguras para detectar el entorno nativo de Capacitor
- * (Android / iOS), disparar respuesta háptica nativa y sincronizar la barra de estado
- * con el tema Claro / Oscuro sin errores en navegador web.
+ * (Android / iOS), disparar respuesta háptica nativa (con respaldo `navigator.vibrate`
+ * en navegadores Android compatibles) y sincronizar la barra de estado con el tema Claro/Oscuro.
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
@@ -21,17 +21,28 @@ export function isNativeApp(): boolean {
 export async function triggerHaptic(
   kind: "light" | "medium" | "selection" = "light"
 ): Promise<void> {
-  if (!isNativeApp()) return;
-  try {
-    if (kind === "selection") {
-      await Haptics.selectionChanged();
-    } else {
-      await Haptics.impact({
-        style: kind === "medium" ? ImpactStyle.Medium : ImpactStyle.Light,
-      });
+  if (isNativeApp()) {
+    try {
+      if (kind === "selection") {
+        await Haptics.selectionChanged();
+      } else {
+        await Haptics.impact({
+          style: kind === "medium" ? ImpactStyle.Medium : ImpactStyle.Light,
+        });
+      }
+      return;
+    } catch {
+      // Ignora si el dispositivo no soporta vibración háptica nativa
     }
-  } catch {
-    // Ignora si el dispositivo no soporta vibración háptica
+  }
+
+  // Respuesta táctil sutil en navegadores móviles Android compatibles
+  if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+    try {
+      navigator.vibrate(kind === "medium" ? 14 : kind === "selection" ? 6 : 10);
+    } catch {
+      // Ignora si el navegador bloquea vibración
+    }
   }
 }
 

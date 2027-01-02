@@ -2,14 +2,16 @@
 
 /**
  * @file WorkDetailModal.tsx
- * @description Modal de detalle sin spoilers con marco y botones outlined en el tono
- * dinámico de la obra, cabecera panorámica optimizada para backdrops, bloqueo de scroll
- * del fondo, cierre deslizando hacia abajo en móvil (*bottom sheet* táctil 1:1), barras
- * de intensidad animadas, copia de ficha en emojis y comparativa lado a lado por etapas.
+ * @description Modal de detalle sin spoilers montado vía `createPortal` en `document.body`,
+ * con marco y botones outlined en el tono dinámico de la obra, cabecera panorámica optimizada
+ * para backdrops, *bottom sheet* móvil con arrastre táctil 1:1 en DOM (`requestAnimationFrame`
+ * + `touchmove` no pasivo + respuesta háptica), barras de intensidad animadas, copia de ficha
+ * en emojis y comparativa lado a lado por etapas.
  * @copyright Copyright (c) 2027 carlosAI1. Distribuido bajo licencia MIT.
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   INTENSITY_MAP,
   MEDIA_TYPE_MAP,
@@ -17,6 +19,7 @@ import {
   WARNING_MAP,
   getMaxIntensity,
 } from "@/data/warnings";
+import { triggerHaptic } from "@/lib/capacitor";
 import { MediaWork, WarningEntry } from "@/types/content";
 import { AgeBadge } from "./AgeBadge";
 import { EmojiBubble } from "./EmojiBubble";
@@ -91,11 +94,15 @@ export function WorkDetailModal({
 }: WorkDetailModalProps) {
   const [copied, setCopied] = useState(false);
   const [activeTab, setActiveTab] = useState<string>("compare");
-  const [dragY, setDragY] = useState(0);
+  const [hasEntered, setHasEntered] = useState(false);
   const [isDraggingSheet, setIsDraggingSheet] = useState(false);
   const [isDismissing, setIsDismissing] = useState(false);
 
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const sheetContainerRef = useRef<HTMLDivElement>(null);
+  const handlePillRef = useRef<HTMLSpanElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number | null>(null);
   const dragRef = useRef<{
     startY: number;
     startX: number;
@@ -104,25 +111,136 @@ export function WorkDetailModal({
     velocity: number;
     axis: "x" | "y" | null;
     fromHandle: boolean;
+    passedThreshold: boolean;
   } | null>(null);
+
+  const resetSheetVisuals = useCallback(() => {
+    if (rafRef.current !== null) {
+      window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    if (sheetContainerRef.current) {
+      sheetContainerRef.current.style.transform = "";
+    }
+    if (backdropRef.current) {
+      backdropRef.current.style.opacity = "";
+    }
+    if (handlePillRef.current) {
+      handlePillRef.current.style.transform = "";
+      handlePillRef.current.style.backgroundColor = "";
+    }
+  }, []);
 
   const triggerSmoothClose = useCallback(() => {
     if (isDismissing) return;
+    triggerHaptic("light");
     if (typeof window !== "undefined" && window.innerWidth < 640) {
       setIsDismissing(true);
       setIsDraggingSheet(false);
+      setHasEntered(true);
+      if (sheetContainerRef.current) {
+        sheetContainerRef.current.style.transform = "translate3d(0, 100%, 0)";
+      }
+      if (backdropRef.current) {
+        backdropRef.current.style.opacity = "0";
+      }
       window.setTimeout(() => {
         onClose();
-      }, 220);
+      }, 240);
     } else {
       onClose();
     }
   }, [isDismissing, onClose]);
 
   useEffect(() => {
-    setDragY(0);
+    resetSheetVisuals();
+    setHasEntered(false);
     setIsDraggingSheet(false);
     setIsDismissing(false);
+  }, [work, resetSheetVisuals]);
+
+  // Listener nativo no pasivo para seguimiento táctil 1:1 a 60/120fps sin re-renders ni pull-to-refresh
+  useEffect(() => {
+    const container = sheetContainerRef.current;
+    if (!work || !container) return;
+
+    const DISMISS_DISTANCE = 105;
+
+    const onNativeTouchMove = (e: TouchEvent) => {
+      const g = dragRef.current;
+      if (!g || e.touches.length !== 1) return;
+
+      const touch = e.touches[0];
+      const dy = touch.clientY - g.startY;
+      const dx = touch.clientX - g.startX;
+
+      if (!g.axis) {
+        if (Math.abs(dy) < 5 && Math.abs(dx) < 5) return;
+        if (Math.abs(dx) > Math.abs(dy) || dy < 0) {
+          dragRef.current = null;
+          return;
+        }
+        g.axis = "y";
+        setHasEntered(true);
+        setIsDraggingSheet(true);
+      }
+
+      if (g.axis !== "y") return;
+
+      // Bloquea el pull-to-refresh y rebote nativo mientras se arrastra la hoja
+      if (e.cancelable) {
+        e.preventDefault();
+      }
+
+      const now = performance.now();
+      const dt = Math.max(1, now - g.lastTime);
+      const instantVelocity = (touch.clientY - g.lastY) / dt;
+      // Suavizado exponencial de velocidad para flicks naturales
+      g.velocity = g.velocity * 0.45 + instantVelocity * 0.55;
+      g.lastY = touch.clientY;
+      g.lastTime = now;
+
+      const clamped = Math.max(0, dy);
+      const pastNow = clamped >= DISMISS_DISTANCE;
+      if (pastNow !== g.passedThreshold) {
+        g.passedThreshold = pastNow;
+        if (pastNow) triggerHaptic("light");
+      }
+
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+      }
+      rafRef.current = window.requestAnimationFrame(() => {
+        rafRef.current = null;
+        if (sheetContainerRef.current) {
+          sheetContainerRef.current.style.transform = `translate3d(0, ${clamped}px, 0)`;
+        }
+        if (backdropRef.current) {
+          backdropRef.current.style.opacity = String(
+            Math.max(0.15, 1 - clamped / 380)
+          );
+        }
+        if (handlePillRef.current) {
+          handlePillRef.current.style.transform = pastNow
+            ? "scaleX(1.22)"
+            : "scaleX(1)";
+          handlePillRef.current.style.backgroundColor = pastNow
+            ? "rgba(255, 255, 255, 0.95)"
+            : "";
+        }
+      });
+    };
+
+    container.addEventListener("touchmove", onNativeTouchMove, {
+      passive: false,
+    });
+    return () => {
+      container.removeEventListener("touchmove", onNativeTouchMove);
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
   }, [work]);
 
   useEffect(() => {
@@ -190,7 +308,7 @@ export function WorkDetailModal({
       .sort((a, b) => b.delta - a.delta || b.peak - a.peak);
   }, [work]);
 
-  if (!work) return null;
+  if (!work || typeof document === "undefined") return null;
 
   const hasSegments = Boolean(work.segments && work.segments.length >= 2);
   const media = MEDIA_TYPE_MAP[work.mediaType];
@@ -225,6 +343,7 @@ export function WorkDetailModal({
 
     try {
       await navigator.clipboard.writeText(text);
+      triggerHaptic("medium");
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -257,38 +376,8 @@ export function WorkDetailModal({
       velocity: 0,
       axis: null,
       fromHandle,
+      passedThreshold: false,
     };
-  };
-
-  const handleSheetTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    const g = dragRef.current;
-    if (!g || e.touches.length !== 1) return;
-
-    const touch = e.touches[0];
-    const dy = touch.clientY - g.startY;
-    const dx = touch.clientX - g.startX;
-
-    if (!g.axis) {
-      if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return;
-      if (Math.abs(dx) > Math.abs(dy) || dy < 0) {
-        // Si el usuario hace scroll hacia abajo o gesto horizontal, cede el control
-        dragRef.current = null;
-        return;
-      }
-      g.axis = "y";
-      setIsDraggingSheet(true);
-    }
-
-    if (g.axis !== "y") return;
-
-    const now = performance.now();
-    const dt = Math.max(1, now - g.lastTime);
-    g.velocity = (touch.clientY - g.lastY) / dt;
-    g.lastY = touch.clientY;
-    g.lastTime = now;
-
-    const clamped = Math.max(0, dy);
-    setDragY(clamped);
   };
 
   const handleSheetTouchEnd = () => {
@@ -296,36 +385,30 @@ export function WorkDetailModal({
     dragRef.current = null;
     if (!g || g.axis !== "y") {
       setIsDraggingSheet(false);
-      setDragY(0);
       return;
     }
 
     const dy = g.lastY - g.startY;
-    const isFastFlick = g.velocity > 0.45 && dy > 28;
-    const isPastThreshold = dy > 110;
+    const isFastFlick = g.velocity > 0.42 && dy > 24;
+    const isPastThreshold = dy >= 105;
 
     if (isFastFlick || isPastThreshold) {
       triggerSmoothClose();
     } else {
       setIsDraggingSheet(false);
-      setDragY(0);
+      resetSheetVisuals();
     }
   };
 
-  const backdropOpacity = isDismissing
-    ? 0
-    : isDraggingSheet
-      ? Math.max(0.15, 1 - dragY / 360)
-      : 1;
-
-  return (
+  return createPortal(
     <div
-      style={{ opacity: backdropOpacity }}
+      ref={backdropRef}
       className={[
-        "animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-0 sm:items-center sm:p-4 overscroll-contain",
+        "fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-0 sm:items-center sm:p-4 overscroll-contain",
+        !hasEntered && !isDismissing ? "animate-fade-in" : "",
         isDraggingSheet
           ? "transition-none"
-          : "transition-opacity duration-220 ease-out",
+          : "transition-opacity duration-240 ease-out",
       ].join(" ")}
       onClick={triggerSmoothClose}
       role="dialog"
@@ -333,20 +416,17 @@ export function WorkDetailModal({
       aria-labelledby="modal-work-title"
     >
       <div
+        ref={sheetContainerRef}
+        onAnimationEnd={() => setHasEntered(true)}
         onTouchStart={(e) => handleSheetTouchStart(e, false)}
-        onTouchMove={handleSheetTouchMove}
         onTouchEnd={handleSheetTouchEnd}
         onTouchCancel={handleSheetTouchEnd}
-        style={{
-          ...workToneStyle,
-          transform: isDismissing
-            ? "translate3d(0, 100%, 0)"
-            : dragY > 0
-              ? `translate3d(0, ${dragY}px, 0)`
-              : undefined,
-        }}
+        style={workToneStyle}
         className={[
-          "animate-modal-pop caremoji-work-modal relative w-full max-w-2xl rounded-t-3xl sm:rounded-3xl p-[1.5px] pb-0 sm:p-[1.5px]",
+          "caremoji-work-modal relative w-full max-w-2xl rounded-t-3xl sm:rounded-3xl p-[1.5px] pb-0 sm:p-[1.5px]",
+          !hasEntered && !isDismissing
+            ? "animate-sheet-up sm:animate-modal-pop"
+            : "",
           isDraggingSheet
             ? "will-change-transform transition-none"
             : "transition-transform duration-260 ease-[cubic-bezier(0.22,1,0.36,1)]",
@@ -357,7 +437,7 @@ export function WorkDetailModal({
         <div
           ref={sheetRef}
           style={{ WebkitOverflowScrolling: "touch" }}
-          className="flex-1 overflow-y-auto overscroll-contain"
+          className="flex-1 overflow-y-auto overscroll-contain touch-pan-y"
         >
         {/* Header banner con fondo panorámico y póster */}
         <div
@@ -370,7 +450,7 @@ export function WorkDetailModal({
             work.accentGradient,
             work.backdropUrl
               ? "px-4 pt-24 pb-4 sm:px-6 sm:pt-36 sm:pb-5"
-              : "px-4 pt-7 pb-4 sm:p-6 sm:pb-5",
+              : "px-4 pt-8 pb-4 sm:p-6 sm:pb-5",
           ].join(" ")}
         >
           {(work.backdropUrl || work.posterUrl) && (
@@ -397,19 +477,27 @@ export function WorkDetailModal({
             ].join(" ")}
           />
 
-          {/* Tirador interactivo de hoja inferior en móvil (deslizar hacia abajo para cerrar) */}
+          {/* Zona táctil dedicada del tirador superior en móvil (deslizar hacia abajo para cerrar) */}
           <div
+            onTouchStart={(e) => {
+              e.stopPropagation();
+              handleSheetTouchStart(e, true);
+            }}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-2 z-20 flex justify-center sm:hidden"
+            className="absolute inset-x-0 top-0 z-20 flex h-9 items-start justify-center pt-2.5 touch-none sm:hidden"
           >
-            <span className="h-1.5 w-11 rounded-full bg-white/60 shadow-[0_1px_4px_rgba(0,0,0,0.65)]" />
+            <span
+              ref={handlePillRef}
+              className="h-1.5 w-12 rounded-full bg-white/65 shadow-[0_1px_4px_rgba(0,0,0,0.65)] transition-[transform,background-color] duration-150"
+            />
           </div>
 
           <button
             type="button"
+            onTouchStart={(e) => e.stopPropagation()}
             onClick={triggerSmoothClose}
             aria-label="Cerrar detalle"
-            className="caremoji-work-outline absolute right-3 top-3 sm:right-4 sm:top-4 z-20 flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full text-slate-100 transition active:scale-90 hover:text-white cursor-pointer"
+            className="caremoji-work-outline absolute right-3 top-3 sm:right-4 sm:top-4 z-30 flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full text-slate-100 touch-manipulation transition active:scale-90 hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -519,9 +607,12 @@ export function WorkDetailModal({
               <div className="no-scrollbar touch-scroll-x mb-4 flex gap-2 overflow-x-auto rounded-2xl border border-white/10 bg-slate-900/70 p-1.5 sm:flex-wrap">
                 <button
                   type="button"
-                  onClick={() => setActiveTab("compare")}
+                  onClick={() => {
+                    triggerHaptic("selection");
+                    setActiveTab("compare");
+                  }}
                   className={[
-                    "shrink-0 sm:flex-1 rounded-xl px-3.5 py-2.5 sm:px-3 sm:py-2 text-xs font-semibold transition active:scale-96 cursor-pointer",
+                    "shrink-0 sm:flex-1 rounded-xl px-3.5 py-2.5 sm:px-3 sm:py-2 text-xs font-semibold transition active:scale-95 touch-manipulation cursor-pointer",
                     activeTab === "compare"
                       ? "caremoji-work-outline font-bold shadow"
                       : "text-slate-300 hover:bg-white/5 hover:text-white",
@@ -534,9 +625,12 @@ export function WorkDetailModal({
                   <button
                     key={seg.id}
                     type="button"
-                    onClick={() => setActiveTab(seg.id)}
+                    onClick={() => {
+                      triggerHaptic("selection");
+                      setActiveTab(seg.id);
+                    }}
                     className={[
-                      "shrink-0 rounded-xl px-3.5 py-2.5 sm:px-3 sm:py-2 text-xs font-semibold transition active:scale-96 cursor-pointer",
+                      "shrink-0 rounded-xl px-3.5 py-2.5 sm:px-3 sm:py-2 text-xs font-semibold transition active:scale-95 touch-manipulation cursor-pointer",
                       activeTab === seg.id
                         ? "caremoji-work-outline font-bold shadow"
                         : "text-slate-400 hover:bg-white/5 hover:text-white",
@@ -785,6 +879,7 @@ export function WorkDetailModal({
         </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

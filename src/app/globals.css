@@ -338,6 +338,17 @@ html.light .caremoji-accent-line {
   }
 }
 
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0.6;
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @keyframes intensityRise {
   from {
     transform: scaleX(0);
@@ -682,6 +693,10 @@ html.light .caremoji-marquee-tile:hover {
 
 .animate-modal-pop {
   animation: modalPop 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-intensity-rise-1,

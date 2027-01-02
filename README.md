@@ -119,6 +119,8 @@ public/
 └── works/                    # Pósteres oficiales (44) y fondos panorámicos (17) del catálogo
 src/
 ├── app/
+│   ├── api/search/route.ts   # Endpoint API GET /api/search conectado en vivo a Neon Postgres
+│   ├── api/works/[id]/route.ts # Endpoint API GET /api/works/[id] para ficha detallada desde el buscador
 │   ├── catalogo/page.tsx     # Ruta /catalogo con metadatos SEO y canónica
 │   ├── glosario/page.tsx     # Ruta /glosario con metadatos SEO y canónica
 │   ├── simulador/page.tsx    # Ruta /simulador con metadatos SEO y canónica
